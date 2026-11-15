@@ -1,0 +1,17 @@
+[package]
+name = "gallery-shell"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "The window around the gallery pages: frame, title bar, navigation, palette"
+
+[lints]
+workspace = true
+
+[dependencies]
+zgui.workspace = true
+zgui-ui.workspace = true
+zgui-ui-tokens.workspace = true
+zgui-ui-icons.workspace = true
+gallery-kit.workspace = true

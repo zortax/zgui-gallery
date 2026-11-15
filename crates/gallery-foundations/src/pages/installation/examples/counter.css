@@ -1,0 +1,15 @@
+.first-counter {
+    width: 320px;
+}
+
+.first-counter__value {
+    font-size: 56px;
+    line-height: 64px;
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: var(--zui-type-tracking-tight);
+    color: var(--zui-color-foreground);
+}
+
+.first-counter__actions {
+    gap: var(--zui-space-sm);
+}

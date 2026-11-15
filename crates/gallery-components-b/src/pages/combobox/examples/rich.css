@@ -1,0 +1,17 @@
+.template-row {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.template-row__text {
+    gap: 2px;
+}
+
+.template-row__name {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.template-row__detail {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}

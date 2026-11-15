@@ -1,0 +1,14 @@
+.accordion-disabled {
+    width: 100%;
+    max-width: 480px;
+    gap: var(--zui-space-lg);
+}
+
+.accordion-disabled__switch {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.accordion-disabled__body {
+    color: var(--zui-color-muted-foreground);
+}

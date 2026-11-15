@@ -1,0 +1,34 @@
+.shop {
+    width: 380px;
+    gap: var(--zui-space-xs);
+}
+
+.shop__bar {
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--zui-space-sm);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.shop__count {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.shop__item {
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-xs) 0;
+    font-size: var(--zui-type-size-sm);
+}
+
+.shop__meta {
+    margin-left: auto;
+    color: var(--zui-color-muted-foreground);
+}
+
+.shop__price {
+    width: 48px;
+    text-align: right;
+    font-family: var(--zui-type-family-mono);
+}

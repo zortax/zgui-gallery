@@ -1,0 +1,18 @@
+.toppings {
+    gap: var(--zui-space-sm);
+}
+
+.toppings__children {
+    gap: var(--zui-space-sm);
+    padding-left: var(--zui-space-xl);
+}
+
+.toppings__row {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+}
+
+.toppings__row--all {
+    font-weight: var(--zui-type-weight-medium);
+}

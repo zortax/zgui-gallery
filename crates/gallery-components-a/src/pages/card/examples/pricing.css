@@ -1,0 +1,57 @@
+.plans {
+    gap: var(--zui-space-lg);
+    align-items: stretch;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.plan.plan {
+    width: calc(var(--zui-type-size-sm) * 20);
+}
+
+/* The featured plan is lifted with a ring in the primary colour. */
+.plan--featured.plan--featured {
+    border-color: var(--zui-color-primary);
+    box-shadow: 0 0 0 1px var(--zui-color-primary), var(--zui-shadow-lg);
+}
+
+.plan__body.plan__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zui-space-lg);
+    flex: 1 1 auto;
+}
+
+.plan__price {
+    align-items: baseline;
+    gap: var(--zui-space-xs);
+}
+
+.plan__amount {
+    font-size: var(--zui-type-size-3xl);
+    line-height: var(--zui-type-leading-3xl);
+    font-weight: var(--zui-type-weight-bold);
+}
+
+.plan__period {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.plan__features {
+    gap: var(--zui-space-sm);
+}
+
+.plan__feature {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+}
+
+.plan__tick {
+    color: var(--zui-color-success);
+}
+
+.plan__cta.plan__cta {
+    width: 100%;
+}

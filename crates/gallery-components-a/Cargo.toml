@@ -1,0 +1,22 @@
+[package]
+name = "gallery-components-a"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Component pages: actions and display"
+
+[lints]
+workspace = true
+
+[dependencies]
+zgui.workspace = true
+zgui-ui.workspace = true
+zgui-ui-tokens.workspace = true
+zgui-ui-icons.workspace = true
+zgui-ui-primitives.workspace = true
+gallery-kit.workspace = true
+
+[dev-dependencies]
+gallery-shell.workspace = true
+gallery-shots.workspace = true

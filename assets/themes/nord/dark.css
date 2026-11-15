@@ -1,0 +1,179 @@
+/* Nord, Polar Night.
+
+   Arctic Ice Studio's north-bluish palette. Calm 180ms motion, 6px corners, frosted
+   hairlines and popovers you can almost see through. */
+
+/* --- shape: corners, density, type, depth and motion -------------------------- */
+
+--zui-radius-base: 6px;
+--zui-space-base: 4px;
+--zui-type-family-sans: "Inter", Geist, ui-sans-serif, sans-serif;
+--zui-type-family-mono: "JetBrains Mono", "Geist Mono", monospace;
+--zui-shadow-xs: 0 1px 1px oklch(0.2 0.02 250 / 25%);
+--zui-shadow-sm: 0 1px 3px oklch(0.2 0.02 250 / 30%);
+--zui-shadow-md: 0 10px 28px -12px oklch(0.2 0.03 250 / 60%);
+--zui-shadow-lg: 0 18px 40px -16px oklch(0.2 0.03 250 / 65%);
+--zui-shadow-xl: 0 24px 56px -18px oklch(0.2 0.03 250 / 70%);
+--zui-motion-duration-fast: 120ms;
+--zui-motion-duration-normal: 180ms;
+--zui-motion-duration-slow: 220ms;
+--zui-motion-duration-slower: 300ms;
+--zui-motion-duration-slowest: 450ms;
+--zui-motion-ease-standard: cubic-bezier(0.4, 0.14, 0.3, 1);
+--zui-motion-ease-out: cubic-bezier(0.2, 0.6, 0.35, 1);
+--zui-surface-enter-scale: 0.98;
+--zui-surface-enter-duration: 180ms;
+--zui-surface-enter-ease: cubic-bezier(0.2, 0.6, 0.35, 1);
+--zui-scrim-blur: 6px;
+
+/* --- colour ------------------------------------------------------------------ */
+
+/* Surfaces. */
+--zui-color-background: #2e3440;
+--zui-color-foreground: #e5e9f0;
+--zui-color-card: #343a47;
+--zui-color-card-foreground: #e5e9f0;
+--zui-color-popover: #3b4252;
+--zui-color-popover-foreground: #e5e9f0;
+
+/* Actions. */
+--zui-color-primary: #88c0d0;
+--zui-color-primary-foreground: #2e3440;
+--zui-color-secondary: #434c5e;
+--zui-color-secondary-foreground: #eceff4;
+
+/* Quiet planes and highlights. */
+--zui-color-muted: #3b4252;
+--zui-color-muted-foreground: #a3acbd;
+--zui-color-accent: #434c5e;
+--zui-color-accent-foreground: #eceff4;
+
+/* Tones. */
+--zui-color-destructive: #bf616a;
+--zui-color-destructive-foreground: #eceff4;
+--zui-color-success: #a3be8c;
+--zui-color-success-foreground: #2e3440;
+--zui-color-warning: #ebcb8b;
+--zui-color-warning-foreground: #2e3440;
+--zui-color-info: #81a1c1;
+--zui-color-info-foreground: #2e3440;
+
+/* Lines, focus and the scrim. */
+--zui-color-border: oklch(0.8 0.06 215 / 16%);
+--zui-color-input: oklch(0.8 0.06 215 / 26%);
+--zui-color-ring: #88c0d0;
+--zui-color-scrim: oklch(0.2 0.02 250 / 55%);
+
+/* Chart series. */
+--zui-color-chart-1: #88c0d0;
+--zui-color-chart-2: #a3be8c;
+--zui-color-chart-3: #5e81ac;
+--zui-color-chart-4: #81a1c1;
+--zui-color-chart-5: #b48ead;
+
+/* The sidebar. */
+--zui-color-sidebar: #2a2f3a;
+--zui-color-sidebar-foreground: #d8dee9;
+--zui-color-sidebar-primary: #88c0d0;
+--zui-color-sidebar-primary-foreground: #2e3440;
+--zui-color-sidebar-accent: #3b4252;
+--zui-color-sidebar-accent-foreground: #eceff4;
+--zui-color-sidebar-border: oklch(0.8 0.06 215 / 12%);
+--zui-color-sidebar-ring: #88c0d0;
+
+/* Tooltips. */
+--zui-color-tooltip: #4c566a;
+--zui-color-tooltip-foreground: #eceff4;
+--zui-color-tooltip-border: oklch(0.8 0.06 215 / 20%);
+
+/* --- the gallery chrome ------------------------------------------------------- */
+
+--gallery-window-radius: 8px;
+--gallery-heading-weight: 600;
+--gallery-heading-tracking: -0.01em;
+--gallery-code-bg: #2a2f3a;
+--gallery-code-border: oklch(0.8 0.06 215 / 14%);
+--gallery-titlebar: #2a2f3a;
+
+/* --- code: editor, syntax and terminal ---------------------------------------- */
+
+/* The editor surface. */
+--editor-bg: #2e3440;
+--editor-fg: #eceff4;
+--editor-selection: #434c5e;
+--editor-cursor: #d8dee9;
+--editor-cursor-text: #2e3440;
+--editor-current-line: #3b4252;
+--editor-gutter-bg: #2e3440;
+--editor-gutter-fg: #4c566a;
+--editor-gutter-current-fg: #d8dee9;
+--editor-scrollbar-thumb: oklch(1 0 0 / 10%);
+--editor-scrollbar-track: transparent;
+--editor-search: #434c5e;
+--editor-search-current: #ebcb8b;
+--editor-search-current-text: #2e3440;
+--editor-indent-guide: #434c5e;
+
+/* Syntax, by tree-sitter capture name. */
+--syntax-attribute: #bf616a;
+--syntax-comment: oklch(0.577 0.044 264.1);
+--syntax-comment-doc: #4c566a;
+--syntax-constant: #d08770;
+--syntax-constant-builtin: #d08770;
+--syntax-constructor: #ebcb8b;
+--syntax-embedded: #eceff4;
+--syntax-escape: #d08770;
+--syntax-function: #81a1c1;
+--syntax-function-builtin: #81a1c1;
+--syntax-function-macro: #bf616a;
+--syntax-function-method: #81a1c1;
+--syntax-keyword: #b48ead;
+--syntax-label: #b48ead;
+--syntax-module: #88c0d0;
+--syntax-number: #d08770;
+--syntax-operator: #88c0d0;
+--syntax-property: #d8dee9;
+--syntax-punctuation: #d8dee9;
+--syntax-punctuation-bracket: #d8dee9;
+--syntax-punctuation-delimiter: #616e88;
+--syntax-punctuation-special: #d08770;
+--syntax-string: #a3be8c;
+--syntax-string-special: #d08770;
+--syntax-tag: #bf616a;
+--syntax-type: #ebcb8b;
+--syntax-type-builtin: #ebcb8b;
+--syntax-variable: #eceff4;
+--syntax-variable-builtin: #bf616a;
+--syntax-variable-parameter: #d08770;
+
+/* The terminal. */
+--terminal-background: #2e3440;
+--terminal-foreground: #eceff4;
+--terminal-cursor: #d8dee9;
+--terminal-cursor-text: #2e3440;
+--terminal-selection: #434c5e;
+--terminal-match: #434c5e;
+--terminal-match-current: #ebcb8b;
+--terminal-black: #3b4252;
+--terminal-red: #bf616a;
+--terminal-green: #a3be8c;
+--terminal-yellow: #ebcb8b;
+--terminal-blue: #81a1c1;
+--terminal-magenta: #b48ead;
+--terminal-cyan: #88c0d0;
+--terminal-white: #e5e9f0;
+--terminal-bright-black: #4c566a;
+--terminal-bright-red: #bf616a;
+--terminal-bright-green: #a3be8c;
+--terminal-bright-yellow: #ebcb8b;
+--terminal-bright-blue: #81a1c1;
+--terminal-bright-magenta: #b48ead;
+--terminal-bright-cyan: #8fbcbb;
+--terminal-bright-white: #eceff4;
+
+/* Named by the light set too, so a system-scheme window does not carry them into the dark. */
+--editor-selection-inactive: color-mix(in oklab, var(--zui-color-muted-foreground) 22%, transparent);
+--editor-error: #bf616a;
+--syntax-string-special-key: #d8dee9;
+--syntax-boolean: #d08770;
+--terminal-selection-text: #eceff4;

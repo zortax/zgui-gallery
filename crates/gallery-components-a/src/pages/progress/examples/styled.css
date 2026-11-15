@@ -1,0 +1,38 @@
+.progress-styles {
+    width: 100%;
+    max-width: 420px;
+    gap: var(--zui-space-xl);
+}
+
+/* The track is the bar's own background; the fill is its one child. */
+.bar-thin.bar-thin {
+    height: 4px;
+}
+
+.bar-thick.bar-thick {
+    height: 14px;
+}
+
+.bar-success.bar-success {
+    background-color: color-mix(in oklab, var(--zui-color-success) 18%, transparent);
+}
+
+.bar-success.bar-success > .zui-progress__fill {
+    background-color: var(--zui-color-success);
+}
+
+.bar-danger.bar-danger {
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 18%, transparent);
+}
+
+.bar-danger.bar-danger > .zui-progress__fill {
+    background-color: var(--zui-color-destructive);
+}
+
+.bar-gradient.bar-gradient {
+    background-color: var(--zui-color-muted);
+}
+
+.bar-gradient.bar-gradient > .zui-progress__fill {
+    background-image: linear-gradient(to right, var(--zui-color-chart-1), var(--zui-color-chart-2));
+}

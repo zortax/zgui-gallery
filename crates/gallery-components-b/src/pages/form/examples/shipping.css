@@ -1,0 +1,24 @@
+.shipping {
+    width: 460px;
+}
+
+.shipping__row {
+    gap: var(--zui-space-lg);
+}
+
+.shipping__row > .cell {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.shipping__actions {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.shipping__saved {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

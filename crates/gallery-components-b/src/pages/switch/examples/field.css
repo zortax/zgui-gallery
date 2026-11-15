@@ -1,0 +1,10 @@
+.switch-fields {
+    width: 440px;
+    gap: var(--zui-space-md);
+}
+
+.switch-field.switch-field {
+    padding: var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+}

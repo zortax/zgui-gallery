@@ -1,0 +1,70 @@
+/* Large & Accessible: built to be read and hit. Controls are 44px targets, fields have
+ * two-pixel borders, focus is a thick ring standing off the control, and links are underlined. */
+
+/* Every selector ends in :not(.gallery-isolate *), so these rules stay out of the theme
+ * previews, which draw other themes inside this one. */
+
+.zui-button.zui-button[data-size="md"]:not(.gallery-isolate *) { height: 44px; padding: 0 20px; }
+.zui-button.zui-button[data-size="sm"]:not(.gallery-isolate *) { height: 38px; padding: 0 14px; }
+.zui-button.zui-button[data-size="lg"]:not(.gallery-isolate *) { height: 52px; padding: 0 26px; }
+.zui-button.zui-button[data-size="xs"]:not(.gallery-isolate *) { height: 32px; padding: 0 10px; }
+.zui-button.zui-button[data-size="icon"]:not(.gallery-isolate *) { width: 44px; height: 44px; }
+.zui-button.zui-button[data-size="icon-sm"]:not(.gallery-isolate *) { width: 38px; height: 38px; }
+.zui-button.zui-button[data-size="icon-lg"]:not(.gallery-isolate *) { width: 52px; height: 52px; }
+.zui-button.zui-button:not(.gallery-isolate *) { font-weight: 700; }
+.zui-button.zui-button[data-variant="outline"]:not(.gallery-isolate *) { border-width: 2px; }
+.zui-button.zui-button[data-variant="link"]:not(.gallery-isolate *) { text-decoration-line: underline; }
+.zui-button.zui-button:focus-visible:not(.gallery-isolate *) {
+    border-color: transparent;
+    --zui-button-ring: 0 0 0 2px var(--zui-color-background), 0 0 0 5px var(--zui-color-ring);
+}
+
+:where(field).zui-field:not(.gallery-isolate *) { height: 44px; padding: 8px 14px; border-width: 2px; }
+:where(editor).zui-field:not(.gallery-isolate *) { border-width: 2px; padding: 10px 14px; }
+.zui-select.zui-select:not(.gallery-isolate *) { height: 44px; padding: 8px 14px; border-width: 2px; }
+.zui-native-select.zui-native-select:not(.gallery-isolate *) { height: 44px; padding-top: 8px; padding-bottom: 8px; padding-left: 14px; border-width: 2px; }
+:where(field).zui-field:focus-visible:not(.gallery-isolate *),
+:where(editor).zui-field:focus-visible:not(.gallery-isolate *),
+.zui-select.zui-select:focus-visible:not(.gallery-isolate *),
+.zui-checkbox.zui-checkbox:focus-visible:not(.gallery-isolate *),
+.zui-radio-group__item.zui-radio-group__item:focus-visible:not(.gallery-isolate *),
+.zui-switch.zui-switch:focus-visible:not(.gallery-isolate *),
+.zui-toggle.zui-toggle:focus-visible:not(.gallery-isolate *) {
+    border-color: var(--zui-color-foreground);
+    box-shadow: 0 0 0 2px var(--zui-color-background), 0 0 0 5px var(--zui-color-ring);
+}
+.zui-select__item.zui-select__item:not(.gallery-isolate *) { padding: 10px 36px 10px 10px; }
+.zui-menu__item.zui-menu__item:not(.gallery-isolate *) { padding-block: 9px; }
+.zui-toggle.zui-toggle:not(.gallery-isolate *) { height: 44px; min-width: 44px; }
+.zui-toggle.zui-toggle[data-variant="outline"]:not(.gallery-isolate *) { border-width: 2px; }
+
+.zui-checkbox.zui-checkbox:not(.gallery-isolate *),
+.zui-radio-group__item.zui-radio-group__item:not(.gallery-isolate *) { width: 24px; height: 24px; border-width: 2px; }
+.zui-checkbox.zui-checkbox > .zui-icon:not(.gallery-isolate *) { --zui-icon-size: 18px; }
+.zui-radio-group__item.zui-radio-group__item > .zui-icon:not(.gallery-isolate *) { --zui-icon-size: 22px; }
+.zui-switch.zui-switch:not(.gallery-isolate *) { width: 52px; height: 30px; border: 2px solid var(--zui-color-input); }
+.zui-switch.zui-switch > .zui-switch__thumb:not(.gallery-isolate *) { width: 22px; height: 22px; margin-left: 2px; }
+.zui-switch.zui-switch:checked > .zui-switch__thumb:not(.gallery-isolate *) { transform: translateX(22px); }
+.zui-switch.zui-switch:checked:not(.gallery-isolate *) { border-color: var(--zui-color-primary); }
+.zui-slider.zui-slider:not(.gallery-isolate *) { height: 28px; }
+.zui-slider.zui-slider > .zui-slider__track:not(.gallery-isolate *) { height: 10px; border: 1px solid var(--zui-color-input); }
+.zui-slider.zui-slider > .zui-slider__thumb:not(.gallery-isolate *) { width: 28px; height: 28px; margin-left: -14px; border-width: 3px; }
+.zui-progress.zui-progress:not(.gallery-isolate *) { height: 14px; border: 1px solid var(--zui-color-input); }
+.zui-tabs__list.zui-tabs__list:not(.gallery-isolate *) { height: 52px; }
+/* Every trigger has the 2px border, transparent until active, so switching tabs moves nothing. */
+.zui-tabs__trigger.zui-tabs__trigger:not(.gallery-isolate *) { padding-inline: var(--zui-space-sm); border-width: 2px; }
+.zui-calendar.zui-calendar:not(.gallery-isolate *) { --zui-calendar-cell: 36px; padding: var(--zui-space-xs); }
+.zui-badge.zui-badge:not(.gallery-isolate *) { padding: 3px 10px; font-weight: 700; }
+.zui-card.zui-card:not(.gallery-isolate *) { border-width: 2px; }
+.zui-alert.zui-alert:not(.gallery-isolate *) { border-width: 2px; }
+.zui-surface.zui-surface:not(.gallery-isolate *) {
+    --zui-surface-enter-x: 0px;
+    --zui-surface-enter-y: 0px;
+}
+
+.doc-link.doc-link:not(.gallery-isolate *) { text-decoration-line: underline; }
+
+/* Big type in a narrow column: the card keeps a smaller inset so its content keeps its width. */
+.zui-card__header.zui-card__header:not(.gallery-isolate *),
+.zui-card__content.zui-card__content:not(.gallery-isolate *),
+.zui-card__footer.zui-card__footer:not(.gallery-isolate *) { padding-inline: var(--zui-space-lg); }

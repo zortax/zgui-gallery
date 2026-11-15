@@ -1,0 +1,1138 @@
+/* The block fills its frame and never scrolls itself; the drag ghost is placed against it. */
+.dusage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* File-type colours. They are content, like a chart's series, so they are fixed hues. A tenth
+   of the foreground in each lifts them a little on a dark theme and deepens them on a light
+   one, so the cells, and the names on them, read the same in both. */
+.dusage [data-kind="video"] { --kind: color-mix(in oklab, oklch(0.66 0.19 22) 90%, var(--zui-color-foreground)); }
+.dusage [data-kind="image"] { --kind: color-mix(in oklab, oklch(0.8 0.15 80) 90%, var(--zui-color-foreground)); }
+.dusage [data-kind="audio"] { --kind: color-mix(in oklab, oklch(0.7 0.17 345) 90%, var(--zui-color-foreground)); }
+.dusage [data-kind="code"] { --kind: color-mix(in oklab, oklch(0.66 0.15 250) 90%, var(--zui-color-foreground)); }
+.dusage [data-kind="build"] { --kind: color-mix(in oklab, oklch(0.62 0.12 285) 90%, var(--zui-color-foreground)); }
+.dusage [data-kind="archive"] { --kind: color-mix(in oklab, oklch(0.72 0.14 55) 90%, var(--zui-color-foreground)); }
+.dusage [data-kind="cache"] { --kind: color-mix(in oklab, oklch(0.74 0.1 190) 90%, var(--zui-color-foreground)); }
+.dusage [data-kind="document"] { --kind: color-mix(in oklab, oklch(0.74 0.14 150) 90%, var(--zui-color-foreground)); }
+.dusage [data-kind="app"] { --kind: color-mix(in oklab, oklch(0.64 0.16 310) 90%, var(--zui-color-foreground)); }
+.dusage [data-kind="other"] { --kind: color-mix(in oklab, oklch(0.68 0.02 260) 90%, var(--zui-color-foreground)); }
+
+/* ---- Title bar ------------------------------------------------------------------------- */
+
+.dusage-title {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-lg);
+    height: 52px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 35%, var(--zui-color-background));
+}
+
+.dusage-title__brand {
+    flex: 0 1 220px;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 150px;
+}
+
+.dusage-title__logo {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.dusage-title__titles { min-width: 0; }
+
+.dusage-title__name {
+    font-weight: var(--zui-type-weight-semibold);
+    line-height: var(--zui-type-leading-sm);
+    white-space: nowrap;
+}
+
+.dusage-title__volume {
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dusage-title__meter.dusage-title__meter {
+    flex: 0 1 300px;
+    min-width: 170px;
+}
+
+.dusage-title__actions {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+}
+
+/* Two labels in one cell: the slot is as wide as the wider, and only one shows. */
+.dusage-swap {
+    display: grid;
+    align-items: center;
+}
+
+.dusage-swap__item {
+    grid-area: 1 / 1;
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-xs);
+    visibility: hidden;
+}
+
+.dusage-swap__item[data-shown="true"] { visibility: visible; }
+
+/* ---- Volume meter ---------------------------------------------------------------------- */
+
+.dusage-meter {
+    gap: 4px;
+    min-width: 0;
+}
+
+.dusage-meter__track {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: color-mix(in oklab, var(--zui-color-muted-foreground) 22%, transparent);
+}
+
+.dusage-meter__fill {
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--zui-color-primary);
+    transform-origin: 0 50%;
+    transition: transform var(--zui-motion-duration-slowest) var(--zui-motion-ease-standard);
+}
+
+.dusage-meter__track[data-full="true"] .dusage-meter__fill {
+    background-color: var(--zui-color-warning);
+}
+
+.dusage-meter__nums {
+    justify-content: space-between;
+    gap: var(--zui-space-sm);
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.dusage-meter__used {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+/* ---- The two panels share one cell and cross-fade ------------------------------------- */
+
+.dusage__body {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+}
+
+.dusage-panel {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(0.985);
+    transition: opacity var(--zui-motion-duration-slower) var(--zui-motion-ease-standard),
+                transform var(--zui-motion-duration-slower) var(--zui-motion-ease-standard),
+                visibility var(--zui-motion-duration-slower);
+}
+
+.dusage-panel[data-shown="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+/* ---- Start screen ---------------------------------------------------------------------- */
+
+.dusage-start {
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--zui-space-base) * 9);
+    padding: var(--zui-space-lg);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 18%, var(--zui-color-background));
+}
+
+.dusage-start__intro {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    max-width: 560px;
+    text-align: center;
+}
+
+.dusage-start__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: var(--zui-space-xs);
+    border-radius: var(--zui-radius-lg);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 14%, transparent);
+    color: var(--zui-color-primary);
+    --zui-icon-md: 26px;
+}
+
+.dusage-start__title {
+    font-size: var(--zui-type-size-xl);
+    font-weight: var(--zui-type-weight-semibold);
+    line-height: var(--zui-type-leading-xl);
+}
+
+.dusage-start__lead {
+    color: var(--zui-color-muted-foreground);
+    line-height: var(--zui-type-leading-sm);
+}
+
+.dusage-start__volumes {
+    gap: var(--zui-space-md);
+}
+
+.dusage-volume {
+    gap: var(--zui-space-md);
+    width: 268px;
+    padding: var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    box-shadow: var(--zui-shadow-sm);
+}
+
+.dusage-volume__top {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+}
+
+.dusage-volume__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--tone) 16%, transparent);
+    color: var(--tone);
+}
+
+.dusage-volume[data-tone="internal"] { --tone: var(--zui-color-chart-1); }
+.dusage-volume[data-tone="data"] { --tone: var(--zui-color-chart-2); }
+.dusage-volume[data-tone="external"] { --tone: var(--zui-color-chart-4); }
+
+.dusage-volume__titles { min-width: 0; }
+
+.dusage-volume__name {
+    font-weight: var(--zui-type-weight-semibold);
+    font-size: var(--zui-type-size-md);
+    white-space: nowrap;
+}
+
+.dusage-volume__device {
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dusage-volume__mount {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    min-width: 0;
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.dusage-volume .dusage-meter__track { height: 8px; }
+
+.dusage-volume .dusage-meter__fill { background-color: var(--tone); }
+
+/* A theme with large type puts the free space under the used space instead of cutting it. */
+.dusage-volume .dusage-meter__nums {
+    flex-wrap: wrap;
+    row-gap: 0;
+}
+
+.dusage-volume__scan.dusage-volume__scan { width: 100%; }
+
+/* ---- Toolbar --------------------------------------------------------------------------- */
+
+.dusage-browser { background-color: var(--zui-color-background); }
+
+.dusage-toolbar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 44px;
+    padding: 0 var(--zui-space-sm);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.dusage-toolbar__nav {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+}
+
+/* The path never wraps: a long one narrows its middle entries, which ellipsize. */
+.dusage-crumbs.dusage-crumbs {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 28px;
+    overflow: hidden;
+}
+
+.dusage-crumbs__list.dusage-crumbs__list {
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    gap: 2px;
+    white-space: nowrap;
+}
+
+.dusage-crumb.dusage-crumb {
+    flex: 0 1 auto;
+    min-width: 28px;
+    overflow: hidden;
+    gap: 6px;
+    padding: 0 4px;
+}
+
+.dusage-crumb[data-root="true"] { flex: none; }
+
+.dusage-crumb__sep.dusage-crumb__sep { flex: none; }
+
+.dusage-crumb__link.dusage-crumb__link,
+.dusage-crumb__page.dusage-crumb__page {
+    display: flex;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.dusage-crumb__name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dusage-crumb__page.dusage-crumb__page { color: var(--zui-color-foreground); }
+
+/* The chips keep to one line. They sit at their natural width in a box that takes what the
+   readout leaves, which is how the block knows when their names do not fit. */
+.dusage-filter {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+}
+
+.dusage-filter__room {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.dusage-filter__fit {
+    display: flex;
+    flex: none;
+}
+
+.dusage-filter[data-crowded="true"] .dusage-chip__name { display: none; }
+
+.dusage-chip.dusage-chip { gap: 6px; }
+
+.dusage-chip__dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--kind);
+}
+
+.dusage-filter__value {
+    flex: none;
+    min-width: 9ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.dusage-filter__value[data-on="true"] { color: var(--zui-color-foreground); }
+
+/* ---- The map --------------------------------------------------------------------------- */
+
+.dusage-main {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.dusage-mapcol {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm);
+}
+
+.dusage-mapwrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+}
+
+.dusage-stage {
+    position: absolute;
+    inset: 4px;
+    overflow: hidden;
+}
+
+/* A zoom starts from a transform set inline with no transition, then eases to rest. */
+.dusage-zoom {
+    position: absolute;
+    inset: 0;
+    transform-origin: 0 0;
+    transform: translate(0px, 0px) scale(1, 1);
+    transition: transform 420ms var(--zui-motion-ease-out);
+}
+
+.dusage-zoom[data-zoom="from"] { transition: none; }
+
+.dusage-layer {
+    position: absolute;
+    inset: 0;
+    color: var(--kind);
+    transition: opacity var(--zui-motion-duration-slower) var(--zui-motion-ease-standard);
+}
+
+.dusage-layer[data-dim="true"] { opacity: 0.16; }
+
+.dusage-layer__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.dusage-layer--folders {
+    color: color-mix(in oklab, var(--zui-color-muted-foreground) 16%, var(--zui-color-background));
+}
+
+.dusage-layer--edges {
+    color: color-mix(in oklab, var(--zui-color-foreground) 22%, transparent);
+}
+
+.dusage-layer--collected { color: var(--zui-color-destructive); }
+
+/* Names over the cells. They are decoration over the canvas, so presses go through. */
+.dusage-labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.dusage-label {
+    --dusage-line: 15px;
+    position: absolute;
+    gap: 0;
+    overflow: hidden;
+    padding: 4px 6px;
+    /* A deep shade of the cell's own hue reads on every cell colour. */
+    color: color-mix(in oklab, var(--kind) 28%, black);
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--dusage-line);
+    transition: opacity var(--zui-motion-duration-slower) var(--zui-motion-ease-standard);
+}
+
+/* A folder's strip is one line: the name first, then the size when both fit on it. */
+.dusage-label[data-folder="true"] {
+    --dusage-line: 20px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 0 6px;
+    padding: 0 6px;
+    color: var(--zui-color-foreground);
+}
+
+.dusage-label[data-dim="true"] { opacity: 0.3; }
+
+.dusage-label__name {
+    min-width: 0;
+    overflow: hidden;
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dusage-label[data-folder="true"] .dusage-label__name { flex: 0 1 auto; }
+
+/* One line high; what wraps out of it is cut off. */
+.dusage-label__fit {
+    flex-wrap: wrap;
+    height: var(--dusage-line);
+    overflow: hidden;
+}
+
+.dusage-label__strut {
+    width: 0;
+    height: var(--dusage-line);
+}
+
+.dusage-label__size {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    opacity: 0.75;
+}
+
+.dusage-ring {
+    position: absolute;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 2px var(--zui-color-foreground),
+                inset 0 0 0 3px color-mix(in oklab, var(--zui-color-background) 70%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dusage-ring[data-shown="true"] { opacity: 1; }
+
+/* The progress track is always there along the top edge; only its fill changes. */
+.dusage-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    overflow: hidden;
+    background-color: color-mix(in oklab, var(--zui-color-primary) 14%, transparent);
+    pointer-events: none;
+}
+
+.dusage-track__fill {
+    height: 100%;
+    background-color: var(--zui-color-primary);
+    transform-origin: 0 50%;
+    opacity: 0;
+    transition: transform 120ms linear,
+                opacity var(--zui-motion-duration-slowest) var(--zui-motion-ease-standard) 300ms;
+}
+
+.dusage-track[data-busy="true"] .dusage-track__fill {
+    opacity: 1;
+    transition: transform 120ms linear, opacity 0ms;
+}
+
+/* ---- Info bar -------------------------------------------------------------------------- */
+
+.dusage-info {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 30px;
+    padding: 0 var(--zui-space-sm);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.dusage-info__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    color: var(--kind);
+}
+
+/* The path takes what is left, whatever it says: a flex basis of zero keeps every other slot
+   independent of the text in it. */
+.dusage-info__path {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--zui-type-family-mono);
+    text-overflow: ellipsis;
+}
+
+.dusage-info__kind {
+    flex: 0 1 27ch;
+    min-width: 12ch;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    text-overflow: ellipsis;
+}
+
+.dusage-info__num {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.dusage-info__share { width: 7ch; color: var(--zui-color-muted-foreground); }
+.dusage-info__size { width: 9ch; font-weight: var(--zui-type-weight-semibold); }
+
+/* ---- Side pane ------------------------------------------------------------------------- */
+
+.dusage-side {
+    flex: none;
+    width: 304px;
+    min-height: 0;
+    border-left: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 20%, var(--zui-color-background));
+}
+
+.dusage-side__head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 48px;
+    padding: 0 var(--zui-space-md);
+}
+
+.dusage-side__titles {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.dusage-side__title {
+    font-weight: var(--zui-type-weight-semibold);
+    white-space: nowrap;
+}
+
+.dusage-side__folder {
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dusage-side__count {
+    flex: none;
+    min-width: 9ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* The list's length varies, so it keeps its scrollbar gutter at all times. */
+.dusage-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: scroll;
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.dusage-list__rows { position: relative; }
+
+.dusage-row {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 44px;
+    padding: 0 6px 0 var(--zui-space-md);
+    border-radius: 0;
+    color: var(--zui-color-foreground);
+    transition: transform var(--zui-motion-duration-slower) var(--zui-motion-ease-standard),
+                opacity var(--zui-motion-duration-slower) var(--zui-motion-ease-standard),
+                background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dusage-row:hover,
+.dusage-row[data-hovered="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 70%, transparent);
+}
+
+.dusage-row:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.dusage-row[data-dim="true"] { opacity: 0.4; }
+
+.dusage-row[data-collected="true"] .dusage-row__name {
+    color: var(--zui-color-destructive);
+}
+
+.dusage-row__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--kind) 20%, transparent);
+    color: var(--kind);
+}
+
+.dusage-row__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 5px;
+}
+
+.dusage-row__line {
+    align-items: baseline;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+}
+
+.dusage-row__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dusage-row__size {
+    flex: none;
+    min-width: 8ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.dusage-row__bar {
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: color-mix(in oklab, var(--zui-color-muted-foreground) 14%, transparent);
+}
+
+.dusage-row__fill {
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--kind);
+    transform-origin: 0 50%;
+    transition: transform var(--zui-motion-duration-slower) var(--zui-motion-ease-standard);
+}
+
+/* The add button is always there; it only shows itself on the row under the pointer. */
+.dusage-row__add.dusage-row__add {
+    flex: none;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dusage-row:hover .dusage-row__add,
+.dusage-row:focus-visible .dusage-row__add,
+.dusage-row__add:focus-visible { opacity: 1; }
+
+/* ---- Collector ------------------------------------------------------------------------- */
+
+.dusage-bin {
+    flex: none;
+    gap: var(--zui-space-sm);
+    margin: var(--zui-space-sm);
+    padding: var(--zui-space-sm) var(--zui-space-md) var(--zui-space-md);
+    border: 1px dashed color-mix(in oklab, var(--zui-color-muted-foreground) 50%, transparent);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    transition: background-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                border-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                box-shadow var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.dusage-bin[data-state="armed"] {
+    border-color: var(--zui-color-ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--zui-color-ring) 18%, transparent);
+}
+
+.dusage-bin[data-state="over"] {
+    border-color: var(--zui-color-destructive);
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 10%, var(--zui-color-card));
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--zui-color-destructive) 22%, transparent);
+}
+
+.dusage-bin__head {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 28px;
+}
+
+.dusage-bin__icon {
+    display: flex;
+    color: var(--zui-color-destructive);
+}
+
+.dusage-bin__title { font-weight: var(--zui-type-weight-semibold); }
+
+.dusage-bin__count {
+    min-width: 9ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* The hint and the list share one cell of fixed height. */
+.dusage-bin__well {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    height: 112px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 45%, transparent);
+}
+
+.dusage-bin__hint {
+    grid-area: 1 / 1;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 var(--zui-space-lg);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    text-align: center;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.dusage-bin__hint[data-shown="true"] { opacity: 1; }
+
+.dusage-bin__list {
+    grid-area: 1 / 1;
+    min-height: 0;
+    overflow-y: scroll;
+}
+
+.dusage-bin__rows { position: relative; }
+
+.dusage-held {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 36px;
+    padding: 0 2px 0 var(--zui-space-sm);
+    transition: transform var(--zui-motion-duration-slower) var(--zui-motion-ease-standard);
+    animation: dusage-held-in var(--zui-motion-duration-slower) var(--zui-motion-ease-out);
+}
+
+@keyframes dusage-held-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.dusage-held__icon {
+    display: flex;
+    flex: none;
+    color: var(--kind);
+}
+
+.dusage-held__text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.dusage-held__name,
+.dusage-held__place {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dusage-held__name {
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    line-height: 15px;
+}
+
+.dusage-held__place {
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: 10px;
+    line-height: 14px;
+}
+
+.dusage-held__size {
+    flex: none;
+    min-width: 8ch;
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.dusage-held__remove.dusage-held__remove { flex: none; }
+
+.dusage-bin__total {
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.dusage-bin__key {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.dusage-bin__bytes {
+    min-width: 9ch;
+    font-size: var(--zui-type-size-lg);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--zui-type-weight-semibold);
+    text-align: right;
+}
+
+.dusage-bin__actions { gap: var(--zui-space-sm); }
+
+.dusage-bin__clear.dusage-bin__clear { flex: none; }
+
+.dusage-bin__delete.dusage-bin__delete {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* ---- Status bar ------------------------------------------------------------------------ */
+
+.dusage-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 28px;
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 35%, var(--zui-color-background));
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.dusage-status__phase {
+    display: grid;
+    flex: none;
+    align-items: center;
+}
+
+.dusage-status__state {
+    grid-area: 1 / 1;
+    align-items: center;
+    gap: 6px;
+    color: var(--zui-color-foreground);
+    visibility: hidden;
+}
+
+.dusage-status__state[data-shown="true"] { visibility: visible; }
+
+.dusage-status__pulse {
+    width: 8px;
+    height: 8px;
+    margin: 0 3px;
+    border-radius: 999px;
+    background-color: var(--zui-color-primary);
+    animation: dusage-pulse 1s var(--zui-motion-ease-standard) infinite alternate;
+}
+
+@keyframes dusage-pulse {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0.35; transform: scale(0.7); }
+}
+
+.dusage-status__counted {
+    flex: none;
+    min-width: 26ch;
+    font-variant-numeric: tabular-nums;
+}
+
+.dusage-status__path {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--zui-type-family-mono);
+    text-overflow: ellipsis;
+}
+
+.dusage-status__time {
+    flex: none;
+    min-width: 7ch;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* ---- Drag ghost and dialog ------------------------------------------------------------- */
+
+.dusage-ghost {
+    position: absolute;
+    z-index: 30;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    max-width: 260px;
+    padding: 6px var(--zui-space-sm);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-popover);
+    color: var(--zui-color-popover-foreground);
+    box-shadow: var(--zui-shadow-lg);
+    font-size: var(--zui-type-size-xs);
+    pointer-events: none;
+    transform: rotate(-2deg);
+}
+
+.dusage-ghost[data-over="true"] {
+    border-color: var(--zui-color-destructive);
+    box-shadow: var(--zui-shadow-lg), 0 0 0 3px color-mix(in oklab, var(--zui-color-destructive) 25%, transparent);
+}
+
+.dusage-ghost__icon {
+    display: flex;
+    flex: none;
+    color: var(--kind);
+}
+
+.dusage-ghost__name {
+    min-width: 0;
+    overflow: hidden;
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dusage-ghost__size {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.dusage-confirm__media.dusage-confirm__media {
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 14%, transparent);
+    color: var(--zui-color-destructive);
+}
+
+/* ---- The two views of the map share the stage and cross-fade --------------------------- */
+
+.dusage-view {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--zui-motion-duration-slower) var(--zui-motion-ease-standard),
+                visibility var(--zui-motion-duration-slower);
+}
+
+.dusage-view[data-shown="true"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* The sunburst scales in from its middle when a folder opens, and back from beyond the stage
+   when one closes; the rest is the same transition as the treemap's zoom. */
+.dusage-sun {
+    position: absolute;
+    inset: 0;
+    transform: scale(1);
+    transition: transform 420ms var(--zui-motion-ease-out);
+}
+
+.dusage-sun[data-zoom="in"] { transform: scale(0.55); transition: none; }
+.dusage-sun[data-zoom="out"] { transform: scale(1.6); transition: none; }
+
+.dusage-layer--marks { color: inherit; }
+
+.dusage-layer--pointed { color: var(--zui-color-foreground); }
+
+/* Names over the segments. Like the treemap's, they are decoration over the canvas. */
+.dusage-sunnames {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.dusage-sunname {
+    position: absolute;
+    height: 18px;
+    overflow: hidden;
+    padding: 0 4px;
+    color: color-mix(in oklab, var(--kind) 28%, black);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    line-height: 18px;
+    text-align: center;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transform-origin: 50% 50%;
+    transition: opacity var(--zui-motion-duration-slower) var(--zui-motion-ease-standard);
+}
+
+.dusage-sunname[data-dim="true"] { opacity: 0.3; }
+
+.dusage-sun__hole {
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: var(--zui-space-md);
+    border-radius: 999px;
+    color: var(--zui-color-foreground);
+    text-align: center;
+}
+
+.dusage-sun__name {
+    max-width: 100%;
+    overflow: hidden;
+    font-weight: var(--zui-type-weight-semibold);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dusage-sun__size {
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.dusage-sun__up {
+    color: var(--zui-color-muted-foreground);
+    font-size: 11px;
+}
+
+.dusage-sun__hole[data-top="true"] .dusage-sun__up { visibility: hidden; }

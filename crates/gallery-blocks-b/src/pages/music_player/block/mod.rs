@@ -1,0 +1,12 @@
+pub(crate) mod album_cover;
+pub(crate) mod album_shelf;
+pub(crate) mod data;
+pub(crate) mod equalizer;
+pub(crate) mod music_player;
+pub(crate) mod now_playing;
+pub(crate) mod player;
+pub(crate) mod queue_list;
+pub(crate) mod queue_row;
+pub(crate) mod scrubber;
+pub(crate) mod transport;
+pub(crate) mod volume_control;

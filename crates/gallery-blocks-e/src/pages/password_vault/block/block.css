@@ -1,0 +1,1171 @@
+/* The block fills its frame and never scrolls itself. */
+.vault {
+    --vault-sidebar: 216px;
+    --vault-list: 296px;
+    --vault-chrome: color-mix(in oklab, var(--zui-color-muted) 40%, var(--zui-color-background));
+    /* Text in a field and text in its input start at the same place. */
+    --vault-inset: 13px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+.vault__app {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.vault__body {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Live numbers: tabular figures, so a changing digit never changes the width. */
+.vault-nav__count,
+.vault-list__count,
+.vault-meter__bits,
+.vault-totp__code,
+.vault-totp__left,
+.vault-clip__seconds,
+.vault-status__idle,
+.vault-gen__count-value,
+.vault-risk__count,
+.vault-watch__points {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Two icons in one slot (copy and check, eye and struck eye); only the current one shows. */
+.vault-swap { display: grid; place-items: center; }
+.vault-swap > * {
+    grid-area: 1 / 1;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+.vault-swap__on { opacity: 0; transform: scale(0.6); }
+[data-on="true"] .vault-swap .vault-swap__on { opacity: 1; transform: scale(1); }
+[data-on="true"] .vault-swap .vault-swap__off { opacity: 0; transform: scale(0.6); }
+.vault-copy[data-on="true"],
+.vault-gen__copy[data-on="true"] .vault-swap__on { color: var(--zui-color-success); }
+
+/* ---- Header ----------------------------------------------------------------------------- */
+
+.vault-header {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 52px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--vault-chrome);
+}
+
+.vault-header__brand {
+    box-sizing: border-box;
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    width: calc(var(--vault-sidebar) - var(--zui-space-md));
+    min-width: 0;
+}
+
+.vault-header__logo {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.vault-header__titles { min-width: 0; }
+
+.vault-header__name {
+    font-weight: var(--zui-type-weight-semibold);
+    line-height: var(--zui-type-leading-sm);
+    white-space: nowrap;
+}
+
+.vault-header__account {
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.vault-header__search.vault-header__search { width: 340px; }
+.vault-header__clear.vault-header__clear:disabled { opacity: 0; }
+.vault-header__kbd.vault-header__kbd { margin-left: 2px; }
+
+/* ---- Sidebar ---------------------------------------------------------------------------- */
+
+.vault-sidebar {
+    box-sizing: border-box;
+    flex: none;
+    gap: 1px;
+    width: var(--vault-sidebar);
+    min-height: 0;
+    padding: var(--zui-space-sm);
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-right: 1px solid var(--zui-color-border);
+    background-color: var(--vault-chrome);
+}
+
+.vault-sidebar__heading {
+    flex: none;
+    padding: var(--zui-space-md) var(--zui-space-sm) var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.vault-nav {
+    display: flex;
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 30px;
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    color: color-mix(in oklab, var(--zui-color-foreground) 88%, var(--zui-color-muted-foreground));
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.vault-nav:hover { background-color: color-mix(in oklab, var(--zui-color-accent) 70%, transparent); }
+.vault-nav:focus-visible { outline: 2px solid var(--zui-color-ring); outline-offset: -2px; }
+
+/* Selection is a tint, with the icon taking the accent colour. */
+.vault-nav[data-selected="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 15%, transparent);
+    color: var(--zui-color-foreground);
+}
+
+.vault-nav__icon { flex: none; color: var(--zui-color-muted-foreground); }
+.vault-nav[data-selected="true"] .vault-nav__icon { color: var(--gallery-link); }
+
+.vault-nav__label {
+    flex: 1 1 auto;
+    overflow: hidden;
+    min-width: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.vault-nav__count {
+    flex: none;
+    min-width: 3ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+}
+
+.vault-nav[data-alert="true"] .vault-nav__count {
+    padding: 0 6px;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 16%, transparent);
+    color: var(--zui-color-destructive);
+    font-weight: var(--zui-type-weight-semibold);
+    text-align: center;
+}
+
+/* ---- Browse and Watchtower share one cell and cross-fade --------------------------------- */
+
+.vault__main {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+}
+
+.vault-panel {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility var(--zui-motion-duration-normal);
+}
+
+.vault-panel[data-active="false"] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(6px);
+}
+
+/* ---- Item list -------------------------------------------------------------------------- */
+
+.vault-list {
+    flex: none;
+    width: var(--vault-list);
+    min-height: 0;
+    border-right: 1px solid var(--zui-color-border);
+}
+
+.vault-list__head,
+.vault-detail__toolbar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 44px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.vault-list__title {
+    flex: 1 1 auto;
+    overflow: hidden;
+    min-width: 0;
+    font-weight: var(--zui-type-weight-semibold);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.vault-list__count {
+    flex: none;
+    min-width: 8ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+}
+
+.vault-list__body {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.vault-list__body:focus-visible { outline: 2px solid var(--zui-color-ring); outline-offset: -2px; }
+
+/* Always a gutter, so a search that leaves few rows does not widen them. */
+.vault-list__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.vault-list__menu-area { display: block; width: 100%; }
+
+/* Rows sit at the top of the list and are moved into place by `translateY`; the list's
+   height follows the number of rows and slides with them. */
+.vault-list__rows {
+    position: relative;
+    overflow: hidden;
+    transition: height 360ms var(--zui-motion-ease-standard);
+}
+
+.vault-row-slot {
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    height: 52px;
+    padding: 2px var(--zui-space-xs);
+    opacity: 1;
+    transition: transform 360ms var(--zui-motion-ease-standard),
+                opacity 220ms var(--zui-motion-ease-standard);
+}
+
+.vault-row-slot[data-hidden="true"] { opacity: 0; pointer-events: none; }
+
+.vault-row {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.vault-row:hover { background-color: color-mix(in oklab, var(--zui-color-accent) 60%, transparent); }
+
+.vault-row[data-selected="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 15%, transparent);
+}
+
+.vault-row__text { flex: 1 1 auto; gap: 1px; min-width: 0; }
+
+.vault-row__title,
+.vault-row__subtitle {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.vault-row__title { font-weight: var(--zui-type-weight-medium); }
+
+.vault-row__subtitle {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* The marks keep their place when they are off, so titles never change width. */
+.vault-row__mark {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast);
+}
+
+.vault-row__mark[data-on="true"] { opacity: 1; }
+.vault-row__mark--star { color: var(--zui-color-warning); }
+.vault-row__mark--alert { color: var(--zui-color-destructive); }
+
+/* Floats over the empty list. */
+.vault-list__empty,
+.vault-detail__empty {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-xl);
+    color: var(--zui-color-muted-foreground);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.vault-list__empty[data-shown="true"],
+.vault-detail__empty[data-shown="true"] { opacity: 1; }
+
+/* The favicon stand-in. Its colour is the site's, so it is literal. */
+.vault-tile {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--tile);
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.12));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.vault-tile[data-size="large"] {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--zui-radius-lg);
+    font-size: var(--zui-type-size-xl);
+}
+
+/* ---- Detail ----------------------------------------------------------------------------- */
+
+.vault-detail {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+.vault-detail__place {
+    flex: 1 1 auto;
+    overflow: hidden;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    min-width: 0;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.vault-detail__vault { color: var(--zui-color-foreground); font-weight: var(--zui-type-weight-medium); }
+.vault-detail__sep { opacity: 0.6; }
+.vault-detail__favourite[data-on="true"] { color: var(--zui-color-warning); }
+
+/* Edit, or Cancel and Save: one cell, as wide as the wider set. */
+.vault-edit { display: grid; flex: none; }
+
+.vault-edit__set {
+    grid-area: 1 / 1;
+    justify-self: end;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                visibility var(--zui-motion-duration-fast);
+}
+
+.vault-edit[data-state="viewing"] .vault-edit__set--edit,
+.vault-edit[data-state="editing"] .vault-edit__set--view {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.vault-detail__panes {
+    position: relative;
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+}
+
+/* Items differ in length: the gutter is always kept, so fields never change width. */
+.vault-detail__scroll {
+    grid-area: 1 / 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.vault-item {
+    box-sizing: border-box;
+    gap: var(--zui-space-lg);
+    max-width: 680px;
+    padding: var(--zui-space-lg) var(--zui-space-xl) var(--zui-space-xl);
+    animation: vault-enter 240ms var(--zui-motion-ease-standard);
+}
+
+@keyframes vault-enter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.vault-item__head { align-items: center; gap: var(--zui-space-sm); }
+.vault-item__titles { flex: 1 1 auto; gap: 2px; min-width: 0; }
+
+/* The title and its field share one cell of a fixed height. */
+.vault-item__title-slot {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    height: 38px;
+}
+
+.vault-item__title-slot > * { grid-area: 1 / 1; }
+
+.vault-item__title {
+    overflow: hidden;
+    padding: 0 var(--vault-inset);
+    font-size: var(--zui-type-size-xl);
+    font-weight: var(--zui-type-weight-semibold);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.vault-item__kind {
+    padding: 0 var(--vault-inset);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* The fields, in one card. */
+.vault-card {
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.vault-field {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm) var(--zui-space-sm) var(--zui-space-sm) 0;
+    box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--zui-color-border) 70%, transparent);
+}
+
+.vault-field__main { flex: 1 1 auto; gap: 2px; min-width: 0; padding-left: var(--zui-space-xs); }
+
+.vault-field__label {
+    padding: 0 var(--vault-inset);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.vault-field__slot {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    height: 34px;
+    min-width: 0;
+}
+
+.vault-field__slot > * { grid-area: 1 / 1; min-width: 0; }
+
+.vault-field__text {
+    overflow: hidden;
+    padding: 0 var(--vault-inset);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.vault-field__text[data-mono="true"] { font-family: var(--zui-type-family-mono); }
+.vault-field[data-kind="url"] .vault-field__text { color: var(--gallery-link); }
+
+.vault-field__actions {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    color: var(--zui-color-muted-foreground);
+}
+
+/* In edit mode the read-only text hides under the field that took its place. */
+.vault[data-editing="true"] .vault-item__title,
+.vault[data-editing="true"] .vault-field__slot > .vault-field__text,
+.vault[data-editing="true"] .vault-field__slot > .vault-secret,
+.vault[data-editing="true"] .vault-field__slot > .vault-totp,
+.vault[data-editing="true"] .vault-notes__text {
+    visibility: hidden;
+}
+
+.vault-input.vault-input {
+    height: 34px;
+    background-color: var(--zui-color-background);
+    animation: vault-field-in 160ms var(--zui-motion-ease-standard);
+}
+
+.vault-input--mono.vault-input--mono { font-family: var(--zui-type-family-mono); }
+
+.vault-input--title.vault-input--title {
+    height: 38px;
+    font-size: var(--zui-type-size-xl);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+@keyframes vault-field-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* A secret: the fixed run of dots, or the clear text, fading in as it replaces the other. */
+.vault-secret {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 var(--vault-inset);
+}
+
+.vault-secret > * {
+    min-width: 0;
+    animation: vault-field-in var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.vault-secret__mask {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-md);
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* A password in clear: digits and symbols in their own colours. */
+.vault-pwtext {
+    overflow: hidden;
+    font-family: var(--zui-type-family-mono);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.vault-pwtext [data-kind="digit"] { color: var(--zui-color-chart-2); }
+.vault-pwtext [data-kind="symbol"] { color: var(--zui-color-chart-5); }
+
+/* Strength: five segments, the word, the bits. */
+.vault-meter {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 20px;
+    padding: 0 var(--vault-inset);
+    font-size: var(--zui-type-size-xs);
+}
+
+.vault-meter__bar { flex: none; gap: 3px; }
+
+.vault-meter__segment {
+    width: 18px;
+    height: 4px;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-muted-foreground) 22%, transparent);
+    transition: background-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.vault-meter[data-strength="weak"] { --vault-strength: var(--zui-color-destructive); }
+.vault-meter[data-strength="fair"] { --vault-strength: var(--zui-color-warning); }
+.vault-meter[data-strength="good"] { --vault-strength: var(--zui-color-chart-2); }
+.vault-meter[data-strength="strong"] { --vault-strength: var(--zui-color-success); }
+.vault-meter[data-strength="very-strong"] { --vault-strength: var(--zui-color-success); }
+.vault-meter__segment[data-lit="true"] { background-color: var(--vault-strength); }
+
+.vault-meter__words { display: grid; flex: none; }
+.vault-meter__word {
+    grid-area: 1 / 1;
+    color: var(--vault-strength);
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+    visibility: hidden;
+}
+
+.vault-meter[data-strength="weak"] [data-for="weak"],
+.vault-meter[data-strength="fair"] [data-for="fair"],
+.vault-meter[data-strength="good"] [data-for="good"],
+.vault-meter[data-strength="strong"] [data-for="strong"],
+.vault-meter[data-strength="very-strong"] [data-for="very-strong"] { visibility: visible; }
+
+.vault-meter__bits {
+    min-width: 8ch;
+    color: var(--zui-color-muted-foreground);
+}
+
+/* A one-time password. */
+.vault-totp {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: 0 var(--vault-inset);
+    --vault-ring-hole: var(--zui-color-card);
+}
+
+.vault-totp__code {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-medium);
+    letter-spacing: 1px;
+}
+
+.vault-totp__ring { display: flex; flex: none; }
+
+.vault-totp__left {
+    min-width: 2ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.vault-totp[data-ending="true"] { --vault-ring-tone: var(--zui-color-destructive); }
+.vault-totp[data-ending="true"] .vault-totp__left { color: var(--zui-color-destructive); }
+
+/* The countdown ring. `--vault-sweep` is registered, so it interpolates as a number, and the
+   gradient reads it: an animation from 1 to 0 empties the ring. */
+@property --vault-sweep {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+}
+
+@keyframes vault-sweep {
+    from { --vault-sweep: 1; }
+    to { --vault-sweep: 0; }
+}
+
+.vault-ring {
+    position: relative;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--zui-radius-full);
+    background-image: conic-gradient(
+        var(--vault-ring-tone, var(--zui-color-primary)) calc(var(--vault-sweep) * 360deg),
+        color-mix(in oklab, var(--zui-color-muted-foreground) 25%, transparent) 0deg
+    );
+    animation-name: vault-sweep;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+.vault-ring__hole {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    right: 3px;
+    bottom: 3px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--vault-ring-hole, var(--zui-color-background));
+}
+
+/* Held at a value, which transitions when it changes. */
+.vault-ring--still {
+    width: 64px;
+    height: 64px;
+    animation-name: none;
+    transition: --vault-sweep 700ms var(--zui-motion-ease-standard);
+}
+
+.vault-ring--still .vault-ring__hole { top: 6px; left: 6px; right: 6px; bottom: 6px; }
+
+/* Notes, in a box three lines tall. */
+.vault-notes {
+    gap: 2px;
+    padding: var(--zui-space-sm) var(--zui-space-sm) var(--zui-space-sm) var(--zui-space-xs);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+}
+
+.vault-notes__slot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    height: 72px;
+}
+
+.vault-notes__slot > * { grid-area: 1 / 1; min-width: 0; }
+
+.vault-notes__text {
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 8px var(--vault-inset);
+    line-height: var(--zui-type-leading-sm);
+}
+
+.vault-notes__text[data-empty="true"] { color: var(--zui-color-muted-foreground); }
+
+.vault-input--notes.vault-input--notes {
+    box-sizing: border-box;
+    height: 72px;
+    min-height: 0;
+    resize: none;
+}
+
+.vault-item__tags { flex-wrap: wrap; gap: var(--zui-space-xs); padding: 0 var(--zui-space-xs); }
+
+.vault-tag {
+    padding: 2px 8px;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 80%, transparent);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.vault-item__history {
+    padding: 0 var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* ---- Generator -------------------------------------------------------------------------- */
+
+.vault-gen-popover.vault-gen-popover { width: 360px; padding: var(--zui-space-md); }
+
+.vault-gen {
+    gap: var(--zui-space-md);
+    color: var(--zui-color-popover-foreground);
+}
+
+.vault-gen__head { align-items: center; justify-content: space-between; gap: var(--zui-space-sm); }
+.vault-gen__title { font-weight: var(--zui-type-weight-semibold); white-space: nowrap; }
+
+/* Two lines of the longest password fit, so the preview never grows. */
+.vault-gen__preview {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: 64px;
+    padding: 0 var(--zui-space-xs) 0 var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 45%, transparent);
+}
+
+.vault-gen__layers {
+    display: grid;
+    flex: 1 1 auto;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+}
+
+.vault-gen__layer {
+    grid-area: 1 / 1;
+    min-width: 0;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 240ms var(--zui-motion-ease-standard),
+                transform 240ms var(--zui-motion-ease-standard);
+}
+
+.vault-gen__layer[data-front="true"] { opacity: 1; transform: translateY(0); }
+
+.vault-gen__layer .vault-pwtext {
+    font-size: var(--zui-type-size-md);
+    line-height: var(--zui-type-leading-md);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+}
+
+/* Both kinds' settings share one cell and cross-fade. */
+.vault-gen__options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.vault-gen__set {
+    grid-area: 1 / 1;
+    gap: var(--zui-space-xs);
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility var(--zui-motion-duration-normal);
+}
+
+.vault-gen__set[data-active="false"] { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.vault-gen__count { gap: var(--zui-space-sm); padding-bottom: var(--zui-space-xs); }
+.vault-gen__count-head { align-items: baseline; gap: var(--zui-space-xs); }
+.vault-gen__count-label { flex: 1 1 auto; }
+.vault-gen__count-value { min-width: 2ch; font-weight: var(--zui-type-weight-semibold); text-align: right; white-space: pre; }
+.vault-gen__count-unit { color: var(--zui-color-muted-foreground); font-size: var(--zui-type-size-xs); }
+
+.vault-gen__switch { align-items: center; justify-content: space-between; height: 28px; }
+.vault-gen__switch-label.vault-gen__switch-label { font-weight: var(--zui-type-weight-normal); }
+
+.vault-gen__actions {
+    justify-content: flex-end;
+    gap: var(--zui-space-sm);
+    padding-top: var(--zui-space-sm);
+    border-top: 1px solid var(--zui-color-border);
+}
+
+/* ---- Watchtower ------------------------------------------------------------------------- */
+
+.vault-watch {
+    box-sizing: border-box;
+    gap: var(--zui-space-lg);
+    padding: var(--zui-space-lg) var(--zui-space-xl);
+}
+
+.vault-watch__head { flex: none; align-items: center; gap: var(--zui-space-lg); }
+
+.vault-watch__score {
+    display: grid;
+    flex: none;
+    place-items: center;
+    --vault-ring-hole: var(--zui-color-background);
+    --vault-ring-tone: var(--zui-color-warning);
+}
+
+.vault-watch__score > * { grid-area: 1 / 1; }
+
+.vault-watch__points {
+    position: relative;
+    font-size: var(--zui-type-size-xl);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.vault-watch__titles { gap: 2px; min-width: 0; }
+.vault-watch__title { font-size: var(--zui-type-size-xl); font-weight: var(--zui-type-weight-semibold); }
+.vault-watch__verdict { color: var(--zui-color-foreground); }
+.vault-watch__note { color: var(--zui-color-muted-foreground); font-size: var(--zui-type-size-xs); }
+
+.vault-watch__tiles {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--zui-space-md);
+}
+
+.vault-risk {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding: var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                box-shadow var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.vault-risk[data-risk="weak"] { --vault-risk: var(--zui-color-destructive); }
+.vault-risk[data-risk="reused"] { --vault-risk: var(--zui-color-warning); }
+.vault-risk[data-risk="old"] { --vault-risk: var(--zui-color-chart-3); }
+
+.vault-risk:hover { background-color: color-mix(in oklab, var(--zui-color-accent) 60%, var(--zui-color-card)); }
+.vault-risk:focus-visible { outline: 2px solid var(--zui-color-ring); outline-offset: 2px; }
+
+/* Pressed is a tint and a ring all round, never a bar along one edge. */
+.vault-risk[data-pressed="true"] {
+    background-color: color-mix(in oklab, var(--vault-risk) 10%, var(--zui-color-card));
+    box-shadow: inset 0 0 0 1px var(--vault-risk);
+}
+
+.vault-risk__top { align-items: center; justify-content: space-between; }
+
+.vault-risk__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--vault-risk) 15%, transparent);
+    color: var(--vault-risk);
+}
+
+.vault-risk__count {
+    font-size: var(--zui-type-size-2xl);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.vault-risk__name { font-weight: var(--zui-type-weight-medium); }
+
+.vault-risk__note {
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.vault-watch__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+}
+
+.vault-watch__rows {
+    position: relative;
+    overflow: hidden;
+    transition: height 360ms var(--zui-motion-ease-standard);
+}
+
+.vault-report-slot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    height: 60px;
+    opacity: 1;
+    transition: transform 360ms var(--zui-motion-ease-standard),
+                opacity 220ms var(--zui-motion-ease-standard);
+}
+
+.vault-report-slot[data-hidden="true"] { opacity: 0; pointer-events: none; }
+
+.vault-report {
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--zui-space-md);
+    min-width: 0;
+    padding: 0 var(--zui-space-md);
+    box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--zui-color-border) 70%, transparent);
+}
+
+.vault-report__text { flex: 1 1 auto; gap: 4px; min-width: 0; }
+
+.vault-report__title {
+    overflow: hidden;
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.vault-report__findings { gap: var(--zui-space-xs); overflow: hidden; }
+
+.vault-finding {
+    flex: none;
+    padding: 1px 6px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--vault-risk) 14%, transparent);
+    color: color-mix(in oklab, var(--vault-risk) 75%, var(--zui-color-foreground));
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.vault-finding[data-risk="weak"] { --vault-risk: var(--zui-color-destructive); }
+.vault-finding[data-risk="reused"] { --vault-risk: var(--zui-color-warning); }
+.vault-finding[data-risk="old"] { --vault-risk: var(--zui-color-chart-3); }
+
+.vault-severity {
+    flex: none;
+    width: 9ch;
+    padding: 2px 0;
+    border-radius: var(--zui-radius-full);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    text-align: center;
+}
+
+.vault-severity[data-severity="high"] {
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 16%, transparent);
+    color: var(--zui-color-destructive);
+}
+
+.vault-severity[data-severity="medium"] {
+    background-color: color-mix(in oklab, var(--zui-color-warning) 18%, transparent);
+    color: color-mix(in oklab, var(--zui-color-warning) 80%, var(--zui-color-foreground));
+}
+
+.vault-severity[data-severity="low"] {
+    background-color: var(--zui-color-muted);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* ---- Status bar ------------------------------------------------------------------------- */
+
+.vault-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 30px;
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: var(--vault-chrome);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.vault-status__item { align-items: center; gap: 6px; }
+.vault-status__sync { color: var(--zui-color-success); }
+.vault-status__idle { min-width: 5ch; color: var(--zui-color-foreground); font-weight: var(--zui-type-weight-medium); }
+.vault-status__lock[data-soon="true"] .vault-status__idle { color: var(--zui-color-warning); }
+
+/* The clipboard slot: always there at one width, faded in while something of ours is on it. */
+.vault-clip {
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    width: 300px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+    --vault-ring-hole: var(--vault-chrome);
+}
+
+.vault-clip[data-active="true"] { opacity: 1; pointer-events: auto; }
+
+.vault-clip__ring { display: flex; flex: none; }
+.vault-clip__ring .vault-ring { width: 14px; height: 14px; }
+.vault-clip__ring .vault-ring__hole { top: 2px; left: 2px; right: 2px; bottom: 2px; }
+
+.vault-clip__what {
+    flex: 1 1 auto;
+    overflow: hidden;
+    min-width: 0;
+    color: var(--zui-color-foreground);
+    text-overflow: ellipsis;
+}
+
+.vault-clip__left { flex: none; gap: 3px; }
+.vault-clip__seconds { min-width: 2ch; color: var(--zui-color-foreground); text-align: right; }
+
+.vault-clip__clear {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--zui-radius-sm);
+}
+
+.vault-clip__clear:hover { background-color: var(--zui-color-accent); color: var(--zui-color-foreground); }
+
+/* ---- Lock screen ------------------------------------------------------------------------ */
+
+.vault-lock {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: color-mix(in oklab, var(--zui-color-background) 55%, transparent);
+    backdrop-filter: blur(16px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 280ms var(--zui-motion-ease-standard),
+                visibility 280ms;
+}
+
+.vault-lock[data-locked="true"] { opacity: 1; visibility: visible; pointer-events: auto; }
+
+.vault-lock__card {
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    width: 360px;
+    padding: var(--zui-space-xl);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-xl);
+    background-color: var(--zui-color-card);
+    box-shadow: var(--zui-shadow-lg);
+    color: var(--zui-color-card-foreground);
+    transform: scale(0.96);
+    transition: transform 280ms var(--zui-motion-ease-standard);
+}
+
+.vault-lock[data-locked="true"] .vault-lock__card { transform: scale(1); }
+
+.vault-lock__badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: var(--zui-space-sm);
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+    --zui-icon-md: 24px;
+}
+
+.vault-lock__title { font-size: var(--zui-type-size-lg); font-weight: var(--zui-type-weight-semibold); }
+.vault-lock__account { color: var(--zui-color-muted-foreground); }
+.vault-lock__field.vault-lock__field { width: 100%; margin-top: var(--zui-space-md); }
+.vault-lock__unlock.vault-lock__unlock { width: 100%; margin-bottom: var(--zui-space-sm); }
+
+/* A line of its own, there before any error is. */
+.vault-lock__error {
+    overflow: hidden;
+    width: 100%;
+    height: 20px;
+    color: var(--zui-color-destructive);
+    font-size: var(--zui-type-size-xs);
+    line-height: 20px;
+    text-align: center;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.vault-lock__error[data-shown="true"] { opacity: 1; }
+
+.vault-lock__hint {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}

@@ -1,0 +1,12 @@
+.checkbox-states {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--zui-space-2xl);
+}
+
+.checkbox-states__cell {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}

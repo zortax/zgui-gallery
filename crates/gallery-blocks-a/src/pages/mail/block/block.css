@@ -1,0 +1,362 @@
+/* The mail client. Every value is a token, so it follows the active theme. */
+
+.mail {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+}
+
+/* Folders. */
+
+.mail-folders {
+    height: 100%;
+    min-width: 0;
+    gap: var(--zui-space-sm);
+    padding-bottom: var(--zui-space-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+}
+
+.mail-account {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 56px;
+    flex: none;
+    padding: 0 var(--zui-space-sm) 0 var(--zui-space-md);
+}
+
+.mail-account__text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.mail-account__name {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mail-account__email {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mail-folders__group {
+    gap: 2px;
+    padding: 0 var(--zui-space-sm);
+}
+
+.mail-folders__heading {
+    padding: var(--zui-space-xs) var(--zui-space-md) 0;
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    color: var(--zui-color-muted-foreground);
+}
+
+.mail-folder {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-height: 34px;
+    padding: var(--zui-space-xs) var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+    color: var(--zui-color-foreground);
+    cursor: pointer;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.mail-folder:hover {
+    background-color: var(--zui-color-accent);
+}
+
+.mail-folder:focus-visible {
+    box-shadow: 0 0 0 2px var(--zui-color-ring);
+}
+
+.mail-folder[data-active="true"] {
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.mail-folder__label {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mail-folder__count {
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Message list. */
+
+.mail-list {
+    height: 100%;
+    min-width: 0;
+}
+
+.mail-list__header {
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-sm);
+    height: 56px;
+    flex: none;
+    padding: 0 var(--zui-space-lg);
+}
+
+.mail-list__title {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-bold);
+}
+
+.mail-list__search {
+    flex: none;
+    padding: var(--zui-space-md) var(--zui-space-lg);
+}
+
+.mail-list__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* The list and the message differ in length from one folder, filter or message to the next;
+   `scroll` keeps the scrollbar's gutter either way, so their widths never change. */
+.mail-list__scroll .zui-scroll-area__viewport.zui-scroll-area__viewport,
+.mail-message__scroll .zui-scroll-area__viewport.zui-scroll-area__viewport {
+    overflow-y: scroll;
+}
+
+.mail-list__items {
+    gap: var(--zui-space-sm);
+    padding: 0 var(--zui-space-lg) var(--zui-space-lg);
+}
+
+.mail-list__empty {
+    padding: var(--zui-space-2xl) 0;
+    text-align: center;
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.mail-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    cursor: pointer;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.mail-item:hover {
+    background-color: var(--zui-color-accent);
+}
+
+.mail-item:focus-visible {
+    box-shadow: 0 0 0 2px var(--zui-color-ring);
+}
+
+.mail-item[data-selected="true"] {
+    background-color: var(--zui-color-muted);
+}
+
+.mail-item__top {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+/* The dot always has its place, so reading a message never moves its name: it only shrinks
+   away. */
+.mail-item__dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-info);
+    opacity: 0;
+    transform: scale(0);
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.mail-item[data-unread="true"] .mail-item__dot {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.mail-item__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mail-item__ago {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Colour only: a heavier weight would widen the time and narrow the name beside it. */
+.mail-item[data-unread="true"] .mail-item__ago {
+    color: var(--zui-color-foreground);
+}
+
+.mail-item__subject {
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mail-item__preview {
+    max-height: calc(var(--zui-type-leading-xs) * 2);
+    overflow: hidden;
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.mail-item__labels {
+    flex-wrap: wrap;
+    gap: var(--zui-space-xs);
+    padding-top: var(--zui-space-xs);
+}
+
+/* Reader. */
+
+.mail-reader {
+    height: 100%;
+    min-width: 0;
+}
+
+.mail-reader__empty.mail-reader__empty {
+    flex: 1 1 auto;
+}
+
+.mail-toolbar {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: 56px;
+    flex: none;
+    padding: 0 var(--zui-space-md);
+}
+
+.mail-toolbar__rule.mail-toolbar__rule {
+    align-self: center;
+    height: 20px;
+    margin: 0 var(--zui-space-xs);
+}
+
+.mail-snooze.mail-snooze {
+    width: 260px;
+}
+
+.mail-snooze__options {
+    gap: 2px;
+}
+
+.mail-snooze__option.mail-snooze__option {
+    justify-content: space-between;
+    width: 100%;
+    font-weight: var(--zui-type-weight-normal);
+}
+
+.mail-snooze__when {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.mail-message__header {
+    align-items: flex-start;
+    gap: var(--zui-space-md);
+    flex: none;
+    padding: var(--zui-space-lg);
+}
+
+.mail-message__who {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.mail-message__name {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.mail-message__subject,
+.mail-message__reply-to {
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mail-message__reply-to {
+    color: var(--zui-color-muted-foreground);
+}
+
+.mail-message__date {
+    flex: none;
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.mail-message__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.mail-message__body {
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-lg);
+}
+
+.mail-message__p {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-md);
+}
+
+.mail-reply {
+    flex: none;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-lg);
+}
+
+.mail-reply__box.mail-reply__box {
+    min-height: 88px;
+}
+
+.mail-reply__actions {
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mail-reply__mute {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

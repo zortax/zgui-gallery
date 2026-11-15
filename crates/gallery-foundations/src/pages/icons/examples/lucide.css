@@ -1,0 +1,34 @@
+.lucide-demo {
+    align-items: center;
+    gap: var(--zui-space-xl);
+}
+
+.lucide-demo__row {
+    align-items: center;
+    gap: var(--zui-space-xl);
+    color: var(--zui-color-foreground);
+}
+
+/* A raw vector has no size and no stroke of its own. */
+.lucide-demo__raw {
+    width: 24px;
+    height: 24px;
+    color: var(--zui-color-warning);
+    --zgui-fill: none;
+    --zgui-stroke: currentColor;
+    --zgui-stroke-width: 2px;
+}
+
+.lucide-demo__control {
+    width: 320px;
+    align-items: center;
+    gap: var(--zui-space-md);
+    font-size: var(--zui-type-size-sm);
+}
+
+.lucide-demo__value {
+    width: 36px;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

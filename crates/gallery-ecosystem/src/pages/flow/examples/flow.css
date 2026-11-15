@@ -1,0 +1,7 @@
+/* The flow fills the frame it is given; it needs a sized parent. */
+.flow-example {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    color: var(--zui-color-foreground);
+}

@@ -1,0 +1,8 @@
+.input-copy {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.input-copy__key.input-copy__key {
+    font-family: var(--zui-type-family-mono);
+}

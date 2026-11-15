@@ -1,0 +1,15 @@
+.textarea-reply {
+    width: 420px;
+    gap: var(--zui-space-sm);
+}
+
+.textarea-reply__templates {
+    gap: var(--zui-space-xs);
+}
+
+.textarea-reply__footer {
+    align-items: center;
+    justify-content: space-between;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

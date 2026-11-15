@@ -1,0 +1,993 @@
+/* The block fills its frame and never scrolls itself. */
+.sysmon.sysmon {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    gap: 0;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* Series colours. Each meaning keeps its colour in every view. */
+.sysmon [data-tone="cpu"] { --tone: var(--zui-color-chart-1); }
+.sysmon [data-tone="memory"] { --tone: var(--zui-color-chart-2); }
+.sysmon [data-tone="swap"] { --tone: var(--zui-color-chart-3); }
+.sysmon [data-tone="received"] { --tone: var(--zui-color-chart-4); }
+.sysmon [data-tone="sent"] { --tone: var(--zui-color-chart-5); }
+
+/* Live numbers: tabular figures, so a changing digit never changes the width. */
+.sysmon-num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* The header bar: the title, the view switcher centred, the load average. */
+.sysmon-header {
+    display: grid;
+    flex: none;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 52px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 35%, var(--zui-color-background));
+}
+
+.sysmon-header__brand {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+}
+
+.sysmon-header__logo {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.sysmon-header__titles { min-width: 0; }
+
+.sysmon-header__title {
+    font-weight: var(--zui-type-weight-semibold);
+    line-height: var(--zui-type-leading-sm);
+    white-space: nowrap;
+}
+
+.sysmon-header__host {
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sysmon-header__status {
+    justify-self: end;
+    overflow: hidden;
+    min-width: 0;
+    align-items: baseline;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.sysmon-header__label { color: var(--zui-color-muted-foreground); }
+
+.sysmon-header__load {
+    min-width: 16ch;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--zui-type-weight-medium);
+    text-align: right;
+    white-space: pre;
+}
+
+/* The three views share one grid cell. Inactive ones stay laid out at the same size and
+   only fade, so switching moves nothing. */
+.sysmon__views {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+}
+
+.sysmon-view.sysmon-view {
+    grid-area: 1 / 1;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility var(--zui-motion-duration-normal);
+}
+
+.sysmon-view.sysmon-view[data-state="inactive"] {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(6px);
+}
+
+/* Processes. */
+.sysmon-procs {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.sysmon-procs__main {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+.sysmon-toolbar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 48px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.sysmon-toolbar__search.sysmon-toolbar__search { width: 320px; }
+
+.sysmon-toolbar__clear.sysmon-toolbar__clear:disabled { opacity: 0; }
+
+.sysmon-toolbar__count {
+    gap: var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.sysmon-toolbar__shown {
+    min-width: 7ch;
+    color: var(--zui-color-foreground);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--zui-type-weight-medium);
+    text-align: right;
+}
+
+.sysmon-table {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.sysmon-table:focus-visible { outline: 2px solid var(--zui-color-ring); outline-offset: -2px; }
+
+/* Always a gutter, so a filter that leaves few rows does not widen the columns. */
+.sysmon-table__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+/* Header and rows share one set of column widths. */
+.sysmon-thead,
+.sysmon-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 var(--zui-space-sm);
+}
+
+.sysmon-thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 32px;
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-background);
+}
+
+.sysmon-th,
+.sysmon-cell {
+    flex: none;
+    box-sizing: border-box;
+    padding: 0 var(--zui-space-sm);
+}
+
+.sysmon-th {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    color: var(--zui-color-muted-foreground);
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+}
+
+.sysmon-th__label {
+    overflow: hidden;
+    min-width: 0;
+    font-size: var(--zui-type-size-xs);
+    text-overflow: ellipsis;
+}
+
+.sysmon-th:hover { color: var(--zui-color-foreground); }
+.sysmon-th:focus-visible { outline: 2px solid var(--zui-color-ring); outline-offset: -2px; }
+.sysmon-th[data-sort] { color: var(--zui-color-foreground); }
+.sysmon-th[data-numeric="true"] { flex-direction: row-reverse; justify-content: flex-start; }
+
+.sysmon-th[data-column="name"] {
+    flex: 1 1 0;
+    min-width: var(--sysmon-name-min);
+    padding-left: 54px;
+    transition: padding-left 300ms var(--zui-motion-ease-standard);
+}
+
+/* Flat, there is nothing to fold, so the disclosure slot closes. */
+.sysmon-table[data-tree="false"] .sysmon-th[data-column="name"] { padding-left: 28px; }
+
+/* The two arrows share one slot; only the current direction shows. */
+.sysmon-th__arrow { display: grid; flex: none; }
+.sysmon-th__arrow > * { grid-area: 1 / 1; opacity: 0; transition: opacity var(--zui-motion-duration-fast); }
+.sysmon-th[data-sort="ascending"] .sysmon-th__up,
+.sysmon-th[data-sort="descending"] .sysmon-th__down { opacity: 1; }
+
+/* Column widths in `ch` of the row's own type, plus the fixed parts (padding, the CPU bar),
+   so a theme with larger type widens the numbers and nothing else. Headers use the rows'
+   font size for the same reason and shrink only their label. Header and row cells get the
+   same widths from content-free rules, so every row lines up with the header. When large
+   type leaves the name too little room, the user column gives up width first. */
+.sysmon-table { --sysmon-name-min: calc(28px + 9ch); }
+.sysmon-th[data-column="user"], .sysmon-cell--user {
+    flex: 0 1 calc(16px + 7.5ch);
+    min-width: calc(32px + 3.5ch);
+}
+.sysmon-th[data-column="cpu"], .sysmon-cell--cpu { width: calc(46px + 5.5ch); }
+.sysmon-th[data-column="memory"], .sysmon-cell--memory { width: calc(20px + 9.5ch); }
+.sysmon-th[data-column="pid"], .sysmon-cell--pid { width: calc(16px + 5ch); }
+
+/* Rows sit at the top of the list and are moved into place by `translateY`. */
+.sysmon-table__rows {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Opaque, so two rows that cross while sliding pass over each other cleanly. */
+.sysmon-row-slot {
+    display: flex;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background-color: var(--zui-color-background);
+    opacity: 1;
+    transition: transform 420ms var(--zui-motion-ease-standard),
+                opacity 240ms var(--zui-motion-ease-standard);
+}
+
+.sysmon-row-slot[data-hidden="true"] {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sysmon-row {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 30px;
+    box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--zui-color-border) 55%, transparent);
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.sysmon-row:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 55%, transparent);
+}
+
+/* Selection is a tint, with the process icon taking the accent colour. */
+.sysmon-row[data-selected="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 16%, transparent);
+}
+
+.sysmon-row[data-selected="true"] .sysmon-proc-icon {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 22%, transparent);
+    color: var(--gallery-link);
+}
+
+.sysmon-row[data-stopped="true"] { color: var(--zui-color-muted-foreground); }
+
+.sysmon-row__name {
+    box-sizing: border-box;
+    flex: 1 1 0;
+    align-items: center;
+    gap: 6px;
+    min-width: var(--sysmon-name-min);
+    padding-left: calc(var(--depth, 0) * 14px);
+    transition: padding-left 300ms var(--zui-motion-ease-standard);
+}
+
+.sysmon-row__twisty {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+    margin-right: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: width 300ms var(--zui-motion-ease-standard),
+                margin-right 300ms var(--zui-motion-ease-standard);
+}
+
+.sysmon-table[data-tree="false"] .sysmon-row__twisty { width: 0; margin-right: -6px; }
+
+.sysmon-row__twisty[data-parent="true"] { opacity: 1; pointer-events: auto; }
+.sysmon-row__twisty:hover { background-color: var(--zui-color-accent); color: var(--zui-color-foreground); }
+.sysmon-row__twisty .lucide { transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard); }
+.sysmon-row__twisty[data-collapsed="true"] .lucide { transform: rotate(-90deg); }
+
+.sysmon-proc-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-muted-foreground) 14%, transparent);
+    color: color-mix(in oklab, var(--zui-color-muted-foreground) 70%, var(--zui-color-foreground));
+}
+
+.sysmon-proc-icon .lucide {
+    grid-area: 1 / 1;
+    width: 13px;
+    height: 13px;
+    transition: opacity var(--zui-motion-duration-fast);
+}
+
+/* A stopped process trades its icon for a pause sign in the same slot. */
+.sysmon-proc-icon__paused { color: var(--zui-color-warning); opacity: 0; }
+.sysmon-row[data-stopped="true"] .sysmon-proc-icon__own { opacity: 0; }
+.sysmon-row[data-stopped="true"] .sysmon-proc-icon__paused { opacity: 1; }
+
+.sysmon-row__label {
+    overflow: hidden;
+    min-width: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sysmon-cell {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sysmon-cell--user { color: var(--zui-color-muted-foreground); }
+.sysmon-cell--pid { text-align: right; }
+.sysmon-cell--pid { color: var(--zui-color-muted-foreground); }
+
+.sysmon-cell--cpu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+}
+
+.sysmon-cell--cpu .sysmon-num { min-width: 5ch; text-align: right; }
+
+/* How busy, as a short bar beside the number. The fill scales rather than resizing. */
+.sysmon-cell__meter {
+    flex: none;
+    overflow: hidden;
+    width: 24px;
+    height: 4px;
+    margin-right: 6px;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-chart-1) 18%, transparent);
+}
+
+.sysmon-cell__fill {
+    width: 100%;
+    height: 100%;
+    background-color: var(--zui-color-chart-1);
+    transform-origin: left center;
+    transition: transform 600ms var(--zui-motion-ease-standard);
+}
+
+.sysmon-cell--memory {
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.sysmon-cell--memory .sysmon-num { min-width: 6ch; text-align: right; }
+
+.sysmon-unit {
+    min-width: 3ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* The details panel: a fixed width, and the same parts with or without a selection. */
+.sysmon-details {
+    flex: none;
+    gap: var(--zui-space-md);
+    width: 280px;
+    min-height: 0;
+    padding: var(--zui-space-md);
+    border-left: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 25%, var(--zui-color-background));
+}
+
+.sysmon-details__head {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+}
+
+.sysmon-details__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--zui-radius-lg);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 14%, transparent);
+    color: var(--gallery-link);
+    transition: background-color var(--zui-motion-duration-normal), color var(--zui-motion-duration-normal);
+}
+
+.sysmon-details[data-empty="true"] .sysmon-details__icon {
+    background-color: var(--zui-color-muted);
+    color: var(--zui-color-muted-foreground);
+}
+
+.sysmon-details__titles {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.sysmon-details__sub {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+}
+
+.sysmon-details__name,
+.sysmon-details__caption {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sysmon-details__name {
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.sysmon-details__caption {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.sysmon-details[data-empty="true"] .sysmon-details__name { color: var(--zui-color-muted-foreground); }
+
+/* The state chip: three stacked labels, one visible. */
+.sysmon-chip {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-normal), color var(--zui-motion-duration-normal),
+                background-color var(--zui-motion-duration-normal);
+}
+
+.sysmon-chip[data-state] { opacity: 1; }
+.sysmon-chip[data-state="running"] {
+    background-color: color-mix(in oklab, var(--zui-color-success) 16%, transparent);
+    color: color-mix(in oklab, var(--zui-color-success) 75%, var(--zui-color-foreground));
+}
+.sysmon-chip[data-state="stopped"] {
+    background-color: color-mix(in oklab, var(--zui-color-warning) 18%, transparent);
+    color: color-mix(in oklab, var(--zui-color-warning) 70%, var(--zui-color-foreground));
+}
+
+.sysmon-chip__dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: var(--zui-radius-full);
+    background-color: currentColor;
+}
+
+.sysmon-chip__labels { display: grid; }
+.sysmon-chip__label { grid-area: 1 / 1; visibility: hidden; white-space: nowrap; }
+.sysmon-chip[data-state="running"] [data-for="running"],
+.sysmon-chip[data-state="sleeping"] [data-for="sleeping"],
+.sysmon-chip[data-state="stopped"] [data-for="stopped"] { visibility: visible; }
+
+.sysmon-details__section { gap: var(--zui-space-xs); }
+
+.sysmon-details__metric {
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.sysmon-details__key {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.sysmon-details__now {
+    min-width: 6ch;
+    font-weight: var(--zui-type-weight-semibold);
+    text-align: right;
+}
+
+.sysmon-details__graph.sysmon-details__graph { height: 88px; }
+
+.sysmon-details__facts { flex: none; }
+
+.sysmon-fact {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 28px;
+    box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--zui-color-border) 60%, transparent);
+}
+
+.sysmon-fact__label {
+    flex: none;
+    width: 72px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.sysmon-fact__value {
+    flex: 1 1 auto;
+    overflow: hidden;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: right;
+}
+
+.sysmon-details__command { gap: var(--zui-space-xs); }
+
+/* Three lines of command, always; longer ones are cut. */
+.sysmon-details__cmdline {
+    box-sizing: border-box;
+    height: calc(3 * 16px + 2 * var(--zui-space-sm));
+    overflow: hidden;
+    padding: var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 60%, transparent);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: 11px;
+    line-height: 16px;
+    overflow-wrap: anywhere;
+}
+
+.sysmon-actions { flex: none; gap: var(--zui-space-sm); }
+.sysmon-actions > * { flex: none; }
+.sysmon-actions > .sysmon-actions__stop { flex: 1 1 0; min-width: 0; }
+
+/* "Stop" and "Continue" share one slot, so the button keeps the wider one's width. */
+.sysmon-swap { display: grid; }
+.sysmon-swap__item { grid-area: 1 / 1; align-items: center; justify-content: center; gap: 6px; }
+.sysmon-swap__item--continue,
+.sysmon-actions__stop[data-stopped="true"] .sysmon-swap__item--stop { visibility: hidden; }
+.sysmon-actions__stop[data-stopped="true"] .sysmon-swap__item--continue { visibility: visible; }
+
+.sysmon-end__media.sysmon-end__media {
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 14%, transparent);
+    color: var(--zui-color-destructive);
+}
+
+/* History graphs. */
+.sysmon-graph {
+    position: relative;
+    overflow: hidden;
+    min-height: 0;
+    border: 1px solid color-mix(in oklab, var(--zui-color-border) 80%, transparent);
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 40%, transparent);
+}
+
+.sysmon-graph__grid,
+.sysmon-graph__traces {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.sysmon-graph__grid { justify-content: space-evenly; }
+
+.sysmon-graph__line {
+    height: 1px;
+    background-color: color-mix(in oklab, var(--zui-color-border) 70%, transparent);
+}
+
+/* One sample wider than the graph, and slid left by one sample each second. */
+.sysmon-trace {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: calc(100% * 60 / 59);
+    color: var(--tone);
+    animation: sysmon-scroll-a 950ms linear forwards;
+}
+
+.sysmon-trace[data-phase="b"] { animation-name: sysmon-scroll-b; }
+
+.sysmon-trace__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes sysmon-scroll-a {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% / 60)); }
+}
+
+@keyframes sysmon-scroll-b {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% / 60)); }
+}
+
+.sysmon-graph__ceiling,
+.sysmon-graph__span {
+    position: absolute;
+    padding: 0 4px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-card) 75%, transparent);
+    color: var(--zui-color-muted-foreground);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    line-height: 14px;
+    white-space: nowrap;
+}
+
+.sysmon-graph__ceiling { top: 3px; left: 4px; }
+.sysmon-graph__span { right: 4px; bottom: 3px; }
+
+/* Resources and file systems: cards on a padded canvas. */
+.sysmon-resources,
+.sysmon-filesystems {
+    flex: 1 1 auto;
+    gap: var(--zui-space-md);
+    min-height: 0;
+    padding: var(--zui-space-md);
+    overflow: hidden;
+    background-color: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+}
+
+.sysmon-card {
+    gap: var(--zui-space-md);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.sysmon-card__head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+}
+
+.sysmon-card__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 12%, transparent);
+    color: var(--gallery-link);
+}
+
+.sysmon-card__titles { flex: 1 1 auto; min-width: 0; }
+
+.sysmon-card__title { font-weight: var(--zui-type-weight-semibold); }
+
+.sysmon-card__caption {
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sysmon-card__figure { flex: none; align-items: flex-end; }
+
+.sysmon-card__number {
+    min-width: 10ch;
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-semibold);
+    line-height: var(--zui-type-leading-lg);
+    text-align: right;
+}
+
+.sysmon-card__figure-label {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.sysmon-card--cpu { flex: none; }
+
+.sysmon-cores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--zui-space-md) var(--zui-space-lg);
+}
+
+.sysmon-core { gap: var(--zui-space-xs); min-width: 0; }
+
+.sysmon-core__head {
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: var(--zui-type-size-xs);
+}
+
+.sysmon-core__name { color: var(--zui-color-muted-foreground); }
+
+.sysmon-core__value {
+    min-width: 6ch;
+    font-weight: var(--zui-type-weight-medium);
+    text-align: right;
+}
+
+.sysmon-core__graph.sysmon-core__graph { height: 64px; }
+
+.sysmon-resources__pair {
+    flex: 1 1 auto;
+    gap: var(--zui-space-md);
+    min-height: 0;
+}
+
+.sysmon-resources__pair > .sysmon-card { flex: 1 1 0; }
+
+.sysmon-card__graph.sysmon-card__graph { flex: 1 1 auto; min-height: 80px; }
+
+.sysmon-card__legend {
+    flex: none;
+    gap: var(--zui-space-lg);
+}
+
+.sysmon-card__legend > * { flex: 1 1 0; }
+
+.sysmon-readout {
+    align-items: flex-start;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+}
+
+.sysmon-readout__swatch {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    margin-top: 4px;
+    border-radius: 3px;
+    background-color: var(--tone);
+}
+
+.sysmon-readout__text { flex: 1 1 auto; min-width: 0; }
+
+.sysmon-readout__line {
+    align-items: baseline;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+}
+
+.sysmon-readout__label { flex: none; font-weight: var(--zui-type-weight-medium); }
+
+.sysmon-readout__value,
+.sysmon-readout__detail {
+    overflow: hidden;
+    min-width: 0;
+    text-overflow: ellipsis;
+}
+
+.sysmon-readout__value { color: var(--zui-color-foreground); }
+
+.sysmon-readout__detail {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* File systems. */
+.sysmon-card--mounts { flex: none; }
+
+.sysmon-mounts__head,
+.sysmon-mount {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.sysmon-mounts__head {
+    height: 28px;
+    border-bottom: 1px solid var(--zui-color-border);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.sysmon-mounts__head .sysmon-mount__where { padding-left: calc(28px + var(--zui-space-sm)); }
+
+.sysmon-mount {
+    height: 50px;
+    box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--zui-color-border) 55%, transparent);
+}
+
+.sysmon-mount__where {
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+}
+
+.sysmon-mount__icon.sysmon-mount__icon {
+    width: 28px;
+    height: 28px;
+    background-color: color-mix(in oklab, var(--zui-color-muted-foreground) 14%, transparent);
+    color: color-mix(in oklab, var(--zui-color-muted-foreground) 70%, var(--zui-color-foreground));
+}
+
+.sysmon-mount__names { min-width: 0; }
+
+.sysmon-mount__dir,
+.sysmon-mount__device {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sysmon-mount__dir { font-weight: var(--zui-type-weight-medium); }
+
+.sysmon-mount__device {
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: 11px;
+}
+
+.sysmon-mount__kind {
+    flex: none;
+    width: 56px;
+    color: var(--zui-color-muted-foreground);
+}
+
+.sysmon-mount__num {
+    flex: none;
+    width: 84px;
+    text-align: right;
+}
+
+.sysmon-mount__usage {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    width: 200px;
+}
+
+.sysmon-mount__bar.sysmon-mount__bar { flex: 1 1 auto; }
+
+.sysmon-mount__bar.sysmon-mount__bar[data-level="high"] {
+    background-color: color-mix(in oklab, var(--zui-color-warning) 22%, transparent);
+}
+.sysmon-mount__bar.sysmon-mount__bar[data-level="high"] > .zui-progress__fill {
+    background-color: var(--zui-color-warning);
+}
+.sysmon-mount__bar.sysmon-mount__bar[data-level="critical"] {
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 22%, transparent);
+}
+.sysmon-mount__bar.sysmon-mount__bar[data-level="critical"] > .zui-progress__fill {
+    background-color: var(--zui-color-destructive);
+}
+
+.sysmon-mount__pct {
+    flex: none;
+    min-width: 4ch;
+    text-align: right;
+}
+
+.sysmon-card--disks { flex: 1 1 auto; }
+
+.sysmon-card__split {
+    flex: 1 1 auto;
+    gap: var(--zui-space-lg);
+    min-height: 0;
+}
+
+.sysmon-card__split > .sysmon-graph { flex: 1 1 auto; }
+
+.sysmon-card__side-legend {
+    flex: none;
+    justify-content: center;
+    gap: var(--zui-space-md);
+    width: 220px;
+}
+
+/* The status bar. */
+.sysmon-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 30px;
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 35%, var(--zui-color-background));
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.sysmon-status__item { flex: none; align-items: center; gap: 6px; }
+
+.sysmon-status__value {
+    color: var(--zui-color-foreground);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.sysmon-status__value--pct { min-width: 5ch; }
+.sysmon-status__value--rate { min-width: 11ch; }
+.sysmon-status__value--uptime { min-width: 12ch; }
+.sysmon-status__processes {
+    flex: 0 1 auto;
+    overflow: hidden;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+    text-overflow: ellipsis;
+}
+
+.sysmon-status__rx { color: var(--zui-color-chart-4); }
+.sysmon-status__tx { color: var(--zui-color-chart-5); }
+
+.sysmon-status__pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-success);
+    animation: sysmon-pulse 2000ms var(--zui-motion-ease-standard) infinite;
+}
+
+@keyframes sysmon-pulse {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}

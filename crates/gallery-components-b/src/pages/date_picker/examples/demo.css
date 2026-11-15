@@ -1,0 +1,12 @@
+.dp-demo {
+    gap: var(--zui-space-sm);
+}
+
+.dp-demo__picker.dp-demo__picker .zui-date-picker__trigger {
+    width: 18.5em;
+}
+
+.dp-demo__hint {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

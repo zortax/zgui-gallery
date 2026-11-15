@@ -1,0 +1,58 @@
+/* Cupertino: desktop manners. The page is plain white over a wallpaper that only the vibrant
+ * sidebar and title bar let through, buttons are push buttons with layered shadows, and
+ * switches turn green. */
+
+/* Every selector ends in :not(.gallery-isolate *), so these rules stay out of the theme
+ * previews, which draw other themes inside this one. */
+
+.shell__inset.shell__inset:not(.gallery-isolate *) { background-color: var(--zui-color-background); }
+.zui-sidebar__inner.zui-sidebar__inner:not(.gallery-isolate *) { backdrop-filter: blur(30px); }
+
+.zui-button.zui-button[data-variant="default"]:not(.gallery-isolate *) {
+    background-image: linear-gradient(180deg, oklch(1 0 0 / 16%), oklch(1 0 0 / 0%));
+    --zui-button-lift: 0 0 0 0.5px oklch(0 0 0 / 12%), 0 1px 2px oklch(0 0 0 / 14%);
+}
+.zui-button.zui-button[data-variant="outline"]:not(.gallery-isolate *),
+.zui-button.zui-button[data-variant="secondary"]:not(.gallery-isolate *) {
+    background-color: var(--zui-color-card);
+    border-color: transparent;
+    --zui-button-lift: var(--zui-shadow-sm);
+}
+.zui-button.zui-button[data-variant="outline"]:hover:not(.gallery-isolate *),
+.zui-button.zui-button[data-variant="secondary"]:hover:not(.gallery-isolate *) { background-color: var(--zui-color-secondary); }
+.zui-button.zui-button:focus-visible:not(.gallery-isolate *) {
+    border-color: var(--zui-color-ring);
+    --zui-button-ring: 0 0 0 4px color-mix(in oklab, var(--zui-color-ring) 35%, transparent);
+}
+:where(field).zui-field:focus-visible:not(.gallery-isolate *),
+:where(editor).zui-field:focus-visible:not(.gallery-isolate *),
+.zui-select.zui-select:focus-visible:not(.gallery-isolate *) {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--zui-color-ring) 30%, transparent);
+}
+
+.zui-card.zui-card:not(.gallery-isolate *) { border-color: transparent; box-shadow: var(--zui-shadow-md); }
+.zui-surface.zui-surface:not(.gallery-isolate *) { backdrop-filter: blur(24px); }
+
+.zui-switch.zui-switch:not(.gallery-isolate *) { width: 38px; height: 22px; }
+.zui-switch.zui-switch > .zui-switch__thumb:not(.gallery-isolate *) {
+    width: 20px;
+    height: 20px;
+    box-shadow: 0 1px 3px oklch(0 0 0 / 25%), 0 0 0 0.5px oklch(0 0 0 / 6%);
+}
+.zui-switch.zui-switch:checked:not(.gallery-isolate *) { background-color: var(--zui-color-success); }
+.zui-switch.zui-switch:checked > .zui-switch__thumb:not(.gallery-isolate *) { transform: translateX(16px); }
+
+.zui-tabs__list.zui-tabs__list[data-variant="default"]:not(.gallery-isolate *) { border-radius: var(--zui-radius-md); padding: 2px; }
+.zui-tabs__trigger.zui-tabs__trigger[data-state="active"]:not(.gallery-isolate *) { box-shadow: var(--zui-shadow-sm); }
+.zui-slider.zui-slider > .zui-slider__track:not(.gallery-isolate *) { height: 4px; }
+.zui-slider.zui-slider > .zui-slider__thumb:not(.gallery-isolate *) {
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    border-color: transparent;
+    box-shadow: var(--zui-shadow-sm);
+}
+.example__frame.example__frame:not(.gallery-isolate *) { box-shadow: var(--zui-shadow-sm); border-color: transparent; }
+
+/* Toasts are frosted like every other floating pane. */
+.zui-toast.zui-toast:not(.gallery-isolate *) { backdrop-filter: blur(24px); }

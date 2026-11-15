@@ -1,0 +1,32 @@
+.chip {
+    --chip-hue: 250;
+    display: flex;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: 30px;
+    padding: 0 var(--zui-space-md);
+    border: 1px solid oklch(0.6 0.15 var(--chip-hue) / 45%);
+    border-radius: var(--zui-radius-full);
+    background-color: oklch(0.6 0.15 var(--chip-hue) / 12%);
+    color: var(--zui-color-foreground);
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+    cursor: pointer;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.chip:hover {
+    background-color: oklch(0.6 0.15 var(--chip-hue) / 24%);
+}
+
+.chip:active {
+    transform: scale(0.97);
+}
+
+.chip--loud {
+    font-weight: var(--zui-type-weight-bold);
+}
+
+.chip[data-featured="true"] {
+    border-width: 2px;
+}

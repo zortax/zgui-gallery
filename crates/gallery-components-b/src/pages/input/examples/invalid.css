@@ -1,0 +1,18 @@
+.input-error {
+    align-items: flex-start;
+    gap: var(--zui-space-xs);
+    color: var(--zui-color-destructive);
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+}
+
+/* Centres the icon on the first line when the message wraps. */
+.input-error__icon {
+    flex: none;
+    margin-top: calc((var(--zui-type-leading-sm) - var(--zui-icon-size)) / 2);
+}
+
+.input-ok {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

@@ -1,0 +1,48 @@
+.sidebar-right {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+}
+
+.sidebar-right__toolbar {
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    padding: 0 var(--zui-space-md) 0 var(--zui-space-lg);
+    border-bottom: 1px solid var(--zui-color-border);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.sidebar-right__canvas {
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-right__shape {
+    width: 160px;
+    height: 110px;
+    border: 2px solid var(--zui-color-primary);
+    border-radius: var(--zui-radius-lg);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 15%, transparent);
+}
+
+.sidebar-right__heading {
+    padding: var(--zui-space-xs) var(--zui-space-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.sidebar-right__field {
+    gap: var(--zui-space-xs);
+    padding: 0 var(--zui-space-sm);
+}
+
+.sidebar-right__pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--zui-space-sm);
+}

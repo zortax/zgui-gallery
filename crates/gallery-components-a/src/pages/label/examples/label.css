@@ -1,0 +1,30 @@
+.label-row {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.label-field {
+    width: 100%;
+    max-width: 320px;
+    gap: var(--zui-space-sm);
+}
+
+.label-hint {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.label-required {
+    color: var(--zui-color-destructive);
+}
+
+.label-optional {
+    font-weight: var(--zui-type-weight-normal);
+    color: var(--zui-color-muted-foreground);
+}
+
+.label-fields {
+    width: 100%;
+    max-width: 320px;
+    gap: var(--zui-space-xl);
+}

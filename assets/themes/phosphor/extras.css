@@ -1,0 +1,60 @@
+/* Phosphor: a green CRT. Every glyph glows, every corner is square, labels are capitals, and
+ * the main action is drawn in inverse video. Nothing animates. */
+
+/* Every selector ends in :not(.gallery-isolate *), so these rules stay out of the theme
+ * previews, which draw other themes inside this one. */
+
+:root { text-shadow: var(--phosphor-glow); }
+
+.zui-button.zui-button:not(.gallery-isolate *),
+.zui-badge.zui-badge:not(.gallery-isolate *),
+.zui-tabs__trigger.zui-tabs__trigger:not(.gallery-isolate *),
+.zui-toggle.zui-toggle:not(.gallery-isolate *) {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.zui-button.zui-button:not(.gallery-isolate *) { border: 1px solid var(--zui-color-primary); }
+.zui-button.zui-button[data-variant="default"]:not(.gallery-isolate *) { text-shadow: none; }
+.zui-button.zui-button[data-variant="default"]:hover:not(.gallery-isolate *) {
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-primary);
+    text-shadow: var(--phosphor-glow);
+}
+.zui-button.zui-button[data-variant="ghost"]:not(.gallery-isolate *),
+.zui-button.zui-button[data-variant="link"]:not(.gallery-isolate *) { border-color: transparent; }
+.zui-button.zui-button[data-variant="destructive"]:not(.gallery-isolate *) {
+    border-color: var(--zui-color-destructive);
+    background-color: transparent;
+    color: var(--zui-color-destructive);
+}
+.zui-button.zui-button:focus-visible:not(.gallery-isolate *) { --zui-button-ring: 0 0 0 2px var(--zui-color-ring); }
+
+.zui-badge.zui-badge:not(.gallery-isolate *),
+.zui-switch.zui-switch:not(.gallery-isolate *),
+.zui-switch.zui-switch > .zui-switch__thumb:not(.gallery-isolate *),
+.zui-radio-group__item.zui-radio-group__item:not(.gallery-isolate *),
+.zui-avatar.zui-avatar:not(.gallery-isolate *),
+.zui-progress.zui-progress:not(.gallery-isolate *),
+.zui-slider.zui-slider > .zui-slider__track:not(.gallery-isolate *),
+.zui-slider.zui-slider > .zui-slider__thumb:not(.gallery-isolate *) { border-radius: 0; }
+.zui-badge.zui-badge[data-variant="default"]:not(.gallery-isolate *),
+.zui-badge.zui-badge[data-variant="success"]:not(.gallery-isolate *),
+.zui-badge.zui-badge[data-variant="warning"]:not(.gallery-isolate *),
+.zui-badge.zui-badge[data-variant="destructive"]:not(.gallery-isolate *) { text-shadow: none; }
+
+.zui-card.zui-card:not(.gallery-isolate *) { border-color: var(--zui-color-border); }
+.zui-card__title.zui-card__title:not(.gallery-isolate *) { text-transform: uppercase; letter-spacing: 0.04em; }
+.zui-progress.zui-progress:not(.gallery-isolate *) { border: 1px solid var(--zui-color-border); background-color: transparent; }
+.zui-slider.zui-slider > .zui-slider__thumb:not(.gallery-isolate *) { background-color: var(--zui-color-primary); }
+.zui-calendar.zui-calendar:not(.gallery-isolate *) { background-color: transparent; }
+.zui-surface.zui-surface:not(.gallery-isolate *) { --zui-surface-shadow: 0 0 24px -6px oklch(0.85 0.25 145 / 45%); }
+
+.doc-page__title.doc-page__title:not(.gallery-isolate *) { font-size: 48px; line-height: 52px; }
+.example__frame.example__frame:not(.gallery-isolate *) { border-color: var(--zui-color-border); }
+
+.zui-tabs__trigger.zui-tabs__trigger[data-state="active"]:not(.gallery-isolate *) {
+    color: var(--zui-color-primary-foreground);
+    text-shadow: none;
+}
+.zui-switch.zui-switch:not(.gallery-isolate *) { border: 1px solid var(--zui-color-input); }
+.zui-switch.zui-switch:checked:not(.gallery-isolate *) { border-color: var(--zui-color-primary); }

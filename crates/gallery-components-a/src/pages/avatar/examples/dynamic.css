@@ -1,0 +1,29 @@
+.profile-picture {
+    align-items: center;
+    gap: var(--zui-space-xl);
+}
+
+/* Avatars come in three sizes; a profile header wants a fourth, set with two lengths. */
+.profile-picture__avatar.profile-picture__avatar {
+    width: 72px;
+    height: 72px;
+    font-size: var(--zui-type-size-xl);
+}
+
+.profile-picture__body {
+    gap: var(--zui-space-xs);
+}
+
+.profile-picture__name {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.profile-picture__hint {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.profile-picture__actions.profile-picture__actions {
+    margin-top: var(--zui-space-sm);
+    gap: var(--zui-space-sm);
+}

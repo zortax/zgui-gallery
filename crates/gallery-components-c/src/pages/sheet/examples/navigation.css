@@ -1,0 +1,25 @@
+.sheet-nav.sheet-nav {
+    gap: var(--zui-space-xs);
+}
+
+.sheet-nav__link.sheet-nav__link {
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.sheet-nav__link.sheet-nav__link[data-active="true"] {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-accent-foreground);
+}
+
+.sheet-nav__user {
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding-top: var(--zui-space-lg);
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.sheet-nav__name {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}

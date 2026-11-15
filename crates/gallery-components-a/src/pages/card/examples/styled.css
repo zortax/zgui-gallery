@@ -1,0 +1,20 @@
+.styled-cards {
+    width: 100%;
+}
+
+.card-flat.card-flat {
+    box-shadow: none;
+    background-color: var(--zui-color-muted);
+    border-color: transparent;
+}
+
+.card-dashed.card-dashed {
+    box-shadow: none;
+    border-style: dashed;
+    background-color: transparent;
+}
+
+.card-highlight.card-highlight {
+    border-color: var(--zui-color-primary);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 6%, var(--zui-color-card));
+}

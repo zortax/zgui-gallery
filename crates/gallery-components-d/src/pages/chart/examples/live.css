@@ -1,0 +1,9 @@
+.chart-live {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.chart-live__bar {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}

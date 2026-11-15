@@ -1,0 +1,253 @@
+/* The settings screen. Every value is a token, so it follows the active theme. */
+
+.prefs {
+    flex: 1 1 auto;
+    min-height: 0;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+}
+
+.prefs__header {
+    flex: none;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-xl) var(--zui-space-xl) var(--zui-space-lg);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.prefs__title {
+    font-size: var(--zui-type-size-2xl);
+    line-height: var(--zui-type-leading-2xl);
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.prefs__lead {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.prefs__settings.prefs__settings {
+    flex: 1 1 auto;
+}
+
+/* The pages differ in length; `scroll` keeps each pane's gutter whether or not it overflows, so
+   moving between pages never changes the content's width. */
+.prefs__settings .zui-settings__pane.zui-settings__pane {
+    gap: var(--zui-space-2xl);
+    padding: var(--zui-space-xl) var(--zui-space-2xl);
+    overflow-y: scroll;
+}
+
+.prefs-control.prefs-control {
+    width: 280px;
+}
+
+/* Profile. */
+
+.prefs-photo {
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-md) 0;
+}
+
+.prefs-photo__text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.prefs-photo__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.prefs-photo__hint {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.prefs-bio {
+    align-items: flex-end;
+    gap: var(--zui-space-xs);
+}
+
+/* Tall enough for the 160 characters a bio may have, and no taller: the box keeps its height
+   while typing, and a bio past the limit scrolls inside it rather than pushing the buttons down.
+   The gutter is kept, so the text never rewraps when it starts to scroll. */
+.prefs-bio__box.prefs-bio__box {
+    height: calc(5 * var(--zui-type-leading-sm) + 18px);
+    overflow-y: scroll;
+}
+
+.prefs-bio__count {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.prefs-bio__count[data-over="true"] {
+    color: var(--zui-color-destructive);
+}
+
+.prefs-actions {
+    justify-content: flex-end;
+    gap: var(--zui-space-sm);
+    padding-top: var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+}
+
+/* Account. Connected and not share one cell; the state that is not current fades out and takes
+   no presses while it does. */
+.prefs-connect > * {
+    justify-self: end;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        visibility var(--zui-motion-duration-fast);
+}
+
+.prefs-connect[data-connected="true"] > .prefs-connect__off,
+.prefs-connect:not([data-connected="true"]) > .prefs-connect__on {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Notifications. */
+
+.prefs-radios.prefs-radios {
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-sm) 0;
+}
+
+.prefs-radio {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+/* Appearance. */
+
+.prefs-themes.prefs-themes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-sm) 0;
+}
+
+.prefs-theme {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    cursor: pointer;
+    transition: border-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        box-shadow var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.prefs-theme:hover {
+    border-color: color-mix(in oklab, var(--zui-color-foreground) 30%, var(--zui-color-border));
+}
+
+.prefs-theme[data-state="checked"] {
+    border-color: var(--zui-color-primary);
+    box-shadow: 0 0 0 1px var(--zui-color-primary);
+}
+
+/* The pictures show a light and a dark interface whatever the current theme is, so their
+ * colours are content rather than tokens. */
+.prefs-theme__shot {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    height: 84px;
+    padding: 8px;
+    border-radius: var(--zui-radius-md);
+    background-color: oklch(0.97 0 0);
+    overflow: hidden;
+}
+
+.prefs-theme__shot[data-theme="dark"] {
+    background-color: oklch(0.2 0 0);
+}
+
+.prefs-theme__shot[data-theme="system"] {
+    background-image: linear-gradient(90deg, oklch(0.97 0 0) 50%, oklch(0.2 0 0) 50%);
+}
+
+.prefs-theme__side {
+    width: 22%;
+    border-radius: 4px;
+    background-color: oklch(0.9 0 0);
+}
+
+.prefs-theme__page {
+    flex: 1 1 auto;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 4px;
+    background-color: oklch(1 0 0);
+}
+
+.prefs-theme__line {
+    height: 6px;
+    border-radius: 3px;
+    background-color: oklch(0.85 0 0);
+}
+
+.prefs-theme__line--short {
+    width: 60%;
+}
+
+.prefs-theme__button {
+    width: 36%;
+    height: 12px;
+    margin-top: auto;
+    border-radius: 3px;
+    background-color: oklch(0.3 0 0);
+}
+
+.prefs-theme__shot[data-theme="dark"] .prefs-theme__side {
+    background-color: oklch(0.28 0 0);
+}
+
+.prefs-theme__shot[data-theme="dark"] .prefs-theme__page {
+    background-color: oklch(0.25 0 0);
+}
+
+.prefs-theme__shot[data-theme="dark"] .prefs-theme__line {
+    background-color: oklch(0.4 0 0);
+}
+
+.prefs-theme__shot[data-theme="dark"] .prefs-theme__button {
+    background-color: oklch(0.9 0 0);
+}
+
+.prefs-theme__shot[data-theme="system"] .prefs-theme__page {
+    background-image: linear-gradient(90deg, oklch(1 0 0) 42%, oklch(0.25 0 0) 42%);
+}
+
+.prefs-theme__label {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: 0 var(--zui-space-xs);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* Danger zone. */
+
+.prefs-danger__box {
+    padding: 0 var(--zui-space-lg);
+    border: 1px solid
+        color-mix(in oklab, var(--zui-color-destructive) 45%, var(--zui-color-border));
+    border-radius: var(--zui-radius-lg);
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 4%, transparent);
+}
+
+.prefs-danger .zui-settings__group-label.zui-settings__group-label {
+    color: var(--zui-color-destructive);
+}
+
+.prefs-danger__media.prefs-danger__media {
+    color: var(--zui-color-destructive);
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 12%, transparent);
+}

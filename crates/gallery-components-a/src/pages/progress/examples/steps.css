@@ -1,0 +1,25 @@
+.onboarding {
+    width: 100%;
+    max-width: 380px;
+    gap: var(--zui-space-md);
+}
+
+.onboarding__head {
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.onboarding__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.onboarding__count {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.onboarding__nav {
+    justify-content: flex-end;
+    gap: var(--zui-space-sm);
+    margin-top: var(--zui-space-sm);
+}

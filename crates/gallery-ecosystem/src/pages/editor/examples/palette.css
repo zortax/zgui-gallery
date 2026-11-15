@@ -1,0 +1,71 @@
+.editor-palette {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+}
+
+.editor-palette__bar {
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-background);
+}
+
+.editor-palette__editor {
+    flex: 1;
+    min-height: 0;
+    padding-top: var(--zui-space-sm);
+    background-color: var(--gallery-code-bg);
+    color: var(--gallery-code-fg);
+    font-family: var(--gallery-font-code);
+    font-size: var(--gallery-code-size);
+    line-height: 1.55;
+}
+
+/* Capture names map to properties with dots as hyphens: `function.macro` reads
+   `--syntax-function-macro`, then `--syntax-function`, then the text colour. */
+.editor-palette__editor[data-palette="mono"] {
+    --syntax-keyword: var(--zui-color-foreground);
+    --syntax-function: var(--zui-color-foreground);
+    --syntax-function-macro: var(--zui-color-foreground);
+    --syntax-type: var(--zui-color-foreground);
+    --syntax-type-builtin: var(--zui-color-foreground);
+    --syntax-constructor: var(--zui-color-foreground);
+    --syntax-string: color-mix(in oklab, var(--zui-color-foreground) 70%, transparent);
+    --syntax-number: color-mix(in oklab, var(--zui-color-foreground) 70%, transparent);
+    --syntax-constant: color-mix(in oklab, var(--zui-color-foreground) 70%, transparent);
+    --syntax-comment: color-mix(in oklab, var(--zui-color-muted-foreground) 80%, transparent);
+    --syntax-property: var(--zui-color-foreground);
+    --syntax-module: var(--zui-color-foreground);
+}
+
+.editor-palette__editor[data-palette="warm"] {
+    --syntax-keyword: var(--zui-color-destructive);
+    --syntax-function: var(--zui-color-warning);
+    --syntax-function-macro:
+        color-mix(in oklch, var(--zui-color-warning) 60%, var(--zui-color-destructive));
+    --syntax-type: color-mix(in oklch, var(--zui-color-destructive) 45%, var(--zui-color-warning));
+    --syntax-type-builtin:
+        color-mix(in oklch, var(--zui-color-destructive) 45%, var(--zui-color-warning));
+    --syntax-string: color-mix(in oklch, var(--zui-color-warning) 70%, var(--zui-color-success));
+    --syntax-number: var(--zui-color-destructive);
+    --syntax-comment:
+        color-mix(in oklch, var(--zui-color-warning) 35%, var(--zui-color-muted-foreground));
+    --syntax-property:
+        color-mix(in oklch, var(--zui-color-warning) 40%, var(--zui-color-foreground));
+    --syntax-module: color-mix(in oklch, var(--zui-color-warning) 30%, var(--zui-color-foreground));
+}
+
+.editor-palette__editor[data-palette="cool"] {
+    --syntax-keyword: var(--zui-color-info);
+    --syntax-function: color-mix(in oklch, var(--zui-color-info) 50%, var(--zui-color-success));
+    --syntax-function-macro: var(--zui-color-success);
+    --syntax-type: color-mix(in oklch, var(--zui-color-info) 60%, var(--zui-color-foreground));
+    --syntax-type-builtin:
+        color-mix(in oklch, var(--zui-color-info) 60%, var(--zui-color-foreground));
+    --syntax-string: var(--zui-color-success);
+    --syntax-number: color-mix(in oklch, var(--zui-color-info) 40%, var(--zui-color-success));
+    --syntax-comment:
+        color-mix(in oklch, var(--zui-color-info) 30%, var(--zui-color-muted-foreground));
+    --syntax-property: color-mix(in oklch, var(--zui-color-info) 35%, var(--zui-color-foreground));
+    --syntax-module: color-mix(in oklch, var(--zui-color-info) 25%, var(--zui-color-foreground));
+}

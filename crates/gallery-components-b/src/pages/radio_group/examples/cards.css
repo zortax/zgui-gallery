@@ -1,0 +1,61 @@
+.shipping-speed {
+    gap: var(--zui-space-lg);
+}
+
+.shipping-speed__options.shipping-speed__options {
+    gap: var(--zui-space-md);
+}
+
+.speed-card {
+    width: 160px;
+    gap: 2px;
+    padding: var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    transition-property: border-color, background-color;
+    transition-duration: var(--zui-motion-duration-normal);
+}
+
+.speed-card:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 50%, transparent);
+}
+
+.speed-card[data-chosen="true"] {
+    border-color: var(--zui-color-ring);
+    box-shadow: 0 0 0 1px var(--zui-color-ring);
+}
+
+.speed-card__top {
+    justify-content: space-between;
+    margin-bottom: var(--zui-space-md);
+    color: var(--zui-color-muted-foreground);
+}
+
+.speed-card__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.speed-card__detail,
+.speed-card__price {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.speed-card__price {
+    margin-top: var(--zui-space-sm);
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.shipping-speed__total {
+    justify-content: space-between;
+    padding-top: var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    font-size: var(--zui-type-size-sm);
+}
+
+.shipping-speed__amount {
+    font-family: var(--zui-type-family-mono);
+    font-weight: var(--zui-type-weight-semibold);
+}

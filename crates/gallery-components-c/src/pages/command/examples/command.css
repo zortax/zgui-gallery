@@ -1,0 +1,12 @@
+/* An inline palette is framed like a card; in a dialog the dialog is the frame. */
+.command-card.command-card {
+    max-width: 450px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    box-shadow: var(--zui-shadow-md);
+}
+
+.command-stack {
+    width: 100%;
+    max-width: 450px;
+}

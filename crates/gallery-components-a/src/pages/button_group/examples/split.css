@@ -1,0 +1,11 @@
+/* On a filled strip the seam is a faint line of the label colour, not the field border. */
+.split-seam.split-seam {
+    background-color: color-mix(in oklab, var(--zui-color-primary-foreground) 25%, transparent);
+}
+
+.split-count.split-count {
+    padding: 0 var(--zui-space-md);
+    font-size: var(--zui-type-size-xs);
+    box-shadow: none;
+    background-color: transparent;
+}

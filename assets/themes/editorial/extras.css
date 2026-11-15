@@ -1,0 +1,63 @@
+/* Editorial Paper: a broadsheet. Hairline rules instead of shadows, a heavy rule over each
+ * section, small-capital labels on buttons and tags, and titles set like headlines. */
+
+/* Every selector ends in :not(.gallery-isolate *), so these rules stay out of the theme
+ * previews, which draw other themes inside this one. */
+
+.zui-card.zui-card:not(.gallery-isolate *) {
+    box-shadow: none;
+    border-color: var(--zui-color-border);
+    border-top: 3px solid var(--zui-color-foreground);
+}
+.zui-card__title.zui-card__title:not(.gallery-isolate *) {
+    font-size: var(--zui-type-size-xl);
+    line-height: var(--zui-type-leading-xl);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+.zui-card__description.zui-card__description:not(.gallery-isolate *) { font-style: italic; }
+
+.zui-button.zui-button:not(.gallery-isolate *),
+.zui-badge.zui-badge:not(.gallery-isolate *),
+.zui-tabs__trigger.zui-tabs__trigger:not(.gallery-isolate *) {
+    font-family: var(--zui-type-family-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.zui-button.zui-button[data-variant="link"]:not(.gallery-isolate *) {
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+    letter-spacing: 0;
+    text-transform: none;
+    text-decoration-line: underline;
+}
+.zui-badge.zui-badge:not(.gallery-isolate *) { font-size: 10px; border-radius: var(--zui-radius-sm); }
+
+.zui-tabs__list.zui-tabs__list[data-variant="default"]:not(.gallery-isolate *) {
+    gap: var(--zui-space-lg);
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+.zui-tabs__trigger.zui-tabs__trigger:not(.gallery-isolate *),
+.zui-tabs__trigger.zui-tabs__trigger[data-state="active"]:not(.gallery-isolate *) {
+    padding-inline: 0;
+    border-color: transparent;
+    background-color: transparent;
+    box-shadow: none;
+}
+.zui-tabs__trigger.zui-tabs__trigger:not(.gallery-isolate *)::after { bottom: -4px; background-color: var(--zui-color-foreground); }
+.zui-tabs__trigger.zui-tabs__trigger[data-state="active"]:not(.gallery-isolate *)::after { opacity: 1; }
+
+.zui-alert.zui-alert:not(.gallery-isolate *) { border-width: 0; border-left: 3px solid var(--zui-color-foreground); border-radius: 0; }
+
+.doc-section__title.doc-section__title:not(.gallery-isolate *) {
+    border-top: 3px solid var(--zui-color-foreground);
+    border-bottom: 1px solid var(--zui-color-foreground);
+    padding-top: var(--zui-space-sm);
+}
+.doc-page__title.doc-page__title:not(.gallery-isolate *) { font-size: 46px; line-height: 52px; letter-spacing: -0.03em; }
+.example__frame.example__frame:not(.gallery-isolate *) { border-radius: var(--zui-radius-sm); }

@@ -1,0 +1,490 @@
+.explorer {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* Each kind of file has a colour from the theme. */
+.explorer-icon[data-kind="folder"],
+.explorer-details__preview[data-kind="folder"] { --kind: var(--zui-color-info); }
+.explorer-icon[data-kind="image"],
+.explorer-details__preview[data-kind="image"] { --kind: var(--zui-color-chart-4); }
+.explorer-icon[data-kind="document"],
+.explorer-details__preview[data-kind="document"] { --kind: var(--zui-color-chart-1); }
+.explorer-icon[data-kind="pdf"],
+.explorer-details__preview[data-kind="pdf"] { --kind: var(--zui-color-destructive); }
+.explorer-icon[data-kind="sheet"],
+.explorer-details__preview[data-kind="sheet"] { --kind: var(--zui-color-success); }
+.explorer-icon[data-kind="code"],
+.explorer-details__preview[data-kind="code"] { --kind: var(--zui-color-chart-2); }
+.explorer-icon[data-kind="archive"],
+.explorer-details__preview[data-kind="archive"] { --kind: var(--zui-color-warning); }
+.explorer-icon[data-kind="video"],
+.explorer-details__preview[data-kind="video"] { --kind: var(--zui-color-chart-5); }
+.explorer-icon[data-kind="audio"],
+.explorer-details__preview[data-kind="audio"] { --kind: var(--zui-color-chart-3); }
+
+.explorer-icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--kind) 16%, transparent);
+    color: color-mix(in oklab, var(--kind) 80%, var(--zui-color-foreground));
+}
+
+/* The toolbar. */
+.explorer-toolbar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-height: 52px;
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.explorer-path {
+    min-width: 0;
+    overflow: hidden;
+    margin-left: var(--zui-space-xs);
+    white-space: nowrap;
+}
+
+.explorer-toolbar__search.explorer-toolbar__search {
+    width: 200px;
+}
+
+.explorer__body {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* The folder tree. */
+.explorer-tree {
+    flex: none;
+    width: 220px;
+    min-height: 0;
+    border-right: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+}
+
+.explorer-tree__heading {
+    padding: var(--zui-space-md) var(--zui-space-lg) var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.explorer-tree__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* The tree and the folder keep their scrollbars' gutters: opening a folder in the tree, a
+   search, or the other layout never changes how wide the tiles and rows are. */
+.explorer-tree__scroll .zui-scroll-area__viewport.zui-scroll-area__viewport,
+.explorer-view__scroll .zui-scroll-area__viewport.zui-scroll-area__viewport {
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.explorer-tree__list {
+    padding: 0 var(--zui-space-sm) var(--zui-space-sm);
+}
+
+.explorer-node__row {
+    align-items: center;
+    gap: 2px;
+    min-height: 30px;
+    border-radius: var(--zui-radius-md);
+}
+
+.explorer-node__row:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 60%, transparent);
+}
+
+.explorer-node__row[data-current="true"] {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-accent-foreground);
+}
+
+.explorer-node__toggle.explorer-node__toggle {
+    flex: none;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    color: var(--zui-color-muted-foreground);
+}
+
+.explorer-node__toggle .lucide {
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.explorer-node__toggle[data-state="open"] .lucide {
+    transform: rotate(90deg);
+}
+
+.explorer-node__spacer {
+    flex: none;
+    width: 20px;
+}
+
+.explorer-node__label {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+    align-self: stretch;
+    padding-right: var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    cursor: pointer;
+}
+
+.explorer-node__label:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.explorer-node__icon {
+    flex: none;
+    color: color-mix(in oklab, var(--zui-color-info) 80%, var(--zui-color-foreground));
+}
+
+.explorer-node__name {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.explorer-disk {
+    flex: none;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.explorer-disk__label {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.explorer-disk__note {
+    font-variant-numeric: tabular-nums;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* The open folder. */
+.explorer-view {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+.explorer-view:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.explorer-view__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.explorer-view__inner {
+    padding: var(--zui-space-md) var(--zui-space-lg);
+}
+
+.explorer-view[data-layout="list"] .explorer-view__inner {
+    padding-top: 0;
+}
+
+/* Grid: tiles as wide as fit, never narrower than 112px. */
+.explorer-view[data-layout="grid"] .explorer-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 8px;
+}
+
+.explorer-view[data-layout="grid"] .explorer-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-md) var(--zui-space-sm) var(--zui-space-sm);
+    border: 1px solid transparent;
+    border-radius: var(--zui-radius-lg);
+    text-align: center;
+}
+
+.explorer-view[data-layout="grid"] .explorer-icon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: var(--zui-space-xs);
+    border-radius: var(--zui-radius-xl);
+    --zui-icon-md: 28px;
+}
+
+.explorer-view[data-layout="grid"] .explorer-item__name {
+    max-width: 100%;
+}
+
+/* List: a row per entry in fixed columns, under a header. */
+.explorer-list-head,
+.explorer-view[data-layout="list"] .explorer-item {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 96px 64px 52px;
+    align-items: center;
+    column-gap: var(--zui-space-sm);
+}
+
+/* The list's header sticks to the top of the scrolled content. */
+.explorer-list-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    flex: none;
+    min-height: 32px;
+    margin: 0 calc(var(--zui-space-lg) * -1) var(--zui-space-sm);
+    padding: var(--zui-space-xs) calc(var(--zui-space-lg) + var(--zui-space-sm));
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.explorer-list-head > :first-child {
+    grid-column: span 2;
+}
+
+.explorer-list-head__size,
+.explorer-view[data-layout="list"] .explorer-item__size {
+    text-align: right;
+}
+
+.explorer-view[data-layout="list"] .explorer-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.explorer-view[data-layout="list"] .explorer-item {
+    min-height: 40px;
+    padding: var(--zui-space-xs) var(--zui-space-sm);
+    border: 1px solid transparent;
+    border-radius: var(--zui-radius-md);
+}
+
+.explorer-item {
+    cursor: default;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.explorer-item:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 55%, transparent);
+}
+
+.explorer-item[data-selected="true"] {
+    border-color: color-mix(in oklab, var(--zui-color-ring) 60%, transparent);
+    background-color: color-mix(in oklab, var(--zui-color-ring) 14%, transparent);
+}
+
+.explorer-item:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+/* The name and, while renaming, the field over it, in one cell as tall as a line. */
+.explorer-item__name-slot {
+    min-width: 0;
+    align-items: center;
+}
+
+.explorer-view[data-layout="grid"] .explorer-item__name-slot {
+    align-self: stretch;
+    justify-items: center;
+}
+
+.explorer-item__name {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: var(--zui-type-weight-medium);
+    line-height: var(--zui-type-leading-sm);
+}
+
+.explorer-item__name-slot[data-editing="true"] .explorer-item__name {
+    visibility: hidden;
+}
+
+.explorer-item__kind,
+.explorer-item__size,
+.explorer-item__date {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* A compact field exactly as tall as the name's line, over it. */
+.explorer-item__rename.explorer-item__rename {
+    width: 100%;
+    height: var(--zui-type-leading-sm);
+    padding: 0 var(--zui-space-xs);
+    font-size: var(--zui-type-size-sm);
+}
+
+.explorer-empty.explorer-empty {
+    margin: var(--zui-space-2xl) auto;
+}
+
+/* The details panel. */
+.explorer-details {
+    flex: none;
+    width: 260px;
+    min-height: 0;
+    border-left: 1px solid var(--zui-color-border);
+}
+
+.explorer-details__body {
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-lg);
+}
+
+.explorer-details__preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 132px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-xl);
+    background-image: linear-gradient(
+        150deg,
+        color-mix(in oklab, var(--kind) 22%, var(--zui-color-card)),
+        color-mix(in oklab, var(--kind) 6%, var(--zui-color-card))
+    );
+}
+
+.explorer-details__icon.explorer-details__icon {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--zui-radius-xl);
+    background-color: var(--zui-color-card);
+    box-shadow: var(--zui-shadow-md);
+    --zui-icon-lg: 30px;
+}
+
+.explorer-details__title {
+    gap: 2px;
+}
+
+/* Every line of the panel is one line, so its buttons sit at one place whatever is selected. */
+.explorer-details__name,
+.explorer-details__kind,
+.explorer-fact__value {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.explorer-details__name {
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.explorer-details__kind {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.explorer-details__facts {
+    gap: var(--zui-space-sm);
+}
+
+.explorer-fact {
+    gap: var(--zui-space-md);
+}
+
+.explorer-fact__label {
+    flex: none;
+    min-width: 64px;
+    white-space: nowrap;
+    color: var(--zui-color-muted-foreground);
+}
+
+.explorer-fact__value {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.explorer-details__actions {
+    gap: var(--zui-space-sm);
+    margin-top: var(--zui-space-xs);
+}
+
+/* The status bar. */
+.explorer-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-height: 30px;
+    padding: var(--zui-space-xs) var(--zui-space-lg);
+    border-top: 1px solid var(--zui-color-border);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.explorer-status__count {
+    flex: none;
+    min-width: 8ch;
+    font-variant-numeric: tabular-nums;
+}
+
+.explorer-status__selection {
+    flex: 0 1 auto;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+    visibility: hidden;
+}
+
+.explorer-status__selection[data-shown="true"] {
+    visibility: visible;
+}
+
+.explorer-status__selected {
+    min-width: 0;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.explorer-status__hint {
+    flex: none;
+}
+
+.explorer-status__dot {
+    flex: none;
+    width: 3px;
+    height: 3px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted-foreground);
+}

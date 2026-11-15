@@ -1,0 +1,24 @@
+/* Doubled so the rule outranks the dialog's own sheet, whichever installs last. */
+.dialog-wide.dialog-wide {
+    max-width: 680px;
+    --zui-surface-radius: var(--zui-radius-xl);
+    --zui-surface-fill: var(--zui-color-card);
+}
+
+.dialog-wide__header.dialog-wide__header {
+    padding-bottom: var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.dialog-wide__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--zui-space-xl);
+    row-gap: var(--zui-space-sm);
+}
+
+.dialog-wide__row {
+    align-items: center;
+    padding: var(--zui-space-xs) 0;
+    font-size: var(--zui-type-size-sm);
+}

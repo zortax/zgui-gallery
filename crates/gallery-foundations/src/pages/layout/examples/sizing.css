@@ -1,0 +1,67 @@
+.sizing {
+    width: 100%;
+    gap: var(--zui-space-xl);
+}
+
+.sizing__rows {
+    gap: var(--zui-space-sm);
+}
+
+.sizing__row {
+    align-items: center;
+    gap: var(--zui-space-md);
+    min-width: 0;
+}
+
+.sizing__label {
+    width: 190px;
+    flex: none;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* A block box in a row: its own width decides how wide it is. */
+.sizing__box {
+    flex: none;
+    padding: var(--zui-space-xs) var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    border: 1px solid color-mix(in oklab, var(--zui-color-primary) 45%, transparent);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 14%, transparent);
+    color: var(--zui-color-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.sizing__min { width: min-content; }
+.sizing__max { width: max-content; }
+.sizing__fit { width: fit-content; flex: 0 1 auto; min-width: 0; }
+.sizing__calc { width: calc(100% - 120px); flex: 0 1 auto; min-width: 0; }
+
+.sizing__ratios {
+    align-items: flex-end;
+    gap: var(--zui-space-xl);
+}
+
+.sizing__ratio {
+    align-items: center;
+    gap: var(--zui-space-xs);
+}
+
+.sizing__ratio > .sizing__label {
+    width: auto;
+}
+
+/* One dimension, and aspect-ratio derives the other. */
+.sizing__frame {
+    width: 120px;
+    border-radius: var(--zui-radius-md);
+    background-image: linear-gradient(
+        135deg,
+        var(--zui-color-chart-1),
+        var(--zui-color-chart-3)
+    );
+}
+
+.sizing__frame--square { aspect-ratio: 1 / 1; }
+.sizing__frame--photo { width: 160px; aspect-ratio: 4 / 3; }
+.sizing__frame--wide { width: 213px; aspect-ratio: 16 / 9; }

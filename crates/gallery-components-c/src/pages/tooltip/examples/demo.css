@@ -1,0 +1,12 @@
+.tooltip-toolbar {
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-xs);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-background);
+}
+
+.tooltip-toolbar__tip {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}

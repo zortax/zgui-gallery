@@ -1,0 +1,42 @@
+/* The tone picks two custom properties; every other rule reads them. */
+
+.tag {
+    --tag-ink: var(--zui-color-foreground);
+    --tag-fill: var(--zui-color-muted);
+    display: flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 var(--zui-space-md);
+    border-radius: var(--zui-radius-full);
+    background-color: var(--tag-fill);
+    color: var(--tag-ink);
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.tag[data-tone="info"] {
+    --tag-ink: var(--zui-color-info);
+    --tag-fill: color-mix(in oklab, var(--zui-color-info) 14%, transparent);
+}
+
+.tag[data-tone="success"] {
+    --tag-ink: var(--zui-color-success);
+    --tag-fill: color-mix(in oklab, var(--zui-color-success) 14%, transparent);
+}
+
+.tag[data-tone="danger"] {
+    --tag-ink: var(--zui-color-destructive);
+    --tag-fill: color-mix(in oklab, var(--zui-color-destructive) 14%, transparent);
+}
+
+.tag--sm {
+    height: 20px;
+    padding: 0 var(--zui-space-sm);
+    font-size: var(--zui-type-size-xs);
+}
+
+.tag--lg {
+    height: 34px;
+    padding: 0 var(--zui-space-lg);
+    font-size: var(--zui-type-size-md);
+}

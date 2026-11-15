@@ -1,0 +1,354 @@
+/* The board fills its frame; the ghost of a dragged card is placed against it. */
+.kanban {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+}
+
+/* Avatars and labels take the theme's chart colours. */
+.kanban-avatar.kanban-avatar > .zui-avatar__fallback {
+    font-weight: var(--zui-type-weight-semibold);
+}
+.kanban-avatar.kanban-avatar[data-tone="1"] > .zui-avatar__fallback,
+.kanban-label[data-tone="1"] { --kanban-tone: var(--zui-color-chart-1); }
+.kanban-avatar.kanban-avatar[data-tone="2"] > .zui-avatar__fallback,
+.kanban-label[data-tone="2"] { --kanban-tone: var(--zui-color-chart-2); }
+.kanban-avatar.kanban-avatar[data-tone="3"] > .zui-avatar__fallback,
+.kanban-label[data-tone="3"] { --kanban-tone: var(--zui-color-chart-3); }
+.kanban-avatar.kanban-avatar[data-tone="4"] > .zui-avatar__fallback,
+.kanban-label[data-tone="4"] { --kanban-tone: var(--zui-color-chart-4); }
+.kanban-avatar.kanban-avatar[data-tone="5"] > .zui-avatar__fallback,
+.kanban-label[data-tone="5"] { --kanban-tone: var(--zui-color-chart-5); }
+
+.kanban-avatar.kanban-avatar > .zui-avatar__fallback {
+    background-color: color-mix(in oklab, var(--kanban-tone) 26%, var(--zui-color-card));
+    color: color-mix(in oklab, var(--kanban-tone) 65%, var(--zui-color-foreground));
+}
+
+/* The header. */
+.kanban-header {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-lg) var(--zui-space-xl);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.kanban-header__title {
+    gap: 2px;
+}
+
+.kanban-header__name {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.kanban-header__meta {
+    font-variant-numeric: tabular-nums;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.kanban-header__team {
+    margin-right: var(--zui-space-sm);
+}
+
+.kanban-header__search.kanban-header__search {
+    width: 220px;
+}
+
+/* The columns. */
+.kanban__columns {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-lg) var(--zui-space-xl);
+}
+
+.kanban-column {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    padding: var(--zui-space-sm) 0 0;
+    border: 1px solid transparent;
+    border-radius: var(--zui-radius-xl);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 45%, var(--zui-color-background));
+    transition: background-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                border-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.kanban-column[data-over="true"] {
+    border-color: var(--zui-color-ring);
+    background-color: color-mix(in oklab, var(--zui-color-ring) 12%, var(--zui-color-background));
+}
+
+.kanban-column__header {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-height: 36px;
+    padding: 0 var(--zui-space-sm) 0 var(--zui-space-md);
+}
+
+.kanban-column__title {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.kanban-column__count.kanban-column__count {
+    min-width: calc(2ch + 12px);
+    font-variant-numeric: tabular-nums;
+    justify-content: center;
+    border-radius: var(--zui-radius-full);
+}
+
+.kanban-column[data-stage="backlog"] .kanban-column__icon {
+    color: var(--zui-color-muted-foreground);
+}
+.kanban-column[data-stage="todo"] .kanban-column__icon { color: var(--zui-color-foreground); }
+.kanban-column[data-stage="progress"] .kanban-column__icon { color: var(--zui-color-warning); }
+.kanban-column[data-stage="done"] .kanban-column__icon { color: var(--zui-color-success); }
+
+.kanban-column__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Each column keeps its scrollbar's gutter, so cards keep their width when a column fills up
+   past its height, when the add form opens or when a filter empties it. */
+.kanban-column__scroll .zui-scroll-area__viewport.zui-scroll-area__viewport {
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.kanban-column__cards {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-xs) var(--zui-space-sm) var(--zui-space-sm);
+}
+
+.kanban-column__empty {
+    padding: var(--zui-space-lg) 0;
+    border: 1px dashed var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+    text-align: center;
+}
+
+/* A card. */
+.kanban-card {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    box-shadow: var(--zui-shadow-xs);
+    cursor: grab;
+    transition: border-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                box-shadow var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.kanban-card:hover {
+    border-color: color-mix(in oklab, var(--zui-color-foreground) 22%, transparent);
+    box-shadow: var(--zui-shadow-sm);
+}
+
+.kanban-card:focus-visible {
+    outline: none;
+    border-color: var(--zui-color-ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--zui-color-ring) 45%, transparent);
+}
+
+.kanban-card[data-dragging="true"] {
+    opacity: 0.4;
+    border-style: dashed;
+}
+
+/* The menu button is taller than the code beside it; it hangs into the padding instead of
+   pushing the title down. */
+.kanban-card__top {
+    align-items: center;
+    height: var(--zui-type-leading-xs);
+    margin-right: -6px;
+}
+
+.kanban-card__code {
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+.kanban-card__menu.kanban-card__menu {
+    color: var(--zui-color-muted-foreground);
+}
+
+.kanban-card__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+    line-height: var(--zui-type-leading-sm);
+}
+
+.kanban-card__labels {
+    flex-wrap: wrap;
+    gap: var(--zui-space-xs);
+}
+
+.kanban-label.kanban-label {
+    gap: 6px;
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.kanban-label__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--kanban-tone);
+}
+
+.kanban-card__footer {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--zui-space-xs) var(--zui-space-md);
+    min-height: 24px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.kanban-priority {
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+}
+
+.kanban-priority__bar {
+    width: 3px;
+    border-radius: 1px;
+    background-color: color-mix(in oklab, var(--zui-color-muted-foreground) 35%, transparent);
+}
+
+.kanban-priority__bar:nth-child(1) { height: 5px; }
+.kanban-priority__bar:nth-child(2) { height: 8px; }
+.kanban-priority__bar:nth-child(3) { height: 12px; }
+
+.kanban-priority__bar[data-on="true"] {
+    background-color: var(--zui-color-foreground);
+}
+
+.kanban-priority[data-urgent="true"] {
+    height: auto;
+    color: var(--zui-color-destructive);
+}
+
+.kanban-card__due,
+.kanban-card__comments {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    white-space: nowrap;
+}
+
+.kanban-card__due[data-overdue="true"] {
+    color: var(--zui-color-destructive);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.kanban-card__assignee {
+    display: flex;
+    margin-left: auto;
+}
+
+/* The foot of a column. */
+.kanban-add__open.kanban-add__open {
+    justify-content: flex-start;
+    color: var(--zui-color-muted-foreground);
+}
+
+/* The button and the form, each in a row that folds: opening trades their heights. */
+.kanban-add-slot {
+    display: grid;
+    grid-template-rows: 1fr 0fr;
+    transition: grid-template-rows var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+.kanban-add-slot[data-open="true"] {
+    grid-template-rows: 0fr 1fr;
+}
+
+.kanban-add-slot__fold {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    transition: opacity var(--zui-motion-duration-slow) var(--zui-motion-ease-standard),
+                visibility 0s;
+}
+
+/* What is folded away fades and turns hidden, so its controls leave the tab order. */
+.kanban-add-slot__form,
+.kanban-add-slot[data-open="true"] .kanban-add-slot__button {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--zui-motion-duration-slow) var(--zui-motion-ease-standard),
+                visibility 0s linear var(--zui-motion-duration-slow);
+}
+
+.kanban-add-slot[data-open="true"] .kanban-add-slot__form {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--zui-motion-duration-slow) var(--zui-motion-ease-standard),
+                visibility 0s;
+}
+
+.kanban-add {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+}
+
+.kanban-add__actions {
+    align-items: center;
+    gap: var(--zui-space-xs);
+}
+
+/* The card under the pointer while dragging. */
+.kanban-ghost {
+    position: absolute;
+    z-index: 20;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    width: 240px;
+    padding: var(--zui-space-md);
+    border: 1px solid var(--zui-color-ring);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    box-shadow: var(--zui-shadow-lg);
+    transform: rotate(2deg);
+    pointer-events: none;
+}
+
+.kanban-ghost__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}

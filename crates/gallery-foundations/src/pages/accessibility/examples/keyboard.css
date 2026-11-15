@@ -1,0 +1,62 @@
+.keys {
+    align-items: center;
+    gap: var(--zui-space-2xl);
+}
+
+/* Five by five 40px cells, with the marker positioned over them by a transform. */
+.keys__board {
+    position: relative;
+    width: 202px;
+    height: 202px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-muted);
+    cursor: pointer;
+}
+
+.keys__cells {
+    display: grid;
+    grid-template-columns: repeat(5, 40px);
+    grid-auto-rows: 40px;
+}
+
+.keys__cell {
+    border-right: 1px solid var(--zui-color-border);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.keys__board:focus-visible,
+.keys__board:focus {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 2px;
+}
+
+.keys__marker {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-primary);
+    box-shadow: var(--zui-shadow-md);
+    transform: translate(0px, 0px);
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.keys__help {
+    width: 260px;
+    gap: var(--zui-space-xs);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.keys__last {
+    margin-bottom: var(--zui-space-sm);
+    padding: var(--zui-space-xs) var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--zui-color-muted);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}

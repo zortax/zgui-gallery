@@ -1,0 +1,410 @@
+.music {
+    /* The primary colour, pulled towards the text colour so it reads on any background. */
+    --music-accent: color-mix(in oklab, var(--zui-color-primary) 70%, var(--zui-color-foreground));
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+.music__main {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    gap: var(--zui-space-xl);
+    padding: var(--zui-space-xl) var(--zui-space-2xl) 0;
+}
+
+.music__heading {
+    gap: var(--zui-space-xs);
+}
+
+.music__title {
+    font-size: var(--zui-type-size-2xl);
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.music__subtitle {
+    color: var(--zui-color-muted-foreground);
+}
+
+.music-section-head {
+    align-items: baseline;
+    gap: var(--zui-space-md);
+    margin-bottom: var(--zui-space-md);
+}
+
+.music-section-head__title {
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.music-section-head__meta {
+    font-variant-numeric: tabular-nums;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* Cover art: a gradient with a soft disc and a ring, and the title in the corner. */
+.music-cover {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+    width: 100%;
+    border-radius: var(--zui-radius-lg);
+    box-shadow: var(--zui-shadow-md);
+}
+
+.music-cover__disc {
+    position: absolute;
+    right: -18%;
+    top: -18%;
+    width: 72%;
+    height: 72%;
+    border-radius: var(--zui-radius-full);
+    background-color: oklch(1 0 0 / 18%);
+}
+
+.music-cover__ring {
+    position: absolute;
+    left: 12%;
+    bottom: 26%;
+    width: 34%;
+    height: 34%;
+    border: 2px solid oklch(1 0 0 / 35%);
+    border-radius: var(--zui-radius-full);
+}
+
+.music-cover__title {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: 8%;
+    color: oklch(1 0 0 / 92%);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: var(--zui-type-tracking-wide);
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.music-cover[data-size="sm"] .music-cover__title,
+.music-cover[data-size="sm"] .music-cover__ring {
+    display: none;
+}
+
+.music-cover[data-size="xl"] {
+    border-radius: var(--zui-radius-xl);
+    box-shadow: var(--zui-shadow-xl);
+}
+
+.music-cover[data-size="xl"] .music-cover__title {
+    font-size: var(--zui-type-size-lg);
+}
+
+/* The album shelf. The arrows sit in the section heading rather than outside the strip. */
+.music-shelf__carousel.music-shelf__carousel {
+    position: static;
+}
+
+.music-shelf {
+    position: relative;
+    flex: none;
+}
+
+.music-shelf .music-shelf__carousel .zui-carousel__arrow.zui-carousel__arrow {
+    top: 0;
+    width: 28px;
+    height: 28px;
+    transform: none;
+}
+
+.music-shelf .music-shelf__carousel .zui-carousel__arrow--previous.zui-carousel__arrow--previous {
+    left: auto;
+    right: 36px;
+}
+
+.music-shelf .music-shelf__carousel .zui-carousel__arrow--next.zui-carousel__arrow--next {
+    right: 0;
+}
+
+.music-shelf__slide.music-shelf__slide.music-shelf__slide {
+    flex: 0 0 25%;
+}
+
+.music-album {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-xs);
+    border-radius: var(--zui-radius-lg);
+    cursor: pointer;
+}
+
+.music-album .music-cover {
+    margin-bottom: var(--zui-space-xs);
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-out);
+}
+
+.music-album:hover .music-cover {
+    transform: translateY(-3px);
+}
+
+.music-album:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+}
+
+.music-album__title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.music-album[data-playing="true"] .music-album__title {
+    color: var(--music-accent);
+}
+
+.music-album__artist {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* The queue. */
+.music-queue {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.music-queue__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* The queue keeps its scrollbar's gutter, so a longer album does not narrow the rows. */
+.music-queue__scroll .zui-scroll-area__viewport.zui-scroll-area__viewport {
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.music-queue__rows {
+    gap: 2px;
+    padding-bottom: var(--zui-space-xl);
+}
+
+.music-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-md);
+    min-height: 48px;
+    padding: var(--zui-space-xs) var(--zui-space-md);
+    border-radius: var(--zui-radius-md);
+    cursor: pointer;
+}
+
+.music-row:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 60%, transparent);
+}
+
+.music-row[data-current="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 10%, transparent);
+}
+
+.music-row:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.music-row__lead {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+}
+
+.music-row__number {
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.music-row__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 1px;
+}
+
+.music-row__title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.music-row[data-current="true"] .music-row__title {
+    color: var(--music-accent);
+}
+
+.music-row__artist {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* Every row keeps the heart's place; only a liked track shows it. */
+.music-row__liked {
+    display: flex;
+    flex: none;
+    color: var(--zui-color-destructive);
+    visibility: hidden;
+}
+
+.music-row__liked[data-liked="true"] {
+    visibility: visible;
+}
+
+.music-row__length {
+    flex: none;
+    min-width: 40px;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* The equalizer: four bars on staggered loops. */
+.music-eq {
+    align-items: flex-end;
+    gap: 2px;
+    height: 14px;
+}
+
+.music-eq__bar {
+    width: 3px;
+    height: 100%;
+    border-radius: 1px;
+    background-color: var(--music-accent);
+    transform-origin: bottom;
+    animation: music-eq 0.9s ease-in-out infinite;
+}
+
+.music-eq__bar--2 { animation-duration: 0.7s; animation-delay: -0.2s; }
+.music-eq__bar--3 { animation-duration: 1.1s; animation-delay: -0.5s; }
+.music-eq__bar--4 { animation-duration: 0.8s; animation-delay: -0.35s; }
+
+.music-eq[data-paused="true"] .music-eq__bar {
+    animation-play-state: paused;
+}
+
+@keyframes music-eq {
+    0%, 100% { transform: scaleY(0.25); }
+    50% { transform: scaleY(1); }
+}
+
+/* Now playing. */
+.music-now {
+    flex: none;
+    width: 300px;
+    min-height: 0;
+    gap: var(--zui-space-lg);
+    padding: var(--zui-space-xl);
+    border-left: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+}
+
+.music-now__label {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: var(--zui-type-tracking-wider);
+    text-transform: uppercase;
+}
+
+.music-now__art {
+    animation: music-art-in var(--zui-motion-duration-slowest) var(--zui-motion-ease-out);
+}
+
+@keyframes music-art-in {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.music-now__titles {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.music-now__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.music-now__track {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.music-now__artist {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--zui-color-muted-foreground);
+}
+
+.music-now__like.music-now__like[data-state="on"] {
+    color: var(--zui-color-destructive);
+}
+
+.music-scrubber {
+    gap: var(--zui-space-xs);
+}
+
+.music-scrubber__times {
+    justify-content: space-between;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.music-transport {
+    align-items: center;
+    justify-content: space-between;
+}
+
+.music-transport__play.music-transport__play {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--zui-radius-full);
+}
+
+.music-volume {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.music-volume__value {
+    flex: none;
+    min-width: 3ch;
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}

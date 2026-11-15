@@ -1,0 +1,42 @@
+.icon-set {
+    width: 100%;
+    gap: var(--zui-space-md);
+}
+
+.icon-set__group {
+    align-items: center;
+    gap: var(--zui-space-lg);
+}
+
+.icon-set__module {
+    min-width: 96px;
+    flex: none;
+    white-space: nowrap;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.icon-set__icons {
+    flex-wrap: wrap;
+    gap: var(--zui-space-sm);
+}
+
+.icon-set__cell {
+    min-width: 96px;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-md) var(--zui-space-sm) var(--zui-space-sm);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.icon-set__name {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    white-space: nowrap;
+    color: var(--zui-color-muted-foreground);
+}

@@ -1,0 +1,40 @@
+.sidebar-groups {
+    width: 100%;
+    height: 540px;
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+}
+
+.sidebar-groups__page {
+    flex: 1 1 auto;
+    padding: var(--zui-space-lg);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* A dropdown trigger standing in for SidebarMenuAction: same place, same size. */
+.sidebar-groups__more.sidebar-groups__more {
+    position: absolute;
+    top: 6px;
+    right: 4px;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    color: var(--zui-color-sidebar-foreground);
+    opacity: 0;
+}
+
+.zui-sidebar__menu-item:hover .sidebar-groups__more.sidebar-groups__more,
+.zui-sidebar__menu-item:focus-within .sidebar-groups__more.sidebar-groups__more,
+.sidebar-groups__more.sidebar-groups__more[data-state="open"] {
+    opacity: 1;
+}
+
+.sidebar-groups__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--zui-radius-full);
+}

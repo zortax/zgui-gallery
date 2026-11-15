@@ -1,0 +1,51 @@
+.drawer-goal {
+    width: 100%;
+    max-width: 384px;
+    align-self: center;
+}
+
+.drawer-goal__body {
+    gap: var(--zui-space-lg);
+    padding: 0 var(--zui-space-lg);
+}
+
+.drawer-goal__picker {
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-lg);
+}
+
+.drawer-goal__step.drawer-goal__step {
+    border-radius: var(--zui-radius-full);
+}
+
+.drawer-goal__value {
+    flex: 1;
+    align-items: center;
+}
+
+.drawer-goal__number {
+    font-size: 64px;
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+.drawer-goal__unit {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+    letter-spacing: 1px;
+}
+
+.drawer-goal__chart {
+    height: 120px;
+    align-items: flex-end;
+    gap: var(--zui-space-xs);
+}
+
+.drawer-goal__bar {
+    flex: 1;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--zui-color-primary);
+    opacity: 0.9;
+}

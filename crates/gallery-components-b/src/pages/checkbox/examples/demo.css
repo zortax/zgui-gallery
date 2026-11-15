@@ -1,0 +1,18 @@
+.checkbox-demo {
+    width: 320px;
+    gap: var(--zui-space-xl);
+}
+
+.checkbox-demo__row {
+    align-items: flex-start;
+    gap: var(--zui-space-md);
+}
+
+.checkbox-demo__text {
+    gap: var(--zui-space-sm);
+}
+
+.checkbox-demo__hint {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

@@ -1,0 +1,8 @@
+.join {
+    width: 400px;
+}
+
+.join__check {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}

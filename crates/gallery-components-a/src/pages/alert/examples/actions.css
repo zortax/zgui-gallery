@@ -1,0 +1,21 @@
+.alert-actions {
+    width: 100%;
+    max-width: 560px;
+    align-items: center;
+}
+
+.alert-actions__buttons {
+    gap: var(--zui-space-sm);
+    margin-top: var(--zui-space-sm);
+}
+
+/* Room on the right for the close button, which sits in the corner over the grid. */
+.dismissible.dismissible {
+    padding-right: 44px;
+}
+
+.dismissible__close.dismissible__close {
+    position: absolute;
+    top: var(--zui-space-sm);
+    right: var(--zui-space-sm);
+}

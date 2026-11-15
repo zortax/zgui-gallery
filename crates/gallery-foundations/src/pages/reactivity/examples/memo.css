@@ -1,0 +1,36 @@
+.memo {
+    width: 460px;
+    gap: var(--zui-space-xl);
+}
+
+.memo__readouts {
+    gap: var(--zui-space-md);
+}
+
+.memo__readout {
+    flex: 1 1 0;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.memo__label {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.memo__value {
+    font-size: var(--zui-type-size-2xl);
+    line-height: var(--zui-type-leading-2xl);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.memo__runs {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

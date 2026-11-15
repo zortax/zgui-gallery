@@ -1,0 +1,39 @@
+.hover-link {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+    text-decoration-line: underline;
+    border-radius: var(--zui-radius-sm);
+}
+
+/* Wider than the default 256px, so the bio reads in a few lines. */
+.hover-profile-card.hover-profile-card {
+    width: 320px;
+}
+
+.hover-profile {
+    gap: var(--zui-space-md);
+}
+
+.hover-profile__body {
+    flex: 1;
+    min-width: 0;
+    gap: var(--zui-space-xs);
+}
+
+.hover-profile__name {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.hover-profile__bio {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+}
+
+.hover-profile__meta {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    padding-top: var(--zui-space-xs);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

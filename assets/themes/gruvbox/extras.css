@@ -1,0 +1,55 @@
+/* Gruvbox Retro: chunky and warm. Two-pixel borders everywhere, bold labels, buttons with a
+ * pressed bottom edge that a click pushes in, and tags in monospace capitals. */
+
+/* Every selector ends in :not(.gallery-isolate *), so these rules stay out of the theme
+ * previews, which draw other themes inside this one. */
+
+.zui-button.zui-button:not(.gallery-isolate *) {
+    border-width: 2px;
+    font-weight: 700;
+    --zui-button-lift: inset 0 -3px 0 0 oklch(0 0 0 / 22%);
+    transition-property: background-color, border-color, color, box-shadow, transform;
+}
+.zui-button.zui-button[data-variant="default"]:not(.gallery-isolate *) {
+    border-color: color-mix(in oklab, var(--zui-color-primary) 70%, black);
+}
+.zui-button.zui-button[data-variant="secondary"]:not(.gallery-isolate *) {
+    border-color: color-mix(in oklab, var(--zui-color-secondary) 70%, black);
+}
+.zui-button.zui-button[data-variant="destructive"]:not(.gallery-isolate *) {
+    border-color: color-mix(in oklab, var(--zui-color-destructive) 70%, black);
+}
+.zui-button.zui-button[data-variant="outline"]:not(.gallery-isolate *) { border-color: var(--zui-color-input); }
+.zui-button.zui-button[data-variant="ghost"]:not(.gallery-isolate *),
+.zui-button.zui-button[data-variant="link"]:not(.gallery-isolate *) { --zui-button-lift: 0 0 transparent; }
+.zui-button.zui-button:active:not(.gallery-isolate *) {
+    transform: translateY(1px);
+    --zui-button-lift: inset 0 -1px 0 0 oklch(0 0 0 / 22%);
+}
+
+.zui-card.zui-card:not(.gallery-isolate *),
+.zui-alert.zui-alert:not(.gallery-isolate *) {
+    border-width: 2px;
+    box-shadow: 0 3px 0 0 var(--zui-color-border);
+}
+:where(field).zui-field:not(.gallery-isolate *),
+:where(editor).zui-field:not(.gallery-isolate *),
+.zui-select.zui-select:not(.gallery-isolate *),
+.zui-native-select.zui-native-select:not(.gallery-isolate *),
+.zui-checkbox.zui-checkbox:not(.gallery-isolate *),
+.zui-radio-group__item.zui-radio-group__item:not(.gallery-isolate *),
+.zui-toggle.zui-toggle[data-variant="outline"]:not(.gallery-isolate *) { border-width: 2px; }
+.zui-switch.zui-switch:not(.gallery-isolate *) { border: 2px solid var(--zui-color-input); }
+.zui-switch.zui-switch:checked:not(.gallery-isolate *) { border-color: color-mix(in oklab, var(--zui-color-primary) 70%, black); }
+
+.zui-badge.zui-badge:not(.gallery-isolate *) {
+    border-radius: var(--zui-radius-sm);
+    font-family: var(--zui-type-family-mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+.zui-tabs__list.zui-tabs__list[data-variant="default"]:not(.gallery-isolate *) { border: 2px solid var(--zui-color-border); }
+.zui-tabs__trigger.zui-tabs__trigger:not(.gallery-isolate *) { font-weight: 700; }
+.zui-progress.zui-progress:not(.gallery-isolate *) { border: 2px solid var(--zui-color-border); height: 12px; }
+.zui-card__title.zui-card__title:not(.gallery-isolate *) { font-family: var(--zui-type-family-mono); font-weight: 700; letter-spacing: -0.02em; }

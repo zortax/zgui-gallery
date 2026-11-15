@@ -1,0 +1,38 @@
+.notify {
+    width: 440px;
+}
+
+.notify__rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zui-space-lg);
+}
+
+.notify__row {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.notify__icon {
+    color: var(--zui-color-muted-foreground);
+    transition-property: opacity;
+    transition-duration: var(--zui-motion-duration-normal);
+}
+
+.notify__text {
+    flex: 1;
+    gap: var(--zui-space-xs);
+    transition-property: opacity;
+    transition-duration: var(--zui-motion-duration-normal);
+}
+
+/* The switch fades itself when disabled; the words beside it follow. */
+.notify__row[data-disabled="true"] > .notify__icon,
+.notify__row[data-disabled="true"] > .notify__text {
+    opacity: 0.5;
+}
+
+.notify__detail {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

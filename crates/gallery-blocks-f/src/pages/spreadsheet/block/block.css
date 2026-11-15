@@ -1,0 +1,552 @@
+.sheet {
+    --sheet-accent: var(--zui-color-primary);
+    --sheet-line: var(--zui-color-border);
+    --sheet-head-bg: color-mix(in oklab, var(--zui-color-muted) 55%, var(--zui-color-background));
+    --sheet-chrome-bg: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+    --sheet-point: var(--zui-color-info);
+    /* The space between a cell's edge and its text, which the in-cell editor matches. */
+    --sheet-pad: 6px;
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* Fills are content colours, mixed from the theme's own where it has one of that hue, so a green
+   total reads as green in every theme and stays quiet enough to read numbers on. No theme colour
+   is purple in every theme, so purple is the one literal. */
+[data-fill="grey"] { --fill: color-mix(in oklab, var(--zui-color-foreground) 8%, transparent); }
+[data-fill="yellow"] { --fill: color-mix(in oklab, var(--zui-color-warning) 22%, transparent); }
+[data-fill="green"] { --fill: color-mix(in oklab, var(--zui-color-success) 20%, transparent); }
+[data-fill="blue"] { --fill: color-mix(in oklab, var(--zui-color-info) 20%, transparent); }
+[data-fill="purple"] { --fill: color-mix(in oklab, oklch(0.6 0.2 300) 20%, transparent); }
+[data-fill="red"] { --fill: color-mix(in oklab, var(--zui-color-destructive) 16%, transparent); }
+
+/* The title bar. */
+.sheet-title {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 52px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.sheet-title__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-success) 16%, transparent);
+    color: color-mix(in oklab, var(--zui-color-success) 85%, var(--zui-color-foreground));
+}
+
+.sheet-title__text {
+    min-width: 0;
+    gap: 2px;
+}
+
+.sheet-title__name {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.sheet-title__path {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.sheet-title__saved {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    margin-right: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* The toolbar. */
+.sheet-toolbar {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    height: 44px;
+    padding: 0 var(--zui-space-sm);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--sheet-chrome-bg);
+}
+
+.sheet-toolbar__rule.sheet-toolbar__rule {
+    height: 20px;
+    margin: 0 var(--zui-space-xs);
+}
+
+/* As wide as the longest format's name, so choosing one never moves the buttons after it. */
+.sheet-toolbar__format.sheet-toolbar__format {
+    width: 124px;
+    margin-right: var(--zui-space-xs);
+}
+
+.sheet-fill-button__face {
+    align-items: center;
+    gap: 1px;
+}
+
+.sheet-fill-button__bar {
+    width: 16px;
+    height: 3px;
+    border-radius: 1px;
+    background-color: var(--fill, transparent);
+    box-shadow: inset 0 0 0 1px var(--zui-color-border);
+}
+
+.sheet-palette.sheet-palette {
+    width: 232px;
+    padding: var(--zui-space-sm);
+}
+
+.sheet-palette__title {
+    display: block;
+    padding: var(--zui-space-xs) var(--zui-space-xs) var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.sheet-palette__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+}
+
+.sheet-swatch {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 30px;
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-popover-foreground);
+    font-size: var(--zui-type-size-sm);
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.sheet-swatch:hover,
+.sheet-swatch:focus-visible {
+    background-color: var(--zui-color-accent);
+}
+
+.sheet-swatch[data-current="true"] {
+    box-shadow: inset 0 0 0 1px var(--zui-color-ring);
+}
+
+.sheet-swatch__chip {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--fill, transparent);
+    box-shadow: inset 0 0 0 1px var(--zui-color-border);
+}
+
+/* The formula bar. */
+.sheet-formula {
+    flex: none;
+    align-items: center;
+    height: 36px;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.sheet-formula__name.sheet-formula__name {
+    flex: none;
+    width: 96px;
+    height: 100%;
+    padding: 0 var(--zui-space-md);
+    border: none;
+    border-right: 1px solid var(--zui-color-border);
+    border-radius: 0;
+    font-family: var(--zui-type-family-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.sheet-formula__fx {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 100%;
+    border-right: 1px solid var(--zui-color-border);
+    color: var(--zui-color-muted-foreground);
+}
+
+.sheet-formula__input.sheet-formula__input {
+    flex: 1 1 auto;
+    height: 100%;
+    padding: 0 var(--zui-space-md);
+    border: none;
+    border-radius: 0;
+    font-family: var(--zui-type-family-mono);
+}
+
+.sheet-formula__name.sheet-formula__name:focus-visible,
+.sheet-formula__input.sheet-formula__input:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+/* The grid. Both axes always overflow, so both scrollbars are always there. */
+.sheet-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: scroll;
+    outline: none;
+}
+
+.sheet-canvas {
+    position: relative;
+    flex: none;
+}
+
+/* The row track is declared too, so a theme with taller type cannot make a cell taller than its
+   row: the grid places rows, the selection and the editor by that height alone. */
+.sheet-heads,
+.sheet-row {
+    display: grid;
+    grid-template-columns: var(--sheet-cols);
+    grid-template-rows: var(--sheet-row);
+    height: var(--sheet-row);
+}
+
+.sheet-heads {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+}
+
+.sheet-rows {
+    display: flex;
+    flex-direction: column;
+}
+
+.sheet-head,
+.sheet-corner,
+.sheet-rownum {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    border-right: 1px solid var(--sheet-line);
+    border-bottom: 1px solid var(--sheet-line);
+    background-color: var(--sheet-head-bg);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.sheet-head {
+    position: relative;
+}
+
+.sheet-corner {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+}
+
+.sheet-rownum {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+}
+
+.sheet-head:hover,
+.sheet-rownum:hover {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 6%, var(--sheet-head-bg));
+}
+
+/* A header inside the selection is tinted and its letter darkens; a whole selected column or
+   row is tinted more. */
+.sheet-head[data-selected],
+.sheet-rownum[data-selected] {
+    background-color: color-mix(in oklab, var(--sheet-accent) 16%, var(--sheet-head-bg));
+    color: var(--zui-color-foreground);
+}
+
+.sheet-head[data-selected="whole"],
+.sheet-rownum[data-selected="whole"] {
+    background-color: color-mix(in oklab, var(--sheet-accent) 34%, var(--sheet-head-bg));
+}
+
+.sheet-head__grip.sheet-head__grip {
+    position: absolute;
+    top: 0;
+    right: -4px;
+    bottom: 0;
+    z-index: 1;
+    width: 8px;
+    border-radius: 0;
+    background-color: transparent;
+    cursor: col-resize;
+    outline: none;
+}
+
+.sheet-head__grip.sheet-head__grip:hover,
+.sheet-head__grip.sheet-head__grip:focus-visible,
+.sheet-head__grip.sheet-head__grip:active {
+    background-image: linear-gradient(to right, transparent 3px, var(--sheet-accent) 3px, var(--sheet-accent) 5px, transparent 5px);
+}
+
+.sheet-cell {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    padding: 0 var(--sheet-pad);
+    overflow: hidden;
+    border-right: 1px solid var(--sheet-line);
+    border-bottom: 1px solid var(--sheet-line);
+    background-color: var(--fill, transparent);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.sheet-cell__text {
+    display: flex;
+    flex: none;
+    align-items: center;
+}
+
+.sheet-cell[data-align="center"] { justify-content: center; }
+.sheet-cell[data-align="right"] { justify-content: flex-end; }
+.sheet-cell[data-bold="true"] { font-weight: var(--zui-type-weight-semibold); }
+.sheet-cell[data-italic="true"] { font-style: italic; }
+.sheet-cell[data-italic="true"]:not([data-bold]) { color: var(--zui-color-muted-foreground); }
+.sheet-cell[data-tone="negative"] { color: color-mix(in oklab, var(--zui-color-destructive) 80%, var(--zui-color-foreground)); }
+.sheet-cell[data-tone="error"] { color: var(--zui-color-destructive); }
+
+/* Text with an empty cell to its right runs on over it, as long titles and notes do. It is
+   drawn above the cells after it, on the sheet's own background, so their grid lines stop at it. */
+.sheet-cell[data-spill="true"] {
+    z-index: 1;
+    overflow: visible;
+}
+
+.sheet-cell[data-spill="true"] .sheet-cell__text {
+    align-self: stretch;
+    min-height: 0;
+    overflow: hidden;
+    padding-right: var(--sheet-pad);
+    background-color: var(--zui-color-background);
+    background-image: linear-gradient(var(--fill, transparent), var(--fill, transparent));
+}
+
+/* A number too wide for its column is covered by `####`, as many as fit. */
+.sheet-cell[data-too-wide="true"] .sheet-cell__text {
+    visibility: hidden;
+}
+
+.sheet-cell__hashes {
+    position: absolute;
+    top: 0;
+    right: var(--sheet-pad);
+    bottom: 0;
+    left: var(--sheet-pad);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* What floats over the cells. */
+.sheet-selection,
+.sheet-cursor,
+.sheet-fill-preview,
+.sheet-fill-handle,
+.sheet-point,
+.sheet-editor {
+    position: absolute;
+    z-index: 1;
+}
+
+.sheet-selection {
+    background-color: color-mix(in oklab, var(--sheet-accent) 12%, transparent);
+    box-shadow: inset 0 0 0 1px var(--sheet-accent);
+    pointer-events: none;
+}
+
+.sheet-selection[data-single="true"] {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.sheet-cursor {
+    box-shadow: inset 0 0 0 2px var(--sheet-accent);
+    pointer-events: none;
+}
+
+.sheet-fill-preview {
+    border: 1px dashed var(--sheet-accent);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.sheet-fill-preview[data-active="true"] {
+    visibility: visible;
+}
+
+/* The reference a formula is pointing at. */
+.sheet-point {
+    border: 1px dashed var(--sheet-point);
+    background-color: color-mix(in oklab, var(--sheet-point) 10%, transparent);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.sheet-point[data-active="true"] {
+    visibility: visible;
+}
+
+.sheet-fill-handle {
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--zui-color-background);
+    background-color: var(--sheet-accent);
+    transform: translate(-5px, -5px);
+    cursor: crosshair;
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.sheet-fill-handle:hover {
+    transform: translate(-5px, -5px) scale(1.35);
+}
+
+.sheet-fill-handle[data-hidden="true"] {
+    visibility: hidden;
+}
+
+/* The in-cell editor covers the active cell exactly, with the cell's padding and type. */
+.sheet-editor__field.sheet-editor__field,
+.sheet-editor__field.sheet-editor__field:focus-visible {
+    width: 100%;
+    height: 100%;
+    padding: 0 var(--sheet-pad);
+    border: none;
+    border-radius: 0;
+    background-color: var(--zui-color-background);
+    box-shadow: inset 0 0 0 2px var(--sheet-accent), var(--zui-shadow-md);
+    font-size: var(--zui-type-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+/* The sheet tabs. */
+.sheet-tabs {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: 36px;
+    padding: 0 var(--zui-space-sm);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: var(--sheet-chrome-bg);
+}
+
+.sheet-tabs__list {
+    align-self: stretch;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.sheet-tab {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 100%;
+    padding: 0 var(--zui-space-lg);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.sheet-tab:hover {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 5%, transparent);
+    color: var(--zui-color-foreground);
+}
+
+.sheet-tab:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+    outline: none;
+}
+
+/* The open sheet's tab joins the grid above it: it takes the grid's background, and its name
+   the full text colour. */
+.sheet-tab[data-active="true"] {
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+}
+
+/* The status bar. */
+.sheet-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-lg);
+    height: 28px;
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.sheet-status__mode {
+    display: grid;
+    flex: none;
+}
+
+.sheet-status__mode > * {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    color: var(--zui-color-foreground);
+}
+
+.sheet-status__mode > [data-shown="true"] {
+    visibility: visible;
+}
+
+/* Its width comes from the bar, never from its text, so an explanation appearing moves nothing. */
+.sheet-status__message {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--zui-color-destructive);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.sheet-status__message[data-shown="true"] {
+    opacity: 1;
+}
+
+.sheet-stat {
+    flex: none;
+    align-items: baseline;
+    gap: var(--zui-space-xs);
+}
+
+.sheet-stat__value {
+    display: block;
+    min-width: 13ch;
+    color: var(--zui-color-foreground);
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+}

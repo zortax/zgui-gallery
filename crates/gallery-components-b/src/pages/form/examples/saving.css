@@ -1,0 +1,13 @@
+.saving {
+    width: 380px;
+}
+
+.saving__actions {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.saving__note {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

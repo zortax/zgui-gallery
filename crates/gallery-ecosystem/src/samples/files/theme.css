@@ -1,0 +1,24 @@
+/* The editor follows the theme: every colour is a token. */
+.calc-editor {
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    tab-size: 4;
+}
+
+.calc-editor:focus-within {
+    --editor-cursor: var(--zui-color-primary);
+}
+
+@media (min-width: 960px) {
+    .calc-editor {
+        font-size: 14px;
+    }
+}
+
+.calc-editor .error {
+    text-decoration-line: underline;
+    border-radius: 4px;
+    padding: 2px 6px !important;
+}

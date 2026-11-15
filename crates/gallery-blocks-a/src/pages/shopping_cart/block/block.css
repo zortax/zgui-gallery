@@ -1,0 +1,534 @@
+/* The storefront. Every value is a token, so the shop follows the active theme. */
+
+.shop {
+    flex: 1 1 auto;
+    min-height: 0;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+}
+
+.shop__header {
+    align-items: center;
+    gap: var(--zui-space-lg);
+    padding: var(--zui-space-md) var(--zui-space-xl);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.shop__brand {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.shop__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.shop__name {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.shop__search {
+    flex: 1 1 auto;
+    justify-content: center;
+}
+
+.shop__search > .zui-input-group {
+    max-width: 380px;
+}
+
+/* A category can leave one row of cards or three; `scroll` keeps the gutter either way, so the
+   grid never changes width. */
+.shop__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: scroll;
+    gap: var(--zui-space-lg);
+    padding: var(--zui-space-xl);
+}
+
+.shop__intro {
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--zui-space-lg);
+}
+
+.shop__heading {
+    gap: var(--zui-space-xs);
+}
+
+.shop__title {
+    font-size: var(--zui-type-size-xl);
+    line-height: var(--zui-type-leading-xl);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.shop__lead {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Every row as tall as the tallest card, so a filter that changes a card's neighbours does not
+   change the card. */
+.shop__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: var(--zui-space-lg);
+}
+
+/* Product shots: a gradient in one of the theme's chart colours. */
+
+.shop-card__media[data-tone="1"],
+.shop-line__thumb[data-tone="1"] {
+    background-image: linear-gradient(135deg,
+        color-mix(in oklab, var(--zui-color-chart-1) 45%, var(--zui-color-muted)),
+        var(--zui-color-chart-1));
+}
+
+.shop-card__media[data-tone="2"],
+.shop-line__thumb[data-tone="2"] {
+    background-image: linear-gradient(135deg,
+        color-mix(in oklab, var(--zui-color-chart-2) 45%, var(--zui-color-muted)),
+        var(--zui-color-chart-2));
+}
+
+.shop-card__media[data-tone="3"],
+.shop-line__thumb[data-tone="3"] {
+    background-image: linear-gradient(135deg,
+        color-mix(in oklab, var(--zui-color-chart-3) 45%, var(--zui-color-muted)),
+        var(--zui-color-chart-3));
+}
+
+.shop-card__media[data-tone="4"],
+.shop-line__thumb[data-tone="4"] {
+    background-image: linear-gradient(135deg,
+        color-mix(in oklab, var(--zui-color-chart-4) 45%, var(--zui-color-muted)),
+        var(--zui-color-chart-4));
+}
+
+.shop-card__media[data-tone="5"],
+.shop-line__thumb[data-tone="5"] {
+    background-image: linear-gradient(135deg,
+        color-mix(in oklab, var(--zui-color-chart-5) 45%, var(--zui-color-muted)),
+        var(--zui-color-chart-5));
+}
+
+/* Product card. */
+
+.shop-card.shop-card {
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.shop-card__media {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 148px;
+    color: oklch(1 0 0 / 0.92);
+}
+
+.shop-card__art.shop-card__art {
+    width: 56px;
+    height: 56px;
+}
+
+.shop-card__badge.shop-card__badge {
+    position: absolute;
+    top: var(--zui-space-sm);
+    left: var(--zui-space-sm);
+}
+
+.shop-card__wish.shop-card__wish {
+    position: absolute;
+    top: var(--zui-space-sm);
+    right: var(--zui-space-sm);
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-background) 75%, transparent);
+    color: var(--zui-color-foreground);
+}
+
+.shop-card__wish.shop-card__wish[data-state="on"] {
+    color: var(--zui-color-destructive);
+}
+
+.shop-card__body {
+    gap: 2px;
+    padding: var(--zui-space-md) var(--zui-space-lg) 0;
+}
+
+/* One line each, ellipsized, so every card has the same height in every theme. */
+.shop-card__name,
+.shop-card__blurb {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.shop-card__name {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.shop-card__blurb {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.shop-card__rating {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    margin-top: var(--zui-space-xs);
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+}
+
+.shop-card__star {
+    color: var(--zui-color-warning);
+}
+
+.shop-card__score {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.shop-card__reviews {
+    color: var(--zui-color-muted-foreground);
+}
+
+.shop-card__footer {
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--zui-space-sm);
+    margin-top: auto;
+    padding: var(--zui-space-md) var(--zui-space-lg) var(--zui-space-lg);
+}
+
+.shop-card__amount {
+    font-variant-numeric: tabular-nums;
+    font-size: var(--zui-type-size-md);
+    line-height: var(--zui-type-leading-md);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.shop-card__price {
+    min-width: 0;
+}
+
+.shop-card__compare {
+    height: var(--zui-type-leading-xs);
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+    text-decoration-line: line-through;
+}
+
+/* Add and the stepper in one cell; the one not in use fades out and takes no presses. */
+.shop-card__buy > * {
+    justify-self: end;
+    align-self: center;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        visibility var(--zui-motion-duration-fast);
+}
+
+.shop-card__buy[data-in-cart="true"] > .shop-card__add,
+.shop-card__buy:not([data-in-cart="true"]) > .shop-stepper {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Quantity stepper. */
+
+.shop-stepper__value.shop-stepper__value {
+    font-variant-numeric: tabular-nums;
+    min-width: 32px;
+    justify-content: center;
+    padding: 0 var(--zui-space-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+/* Cart button and sheet. */
+
+.shop-cart-button__count.shop-cart-button__count {
+    font-variant-numeric: tabular-nums;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    justify-content: center;
+    border-radius: var(--zui-radius-full);
+}
+
+.shop-cart.shop-cart[data-side="right"] {
+    width: 90%;
+    max-width: 420px;
+    gap: 0;
+}
+
+.shop-cart__header.shop-cart__header {
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.shop-cart-button__count[data-empty="true"] {
+    opacity: 0;
+}
+
+.shop-cart__lines {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Removing a line never takes the list's gutter away. */
+.shop-cart__lines .zui-scroll-area__viewport.zui-scroll-area__viewport {
+    overflow-y: scroll;
+}
+
+.shop-cart__list {
+    padding: 0 var(--zui-space-lg);
+}
+
+.shop-cart__empty.shop-cart__empty {
+    flex: 1 1 auto;
+}
+
+.shop-line {
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-md) 0;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.shop-line:last-child {
+    border-bottom: none;
+}
+
+.shop-line__thumb {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--zui-radius-lg);
+    color: oklch(1 0 0 / 0.92);
+}
+
+.shop-line__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: var(--zui-space-sm);
+}
+
+.shop-line__top {
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--zui-space-sm);
+}
+
+.shop-line__title {
+    min-width: 0;
+}
+
+.shop-line__name {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.shop-line__blurb,
+.shop-line__each {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Room for the largest line total, so the name beside it never rewraps as the quantity changes. */
+.shop-line__total {
+    flex: none;
+    min-width: 8ch;
+    text-align: right;
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.shop-line__bottom {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.shop-line__each {
+    flex: 1 1 auto;
+}
+
+.shop-line__remove.shop-line__remove {
+    color: var(--zui-color-muted-foreground);
+}
+
+.shop-checkout {
+    gap: var(--zui-space-lg);
+    padding: var(--zui-space-lg);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 35%, var(--zui-color-background));
+}
+
+.shop-section-label {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+/* Coupon: the code box and the applied code in one cell. */
+
+.shop-coupon-slot > * {
+    align-self: start;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        visibility var(--zui-motion-duration-fast);
+}
+
+.shop-coupon-slot[data-applied="true"] > .shop-coupon--entry,
+.shop-coupon-slot:not([data-applied="true"]) > .shop-coupon--applied {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.shop-coupon {
+    gap: var(--zui-space-xs);
+}
+
+.shop-coupon__note[data-invalid="true"] > .shop-coupon__hint,
+.shop-coupon__note:not([data-invalid="true"]) > .shop-coupon__error {
+    visibility: hidden;
+}
+
+.shop-coupon__hint {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.shop-coupon__error {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-destructive);
+}
+
+.shop-coupon--applied {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border: 1px dashed color-mix(in oklab, var(--zui-color-success) 55%, var(--zui-color-border));
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-success) 8%, transparent);
+}
+
+.shop-coupon__icon {
+    color: var(--zui-color-success);
+}
+
+.shop-coupon__applied {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.shop-coupon__code {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+/* Shipping. */
+
+.shop-shipping {
+    gap: var(--zui-space-sm);
+}
+
+.shop-shipping__group.shop-shipping__group {
+    gap: var(--zui-space-xs);
+}
+
+.shop-shipping__option {
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-background);
+    cursor: pointer;
+    transition: border-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.shop-shipping__option:hover {
+    background-color: var(--zui-color-accent);
+}
+
+.shop-shipping__option[data-state="checked"] {
+    border-color: var(--zui-color-primary);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 6%, var(--zui-color-background));
+}
+
+.shop-shipping__text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.shop-shipping__eta {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.shop-shipping__price {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+/* Totals. */
+
+.shop-totals {
+    gap: var(--zui-space-sm);
+}
+
+.shop-totals__row {
+    font-variant-numeric: tabular-nums;
+    justify-content: space-between;
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.shop-totals__row--saving {
+    color: var(--zui-color-success);
+}
+
+.shop-totals__row--saving[data-none="true"] {
+    color: var(--zui-color-muted-foreground);
+}
+
+.shop-totals__row--total {
+    font-size: var(--zui-type-size-md);
+    line-height: var(--zui-type-leading-md);
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-foreground);
+}
+
+.shop-totals__checkout.shop-totals__checkout {
+    width: 100%;
+    margin-top: var(--zui-space-xs);
+}

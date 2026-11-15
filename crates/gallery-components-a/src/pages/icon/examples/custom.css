@@ -1,0 +1,23 @@
+.icon-custom {
+    gap: var(--zui-space-3xl);
+}
+
+.icon-custom__case {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.icon-custom__case > .zui-icon {
+    color: var(--zui-color-foreground);
+}
+
+.icon-custom__heart > .zui-icon {
+    color: var(--zui-color-destructive);
+}
+
+.icon-custom__bolt > .zui-icon {
+    color: var(--zui-color-warning);
+}

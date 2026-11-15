@@ -1,0 +1,33 @@
+.chart-sizes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--zui-space-lg);
+    width: 100%;
+}
+
+.chart-sizes__card.chart-sizes__card {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-lg);
+}
+
+.chart-sizes__label {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.chart-sizes__value {
+    font-size: var(--zui-type-size-2xl);
+    line-height: var(--zui-type-leading-2xl);
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-card-foreground);
+}
+
+/* A sparkline: no value labels, so no room is needed for them. */
+.chart-sizes__spark .zui-chart__label {
+    display: none;
+}
+
+/* …and the plot moves into the 44px the labels would have used. */
+.chart-sizes__spark.chart-sizes__spark {
+    margin-left: -44px;
+}

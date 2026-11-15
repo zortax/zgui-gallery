@@ -1,0 +1,20 @@
+.topic.topic {
+    --topic: var(--zui-color-chart-1);
+    border-color: color-mix(in oklab, var(--topic) 45%, transparent);
+    background-color: color-mix(in oklab, var(--topic) 14%, transparent);
+    color: color-mix(in oklab, var(--topic) 70%, var(--zui-color-foreground));
+}
+
+.topic.topic[data-hue="2"] { --topic: var(--zui-color-chart-2); }
+.topic.topic[data-hue="3"] { --topic: var(--zui-color-chart-3); }
+.topic.topic[data-hue="4"] { --topic: var(--zui-color-chart-4); }
+.topic.topic[data-hue="5"] { --topic: var(--zui-color-chart-5); }
+
+/* Square corners and capitals: a badge restyled into a tag without a new component. */
+.pill-new.pill-new {
+    border-radius: var(--zui-radius-sm);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+}

@@ -1,0 +1,17 @@
+.field-demo {
+    width: 440px;
+}
+
+.field-demo__pair {
+    gap: var(--zui-space-lg);
+}
+
+.field-demo__grow {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.field-demo__cvv.field-demo__cvv {
+    width: 96px;
+    flex: 0 0 96px;
+}

@@ -1,0 +1,1361 @@
+/* The block's own colours, also on the quick switcher, which is portalled out of the block. */
+.kb,
+.kb-switcher {
+    --kb-chrome: color-mix(in oklab, var(--zui-color-muted) 38%, var(--zui-color-background));
+    --kb-bar: 40px;
+    --kb-row: 28px;
+    --kb-hover: color-mix(in oklab, var(--zui-color-foreground) 6%, transparent);
+    --kb-press: color-mix(in oklab, var(--zui-color-foreground) 10%, transparent);
+    --kb-link: color-mix(in oklch, var(--zui-color-info) 78%, var(--zui-color-foreground));
+    --kb-link-soft: color-mix(in oklab, var(--zui-color-info) 14%, transparent);
+    --kb-fade: var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.kb {
+    flex: 1 1 auto;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* The resizable group fills what the status bar leaves. */
+.kb-body.kb-body {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+}
+
+.kb-main {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* Icon buttons in the bars. */
+.kb-tool.kb-tool {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.kb-tool.kb-tool:hover {
+    color: var(--zui-color-foreground);
+}
+
+/* ---- the vault ---------------------------------------------------------------------------- */
+
+.kb-vault {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    background-color: var(--kb-chrome);
+}
+
+.kb-vault__head {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    height: var(--kb-bar);
+    padding: 0 var(--zui-space-xs) 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.kb-vault__name {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.kb-search {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 30px;
+    margin: var(--zui-space-sm);
+    padding: 0 var(--zui-space-xs) 0 var(--zui-space-sm);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-muted-foreground);
+    cursor: default;
+    transition: border-color var(--kb-fade);
+}
+
+.kb-search:hover {
+    border-color: color-mix(in oklab, var(--zui-color-foreground) 25%, var(--zui-color-border));
+}
+
+.kb-search:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -1px;
+}
+
+.kb-search__text {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.kb-search__keys.kb-search__keys {
+    flex: none;
+}
+
+/* The tree always keeps its scrollbar's gutter, so the rows never narrow when it overflows. */
+.kb-tree {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    padding-bottom: var(--zui-space-sm);
+    outline: none;
+}
+
+.kb-tree__rows {
+    position: relative;
+}
+
+@keyframes kb-row-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Each row is placed at its index; a change of index slides it there. */
+.kb-row-slot.kb-row-slot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: var(--kb-row);
+    transition: transform var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+    animation: kb-row-in var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+.kb-row {
+    align-items: center;
+    gap: 2px;
+    height: var(--kb-row);
+    margin: 0 var(--zui-space-xs);
+    padding-right: var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    color: color-mix(in oklab, var(--zui-color-foreground) 82%, transparent);
+    cursor: default;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.kb-row:hover {
+    background-color: var(--kb-hover);
+}
+
+.kb-row[data-cursor] {
+    background-color: var(--kb-hover);
+}
+
+.kb-row[data-open] {
+    background-color: var(--kb-press);
+    color: var(--zui-color-foreground);
+}
+
+.kb-tree:focus-visible .kb-row[data-cursor] {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.kb-row__twisty {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    color: var(--zui-color-muted-foreground);
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.kb-row[data-kind="note"] .kb-row__twisty {
+    display: none;
+}
+
+.kb-row[data-unfolded] .kb-row__twisty {
+    transform: rotate(90deg);
+}
+
+.kb-row__name {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.kb-row[data-kind="folder"] .kb-row__name {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.kb-row__count {
+    flex: none;
+    min-width: 2ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* The rename field is as tall as the row's text, so the row keeps its height. */
+.kb-row__rename.kb-row__rename {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 22px;
+    /* The field's own border and padding sit outside the name, so the text stays put. */
+    margin-left: calc(-1px - var(--zui-space-xs));
+    padding: 0 var(--zui-space-xs);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* ---- tabs --------------------------------------------------------------------------------- */
+
+.kb-tabs {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: var(--kb-bar);
+    padding: 0 var(--zui-space-xs);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--kb-chrome);
+}
+
+.kb-tabs__nav {
+    flex: none;
+    align-items: center;
+}
+
+.kb-tabs__list {
+    flex: 1 1 0;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    height: 100%;
+    outline: none;
+}
+
+.kb-tab {
+    flex: 0 1 164px;
+    align-items: center;
+    gap: 6px;
+    min-width: 72px;
+    height: 30px;
+    padding: 0 3px 0 var(--zui-space-md);
+    border-radius: var(--zui-radius-md);
+    color: var(--zui-color-muted-foreground);
+    cursor: default;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.kb-tab:hover {
+    background-color: var(--kb-hover);
+    color: var(--zui-color-foreground);
+}
+
+.kb-tab[data-active] {
+    background-color: var(--zui-color-background);
+    box-shadow: inset 0 0 0 1px var(--zui-color-border);
+    color: var(--zui-color-foreground);
+}
+
+.kb-tab[data-kind="graph"] {
+    flex: none;
+    min-width: 0;
+    padding: 0 var(--zui-space-md) 0 var(--zui-space-sm);
+}
+
+.kb-tabs__list:focus-visible .kb-tab[data-active] {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.kb-tab__icon {
+    flex: none;
+}
+
+.kb-tab__title {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.kb-tab[data-kind="graph"] .kb-tab__title {
+    flex: none;
+}
+
+/* Always laid out, shown on hover, on the active tab and while it has the keyboard's focus. */
+.kb-tab__close.kb-tab__close {
+    flex: none;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.kb-tab:hover .kb-tab__close,
+.kb-tab[data-active] .kb-tab__close,
+.kb-tab__close.kb-tab__close:focus-visible {
+    opacity: 1;
+}
+
+/* ---- the stage: the editor and the graph in one cell --------------------------------------- */
+
+.kb-stage {
+    flex: 1 1 0;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+}
+
+/* The pane going away fades out and then turns hidden, so nothing in it can be tabbed to. The
+   pane coming in is raised and fades in over it, so it is the one under the pointer at once. */
+.kb-editor-pane,
+.kb-graph-pane {
+    position: relative;
+    z-index: 0;
+    min-width: 0;
+    min-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--kb-fade), visibility 0s linear var(--zui-motion-duration-normal);
+}
+
+.kb-editor-pane[data-active],
+.kb-graph-pane[data-active] {
+    z-index: 1;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--kb-fade), visibility 0s;
+}
+
+/* At least 38px, and as tall as a theme's toggle needs; nothing in it changes its height. */
+.kb-note-head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-height: 38px;
+    padding: 3px var(--zui-space-sm) 3px var(--zui-space-lg);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.kb-crumbs {
+    flex: 1 1 0;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    min-width: 0;
+}
+
+.kb-crumbs__folder {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--zui-color-muted-foreground);
+}
+
+.kb-crumbs__sep {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.kb-crumbs[data-empty] .kb-crumbs__sep {
+    visibility: hidden;
+}
+
+.kb-crumbs__title {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: var(--zui-type-weight-medium);
+}
+
+/* "Saved" and "Saving…" share one cell, as wide as the wider of the two. */
+.kb-saved {
+    display: grid;
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.kb-saved > * {
+    grid-area: 1 / 1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    transition: opacity var(--kb-fade);
+}
+
+.kb-saved__done {
+    opacity: 0;
+}
+
+.kb-saved[data-saved] .kb-saved__done {
+    opacity: 1;
+}
+
+.kb-saved[data-saved] .kb-saved__busy {
+    opacity: 0;
+}
+
+.kb-saved__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: var(--zui-color-warning);
+}
+
+.kb-split-toggle.kb-split-toggle {
+    flex: none;
+}
+
+.kb-note-body {
+    flex: 1 1 0;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+}
+
+/* The editor and the preview: two columns, the preview's taken to nothing when it is hidden. */
+.kb-split {
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    grid-template-columns: 1fr 0fr;
+    grid-template-rows: minmax(0, 1fr);
+    transition: grid-template-columns var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+.kb-split[data-split] {
+    grid-template-columns: 1fr 1fr;
+}
+
+.kb-split__editor {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+}
+
+.kb-split__preview {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    /* The rule between the two is drawn, not laid out, so the column can close to nothing. */
+    box-shadow: inset 1px 0 0 var(--zui-color-border);
+    /* Once it has closed it is hidden too, so its task boxes leave the tab order. */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--kb-fade), visibility 0s linear var(--zui-motion-duration-slow);
+}
+
+.kb-split[data-split] .kb-split__preview {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--kb-fade), visibility 0s;
+}
+
+.kb-editor-host,
+.kb-editor-frame {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+.kb-editor.kb-editor {
+    --kb-link-band: color-mix(in oklab, var(--zui-color-info) 16%, transparent);
+    --kb-link-missing: var(--zui-color-muted-foreground);
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    padding: var(--zui-space-md);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: calc(var(--zui-type-size-sm) - 1px);
+}
+
+.kb-empty {
+    min-width: 0;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-sm);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-muted-foreground);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--kb-fade), visibility 0s linear var(--zui-motion-duration-normal);
+}
+
+.kb-empty[data-shown] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--kb-fade), visibility 0s;
+}
+
+.kb-empty__title {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.kb-empty__hint {
+    font-size: var(--zui-type-size-xs);
+}
+
+/* ---- the preview -------------------------------------------------------------------------- */
+
+/* Always keeps its scrollbar's gutter, so a note growing past the pane never narrows it. */
+.kb-preview {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.kb-preview__page {
+    gap: 10px;
+    min-width: 0;
+    padding: var(--zui-space-md) var(--zui-space-md) var(--zui-space-2xl) var(--zui-space-lg);
+    font-size: calc(var(--zui-type-size-sm) - 1px);
+    line-height: 20px;
+}
+
+.kb-preview__title {
+    display: block;
+    font-family: var(--gallery-font-heading);
+    font-size: var(--zui-type-size-xl);
+    font-weight: var(--zui-type-weight-semibold);
+    line-height: 28px;
+}
+
+.kb-preview__empty {
+    display: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.kb-preview__empty[data-shown] {
+    display: flex;
+}
+
+.kb-props {
+    gap: 2px;
+    padding-bottom: var(--zui-space-sm);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.kb-props[data-empty] {
+    display: none;
+}
+
+.kb-props__row {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-height: 26px;
+    font-size: var(--zui-type-size-xs);
+}
+
+.kb-props__name {
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    width: 72px;
+    color: var(--zui-color-muted-foreground);
+}
+
+.kb-props__value {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.kb-props__tags {
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
+}
+
+.kb-props__tag {
+    padding: 1px 8px;
+    border-radius: 9999px;
+    background-color: var(--kb-link-soft);
+    color: var(--kb-link);
+    line-height: 18px;
+    cursor: default;
+}
+
+.kb-props__tag:hover {
+    background-color: color-mix(in oklab, var(--zui-color-info) 24%, transparent);
+}
+
+.kb-md-block {
+    min-width: 0;
+}
+
+.kb-md-h {
+    font-family: var(--gallery-font-heading);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.kb-md-h[data-level="1"] {
+    font-size: var(--zui-type-size-lg);
+    line-height: 26px;
+}
+
+.kb-md-h[data-level="2"] {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 22px;
+}
+
+.kb-md-h[data-level="3"] {
+    font-size: var(--zui-type-size-sm);
+}
+
+.kb-md-p {
+    color: color-mix(in oklab, var(--zui-color-foreground) 90%, transparent);
+}
+
+.kb-md-strong {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.kb-md-em {
+    font-style: italic;
+}
+
+.kb-md-code-span {
+    padding: 0 4px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--zui-color-muted);
+    font-family: var(--gallery-font-code);
+    font-size: 12px;
+}
+
+.kb-md-mark {
+    background-color: color-mix(in oklab, var(--zui-color-warning) 35%, transparent);
+}
+
+.kb-md-wiki {
+    color: var(--kb-link);
+    cursor: default;
+}
+
+.kb-md-wiki:hover {
+    text-decoration: underline;
+}
+
+.kb-md-wiki[data-missing] {
+    color: color-mix(in oklab, var(--kb-link) 55%, var(--zui-color-muted-foreground));
+}
+
+.kb-md-link {
+    color: var(--kb-link);
+    text-decoration: underline;
+}
+
+.kb-md-tag {
+    padding: 0 6px;
+    border-radius: 9999px;
+    background-color: var(--kb-link-soft);
+    color: var(--kb-link);
+    font-size: var(--zui-type-size-xs);
+    cursor: default;
+}
+
+.kb-md-list {
+    gap: 2px;
+}
+
+.kb-md-li {
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+}
+
+.kb-md-li__mark {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 21px;
+    color: var(--zui-color-muted-foreground);
+}
+
+.kb-md-li__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background-color: var(--zui-color-muted-foreground);
+}
+
+.kb-md-li__number {
+    font-variant-numeric: tabular-nums;
+}
+
+.kb-md-li__text {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.kb-md-li[data-done] .kb-md-li__text {
+    color: var(--zui-color-muted-foreground);
+    text-decoration: line-through;
+}
+
+/* A quote is a soft panel, not a bar at its edge. */
+.kb-md-quote {
+    gap: 4px;
+    padding: 10px 14px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 60%, transparent);
+    color: color-mix(in oklab, var(--zui-color-foreground) 85%, transparent);
+    font-style: italic;
+}
+
+.kb-md-quote__p[data-cite] {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-style: normal;
+}
+
+.kb-md-callout {
+    --kb-callout: var(--zui-color-info);
+    gap: 4px;
+    padding: 10px 12px;
+    border: 1px solid color-mix(in oklab, var(--kb-callout) 30%, transparent);
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--kb-callout) 9%, var(--zui-color-background));
+}
+
+.kb-md-callout[data-kind="tip"] {
+    --kb-callout: var(--zui-color-success);
+}
+
+.kb-md-callout[data-kind="warning"] {
+    --kb-callout: var(--zui-color-warning);
+}
+
+.kb-md-callout__title {
+    align-items: center;
+    gap: 6px;
+    color: color-mix(in oklch, var(--kb-callout) 80%, var(--zui-color-foreground));
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.kb-md-code {
+    gap: 2px;
+    padding: 8px 12px 10px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 70%, transparent);
+}
+
+.kb-md-code__lang {
+    color: var(--zui-color-muted-foreground);
+    font-size: 11px;
+}
+
+/* Long lines wrap rather than scroll, so the block never grows a scrollbar. */
+.kb-md-code__text {
+    font-family: var(--gallery-font-code);
+    font-size: 12px;
+    line-height: 18px;
+    white-space: pre-wrap;
+}
+
+/* Columns as wide as their cells; a table wider than the column scrolls sideways in place. */
+.kb-md-table {
+    display: grid;
+    width: fit-content;
+    max-width: 100%;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    overflow-x: auto;
+    overflow-y: hidden;
+    font-size: var(--zui-type-size-xs);
+    line-height: 18px;
+}
+
+.kb-md-th,
+.kb-md-td {
+    min-width: 0;
+    padding: 5px 9px;
+    font-variant-numeric: tabular-nums;
+}
+
+.kb-md-th {
+    background-color: color-mix(in oklab, var(--zui-color-muted) 70%, transparent);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.kb-md-td {
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.kb-md-rule {
+    height: 1px;
+    margin: 6px 0;
+    background-color: var(--zui-color-border);
+}
+
+/* ---- the graph ---------------------------------------------------------------------------- */
+
+.kb-graph-pane {
+    display: flex;
+}
+
+.kb-graph.kb-graph {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    --zf-pattern: color-mix(in oklab, var(--zui-color-muted-foreground) 22%, transparent);
+}
+
+.kb-gnode {
+    align-items: center;
+    gap: 2px;
+    width: 120px;
+    cursor: default;
+    transition: opacity var(--kb-fade);
+}
+
+.kb-gnode[data-faded] {
+    opacity: 0.28;
+}
+
+/* The dot sits in a slot of fixed height, so a dot that grows with a new link never moves the
+   label under it. */
+.kb-gnode__slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+}
+
+.kb-gnode__dot {
+    position: relative;
+    border-radius: 9999px;
+    background-color: color-mix(in oklab, var(--zui-color-muted-foreground) 75%, var(--zui-color-background));
+    transition: background-color var(--kb-fade), transform var(--kb-fade), box-shadow var(--kb-fade);
+}
+
+.kb-gnode:hover .kb-gnode__dot {
+    transform: scale(1.3);
+}
+
+.kb-gnode[data-near] .kb-gnode__dot {
+    background-color: color-mix(in oklch, var(--zui-color-info) 70%, var(--zui-color-muted-foreground));
+}
+
+.kb-gnode[data-current] .kb-gnode__dot {
+    background-color: var(--zui-color-info);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--zui-color-info) 28%, transparent);
+}
+
+/* Both handles sit at the dot's centre with no size, so edges run centre to centre. */
+.kb-gnode__anchor.kb-gnode__anchor {
+    left: 50%;
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    width: 0;
+    height: 0;
+    border: 0;
+    background-color: transparent;
+    transform: none;
+    pointer-events: none;
+}
+
+.kb-gnode__label {
+    max-width: 120px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--zui-color-muted-foreground);
+    font-size: 11px;
+    text-align: center;
+    transition: color var(--kb-fade);
+}
+
+.kb-gnode[data-near] .kb-gnode__label,
+.kb-gnode:hover .kb-gnode__label {
+    color: var(--zui-color-foreground);
+}
+
+.kb-gnode[data-current] .kb-gnode__label {
+    color: var(--kb-link);
+}
+
+.kb-gedge .zf-edge__path {
+    --zgui-stroke: color-mix(in oklab, var(--zui-color-muted-foreground) 40%, transparent);
+    --zgui-stroke-width: 1px;
+}
+
+.kb-gedge[data-lit] .zf-edge__path {
+    --zgui-stroke: color-mix(in oklab, var(--zui-color-info) 75%, transparent);
+    --zgui-stroke-width: 1.5px;
+}
+
+.kb-gedge[data-faded] .zf-edge__path {
+    --zgui-stroke: color-mix(in oklab, var(--zui-color-muted-foreground) 14%, transparent);
+}
+
+.kb-graph__legend {
+    gap: 2px;
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border: 1px solid var(--zf-panel-border);
+    border-radius: var(--zf-panel-radius);
+    background-color: var(--zf-panel-bg);
+    box-shadow: var(--zf-panel-shadow);
+    color: var(--zui-color-popover-foreground);
+}
+
+.kb-graph__heading {
+    align-items: center;
+    gap: 6px;
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.kb-graph__counts {
+    min-width: 17ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- the right sidebar -------------------------------------------------------------------- */
+
+.kb-side.kb-side {
+    display: grid;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    gap: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--kb-bar) minmax(0, 1fr);
+    background-color: var(--kb-chrome);
+}
+
+/* Four classes: a theme may size every tab strip, and this one is the sidebar's bar. */
+.kb-side.kb-side .kb-side__tabs.kb-side__tabs {
+    grid-row: 1;
+    grid-column: 1;
+    justify-content: flex-start;
+    gap: var(--zui-space-xs);
+    width: 100%;
+    height: var(--kb-bar);
+    padding: 0 var(--zui-space-sm);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.kb-side__tab.kb-side__tab {
+    flex: none;
+    height: 100%;
+    padding: 0 var(--zui-space-sm);
+    border-radius: 0;
+}
+
+/* The active tab's rule sits on the bar's bottom edge. */
+.kb-side__tab.kb-side__tab::after {
+    bottom: 0;
+}
+
+/* The three panels share one cell and cross-fade; each keeps its scroll position. The panel going
+   away is still on screen while it fades, so it lets presses through to the one coming in. */
+.kb-side__panel.kb-side__panel {
+    display: flex;
+    grid-row: 2;
+    grid-column: 1;
+    min-height: 0;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--kb-fade), visibility 0s;
+}
+
+.kb-side__panel.kb-side__panel[data-state="inactive"] {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--kb-fade), visibility 0s linear var(--zui-motion-duration-normal);
+}
+
+.kb-side__scroll {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    padding: var(--zui-space-sm) var(--zui-space-xs) var(--zui-space-lg) var(--zui-space-sm);
+}
+
+.kb-side__caption {
+    display: block;
+    padding: 2px var(--zui-space-sm) var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.kb-side__empty {
+    display: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-xl) var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    text-align: center;
+}
+
+.kb-side__empty[data-shown] {
+    display: flex;
+}
+
+.kb-outline__item {
+    display: flex;
+    align-items: center;
+    height: 28px;
+    padding-right: var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+    cursor: default;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.kb-outline__item[data-level="1"] {
+    color: var(--zui-color-foreground);
+}
+
+.kb-outline__item:hover {
+    background-color: var(--kb-hover);
+    color: var(--zui-color-foreground);
+}
+
+.kb-outline__item[data-current] {
+    background-color: var(--kb-press);
+    color: var(--zui-color-foreground);
+}
+
+.kb-outline__item:focus-visible,
+.kb-backlink__line:focus-visible,
+.kb-tag:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.kb-outline__text {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.kb-backlink {
+    gap: 2px;
+    margin-bottom: var(--zui-space-sm);
+    padding: var(--zui-space-sm) var(--zui-space-xs) var(--zui-space-xs);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-background);
+}
+
+.kb-backlink__head {
+    align-items: center;
+    gap: 6px;
+    padding: 0 var(--zui-space-xs) 2px;
+    color: var(--zui-color-muted-foreground);
+}
+
+.kb-backlink__title {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.kb-backlink__line {
+    padding: 4px 6px;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    line-height: 17px;
+    cursor: default;
+}
+
+.kb-backlink__line:hover {
+    background-color: var(--kb-hover);
+    color: var(--zui-color-foreground);
+}
+
+.kb-backlink__mark {
+    padding: 0 3px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--kb-link-soft);
+    color: var(--kb-link);
+}
+
+.kb-tags__rows {
+    position: relative;
+}
+
+.kb-tag {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    color: color-mix(in oklab, var(--zui-color-foreground) 85%, transparent);
+    cursor: default;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        transform var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+.kb-tag:hover {
+    background-color: var(--kb-hover);
+}
+
+.kb-tag[data-here] {
+    background-color: var(--kb-link-soft);
+    color: var(--zui-color-foreground);
+}
+
+.kb-tag__hash {
+    color: var(--zui-color-muted-foreground);
+}
+
+.kb-tag[data-here] .kb-tag__hash {
+    color: var(--kb-link);
+}
+
+.kb-tag__name {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.kb-tag__count {
+    flex: none;
+    min-width: 2ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* ---- the status bar ----------------------------------------------------------------------- */
+
+.kb-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-lg);
+    height: 26px;
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: var(--kb-chrome);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.kb-status__vault {
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.kb-status__value {
+    font-variant-numeric: tabular-nums;
+}
+
+.kb-stat {
+    flex: none;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Each number has a slot as wide as its largest value. */
+.kb-stat__value {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.kb-stat[data-stat="links"] .kb-stat__value { min-width: 12ch; }
+.kb-stat[data-stat="words"] .kb-stat__value { min-width: 11ch; }
+.kb-stat[data-stat="chars"] .kb-stat__value { min-width: 16ch; }
+.kb-stat[data-stat="read"] .kb-stat__value { min-width: 11ch; }
+
+/* ---- the quick switcher ------------------------------------------------------------------- */
+
+.kb-switcher.kb-switcher {
+    top: 14%;
+    --zui-surface-place: translate(-50%, 0);
+    max-width: 560px;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    color: var(--zui-color-popover-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+.kb-switcher__title.kb-switcher__title {
+    display: none;
+}
+
+.kb-switcher__body {
+    min-width: 0;
+}
+
+.kb-switcher__field {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 50px;
+    padding: 0 var(--zui-space-lg);
+    border-bottom: 1px solid var(--zui-color-border);
+    color: var(--zui-color-muted-foreground);
+}
+
+.kb-switcher__input.kb-switcher__input {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border-color: transparent;
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--zui-color-foreground);
+    font-size: var(--zui-type-size-md);
+}
+
+/* Always eight results tall; "nothing found" takes the same cell. */
+.kb-switcher__results {
+    flex: none;
+    height: 360px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.kb-switcher__list {
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    padding: 0 var(--zui-space-xs);
+}
+
+.kb-hit {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 44px;
+    padding: 0 var(--zui-space-md);
+    border-radius: var(--zui-radius-md);
+    cursor: default;
+}
+
+.kb-hit[data-picked] {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-accent-foreground);
+}
+
+.kb-hit__icon {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.kb-hit__title {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.kb-hit__match {
+    color: var(--kb-link);
+    text-decoration: underline;
+}
+
+.kb-hit__place {
+    flex: none;
+    max-width: 140px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.kb-switcher__none {
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    opacity: 0;
+    visibility: hidden;
+}
+
+.kb-switcher__none[data-shown] {
+    opacity: 1;
+    visibility: visible;
+}
+
+.kb-switcher__none-title {
+    color: var(--zui-color-foreground);
+}
+
+.kb-switcher__none-hint {
+    font-size: var(--zui-type-size-xs);
+    opacity: 0;
+}
+
+.kb-switcher__none-hint[data-shown] {
+    opacity: 1;
+}
+
+.kb-switcher__foot {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 38px;
+    padding: 0 var(--zui-space-lg);
+    border-top: 1px solid var(--zui-color-border);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.kb-switcher__hint {
+    align-items: center;
+    gap: 6px;
+}

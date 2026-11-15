@@ -1,0 +1,1241 @@
+/* The window. It fills the example's fixed frame and never scrolls itself. Figures are tabular
+   throughout, so a changing number keeps its width. */
+.pd {
+    --pd-edge: color-mix(in oklab, var(--zui-color-foreground) 14%, transparent);
+    --pd-pane: color-mix(in oklab, var(--zui-color-muted) 25%, var(--zui-color-background));
+    --pd-bar: color-mix(in oklab, var(--zui-color-muted) 45%, var(--zui-color-background));
+    /* A neutral surround, darker than the panes, so the photo is judged against grey. */
+    --pd-surround: color-mix(in oklab, var(--zui-color-foreground) 9%, var(--zui-color-muted));
+    --pd-label-red: #e5484d;
+    --pd-label-yellow: #f5c542;
+    --pd-label-green: #46a758;
+    --pd-label-blue: #3e7bfa;
+    --pd-label-purple: #9b6ce0;
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.pd__body {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Secondary text. */
+.pd-toolbar__catalogue,
+.pd-pane-head__meta,
+.pd-step__value,
+.pd-histogram__fact,
+.pd-film__number,
+.pd-status {
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Single-line labels ellipsize rather than wrap or push their neighbours. */
+.pd-toolbar__catalogue,
+.pd-step__label,
+.pd-step__value,
+.pd-status__lens,
+.pd-scrub {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ---- Toolbar ----------------------------------------------------------------------------- */
+
+.pd-toolbar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: 46px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--pd-bar);
+    white-space: nowrap;
+}
+
+/* Only the brand gives way when the toolbar is short of room; every control keeps its size. */
+.pd-toolbar > * {
+    flex: none;
+}
+
+.pd-toolbar__brand.pd-toolbar__brand {
+    flex: 0 1 auto;
+    min-width: 26px;
+    overflow: hidden;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    margin-right: var(--zui-space-xs);
+}
+
+.pd-toolbar__logo {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--zui-radius-md);
+    background-image: linear-gradient(135deg, #f59e0b, #e5484d 55%, #6e56cf);
+    color: #ffffff;
+}
+
+.pd-toolbar__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.pd-toolbar__catalogue {
+    flex: 0 1 auto;
+    font-size: var(--zui-type-size-xs);
+}
+
+.pd-toolbar__title {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pd-toolbar__divider {
+    flex: none;
+    width: 1px;
+    height: 20px;
+    margin: 0 var(--zui-space-xs);
+    background-color: var(--zui-color-border);
+}
+
+.pd-toolbar__zoom.pd-toolbar__zoom {
+    margin-right: var(--zui-space-xs);
+}
+
+/* Stars fill when they count. Lucide's art is unfilled, so the fill is switched on here. */
+.pd-stars {
+    flex: none;
+    align-items: center;
+}
+
+.pd-star {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 26px;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.pd-star:hover {
+    transform: scale(1.15);
+    color: var(--zui-color-foreground);
+}
+
+.pd-star:focus-visible,
+.pd-label:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -1px;
+}
+
+.pd-star[data-on="true"] {
+    color: #f5b301;
+}
+
+.pd-star__slot {
+    align-items: center;
+    justify-items: center;
+}
+
+.pd-star__solid {
+    width: var(--zui-icon-sm, 16px);
+    height: var(--zui-icon-sm, 16px);
+    visibility: hidden;
+}
+
+.pd-star[data-on="true"] .pd-star__solid {
+    visibility: visible;
+}
+
+.pd-star[data-on="true"] .pd-star__outline {
+    visibility: hidden;
+}
+
+.pd-labels {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+}
+
+.pd-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 26px;
+    border-radius: var(--zui-radius-sm);
+}
+
+.pd-label__dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+    opacity: 0.4;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.pd-label:hover .pd-label__dot {
+    opacity: 0.8;
+    transform: scale(1.12);
+}
+
+.pd-label[data-on="true"] .pd-label__dot {
+    opacity: 1;
+    box-shadow: 0 0 0 2px var(--pd-bar), 0 0 0 3px var(--zui-color-foreground);
+}
+
+.pd-label[data-color="red"] .pd-label__dot,
+.pd-film__label[data-color="red"] { background-color: var(--pd-label-red); }
+.pd-label[data-color="yellow"] .pd-label__dot,
+.pd-film__label[data-color="yellow"] { background-color: var(--pd-label-yellow); }
+.pd-label[data-color="green"] .pd-label__dot,
+.pd-film__label[data-color="green"] { background-color: var(--pd-label-green); }
+.pd-label[data-color="blue"] .pd-label__dot,
+.pd-film__label[data-color="blue"] { background-color: var(--pd-label-blue); }
+.pd-label[data-color="purple"] .pd-label__dot,
+.pd-film__label[data-color="purple"] { background-color: var(--pd-label-purple); }
+
+.pd-flags {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+}
+
+.pd-flag.pd-flag[data-flag="pick"][data-state="on"] {
+    color: var(--zui-color-success);
+}
+
+.pd-flag.pd-flag[data-flag="reject"][data-state="on"] {
+    color: var(--zui-color-destructive);
+}
+
+/* ---- Side panes -------------------------------------------------------------------------- */
+
+.pd-left {
+    flex: none;
+    width: 200px;
+    min-height: 0;
+    border-right: 1px solid var(--zui-color-border);
+    background-color: var(--pd-pane);
+}
+
+.pd-pane-head {
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-sm);
+    height: 34px;
+    padding: 0 var(--zui-space-md);
+}
+
+.pd-pane-head__title,
+.pd-section__title {
+    color: var(--zui-color-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.pd-pane-head__meta {
+    flex: none;
+    font-size: var(--zui-type-size-xs);
+}
+
+.pd-history__count {
+    min-width: 7ch;
+    text-align: right;
+}
+
+/* The navigator: the whole photo, with the part in view outlined. */
+.pd-navigator {
+    flex: none;
+    padding-bottom: var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.pd-navigator__view {
+    position: relative;
+    margin: 0 var(--zui-space-md);
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--zui-radius-sm);
+    box-shadow: inset 0 0 0 1px var(--pd-edge);
+    cursor: crosshair;
+}
+
+.pd-navigator__view[data-disabled="true"] {
+    cursor: default;
+}
+
+.pd-navigator__view > .pd-developed {
+    position: absolute;
+    inset: 0;
+}
+
+.pd-navigator__visible {
+    position: absolute;
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.45), 0 0 0 999px rgb(0 0 0 / 0.35);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.pd-navigator__visible[data-shown="true"] {
+    opacity: 1;
+}
+
+.pd-history {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* The gutter is always there, so the rows keep their width as the list grows past the pane. */
+.pd-history__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: scroll;
+    padding: 0 var(--zui-space-xs) var(--zui-space-sm) var(--zui-space-sm);
+}
+
+.pd-history__rows {
+    position: relative;
+    flex: none;
+}
+
+.pd-step {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 28px;
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+    animation: pd-arrive var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+@keyframes pd-arrive {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.pd-step:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 70%, transparent);
+}
+
+.pd-step[data-state="current"] {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-accent-foreground);
+}
+
+.pd-step[data-state="undone"] {
+    opacity: 0.45;
+}
+
+.pd-step:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.pd-step__label {
+    flex: 1 1 auto;
+}
+
+.pd-step__value {
+    flex: none;
+    max-width: 50%;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* ---- Viewer ------------------------------------------------------------------------------ */
+
+.pd-viewer {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--pd-surround);
+}
+
+/* The part of the viewer the photo shows through, placed in pixels from the measurement. */
+.pd-frame {
+    position: absolute;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.35);
+}
+
+.pd-viewer[data-zoom="actual"] .pd-frame {
+    cursor: grab;
+}
+
+.pd-viewer[data-panning="true"] .pd-frame {
+    cursor: grabbing;
+}
+
+.pd-sheet {
+    position: absolute;
+}
+
+.pd-sheet > .pd-developed {
+    width: 100%;
+    height: 100%;
+}
+
+/* A developed photo: the image, then the overlays, all in one cell. It isolates the blending,
+   so the overlays mix with the photo and never with what lies behind it. */
+.pd-developed {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* The image's filter makes it a stacking context, which paints above plain boxes; positioning
+   the overlays puts them in the same layer, so they paint over it in source order. */
+.pd-developed > * {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.pd-developed__image {
+    object-fit: cover;
+}
+
+/* Screening a grey lifts dark tones more than light ones and leaves white alone. */
+.pd-developed__lift {
+    mix-blend-mode: screen;
+}
+
+.pd-developed__haze {
+    background-color: rgb(222 226 230);
+}
+
+/* A colour laid on in soft light shifts the tones towards it but keeps their contrast. */
+.pd-developed__cast {
+    mix-blend-mode: soft-light;
+}
+
+.pd-grain__specks {
+    width: 100%;
+    height: 100%;
+}
+
+/* The original, cut off at the divider. */
+.pd-before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    overflow: hidden;
+    visibility: hidden;
+}
+
+.pd-before[data-shown="true"] {
+    visibility: visible;
+}
+
+.pd-before__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pd-split {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 24px;
+    margin-left: -12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: ew-resize;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        visibility var(--zui-motion-duration-fast);
+}
+
+.pd-split[data-shown="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.pd-split__line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 11px;
+    width: 2px;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+}
+
+.pd-split__knob {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 15px;
+    background-color: #ffffff;
+    color: #1d1d1f;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.pd-split:hover .pd-split__knob,
+.pd-split[data-dragging="true"] .pd-split__knob {
+    transform: scale(1.12);
+}
+
+.pd-split:focus-visible .pd-split__knob {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 2px;
+}
+
+/* Tags float over the viewer and never take space. */
+.pd-tag {
+    position: absolute;
+    padding: 3px 8px;
+    border-radius: var(--zui-radius-sm);
+    background-color: rgb(0 0 0 / 0.55);
+    color: #ffffff;
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.pd-tag[data-shown="true"] {
+    opacity: 1;
+}
+
+.pd-tag--before {
+    top: var(--zui-space-sm);
+    left: var(--zui-space-sm);
+}
+
+.pd-tag--after {
+    top: var(--zui-space-sm);
+    right: var(--zui-space-sm);
+}
+
+.pd-tag--zoom {
+    bottom: var(--zui-space-sm);
+    left: var(--zui-space-sm);
+    opacity: 1;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.pd-tag__zoom {
+    display: inline-block;
+    min-width: 9ch;
+    font-family: var(--zui-type-family-mono);
+}
+
+/* ---- Crop -------------------------------------------------------------------------------- */
+
+.pd-crop {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        visibility var(--zui-motion-duration-normal);
+}
+
+.pd-crop[data-shown="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* The shadow darkens everything outside the kept part; the overlay clips it to the photo. */
+.pd-crop__rect {
+    position: absolute;
+    box-shadow: 0 0 0 4000px rgb(0 0 0 / 0.58), inset 0 0 0 1px rgb(255 255 255 / 0.9);
+    cursor: move;
+}
+
+.pd-crop__third {
+    position: absolute;
+    background-color: rgb(255 255 255 / 0.45);
+    opacity: 0.7;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.pd-crop__rect[data-moving="true"] .pd-crop__third {
+    opacity: 1;
+}
+
+.pd-crop__third--v1,
+.pd-crop__third--v2 {
+    top: 0;
+    bottom: 0;
+    width: 1px;
+}
+
+.pd-crop__third--v1 { left: 33.333%; }
+.pd-crop__third--v2 { left: 66.667%; }
+
+.pd-crop__third--h1,
+.pd-crop__third--h2 {
+    left: 0;
+    right: 0;
+    height: 1px;
+}
+
+.pd-crop__third--h1 { top: 33.333%; }
+.pd-crop__third--h2 { top: 66.667%; }
+
+/* Each handle is an L drawn by an offset inset shadow, so it needs no border of its own. The
+   handles sit inside the crop, so the frame's edge never clips them. */
+.pd-crop__handle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.pd-crop__handle:hover {
+    transform: scale(1.2);
+}
+
+.pd-crop__handle[data-corner="tl"] {
+    top: 0;
+    left: 0;
+    box-shadow: inset 3px 3px 0 #ffffff;
+    cursor: nwse-resize;
+}
+
+.pd-crop__handle[data-corner="tr"] {
+    top: 0;
+    right: 0;
+    box-shadow: inset -3px 3px 0 #ffffff;
+    cursor: nesw-resize;
+}
+
+.pd-crop__handle[data-corner="bl"] {
+    bottom: 0;
+    left: 0;
+    box-shadow: inset 3px -3px 0 #ffffff;
+    cursor: nesw-resize;
+}
+
+.pd-crop__handle[data-corner="br"] {
+    bottom: 0;
+    right: 0;
+    box-shadow: inset -3px -3px 0 #ffffff;
+    cursor: nwse-resize;
+}
+
+/* The crop's controls float at the top of the viewer while cropping, centred over it. */
+.pd-crop-bar {
+    position: absolute;
+    top: var(--zui-space-sm);
+    left: 50%;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    padding: 4px;
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-popover);
+    color: var(--zui-color-popover-foreground);
+    box-shadow: var(--zui-shadow-lg), 0 0 0 1px var(--zui-color-border);
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, -8px);
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        visibility var(--zui-motion-duration-normal);
+}
+
+.pd-crop-bar__aspect.pd-crop-bar__aspect {
+    width: 9.5em;
+}
+
+.pd-crop-bar[data-shown="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+
+/* ---- Inspector --------------------------------------------------------------------------- */
+
+.pd-inspector {
+    flex: none;
+    width: 296px;
+    min-height: 0;
+    border-left: 1px solid var(--zui-color-border);
+    background-color: var(--pd-pane);
+}
+
+.pd-histogram {
+    flex: none;
+    gap: 6px;
+    padding: var(--zui-space-md) var(--zui-space-md) var(--zui-space-sm);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+/* The plot is a display: dark in every theme, so the channel colours read the same. */
+.pd-histogram__well {
+    position: relative;
+    height: 104px;
+    overflow: hidden;
+    border-radius: var(--zui-radius-md);
+    background-color: #141518;
+    box-shadow: inset 0 0 0 1px var(--pd-edge);
+    cursor: ew-resize;
+}
+
+.pd-histogram__plot {
+    width: 100%;
+    height: 100%;
+}
+
+.pd-histogram__grid {
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(to right,
+        transparent 24.8%, rgb(255 255 255 / 0.06) 24.8%, rgb(255 255 255 / 0.06) 25.2%, transparent 25.2%,
+        transparent 49.8%, rgb(255 255 255 / 0.06) 49.8%, rgb(255 255 255 / 0.06) 50.2%, transparent 50.2%,
+        transparent 74.8%, rgb(255 255 255 / 0.06) 74.8%, rgb(255 255 255 / 0.06) 75.2%, transparent 75.2%);
+    pointer-events: none;
+}
+
+.pd-histogram__zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background-color: rgb(255 255 255 / 0.08);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.pd-histogram__zone[data-shown="true"] {
+    opacity: 1;
+}
+
+.pd-histogram__well[data-scrubbing="true"] .pd-histogram__zone {
+    background-color: rgb(255 255 255 / 0.14);
+}
+
+/* Clipping warnings, lit when enough of the frame is pure black or pure white. */
+.pd-histogram__clip {
+    position: absolute;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background-color: rgb(255 255 255 / 0.16);
+    pointer-events: none;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.pd-histogram__clip[data-side="low"] { left: 6px; }
+.pd-histogram__clip[data-side="high"] { right: 6px; }
+.pd-histogram__clip[data-side="low"][data-on="true"] { background-color: #4f8cff; }
+.pd-histogram__clip[data-side="high"][data-on="true"] { background-color: #ff5a52; }
+
+/* The exposure details and the zone readout share one cell; hovering swaps them. */
+.pd-histogram__meta {
+    height: 18px;
+    font-size: var(--zui-type-size-xs);
+}
+
+.pd-histogram__meta > * {
+    align-items: center;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.pd-histogram__exif {
+    justify-content: space-between;
+}
+
+.pd-histogram__readout {
+    justify-content: center;
+    gap: var(--zui-space-sm);
+    opacity: 0;
+}
+
+.pd-histogram__meta[data-zone="true"] .pd-histogram__exif { opacity: 0; }
+.pd-histogram__meta[data-zone="true"] .pd-histogram__readout { opacity: 1; }
+
+.pd-histogram__zone-name {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.pd-histogram__zone-value {
+    min-width: 6ch;
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Panels open and close, so this region's length changes: its gutter is always there. */
+.pd-inspector__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+.pd-section {
+    flex: none;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.pd-section__head {
+    align-items: center;
+    gap: 2px;
+    height: 36px;
+    padding: 0 var(--zui-space-xs) 0 var(--zui-space-sm);
+}
+
+.pd-section__trigger.pd-section__trigger {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    gap: var(--zui-space-xs);
+    height: 28px;
+    padding: 0 var(--zui-space-xs);
+}
+
+.pd-section__chevron {
+    transform: rotate(-90deg);
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.pd-section[data-state="open"] .pd-section__chevron {
+    transform: rotate(0deg);
+}
+
+.pd-section__auto.pd-section__auto {
+    height: 24px;
+    padding: 0 var(--zui-space-sm);
+    font-size: var(--zui-type-size-xs);
+}
+
+.pd-section__body {
+    gap: 2px;
+    padding: 0 var(--zui-space-md) var(--zui-space-md);
+}
+
+/* ---- Sliders ----------------------------------------------------------------------------- */
+
+.pd-slider {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 26px;
+}
+
+/* The names are sized in `em`, so a larger type scale gives them room instead of cutting
+   them; the slider takes what is left. */
+.pd-scrub {
+    flex: none;
+    width: 5.6em;
+    text-align: right;
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+    cursor: ew-resize;
+}
+
+.pd-slider[data-changed="true"] .pd-scrub {
+    color: var(--zui-color-foreground);
+}
+
+.pd-scrub:hover,
+.pd-scrub[data-scrubbing="true"] {
+    color: var(--zui-color-primary);
+}
+
+.pd-slider__value {
+    flex: none;
+    min-width: 5ch;
+    font-size: var(--zui-type-size-xs);
+    font-family: var(--zui-type-family-mono);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.pd-track {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 18px;
+    cursor: pointer;
+}
+
+.pd-track:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 2px;
+    border-radius: var(--zui-radius-sm);
+}
+
+.pd-track__rail {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    right: 7px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 16%, transparent);
+}
+
+.pd-track[data-gradient="temperature"] .pd-track__rail {
+    background-image: linear-gradient(to right, #3f7fe6, #d8dde3 50%, #f0b13a);
+}
+
+.pd-track[data-gradient="tint"] .pd-track__rail {
+    background-image: linear-gradient(to right, #43b34e, #d8dde3 50%, #d64fc8);
+}
+
+.pd-track[data-gradient="hue"] .pd-track__rail {
+    background-image: linear-gradient(to right, #00c8c8, #4060ff, #e040e0, #ff4040 50%, #f0c020, #40d040, #00c8c8);
+}
+
+.pd-track[data-gradient="saturation"] .pd-track__rail {
+    background-image: linear-gradient(to right, #8a8a8a, #c46a3f 50%, #ff4a1a);
+}
+
+.pd-track__fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 2px;
+    background-color: var(--zui-color-primary);
+}
+
+/* The setting's default, as a tick, so the way back is visible. */
+.pd-track__zero {
+    position: absolute;
+    top: -3px;
+    width: 1px;
+    height: 10px;
+    margin-left: -0.5px;
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 35%, transparent);
+}
+
+.pd-track__thumb {
+    position: absolute;
+    top: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 6px;
+    background-color: var(--zui-color-background);
+    box-shadow: 0 0 0 1.5px var(--zui-color-foreground), 0 1px 3px rgb(0 0 0 / 0.3);
+    transform: translate(-50%, -50%);
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.pd-track:hover .pd-track__thumb,
+.pd-track[data-dragging="true"] .pd-track__thumb {
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+/* ---- Tone curve -------------------------------------------------------------------------- */
+
+.pd-curve {
+    gap: var(--zui-space-sm);
+}
+
+.pd-curve__well {
+    position: relative;
+    flex: none;
+    padding: 8px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 4%, var(--zui-color-background));
+    box-shadow: inset 0 0 0 1px var(--pd-edge);
+}
+
+/* The points sit on the plot's edges, so the well's padding keeps their handles inside it. */
+.pd-curve__plot {
+    position: relative;
+    height: 164px;
+    color: var(--zui-color-foreground);
+}
+
+.pd-curve__canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.pd-curve__point {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 6px;
+    background-color: var(--zui-color-background);
+    box-shadow: 0 0 0 1.5px var(--zui-color-foreground);
+    cursor: ns-resize;
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.pd-curve__point[data-active="true"] {
+    background-color: var(--zui-color-primary);
+    transform: scale(1.25);
+}
+
+.pd-curve__point:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 2px;
+}
+
+.pd-curve__foot {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 28px;
+}
+
+/* A floating tag in the plot's corner, so a value appearing moves nothing. */
+.pd-curve__readout {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    padding: 2px 6px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--zui-color-popover);
+    color: var(--zui-color-popover-foreground);
+    box-shadow: 0 0 0 1px var(--zui-color-border);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    white-space: pre;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.pd-curve__readout[data-shown="true"] {
+    opacity: 1;
+}
+
+.pd-curve__label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.pd-curve__presets.pd-curve__presets {
+    flex: none;
+}
+
+/* ---- Filmstrip --------------------------------------------------------------------------- */
+
+.pd-filmstrip {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 6px;
+    height: 92px;
+    padding: 8px var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: var(--pd-bar);
+}
+
+.pd-film {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
+    padding: 3px;
+    border-radius: var(--zui-radius-md);
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.pd-film:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 70%, transparent);
+}
+
+.pd-film[data-current="true"] {
+    background-color: var(--zui-color-accent);
+    box-shadow: inset 0 0 0 1.5px var(--zui-color-primary);
+}
+
+.pd-film:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 1px;
+}
+
+.pd-film__thumb {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: var(--zui-radius-sm);
+}
+
+.pd-film__thumb > .pd-developed {
+    position: absolute;
+    inset: 0;
+}
+
+.pd-film[data-flag="reject"] .pd-film__thumb > .pd-developed {
+    opacity: 0.35;
+}
+
+/* The flag's two icons share one corner; only the photo's own shows. */
+.pd-film__flag {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    color: #ffffff;
+}
+
+.pd-film__flag .lucide,
+.pd-film__edited .lucide {
+    width: 11px;
+    height: 11px;
+}
+
+.pd-film__pick,
+.pd-film__reject {
+    visibility: hidden;
+}
+
+.pd-film[data-flag="pick"] .pd-film__pick,
+.pd-film[data-flag="reject"] .pd-film__reject {
+    visibility: visible;
+}
+
+.pd-film__edited {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    display: flex;
+    padding: 1px;
+    border-radius: 3px;
+    background-color: rgb(0 0 0 / 0.45);
+    color: #ffffff;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.pd-film__edited[data-on="true"] {
+    opacity: 1;
+}
+
+.pd-film__caption {
+    flex: none;
+    align-items: center;
+    gap: 4px;
+    height: 12px;
+    padding: 0 1px;
+}
+
+.pd-film__number {
+    flex: none;
+    font-size: 10px;
+}
+
+.pd-film__stars {
+    flex: 1 1 auto;
+    gap: 2px;
+    min-width: 0;
+}
+
+.pd-film__star {
+    flex: none;
+    width: 4px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 18%, transparent);
+}
+
+.pd-film__star[data-on="true"] {
+    background-color: #f5b301;
+}
+
+.pd-film__label {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px var(--pd-edge);
+}
+
+/* ---- Status line ------------------------------------------------------------------------- */
+
+.pd-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 26px;
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: var(--pd-bar);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.pd-status > * {
+    flex: none;
+}
+
+.pd-status__file,
+.pd-status__lens {
+    color: var(--zui-color-foreground);
+}
+
+/* Widths leave room for the widest value each slot takes: letters and units are wider than a
+   tabular digit, so the slots are a little more than one `ch` per character. */
+.pd-status__file { min-width: 12ch; font-family: var(--zui-type-family-mono); }
+.pd-status__index { min-width: 9ch; }
+.pd-status__focal { min-width: 8ch; text-align: right; }
+.pd-status__iso { min-width: 9ch; text-align: right; }
+.pd-status__shutter { min-width: 9ch; text-align: right; }
+.pd-status__aperture { min-width: 7ch; text-align: right; }
+.pd-status__bias { min-width: 8ch; text-align: right; }
+.pd-status__taken { min-width: 16ch; }
+
+/* The one slot that takes the slack, so nothing else in the line depends on its text. */
+.pd-status__lens.pd-status__lens {
+    flex: 1 1 0;
+}
+
+.pd-status__divider {
+    width: 1px;
+    height: 14px;
+    background-color: var(--zui-color-border);
+}

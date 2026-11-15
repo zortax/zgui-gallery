@@ -1,0 +1,15 @@
+.bg-fields {
+    width: 100%;
+    max-width: 400px;
+    gap: var(--zui-space-lg);
+}
+
+.bg-field.bg-field {
+    width: 100%;
+}
+
+/* The field takes the room the buttons leave. */
+.bg-field__input.bg-field__input {
+    flex: 1 1 auto;
+    min-width: 0;
+}

@@ -1,0 +1,507 @@
+/* The messenger fills whatever frame it is put in. */
+.chat {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+}
+
+/* Avatars take one of the theme's chart colours, so every theme tints them its own way. */
+.chat-avatar.chat-avatar > .zui-avatar__fallback {
+    font-weight: var(--zui-type-weight-semibold);
+}
+.chat-avatar.chat-avatar[data-tone="1"] > .zui-avatar__fallback {
+    background-color: color-mix(in oklab, var(--zui-color-chart-1) 24%, var(--zui-color-card));
+    color: color-mix(in oklab, var(--zui-color-chart-1) 65%, var(--zui-color-foreground));
+}
+.chat-avatar.chat-avatar[data-tone="2"] > .zui-avatar__fallback {
+    background-color: color-mix(in oklab, var(--zui-color-chart-2) 24%, var(--zui-color-card));
+    color: color-mix(in oklab, var(--zui-color-chart-2) 65%, var(--zui-color-foreground));
+}
+.chat-avatar.chat-avatar[data-tone="3"] > .zui-avatar__fallback {
+    background-color: color-mix(in oklab, var(--zui-color-chart-3) 24%, var(--zui-color-card));
+    color: color-mix(in oklab, var(--zui-color-chart-3) 65%, var(--zui-color-foreground));
+}
+.chat-avatar.chat-avatar[data-tone="4"] > .zui-avatar__fallback {
+    background-color: color-mix(in oklab, var(--zui-color-chart-4) 24%, var(--zui-color-card));
+    color: color-mix(in oklab, var(--zui-color-chart-4) 65%, var(--zui-color-foreground));
+}
+.chat-avatar.chat-avatar[data-tone="5"] > .zui-avatar__fallback {
+    background-color: color-mix(in oklab, var(--zui-color-chart-5) 24%, var(--zui-color-card));
+    color: color-mix(in oklab, var(--zui-color-chart-5) 65%, var(--zui-color-foreground));
+}
+.chat-avatar.chat-avatar > .zui-avatar__badge {
+    background-color: var(--zui-color-success);
+}
+
+/* The conversation list. */
+.chat-list {
+    flex: none;
+    width: 320px;
+    min-height: 0;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-lg) var(--zui-space-md) 0;
+    border-right: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+}
+
+.chat-list__header {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: 0 var(--zui-space-xs);
+}
+
+.chat-list__title {
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.chat-list__search.chat-list__search {
+    background-color: var(--zui-color-background);
+}
+
+.chat-list__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0 calc(var(--zui-space-md) * -1);
+}
+
+/* The list and the thread keep their scrollbars' gutters, so a search that leaves two rows, or
+   a short thread after a long one, does not widen what is in them. */
+.chat-list__scroll .zui-scroll-area__viewport.zui-scroll-area__viewport,
+.chat-messages .zui-scroll-area__viewport.zui-scroll-area__viewport {
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+/* Counts keep their place at zero and fade, in tabular figures with room for two digits. */
+.chat-list__count.chat-list__count,
+.chat-row__unread.chat-row__unread {
+    font-variant-numeric: tabular-nums;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility 0s;
+}
+
+.chat-list__count.chat-list__count[data-none="true"],
+.chat-row__unread.chat-row__unread[data-none="true"] {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility 0s linear var(--zui-motion-duration-normal);
+}
+
+.chat-list__items {
+    gap: 2px;
+    padding: 0 var(--zui-space-md) var(--zui-space-md);
+}
+
+.chat-list__none {
+    padding: var(--zui-space-xl) 0;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+    text-align: center;
+}
+
+/* One conversation. */
+.chat-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-sm) var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    cursor: pointer;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.chat-row:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 60%, transparent);
+}
+
+.chat-row[data-active="true"] {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-accent-foreground);
+}
+
+.chat-row:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.chat-row__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.chat-row__top,
+.chat-row__bottom {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.chat-row__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.chat-row__time {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.chat-row__preview,
+.chat-row__typing {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.chat-row__typing {
+    color: var(--zui-color-success);
+    font-style: italic;
+}
+
+.chat-row[data-unread="true"] .chat-row__preview {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.chat-row__unread.chat-row__unread {
+    flex: none;
+    min-width: calc(2ch + 12px);
+    min-height: 20px;
+    padding: 0 6px;
+    justify-content: center;
+    border-radius: var(--zui-radius-full);
+}
+
+/* The open thread. */
+.chat-thread {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+.chat-header {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    min-height: 64px;
+    padding: var(--zui-space-sm) var(--zui-space-lg);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.chat-header__who {
+    gap: 1px;
+}
+
+.chat-header__actions {
+    flex: none;
+    gap: var(--zui-space-xs);
+}
+
+.chat-header__name {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.chat-header__status {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.chat-header__status[data-typing="true"] {
+    color: var(--zui-color-success);
+}
+
+.chat-messages {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* At least as tall as the viewport, with the messages at the bottom like any messenger. */
+.chat-messages__list {
+    min-height: 100%;
+    justify-content: flex-end;
+    padding: var(--zui-space-lg) var(--zui-space-xl) var(--zui-space-sm);
+}
+
+.chat-messages__end {
+    height: 1px;
+    flex: none;
+}
+
+/* A day heading. */
+.chat-day {
+    align-items: center;
+    gap: var(--zui-space-md);
+    margin: var(--zui-space-lg) 0 var(--zui-space-md);
+}
+
+.chat-day__rule {
+    flex: 1 1 0;
+}
+
+.chat-day__label {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+/* A message: their side on the left with an avatar column, mine on the right. */
+.chat-msg {
+    align-items: flex-end;
+    gap: var(--zui-space-sm);
+    margin-top: 2px;
+}
+
+.chat-msg[data-first="true"] {
+    margin-top: var(--zui-space-md);
+}
+
+.chat-msg[data-side="me"] {
+    justify-content: flex-end;
+}
+
+/* The avatar is there beside every bubble of theirs and shows beside the last of a run. */
+.chat-msg__avatar {
+    flex: none;
+    width: 24px;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.chat-msg[data-last="true"] .chat-msg__avatar,
+.chat-typing .chat-msg__avatar {
+    opacity: 1;
+}
+
+.chat-msg__stack {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 68%;
+    gap: var(--zui-space-xs);
+}
+
+.chat-msg[data-side="me"] .chat-msg__stack {
+    align-items: flex-end;
+}
+
+.chat-msg[data-side="them"] .chat-msg__stack {
+    align-items: flex-start;
+}
+
+.chat-bubble {
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border-radius: var(--zui-radius-xl);
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+}
+
+.chat-msg[data-side="them"] .chat-bubble {
+    background-color: var(--zui-color-muted);
+    color: var(--zui-color-foreground);
+    border-bottom-left-radius: var(--zui-radius-sm);
+    border-top-left-radius: var(--zui-radius-sm);
+}
+
+.chat-msg[data-side="them"][data-first="true"] .chat-bubble {
+    border-top-left-radius: var(--zui-radius-xl);
+}
+
+.chat-msg[data-side="me"] .chat-bubble {
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+    border-bottom-right-radius: var(--zui-radius-sm);
+    border-top-right-radius: var(--zui-radius-sm);
+}
+
+.chat-msg[data-side="me"][data-first="true"] .chat-bubble {
+    border-top-right-radius: var(--zui-radius-xl);
+}
+
+/* The time under a run, lined up with the bubbles rather than the avatar. When another bubble
+   joins the run, its slot folds from one row to none. */
+.chat-msg__meta-slot {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+.chat-msg__meta-slot[data-shown="true"] {
+    grid-template-rows: 1fr;
+}
+
+.chat-msg__fold {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.chat-msg__meta {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-xs) var(--zui-space-xs) 0;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    --zui-icon-sm: 14px;
+}
+
+.chat-msg__meta[data-side="them"] {
+    padding-left: calc(24px + var(--zui-space-sm) + var(--zui-space-xs));
+}
+
+.chat-msg__meta[data-side="me"] {
+    justify-content: flex-end;
+    color: var(--zui-color-info);
+}
+
+.chat-msg__meta[data-side="me"] > text {
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Attachments. */
+.chat-file {
+    align-items: center;
+    gap: var(--zui-space-md);
+    width: 280px;
+    padding: var(--zui-space-sm) var(--zui-space-sm) var(--zui-space-sm) var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.chat-file__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 16%, transparent);
+    color: var(--zui-color-destructive);
+}
+
+.chat-file__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 1px;
+}
+
+.chat-file__name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.chat-file__size {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.chat-image {
+    gap: var(--zui-space-xs);
+    width: 260px;
+}
+
+.chat-image__preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 160px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    color: color-mix(in oklab, var(--zui-color-foreground) 55%, transparent);
+    background-image: linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--zui-color-chart-4) 45%, var(--zui-color-card)),
+        color-mix(in oklab, var(--zui-color-chart-2) 35%, var(--zui-color-card))
+    );
+}
+
+.chat-image__caption {
+    padding: 0 var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* The typing indicator: three dots bouncing one after another, on a line under the thread that
+   is always there and only fades in. */
+.chat-typing {
+    flex: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility 0s linear var(--zui-motion-duration-normal);
+}
+
+.chat-typing[data-typing="true"] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility 0s;
+}
+
+.chat-typing__bubble.chat-typing__bubble {
+    align-items: center;
+    gap: 4px;
+    height: calc(var(--zui-type-leading-sm) + 2 * var(--zui-space-sm));
+    padding: 0 var(--zui-space-md);
+}
+
+.chat-typing__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted-foreground);
+    animation: chat-typing-bounce 1.2s ease-in-out infinite;
+}
+
+.chat-typing__dot--2 {
+    animation-delay: 0.15s;
+}
+
+.chat-typing__dot--3 {
+    animation-delay: 0.3s;
+}
+
+@keyframes chat-typing-bounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.45;
+    }
+    30% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+/* The composer. */
+.chat-composer {
+    flex: none;
+    padding: var(--zui-space-md) var(--zui-space-xl) var(--zui-space-lg);
+}
+
+.chat-composer__group.chat-composer__group {
+    min-height: 44px;
+    border-radius: var(--zui-radius-xl);
+    background-color: var(--zui-color-card);
+}

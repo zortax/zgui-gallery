@@ -1,0 +1,44 @@
+.collapsible-demo {
+    width: 100%;
+    max-width: 360px;
+    gap: var(--zui-space-sm);
+}
+
+.collapsible-demo__header {
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-lg);
+    padding: 0 var(--zui-space-xs) 0 var(--zui-space-lg);
+}
+
+.collapsible-demo__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-foreground);
+}
+
+/* The trigger is drawn as a square ghost button. */
+.collapsible-demo__toggle.collapsible-demo__toggle {
+    justify-content: center;
+    width: calc(var(--zui-space-base) * 8);
+    height: calc(var(--zui-space-base) * 8);
+    padding: 0;
+    color: var(--zui-color-foreground);
+}
+
+.collapsible-demo__toggle.collapsible-demo__toggle:hover {
+    background-color: var(--zui-color-accent);
+}
+
+.collapsible-demo__repo {
+    padding: var(--zui-space-sm) var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-foreground);
+}
+
+.collapsible-demo__more {
+    gap: var(--zui-space-sm);
+}

@@ -1,0 +1,48 @@
+.els {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--zui-space-lg);
+    width: 100%;
+}
+
+.els__cell {
+    gap: var(--zui-space-xs);
+    min-width: 0;
+}
+
+.els__name {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.els__demo {
+    gap: var(--zui-space-xs);
+    height: 132px;
+    padding: var(--zui-space-xs);
+    border: 1px dashed var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+}
+
+.els__item {
+    padding: var(--zui-space-xs) var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 18%, var(--zui-color-card));
+    border: 1px solid color-mix(in oklab, var(--zui-color-primary) 40%, transparent);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+.els__demo--block > .els__item {
+    margin-bottom: var(--zui-space-xs);
+}
+
+.els__layer--front {
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.els__scroll-body {
+    gap: var(--zui-space-xs);
+}

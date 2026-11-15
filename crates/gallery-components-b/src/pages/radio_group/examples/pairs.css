@@ -1,0 +1,41 @@
+.radio-pair {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+}
+
+.radio-pairs--row.radio-pairs--row {
+    gap: var(--zui-space-xl);
+}
+
+.radio-note {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.radio-error {
+    color: var(--zui-color-destructive);
+    font-size: var(--zui-type-size-sm);
+}
+
+.radio-states {
+    align-items: flex-start;
+    gap: var(--zui-space-2xl);
+}
+
+.radio-state {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.radio-state__value {
+    padding: 2px var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--zui-color-muted);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}

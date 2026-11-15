@@ -1,0 +1,20 @@
+.chart-demo.chart-demo {
+    width: 100%;
+    max-width: 760px;
+}
+
+.chart-demo__trend {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.chart-demo__footer {
+    gap: var(--zui-space-xs);
+}
+
+.chart-demo__muted {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}

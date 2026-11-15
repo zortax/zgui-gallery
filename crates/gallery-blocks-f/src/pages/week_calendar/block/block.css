@@ -1,0 +1,1051 @@
+.wcal {
+    --wcal-gutter: 56px;
+    --wcal-line: var(--zui-color-border);
+    --wcal-half: color-mix(in oklab, var(--zui-color-border) 45%, transparent);
+    --wcal-weekend: color-mix(in oklab, var(--zui-color-muted) 55%, transparent);
+    --wcal-chrome: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+    --wcal-now: var(--zui-color-destructive);
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* Calendar colours are content: the person chose them, so they are the same in every theme.
+   What is drawn with them is mixed with the theme's own background and text, so an event reads
+   on light and dark alike. */
+[data-cal="work"] { --wcal-hue: oklch(0.6 0.16 252); }
+[data-cal="personal"] { --wcal-hue: oklch(0.58 0.2 300); }
+[data-cal="family"] { --wcal-hue: oklch(0.68 0.16 55); }
+[data-cal="holidays"] { --wcal-hue: oklch(0.62 0.14 155); }
+
+/* ---- sidebar ------------------------------------------------------------------------------ */
+
+.wcal-side {
+    flex: none;
+    /* As wide as the month needs: a theme with larger day cells gets a wider sidebar. */
+    min-width: 236px;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-md);
+    border-right: 1px solid var(--zui-color-border);
+    background-color: var(--wcal-chrome);
+}
+
+.wcal-new.wcal-new {
+    width: 100%;
+}
+
+.wcal-mini {
+    display: flex;
+    justify-content: center;
+}
+
+.wcal-mini__calendar.wcal-mini__calendar {
+    --zui-calendar-cell: 30px;
+    padding: 0;
+    background-color: transparent;
+}
+
+.wcal-side__rule.wcal-side__rule {
+    flex: none;
+}
+
+.wcal-cals {
+    gap: 2px;
+}
+
+.wcal-side__heading {
+    display: block;
+    padding: 0 var(--zui-space-sm) var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.wcal-cal {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 30px;
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    cursor: default;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.wcal-cal:hover {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 6%, transparent);
+}
+
+/* The checkbox takes its calendar's colour: it draws with the primary colour, so the row gives
+   it its own. */
+.wcal-cal__box.wcal-cal__box {
+    --zui-color-primary: var(--wcal-hue);
+    --zui-color-primary-foreground: oklch(0.99 0 0);
+    border-color: var(--wcal-hue);
+}
+
+.wcal-cal__name {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.wcal-cal__count {
+    display: block;
+    min-width: 2ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.wcal-side__zone {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    padding: 0 var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.wcal-side__zone-name {
+    flex: 1 1 0;
+}
+
+.wcal-side__zone-offset {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- header ------------------------------------------------------------------------------- */
+
+.wcal-main {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+.wcal-header {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: 56px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.wcal-steps {
+    flex: none;
+    align-items: center;
+}
+
+.wcal-today.wcal-today {
+    flex: none;
+    margin-right: var(--zui-space-xs);
+}
+
+/* Takes the room the buttons leave, so a longer title never moves them. */
+.wcal-heading {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 1px;
+    margin-left: var(--zui-space-sm);
+}
+
+.wcal-title,
+.wcal-subtitle {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.wcal-title {
+    font-family: var(--gallery-font-heading, var(--zui-type-family-sans));
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.wcal-subtitle {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.wcal-switch.wcal-switch {
+    flex: none;
+}
+
+.wcal-switch__item.wcal-switch__item {
+    min-width: 60px;
+}
+
+/* ---- the panes ---------------------------------------------------------------------------- */
+
+/* The grid and the month share this one cell and cross-fade. */
+.wcal-panes {
+    flex: 1 1 0;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+}
+
+/* The pane going away fades out and then turns hidden, so nothing in it can be tabbed to. */
+.wcal-scroll,
+.wcal-month {
+    min-width: 0;
+    min-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        visibility 0s linear var(--zui-motion-duration-normal);
+}
+
+.wcal-scroll[data-active="true"],
+.wcal-month[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        visibility 0s;
+}
+
+/* ---- the week grid ------------------------------------------------------------------------ */
+
+/* Always taller than the region, so the scrollbar is always there. */
+.wcal-scroll {
+    overflow-x: hidden;
+    overflow-y: scroll;
+    outline: none;
+}
+
+.wcal-scroll:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.wcal-sheet {
+    flex: none;
+}
+
+.wcal-head {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    flex: none;
+    border-bottom: 1px solid var(--wcal-line);
+    background-color: var(--zui-color-background);
+}
+
+.wcal-head__days {
+    flex: none;
+    height: var(--wcal-day-row);
+}
+
+.wcal-corner {
+    flex: none;
+    justify-content: flex-end;
+    align-items: flex-end;
+    width: var(--wcal-gutter);
+    padding: 0 var(--zui-space-sm) 6px 0;
+    color: var(--zui-color-muted-foreground);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.wcal-corner__zone {
+    display: block;
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.wcal-corner__offset {
+    display: block;
+}
+
+.wcal-dayheads {
+    display: grid;
+    flex: 1 1 0;
+    min-width: 0;
+    grid-template-columns: var(--wcal-cols);
+}
+
+.wcal-dayhead {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    border-left: 1px solid var(--wcal-line);
+    outline: none;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.wcal-dayhead[data-weekend="true"] {
+    background-color: var(--wcal-weekend);
+}
+
+.wcal-dayhead:hover {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 5%, transparent);
+}
+
+.wcal-dayhead:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.wcal-dayhead__name {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.wcal-dayhead__num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 4px;
+    border-radius: 999px;
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-semibold);
+    font-variant-numeric: tabular-nums;
+}
+
+.wcal-dayhead[data-today="true"] .wcal-dayhead__name {
+    color: var(--wcal-now);
+}
+
+.wcal-dayhead[data-today="true"] .wcal-dayhead__num {
+    background-color: var(--wcal-now);
+    color: oklch(0.99 0 0);
+}
+
+/* The all-day lane: always this tall. */
+.wcal-head__lane {
+    flex: none;
+    height: var(--wcal-lane);
+    border-top: 1px solid var(--wcal-line);
+}
+
+.wcal-lane-label {
+    flex: none;
+    width: var(--wcal-gutter);
+    padding: 7px var(--zui-space-sm) 0 0;
+    color: var(--zui-color-muted-foreground);
+    font-size: 10px;
+    text-align: right;
+}
+
+.wcal-lane {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.wcal-lane__cols {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: var(--wcal-cols);
+}
+
+.wcal-lane__col {
+    border-left: 1px solid var(--wcal-line);
+}
+
+.wcal-lane__col[data-weekend="true"] {
+    background-color: var(--wcal-weekend);
+}
+
+.wcal-bar {
+    position: absolute;
+    height: 20px;
+    padding: 0 3px 0 4px;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.wcal-bar__fill {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 6px;
+    overflow: hidden;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--wcal-hue) 22%, var(--zui-color-background));
+    color: color-mix(in oklab, var(--wcal-hue) 60%, var(--zui-color-foreground));
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+}
+
+.wcal-bar__title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.wcal-bar[data-hidden="true"] {
+    opacity: 0;
+}
+
+.wcal-more-slot {
+    position: absolute;
+    height: 18px;
+    padding: 0 3px 0 4px;
+}
+
+.wcal-more.wcal-more {
+    height: 18px;
+    padding: 0 6px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    font-variant-numeric: tabular-nums;
+}
+
+/* The hours. */
+.wcal-body {
+    flex: none;
+    height: calc(var(--wcal-hour) * 24);
+}
+
+.wcal-gutter {
+    position: relative;
+    flex: none;
+    width: var(--wcal-gutter);
+}
+
+.wcal-hour,
+.wcal-gutter__now {
+    position: absolute;
+    right: var(--zui-space-sm);
+    display: block;
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    line-height: 14px;
+    transform: translateY(-7px);
+}
+
+.wcal-hour {
+    color: var(--zui-color-muted-foreground);
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.wcal-hour[data-covered="true"] {
+    opacity: 0;
+}
+
+.wcal-gutter__now {
+    z-index: 1;
+    padding: 0 4px;
+    border-radius: 4px;
+    background-color: var(--wcal-now);
+    color: oklch(0.99 0 0);
+    font-weight: var(--zui-type-weight-semibold);
+    visibility: hidden;
+}
+
+.wcal-gutter__now[data-shown="true"] {
+    visibility: visible;
+}
+
+.wcal-canvas {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.wcal-cols,
+.wcal-lines {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.wcal-cols {
+    display: grid;
+    grid-template-columns: var(--wcal-cols);
+}
+
+.wcal-col {
+    border-left: 1px solid var(--wcal-line);
+}
+
+.wcal-col[data-weekend="true"] {
+    background-color: var(--wcal-weekend);
+}
+
+.wcal-col[data-today="true"] {
+    background-color: color-mix(in oklab, var(--wcal-now) 3%, transparent);
+}
+
+.wcal-line {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 0;
+    border-top: 1px solid var(--wcal-line);
+}
+
+.wcal-line[data-half="true"] {
+    border-top-color: var(--wcal-half);
+}
+
+/* The time now. */
+.wcal-now {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 4;
+    height: 0;
+    border-top: 1px solid color-mix(in oklab, var(--wcal-now) 40%, transparent);
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.wcal-now[data-shown="true"] {
+    visibility: visible;
+}
+
+.wcal-now__today {
+    position: absolute;
+    top: -2px;
+    height: 2px;
+    background-color: var(--wcal-now);
+}
+
+.wcal-now__dot {
+    position: absolute;
+    top: -4px;
+    left: -5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background-color: var(--wcal-now);
+}
+
+/* Events. They slide to where they land, except while a drag holds them. */
+.wcal-event {
+    position: absolute;
+    z-index: 1;
+    transition: top var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        height var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        left var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        width var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.wcal-event[data-dragging="true"] {
+    z-index: 5;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.wcal-event[data-hidden="true"] {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.wcal-event__card {
+    position: absolute;
+    top: 1px;
+    right: 2px;
+    bottom: 1px;
+    left: 1px;
+    gap: 1px;
+    padding: 3px 6px;
+    overflow: hidden;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--wcal-hue) 20%, var(--zui-color-background));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--wcal-hue) 38%, var(--zui-color-background));
+    color: color-mix(in oklab, var(--wcal-hue) 55%, var(--zui-color-foreground));
+    font-size: 11px;
+    line-height: 14px;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        box-shadow var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.wcal-event:hover .wcal-event__card {
+    background-color: color-mix(in oklab, var(--wcal-hue) 28%, var(--zui-color-background));
+}
+
+.wcal-event__title,
+.wcal-event__time,
+.wcal-event__place {
+    display: block;
+    flex: none;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.wcal-event__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.wcal-event__time {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+}
+
+.wcal-event__place {
+    opacity: 0.75;
+}
+
+/* Up to half an hour: one line, the title then the time. */
+.wcal-event[data-size="short"] .wcal-event__card {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 0 6px;
+}
+
+.wcal-event[data-size="short"] .wcal-event__title {
+    flex: 0 1 auto;
+}
+
+/* The time takes what the title leaves, so the title is the last to be cut short. */
+.wcal-event[data-size="short"] .wcal-event__time {
+    flex: 1 1 0;
+}
+
+.wcal-event[data-size="short"] .wcal-event__place,
+.wcal-event[data-size="medium"] .wcal-event__place {
+    display: none;
+}
+
+/* Selected: filled with its colour. Only colours change, never a size. */
+.wcal-event[data-selected="true"] .wcal-event__card {
+    background-color: var(--wcal-hue);
+    box-shadow: inset 0 0 0 1px var(--wcal-hue), var(--zui-shadow-md);
+    color: oklch(0.99 0 0);
+}
+
+/* The grid keeps the focus, so the event the keys are on gets the focus ring. */
+.wcal-scroll:focus-visible .wcal-event[data-selected="true"] .wcal-event__card {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 1px;
+}
+
+.wcal-event[data-dragging="true"] .wcal-event__card {
+    box-shadow: inset 0 0 0 1px var(--wcal-hue), var(--zui-shadow-lg);
+}
+
+.wcal-event__grip {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 6px;
+    cursor: ns-resize;
+}
+
+/* What a drag draws. */
+.wcal-ghost {
+    position: absolute;
+    z-index: 5;
+    gap: 1px;
+    padding: 3px 6px;
+    overflow: hidden;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 16%, var(--zui-color-background));
+    box-shadow: inset 0 0 0 1px var(--zui-color-primary), var(--zui-shadow-md);
+    color: var(--zui-color-foreground);
+    font-size: 11px;
+    line-height: 14px;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.wcal-ghost[data-shown="true"] {
+    visibility: visible;
+}
+
+.wcal-ghost__title,
+.wcal-ghost__time {
+    display: block;
+    white-space: nowrap;
+}
+
+.wcal-ghost__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.wcal-ghost__time {
+    font-variant-numeric: tabular-nums;
+}
+
+/* A column-wide slot the pill is laid in: at its left edge, or its right edge in the right
+   half of the week, so the pill never runs past the grid. */
+.wcal-readout-slot {
+    position: absolute;
+    z-index: 7;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    height: 22px;
+    padding: 0 4px;
+    pointer-events: none;
+}
+
+.wcal-readout-slot[data-end="true"] {
+    justify-content: flex-end;
+}
+
+.wcal-readout {
+    display: flex;
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background-color: var(--zui-color-foreground);
+    box-shadow: var(--zui-shadow-md);
+    color: var(--zui-color-background);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    line-height: 14px;
+    white-space: nowrap;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.wcal-readout[data-shown="true"] {
+    visibility: visible;
+}
+
+.wcal-readout__length {
+    opacity: 0.7;
+}
+
+/* The selected event's frame, which the editor is anchored to. */
+.wcal-anchor {
+    position: absolute;
+    pointer-events: none;
+}
+
+/* ---- the month ---------------------------------------------------------------------------- */
+
+.wcal-month {
+    background-color: var(--zui-color-background);
+}
+
+.wcal-month__names {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    height: 32px;
+    border-bottom: 1px solid var(--wcal-line);
+}
+
+.wcal-month__name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.wcal-month__grid {
+    display: grid;
+    flex: 1 1 0;
+    min-height: 0;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+}
+
+.wcal-mcell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    min-height: 0;
+    padding: 4px 6px;
+    overflow: hidden;
+    border-right: 1px solid var(--wcal-line);
+    border-bottom: 1px solid var(--wcal-line);
+    outline: none;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.wcal-mcell[data-weekend="true"] {
+    background-color: var(--wcal-weekend);
+}
+
+.wcal-mcell:hover {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 4%, transparent);
+}
+
+.wcal-mcell[data-focus="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 8%, transparent);
+}
+
+.wcal-month__grid {
+    outline: none;
+}
+
+.wcal-month__grid:focus-visible .wcal-mcell[data-focus="true"] {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.wcal-mcell[data-out="true"] {
+    color: var(--zui-color-muted-foreground);
+}
+
+.wcal-mcell[data-out="true"] .wcal-mcell__items {
+    opacity: 0.6;
+}
+
+.wcal-mcell__num {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 3px;
+    border-radius: 999px;
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    font-variant-numeric: tabular-nums;
+}
+
+.wcal-mcell[data-today="true"] .wcal-mcell__num {
+    background-color: var(--wcal-now);
+    color: oklch(0.99 0 0);
+}
+
+.wcal-mcell__items {
+    flex: none;
+    gap: 1px;
+    min-width: 0;
+}
+
+.wcal-mitem {
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    height: 16px;
+    font-size: 11px;
+}
+
+.wcal-mitem__dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--wcal-hue);
+}
+
+.wcal-mitem__time {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.wcal-mitem__title {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.wcal-mcell__more {
+    display: block;
+    color: var(--zui-color-muted-foreground);
+    font-size: 11px;
+    font-weight: var(--zui-type-weight-medium);
+    visibility: hidden;
+}
+
+.wcal-mcell__more[data-shown="true"] {
+    visibility: visible;
+}
+
+/* ---- popovers ----------------------------------------------------------------------------- */
+
+/* Sized in the theme's own text, so a theme with larger type gets a wider editor. */
+.wcal-editor.wcal-editor {
+    width: 27em;
+    min-width: 320px;
+    padding: var(--zui-space-md);
+}
+
+.wcal-editor__form {
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-popover-foreground);
+}
+
+.wcal-editor__title.wcal-editor__title {
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.wcal-editor__row {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+}
+
+.wcal-editor__row--top {
+    align-items: flex-start;
+}
+
+.wcal-editor__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 32px;
+    color: var(--zui-color-muted-foreground);
+}
+
+.wcal-editor__swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    background-color: var(--wcal-hue);
+}
+
+.wcal-editor__day.wcal-editor__day {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.wcal-editor__time.wcal-editor__time {
+    flex: none;
+    /* Five figures, the field's padding and its border. */
+    width: calc(5ch + 32px);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.wcal-editor__dash {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.wcal-editor__cal.wcal-editor__cal,
+.wcal-editor__field.wcal-editor__field,
+.wcal-editor__notes.wcal-editor__notes {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.wcal-editor__notes.wcal-editor__notes {
+    height: 72px;
+}
+
+/* A line that is always there, so a complaint about a time moves nothing. */
+.wcal-editor__hint {
+    display: block;
+    height: 16px;
+    margin-top: -4px;
+    padding-left: 28px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--zui-color-destructive);
+    font-size: var(--zui-type-size-xs);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.wcal-editor__hint[data-shown="true"] {
+    opacity: 1;
+}
+
+.wcal-editor__actions {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    margin-top: var(--zui-space-xs);
+    padding-top: var(--zui-space-sm);
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.wcal-editor__delete.wcal-editor__delete {
+    color: var(--zui-color-destructive);
+}
+
+.wcal-cal-item {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.wcal-cal-item__dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background-color: var(--wcal-hue);
+}
+
+.wcal-day-list.wcal-day-list {
+    width: 264px;
+    padding: var(--zui-space-sm);
+}
+
+.wcal-day-list__heading {
+    display: block;
+    padding: var(--zui-space-xs) var(--zui-space-sm) var(--zui-space-sm);
+    color: var(--zui-color-popover-foreground);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.wcal-day-list__rows {
+    gap: 2px;
+}
+
+.wcal-day-list__item {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 28px;
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--wcal-hue) 14%, transparent);
+    color: var(--zui-color-popover-foreground);
+}
+
+.wcal-day-list__dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--wcal-hue);
+}
+
+.wcal-day-list__title {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.wcal-day-list__cal {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}

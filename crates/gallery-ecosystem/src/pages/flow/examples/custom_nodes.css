@@ -1,0 +1,63 @@
+.flow-mixer {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    color: var(--zui-color-foreground);
+}
+
+/* A custom node draws its own card from the flow's tokens. */
+.mixer-node {
+    position: relative;
+    gap: var(--zui-space-sm);
+    width: 200px;
+    padding: var(--zui-space-md);
+    border: 1px solid var(--zf-node-border);
+    border-radius: var(--zf-node-radius);
+    background-color: var(--zf-node-bg);
+    color: var(--zf-node-fg);
+    box-shadow: var(--zf-node-shadow);
+}
+
+.zf-node[data-selected] .mixer-node {
+    border-color: var(--zf-node-border-selected);
+    box-shadow: 0 0 0 2px var(--zf-node-ring-selected);
+}
+
+.mixer-node--blend {
+    width: 170px;
+}
+
+.mixer-node--preview {
+    width: 180px;
+}
+
+.mixer-node__head,
+.mixer-node__row {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.mixer-node__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.mixer-node__meta {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zf-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.mixer-node__chip {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    border: 1px solid var(--zf-node-border);
+}
+
+.mixer-node__preview {
+    height: 72px;
+    border-radius: var(--zui-radius-md);
+    border: 1px solid var(--zf-node-border);
+    transition: background-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}

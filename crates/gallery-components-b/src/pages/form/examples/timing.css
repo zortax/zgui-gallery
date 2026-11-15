@@ -1,0 +1,10 @@
+.timing {
+    width: 400px;
+}
+
+.timing__state {
+    margin-top: var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}

@@ -1,0 +1,1228 @@
+.dbg {
+    /* The debug views' type: the code font at the theme's smallest size. */
+    --dbg-mono: var(--gallery-font-code);
+    --dbg-mono-size: var(--zui-type-size-xs);
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* One of several faces that take turns in one stacked cell: the cell is as large as the
+   largest, and only the face that applies shows. Doubled to win over a Button's transition. */
+.dbg-face.dbg-face {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility var(--zui-motion-duration-normal);
+}
+
+.dbg-face.dbg-face[data-on="true"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* A face fading out is still visible for a moment: it lets presses through to the one fading in. */
+.dbg-run__face:not([data-on="true"]),
+.dbg-file:not([data-on="true"]) {
+    pointer-events: none;
+}
+
+/* A cell whose children stack in one grid area and fill it, however much they hold: a pane's
+   list and its empty state, the stop strip's faces, the editors, the panel's views. */
+.dbg-pane__body,
+.dbg-banner,
+.dbg-files,
+.dbg-panel__views {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+}
+
+.dbg-pane__body > *,
+.dbg-banner > *,
+.dbg-files > *,
+.dbg-panel__views > * {
+    grid-area: 1 / 1;
+}
+
+/* Single-line labels end in an ellipsis rather than wrap. */
+.dbg-brand__name,
+.dbg-brand__path,
+.dbg-var__name,
+.dbg-var__value,
+.dbg-watch-row__expr,
+.dbg-watch-row__value,
+.dbg-frame__func,
+.dbg-frame__place,
+.dbg-bp__cond,
+.dbg-tab__name,
+.dbg-banner__title,
+.dbg-banner__where,
+.dbg-banner__detail,
+.dbg-banner__message,
+.dbg-banner__code,
+.dbg-banner__note,
+.dbg-banner__func {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* A value takes the colour the code gives its kind. */
+.dbg [data-tone="number"] { color: var(--syntax-number); }
+.dbg [data-tone="string"] { color: var(--syntax-string); }
+.dbg [data-tone="keyword"] { color: var(--syntax-boolean); }
+.dbg [data-tone="error"] { color: var(--zui-color-destructive); }
+.dbg [data-tone="none"] {
+    color: var(--zui-color-muted-foreground);
+    font-style: italic;
+}
+
+.dbg-tip {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.dbg-menu.dbg-menu {
+    min-width: 270px;
+}
+
+/* ---- Toolbar ---------------------------------------------------------------------------- */
+
+.dbg-toolbar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-height: 46px;
+    padding: 4px var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    white-space: nowrap;
+}
+
+.dbg-brand {
+    flex: 0 1 190px;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 92px;
+}
+
+.dbg-brand__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 16%, transparent);
+    color: color-mix(in oklab, var(--zui-color-destructive) 85%, var(--zui-color-foreground));
+}
+
+.dbg-brand__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 1px;
+}
+
+.dbg-brand__name {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.dbg-brand__path {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.dbg-toolbar__rule.dbg-toolbar__rule {
+    height: 26px;
+    margin: 0 var(--zui-space-xs);
+}
+
+/* The debug toolbar: one pill of icon buttons, coloured by what they do. */
+.dbg-controls {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 45%, transparent);
+}
+
+.dbg-controls__rule {
+    width: 1px;
+    height: 18px;
+    margin: 0 3px;
+    background-color: var(--zui-color-border);
+}
+
+.dbg-run {
+    flex: none;
+}
+
+.dbg-run__start.dbg-run__start,
+.dbg-run__continue.dbg-run__continue,
+.dbg-restart.dbg-restart {
+    color: var(--zui-color-success);
+}
+
+.dbg-run__pause.dbg-run__pause {
+    color: var(--zui-color-warning);
+}
+
+.dbg-step-over.dbg-step-over,
+.dbg-step-into.dbg-step-into,
+.dbg-step-out.dbg-step-out {
+    color: var(--zui-color-info);
+}
+
+.dbg-stop.dbg-stop {
+    color: var(--zui-color-destructive);
+}
+
+.dbg-launch,
+.dbg-thread {
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    height: 28px;
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    overflow: hidden;
+}
+
+.dbg-launch {
+    border: 1px solid var(--zui-color-border);
+}
+
+.dbg-launch__name {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.dbg-launch__kind {
+    padding: 0 5px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--zui-color-muted);
+    font-family: var(--dbg-mono);
+    font-size: 11px;
+}
+
+/* ---- Layout ----------------------------------------------------------------------------- */
+
+.dbg__body.dbg__body,
+.dbg__work.dbg__work {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+.dbg-side {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    background-color: color-mix(in oklab, var(--zui-color-muted) 28%, var(--zui-color-background));
+}
+
+.dbg-side__panes.dbg-side__panes {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+/* Always there along the top of the side bar; a bar runs through it while the program runs. */
+.dbg-track {
+    position: relative;
+    flex: none;
+    height: 2px;
+    overflow: hidden;
+}
+
+.dbg-track__bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 35%;
+    background-color: var(--zui-color-primary);
+    opacity: 0;
+    transform: translateX(-100%);
+}
+
+.dbg-side[data-running="true"] .dbg-track__bar {
+    opacity: 1;
+    animation: dbg-track 1.1s linear infinite;
+}
+
+@keyframes dbg-track {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(300%); }
+}
+
+/* ---- Side-bar sections ------------------------------------------------------------------ */
+
+.dbg-pane {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+}
+
+.dbg-pane-head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: 28px;
+    padding: 0 var(--zui-space-xs) 0 var(--zui-space-md);
+    white-space: nowrap;
+}
+
+.dbg-pane-head__title {
+    color: var(--zui-color-muted-foreground);
+    font-size: 11px;
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.dbg-pane-head__actions {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+}
+
+.dbg-pane-head__actions .zui-button.zui-button {
+    width: 22px;
+    height: 22px;
+    color: var(--zui-color-muted-foreground);
+}
+
+/* The body holds the scroll region and, over it in the same cell, the empty state. */
+.dbg-pane__body {
+    flex: 1 1 0;
+}
+
+.dbg-pane__area {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* Every section's list keeps its scrollbar gutter, so its rows never change width. */
+.dbg-pane__port {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: scroll;
+}
+
+.dbg-list {
+    position: relative;
+    flex: none;
+    width: 100%;
+    outline: none;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+/* While the program runs, the last paused values stay and dim. */
+.dbg-pane[data-running="true"] .dbg-list {
+    opacity: 0.45;
+}
+
+/* The empty state is a message over the list, with nothing to press: it lets presses through. */
+.dbg-pane__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-md);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    text-align: center;
+    pointer-events: none;
+}
+
+/* A row of a section's list: a fixed height, placed at its index by a transform, so rows that
+   come, go or move slide. Hover and selection are fills, focus an inset ring. */
+.dbg-row {
+    position: absolute;
+    top: 0;
+    left: 4px;
+    right: 4px;
+    align-items: center;
+    border-radius: var(--zui-radius-sm);
+    white-space: nowrap;
+    cursor: default;
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+    animation: dbg-row-in var(--zui-motion-duration-normal) var(--zui-motion-ease-out);
+}
+
+@keyframes dbg-row-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.dbg-row:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 60%, transparent);
+}
+
+.dbg-row[data-selected="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 16%, transparent);
+}
+
+.dbg-list:focus .dbg-row[data-selected="true"] {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-primary) 55%, transparent);
+}
+
+.dbg-var,
+.dbg-watch-row,
+.dbg-frame {
+    font-family: var(--dbg-mono);
+    font-size: var(--dbg-mono-size);
+}
+
+/* ---- Variables -------------------------------------------------------------------------- */
+
+.dbg-var {
+    gap: 3px;
+    height: 22px;
+    padding: 0 var(--zui-space-sm) 0 calc(var(--dbg-depth) * 12px + 2px);
+}
+
+/* A value that changed in the last step: its background flashes and settles; nothing else
+   about the row changes. Two identical keyframes, so a value that changes again restarts it. */
+.dbg-var__value[data-flash="a"] {
+    animation: dbg-flash-a 1.6s var(--zui-motion-ease-out);
+}
+
+.dbg-var__value[data-flash="b"] {
+    animation: dbg-flash-b 1.6s var(--zui-motion-ease-out);
+}
+
+@keyframes dbg-flash-a {
+    from { background-color: color-mix(in oklab, var(--zui-color-warning) 42%, transparent); }
+    to { background-color: transparent; }
+}
+
+@keyframes dbg-flash-b {
+    from { background-color: color-mix(in oklab, var(--zui-color-warning) 42%, transparent); }
+    to { background-color: transparent; }
+}
+
+.dbg-var__chevron {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+    visibility: hidden;
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dbg-var[data-parent="true"] .dbg-var__chevron {
+    visibility: visible;
+}
+
+.dbg-var[data-open="true"] .dbg-var__chevron {
+    transform: rotate(90deg);
+}
+
+.dbg-var__chevron:hover {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 10%, transparent);
+}
+
+.dbg-var__name {
+    flex: none;
+    max-width: 55%;
+    color: var(--syntax-property, var(--zui-color-foreground));
+}
+
+/* The value's own box, which the flash fills. */
+.dbg-var__value {
+    flex: 0 1 auto;
+    margin-left: -2px;
+    padding: 1px 4px;
+    border-radius: var(--zui-radius-sm);
+    color: var(--gallery-code-fg);
+}
+
+.dbg-var[data-scope="true"] {
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-xs);
+}
+
+.dbg-var[data-scope="true"] .dbg-var__name {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.dbg-var[data-scope="true"] .dbg-var__value {
+    color: var(--zui-color-muted-foreground);
+    font-style: italic;
+}
+
+/* ---- Watch ------------------------------------------------------------------------------ */
+
+.dbg-watch-row {
+    gap: 2px;
+    height: 24px;
+    padding: 0 0 0 var(--zui-space-sm);
+}
+
+/* While it is edited, the field is the row's only frame. */
+.dbg-watch-row.dbg-watch-row[data-editing="true"] {
+    background-color: transparent;
+}
+
+/* The expression and its value, and the field that edits it, in one stacked cell of the row. */
+.dbg-watch-row__cell {
+    flex: 1 1 auto;
+    align-items: center;
+    min-width: 0;
+    height: 24px;
+}
+
+.dbg-watch-row__shown {
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.dbg-watch-row[data-editing="true"] .dbg-watch-row__shown {
+    visibility: hidden;
+}
+
+.dbg-watch-row__expr {
+    flex: none;
+    max-width: 60%;
+    color: var(--syntax-property, var(--zui-color-foreground));
+}
+
+.dbg-watch-row__value {
+    flex: 1 1 auto;
+    color: var(--gallery-code-fg);
+}
+
+.dbg-watch__input.dbg-watch__input {
+    height: 22px;
+    min-height: 0;
+    padding: 0 6px;
+    border-radius: var(--zui-radius-sm);
+    font-family: var(--dbg-mono);
+    font-size: var(--dbg-mono-size);
+}
+
+/* Always laid out, so the value's width never depends on the pointer. */
+.dbg-watch-row__remove.dbg-watch-row__remove,
+.dbg-bp__tools .zui-button.zui-button {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--zui-color-muted-foreground);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dbg-watch-row:hover .dbg-watch-row__remove,
+.dbg-watch-row[data-selected="true"] .dbg-watch-row__remove,
+.dbg-bp:hover .dbg-bp__tools .zui-button,
+.dbg-bp[data-selected="true"] .dbg-bp__tools .zui-button {
+    opacity: 1;
+}
+
+/* ---- Call stack ------------------------------------------------------------------------- */
+
+.dbg-thread-row {
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 var(--zui-space-md);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.dbg-thread-row__name {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.dbg-thread-row__state {
+    justify-items: end;
+}
+
+.dbg-thread-row__word {
+    padding: 1px 6px;
+    border-radius: var(--zui-radius-sm);
+    font-size: 10px;
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.dbg-thread-row[data-state="breakpoint"] .dbg-thread-row__word,
+.dbg-thread-row[data-state="step"] .dbg-thread-row__word,
+.dbg-thread-row[data-state="pause"] .dbg-thread-row__word {
+    background-color: color-mix(in oklab, var(--zui-color-warning) 20%, transparent);
+    color: color-mix(in oklab, var(--zui-color-warning) 70%, var(--zui-color-foreground));
+}
+
+.dbg-thread-row[data-state="exception"] .dbg-thread-row__word {
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 18%, transparent);
+    color: color-mix(in oklab, var(--zui-color-destructive) 75%, var(--zui-color-foreground));
+}
+
+.dbg-thread-row[data-state="running"] .dbg-thread-row__word {
+    background-color: color-mix(in oklab, var(--zui-color-success) 18%, transparent);
+    color: color-mix(in oklab, var(--zui-color-success) 75%, var(--zui-color-foreground));
+}
+
+.dbg-frame {
+    gap: 4px;
+    height: 24px;
+    padding: 0 var(--zui-space-sm) 0 2px;
+}
+
+.dbg-frame__mark {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    color: var(--zui-color-warning);
+    visibility: hidden;
+}
+
+.dbg-frame[data-current="true"] .dbg-frame__mark {
+    visibility: visible;
+}
+
+.dbg-frame__func {
+    flex: 1 1 auto;
+    color: var(--syntax-function, var(--zui-color-foreground));
+}
+
+.dbg-frame__place {
+    flex: 0 1 auto;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.dbg-frame[data-library="true"] {
+    opacity: 0.55;
+}
+
+.dbg-frame[data-library="true"] .dbg-frame__func {
+    color: var(--zui-color-muted-foreground);
+}
+
+/* ---- Breakpoints ------------------------------------------------------------------------ */
+
+.dbg-bps__mute.dbg-bps__mute {
+    width: 22px;
+    min-width: 22px;
+    height: 22px;
+    padding: 0;
+    color: var(--zui-color-muted-foreground);
+}
+
+.dbg-bp-panic,
+.dbg-bp {
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 var(--zui-space-sm) 0 var(--zui-space-md);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.dbg-bp-panic__icon {
+    flex: none;
+    color: var(--zui-color-destructive);
+}
+
+.dbg-bp-panic__label {
+    color: var(--zui-color-foreground);
+}
+
+.dbg-bp {
+    padding-left: calc(var(--zui-space-md) - 4px);
+}
+
+.dbg-bp__check.dbg-bp__check {
+    flex: none;
+    width: 14px;
+    height: 14px;
+}
+
+/* The breakpoint's mark as the gutter draws it: a dot, a diamond with a condition, hollow when off. */
+.dbg-bp__dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin: 0 2px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-destructive);
+    box-shadow: inset 0 0 0 1.5px var(--zui-color-destructive);
+}
+
+.dbg-bp[data-conditional="true"] .dbg-bp__dot {
+    border-radius: 1px;
+    transform: rotate(45deg) scale(0.9);
+}
+
+.dbg-bp:not([data-enabled="true"]) .dbg-bp__dot,
+.dbg-bps[data-inactive="true"] .dbg-bp__dot {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--zui-color-muted-foreground);
+}
+
+.dbg-bp__file {
+    flex: none;
+    color: var(--zui-color-foreground);
+}
+
+.dbg-bp:not([data-enabled="true"]) .dbg-bp__file,
+.dbg-bps[data-inactive="true"] .dbg-bp__file {
+    color: var(--zui-color-muted-foreground);
+}
+
+.dbg-bp__line {
+    flex: none;
+    margin-left: -6px;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.dbg-bp__cond {
+    flex: 1 1 auto;
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--dbg-mono);
+    font-size: 11px;
+}
+
+.dbg-bp__tools {
+    flex: none;
+    align-items: center;
+}
+
+/* A slot for three digits, so a count that grows moves nothing. */
+.dbg-bp__hits {
+    flex: none;
+    min-width: 3ch;
+    padding: 0 5px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted);
+    color: var(--zui-color-muted-foreground);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    line-height: 16px;
+    text-align: center;
+}
+
+/* ---- Editor ----------------------------------------------------------------------------- */
+
+.dbg-editor-pane {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    background-color: var(--gallery-code-bg);
+}
+
+.dbg-tabs {
+    flex: none;
+    height: 34px;
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 35%, var(--zui-color-background));
+    overflow: hidden;
+}
+
+.dbg-tab {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    height: 34px;
+    padding: 0 10px 0 12px;
+    border-right: 1px solid var(--zui-color-border);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    cursor: default;
+    outline: none;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dbg-tab:hover {
+    color: var(--zui-color-foreground);
+}
+
+.dbg-tab[data-active="true"] {
+    background-color: var(--gallery-code-bg);
+    color: var(--zui-color-foreground);
+    box-shadow: inset 0 -2px 0 var(--zui-color-primary);
+}
+
+.dbg-tab:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.dbg-tab__icon {
+    flex: none;
+    color: var(--zui-color-chart-1);
+}
+
+/* Reserved in every tab; the arrow shows on the file the selected frame stands in. */
+.dbg-tab__here {
+    display: flex;
+    flex: none;
+    width: 14px;
+    color: var(--zui-color-warning);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dbg-tab[data-here="true"] .dbg-tab__here {
+    opacity: 1;
+}
+
+/* The stop strip: a reserved slot of fixed height whose faces cross-fade. */
+.dbg-banner {
+    flex: none;
+    height: 74px;
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-background);
+    transition: background-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.dbg-banner[data-face="paused"] {
+    background-color: color-mix(in oklab, var(--zui-color-warning) 8%, var(--zui-color-background));
+}
+
+.dbg-banner[data-face="exception"] {
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 11%, var(--zui-color-background));
+}
+
+.dbg-banner__face {
+    align-items: center;
+    gap: var(--zui-space-md);
+    min-width: 0;
+    min-height: 0;
+    padding: 0 var(--zui-space-md);
+}
+
+.dbg-banner__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 70%, transparent);
+    color: var(--zui-color-muted-foreground);
+}
+
+.dbg-banner--paused .dbg-banner__icon {
+    background-color: color-mix(in oklab, var(--zui-color-warning) 20%, transparent);
+    color: color-mix(in oklab, var(--zui-color-warning) 80%, var(--zui-color-foreground));
+}
+
+.dbg-banner--exception .dbg-banner__icon {
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 20%, transparent);
+    color: var(--zui-color-destructive);
+}
+
+.dbg-banner--running .dbg-banner__icon {
+    color: var(--zui-color-success);
+}
+
+.dbg-banner__text {
+    flex: 1 1 auto;
+    gap: 3px;
+    min-width: 0;
+}
+
+.dbg-banner__line {
+    align-items: baseline;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+}
+
+.dbg-banner__title {
+    flex: none;
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.dbg-banner__where,
+.dbg-banner__detail {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.dbg-banner__code,
+.dbg-banner__message {
+    color: var(--gallery-code-fg);
+    font-family: var(--dbg-mono);
+    font-size: var(--dbg-mono-size);
+}
+
+.dbg-banner__message {
+    color: var(--zui-color-destructive);
+}
+
+.dbg-banner__note {
+    flex: 0 1 auto;
+    max-width: 40%;
+    padding: 2px 8px;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-warning) 16%, transparent);
+    color: color-mix(in oklab, var(--zui-color-warning) 70%, var(--zui-color-foreground));
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The backtrace: a fixed width that scrolls inside the strip. */
+.dbg-banner__trace {
+    flex: 0 0 46%;
+    align-self: stretch;
+    min-width: 0;
+    min-height: 0;
+    margin: 6px 0;
+    padding: 2px 6px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-background) 60%, transparent);
+    overflow-y: scroll;
+}
+
+.dbg-banner__frame {
+    gap: 6px;
+    min-width: 0;
+    height: 15px;
+    font-family: var(--dbg-mono);
+    font-size: 11px;
+    line-height: 15px;
+    white-space: nowrap;
+}
+
+.dbg-banner__n {
+    flex: none;
+    width: 2ch;
+    color: var(--zui-color-muted-foreground);
+    text-align: right;
+    white-space: pre;
+}
+
+.dbg-banner__func {
+    flex: 1 1 auto;
+    color: var(--syntax-function, var(--zui-color-foreground));
+}
+
+.dbg-banner__at {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+/* The four editors share one cell; the shown one fades in. */
+.dbg-files {
+    flex: 1 1 0;
+}
+
+.dbg-file {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+}
+
+.dbg-file__area,
+.dbg-file__host {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+.dbg-file__host {
+    position: relative;
+}
+
+/* The decorations and gutter marks name these properties. */
+.dbg-code {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    padding: 6px 0;
+    background-color: var(--gallery-code-bg);
+    color: var(--gallery-code-fg);
+    font-family: var(--gallery-font-code);
+    font-size: var(--gallery-code-size);
+    line-height: 1.6;
+    --editor-current-line: transparent;
+    --dbg-current-line: color-mix(in oklab, var(--zui-color-warning) 22%, transparent);
+    --dbg-exception-line: color-mix(in oklab, var(--zui-color-destructive) 24%, transparent);
+    --dbg-frame-line: color-mix(in oklab, var(--zui-color-success) 18%, transparent);
+    --dbg-arrow: var(--zui-color-warning);
+    --dbg-exception-arrow: var(--zui-color-destructive);
+    --dbg-frame-arrow: var(--zui-color-success);
+    --dbg-bp: var(--zui-color-destructive);
+    --dbg-bp-cond: color-mix(in oklab, var(--zui-color-destructive) 65%, var(--zui-color-warning));
+    --dbg-bp-off: var(--zui-color-muted-foreground);
+    --dbg-inline-value: color-mix(in oklab, var(--zui-color-info) 65%, var(--gallery-code-fg));
+    --dbg-exception-note: var(--zui-color-destructive);
+}
+
+/* What the condition popover is anchored to: an empty box over the line's gutter, which the
+   presses meant for the gutter go through. */
+.dbg-cond-anchor {
+    position: absolute;
+    left: 0;
+    width: 44px;
+    pointer-events: none;
+}
+
+.dbg-cond.dbg-cond {
+    width: 320px;
+    padding: var(--zui-space-md);
+}
+
+.dbg-cond__form {
+    gap: var(--zui-space-sm);
+}
+
+.dbg-cond__head {
+    align-items: baseline;
+    gap: var(--zui-space-sm);
+}
+
+.dbg-cond__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.dbg-cond__place {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.dbg-cond__input.dbg-cond__input {
+    font-family: var(--dbg-mono);
+}
+
+/* One line, always: the hint, or the error in its place. */
+.dbg-cond__hint {
+    min-height: 16px;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    line-height: 16px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dbg-cond__hint[data-error="true"] {
+    color: var(--zui-color-destructive);
+}
+
+.dbg-cond__actions {
+    justify-content: flex-end;
+    gap: var(--zui-space-sm);
+}
+
+/* ---- Panel ------------------------------------------------------------------------------ */
+
+.dbg-panel.dbg-panel {
+    flex: 1 1 auto;
+    gap: 0;
+    min-height: 0;
+    height: 100%;
+    background-color: var(--zui-color-background);
+}
+
+.dbg-panel__head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    min-height: 34px;
+    padding: 0 var(--zui-space-sm) 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.dbg-panel__tabs.dbg-panel__tabs {
+    align-self: stretch;
+    height: auto;
+}
+
+.dbg-panel__clear.dbg-panel__clear {
+    color: var(--zui-color-muted-foreground);
+}
+
+.dbg-panel__views {
+    flex: 1 1 auto;
+}
+
+.dbg-view.dbg-view {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility var(--zui-motion-duration-normal);
+}
+
+/* A view fading out is still visible for a moment; it lets presses through to the other. */
+.dbg-view.dbg-view[data-state="inactive"] {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.dbg-console {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+.dbg-console__port,
+.dbg-output {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 6px var(--zui-space-md);
+    overflow-y: scroll;
+    background-color: var(--gallery-code-bg);
+    font-family: var(--dbg-mono);
+    font-size: var(--dbg-mono-size);
+}
+
+.dbg-console__line,
+.dbg-output__line {
+    min-height: 18px;
+    color: var(--gallery-code-fg);
+    line-height: 18px;
+    white-space: pre-wrap;
+}
+
+.dbg-console__line[data-kind="info"],
+.dbg-output__line[data-kind="note"] {
+    color: var(--zui-color-muted-foreground);
+}
+
+.dbg-console__line[data-kind="err"],
+.dbg-console__line[data-kind="error"] {
+    color: var(--zui-color-destructive);
+}
+
+.dbg-console__line[data-kind="input"],
+.dbg-output__line[data-kind="cmd"] {
+    color: var(--zui-color-primary);
+}
+
+.dbg-console__line[data-kind="result"] {
+    color: var(--syntax-number, var(--gallery-code-fg));
+}
+
+.dbg-output__line[data-kind="ok"] {
+    color: var(--zui-color-success);
+}
+
+.dbg-prompt.dbg-prompt {
+    flex: none;
+    height: 32px;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    background-color: var(--gallery-code-bg);
+    box-shadow: none;
+}
+
+.dbg-prompt__mark {
+    color: var(--zui-color-primary);
+    font-family: var(--dbg-mono);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.dbg-prompt__input.dbg-prompt__input {
+    font-family: var(--dbg-mono);
+    font-size: var(--dbg-mono-size);
+}
+
+/* ---- Status bar ------------------------------------------------------------------------- */
+
+/* While a session is live the bar takes the debugger's colour: its background, and only that,
+   changes, with a transition. */
+.dbg-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 26px;
+    padding: 0 var(--zui-space-md) 0 var(--zui-space-sm);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 40%, var(--zui-color-background));
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    transition: background-color var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+.dbg-status[data-live="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-warning) 30%, var(--zui-color-background));
+}
+
+/* One wrapping line that clips: items that do not fit go whole, from the end. */
+.dbg-status__items {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
+    column-gap: var(--zui-space-md);
+    min-width: 0;
+    height: 26px;
+    overflow: hidden;
+}
+
+.dbg-status__items > * {
+    flex: none;
+    height: 26px;
+    line-height: 26px;
+}
+
+.dbg-status__item {
+    align-items: center;
+    gap: 5px;
+    color: var(--zui-color-muted-foreground);
+}
+
+.dbg-status__state {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+/* Wide enough for "12/12", so the items after it stay put as breakpoints come and go. */
+.dbg-status__count {
+    min-width: 5ch;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Wide enough for "parser.rs:72". */
+.dbg-status__place {
+    flex: none;
+    min-width: 13ch;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}

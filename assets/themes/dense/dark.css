@@ -1,0 +1,190 @@
+/* Dense Pro, dark.
+
+   For people who live in their tools. 12 and 13px type, a 3px step, controls of 24
+   to 28px, 4px corners, GitHub's own colours and no animation at all. */
+
+/* --- shape: corners, density, type, depth and motion -------------------------- */
+
+--zui-radius-base: 4px;
+--zui-space-base: 3px;
+--zui-type-family-sans: "Inter", Geist, ui-sans-serif, sans-serif;
+--zui-type-family-mono: "JetBrains Mono", "Geist Mono", monospace;
+--zui-type-size-xs: 11px;
+--zui-type-size-sm: 12px;
+--zui-type-size-md: 13px;
+--zui-type-size-lg: 15px;
+--zui-type-size-xl: 17px;
+--zui-type-size-2xl: 20px;
+--zui-type-size-3xl: 24px;
+--zui-type-leading-xs: 14px;
+--zui-type-leading-sm: 16px;
+--zui-type-leading-md: 18px;
+--zui-type-leading-lg: 20px;
+--zui-type-leading-xl: 22px;
+--zui-type-leading-2xl: 26px;
+--zui-type-leading-3xl: 30px;
+--zui-shadow-2xs: none;
+--zui-shadow-xs: none;
+--zui-shadow-sm: 0 1px 1px oklch(0 0 0 / 40%);
+--zui-shadow-md: 0 4px 12px -4px oklch(0 0 0 / 60%);
+--zui-shadow-lg: 0 8px 20px -6px oklch(0 0 0 / 65%);
+--zui-shadow-xl: 0 12px 28px -8px oklch(0 0 0 / 70%);
+--zui-motion-duration-fast: 0ms;
+--zui-motion-duration-normal: 0ms;
+--zui-motion-duration-slow: 0ms;
+--zui-motion-duration-slower: 0ms;
+--zui-motion-duration-slowest: 0ms;
+--zui-motion-ease-standard: linear;
+--zui-motion-ease-out: linear;
+--zui-surface-enter-scale: 1;
+--zui-surface-enter-opacity: 1;
+--zui-surface-exit-opacity: 1;
+--zui-surface-exit-scale: 1;
+--zui-surface-enter-duration: 0ms;
+--zui-surface-exit-duration: 0ms;
+--zui-scrim-blur: 0px;
+
+/* --- colour ------------------------------------------------------------------ */
+
+/* Surfaces. */
+--zui-color-background: #0d1117;
+--zui-color-foreground: #e6edf3;
+--zui-color-card: #151b23;
+--zui-color-card-foreground: #e6edf3;
+--zui-color-popover: #151b23;
+--zui-color-popover-foreground: #e6edf3;
+
+/* Actions. */
+--zui-color-primary: #1f6feb;
+--zui-color-primary-foreground: #ffffff;
+--zui-color-secondary: #21262d;
+--zui-color-secondary-foreground: #e6edf3;
+
+/* Quiet planes and highlights. */
+--zui-color-muted: #151b23;
+--zui-color-muted-foreground: #9198a1;
+--zui-color-accent: #21262d;
+--zui-color-accent-foreground: #e6edf3;
+
+/* Tones. */
+--zui-color-destructive: #da3633;
+--zui-color-destructive-foreground: #ffffff;
+--zui-color-success: #238636;
+--zui-color-success-foreground: #ffffff;
+--zui-color-warning: #d29922;
+--zui-color-warning-foreground: #0d1117;
+--zui-color-info: #58a6ff;
+--zui-color-info-foreground: #0d1117;
+
+/* Lines, focus and the scrim. */
+--zui-color-border: #3d444d;
+--zui-color-input: #3d444d;
+--zui-color-ring: #1f6feb;
+--zui-color-scrim: oklch(0 0 0 / 55%);
+
+/* Chart series. */
+--zui-color-chart-1: #2f81f7;
+--zui-color-chart-2: #3fb950;
+--zui-color-chart-3: #d29922;
+--zui-color-chart-4: #a371f7;
+--zui-color-chart-5: #f85149;
+
+/* The sidebar. */
+--zui-color-sidebar: #010409;
+--zui-color-sidebar-foreground: #e6edf3;
+--zui-color-sidebar-primary: #1f6feb;
+--zui-color-sidebar-primary-foreground: #ffffff;
+--zui-color-sidebar-accent: #151b23;
+--zui-color-sidebar-accent-foreground: #e6edf3;
+--zui-color-sidebar-border: #21262d;
+--zui-color-sidebar-ring: #1f6feb;
+
+/* Tooltips. */
+--zui-color-tooltip: #3d444d;
+--zui-color-tooltip-foreground: #ffffff;
+--zui-color-tooltip-border: #3d444d;
+
+/* --- the gallery chrome ------------------------------------------------------- */
+
+--gallery-window-radius: 6px;
+--gallery-heading-weight: 600;
+--gallery-heading-tracking: -0.01em;
+--gallery-code-size: 12px;
+--gallery-code-bg: #010409;
+--gallery-titlebar: #010409;
+
+/* --- code: editor, syntax and terminal ---------------------------------------- */
+
+/* The editor surface. */
+--editor-bg: #0d1117;
+--editor-fg: #e6edf3;
+--editor-selection: #173355;
+--editor-cursor: #2f81f7;
+--editor-cursor-text: #0d1117;
+--editor-current-line: #161b22;
+--editor-gutter-bg: #0d1117;
+--editor-gutter-fg: #6e7681;
+--editor-gutter-current-fg: #848d97;
+--editor-scrollbar-thumb: oklch(1 0 0 / 10%);
+--editor-scrollbar-track: transparent;
+--editor-search: #21262d;
+--editor-search-current: #e3b341;
+--editor-search-current-text: #0d1117;
+--editor-indent-guide: #21262d;
+
+/* Syntax, by tree-sitter capture name. */
+--syntax-attribute: #ff7b72;
+--syntax-comment: #8b949e;
+--syntax-comment-doc: #6e7681;
+--syntax-constant: #ffa657;
+--syntax-constant-builtin: #ffa657;
+--syntax-constructor: #e3b341;
+--syntax-embedded: #e6edf3;
+--syntax-escape: #ffa657;
+--syntax-function: #79c0ff;
+--syntax-function-builtin: #79c0ff;
+--syntax-function-macro: #ff7b72;
+--syntax-function-method: #79c0ff;
+--syntax-keyword: #d2a8ff;
+--syntax-label: #d2a8ff;
+--syntax-module: #39c5cf;
+--syntax-number: #ffa657;
+--syntax-operator: #39c5cf;
+--syntax-property: #848d97;
+--syntax-punctuation: #848d97;
+--syntax-punctuation-bracket: #848d97;
+--syntax-punctuation-delimiter: #8b949e;
+--syntax-punctuation-special: #ffa657;
+--syntax-string: #7ee787;
+--syntax-string-special: #ffa657;
+--syntax-tag: #ff7b72;
+--syntax-type: #e3b341;
+--syntax-type-builtin: #e3b341;
+--syntax-variable: #e6edf3;
+--syntax-variable-builtin: #ff7b72;
+--syntax-variable-parameter: #ffa657;
+
+/* The terminal. */
+--terminal-background: #0d1117;
+--terminal-foreground: #e6edf3;
+--terminal-cursor: #2f81f7;
+--terminal-cursor-text: #0d1117;
+--terminal-selection: #173355;
+--terminal-match: #21262d;
+--terminal-match-current: #e3b341;
+--terminal-black: #484f58;
+--terminal-red: #ff7b72;
+--terminal-green: #3fb950;
+--terminal-yellow: #d29922;
+--terminal-blue: #58a6ff;
+--terminal-magenta: #bc8cff;
+--terminal-cyan: #39c5cf;
+--terminal-white: #b1bac4;
+--terminal-bright-black: #6e7681;
+--terminal-bright-red: #ffa198;
+--terminal-bright-green: #56d364;
+--terminal-bright-yellow: #e3b341;
+--terminal-bright-blue: #79c0ff;
+--terminal-bright-magenta: #d2a8ff;
+--terminal-bright-cyan: #56d4dd;
+--terminal-bright-white: #ffffff;

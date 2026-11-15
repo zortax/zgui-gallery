@@ -1,0 +1,53 @@
+.bindings {
+    align-items: center;
+    gap: var(--zui-space-3xl);
+}
+
+.bindings__controls {
+    width: 220px;
+    gap: var(--zui-space-sm);
+}
+
+.bindings__label {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.bindings__switch {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    margin-top: var(--zui-space-sm);
+}
+
+/* The swatch is content: its colour is what the hue slider picks. */
+.bindings__swatch {
+    --hue: 250;
+    display: flex;
+    align-items: flex-end;
+    width: 200px;
+    height: 150px;
+    padding: var(--zui-space-md);
+    background-image: linear-gradient(
+        135deg,
+        oklch(0.78 0.14 var(--hue)),
+        oklch(0.55 0.2 calc(var(--hue) + 40))
+    );
+    transition: transform var(--zui-motion-duration-slow) var(--zui-motion-ease-out),
+        box-shadow var(--zui-motion-duration-slow) var(--zui-motion-ease-out);
+    transform: translateY(0px);
+}
+
+.bindings__swatch[data-depth="lifted"] {
+    transform: translateY(-6px);
+    box-shadow: var(--zui-shadow-xl);
+}
+
+.bindings__value {
+    padding: 2px var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    background-color: oklch(0 0 0 / 35%);
+    color: oklch(1 0 0);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}

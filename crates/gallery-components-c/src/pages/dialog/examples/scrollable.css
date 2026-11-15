@@ -1,0 +1,24 @@
+.dialog-changelog {
+    height: 240px;
+    margin: 0 calc(var(--zui-space-xl) * -1);
+}
+
+.dialog-changelog__list {
+    gap: var(--zui-space-lg);
+    padding: 0 var(--zui-space-xl);
+}
+
+.dialog-changelog__item {
+    gap: var(--zui-space-xs);
+}
+
+.dialog-changelog__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.dialog-changelog__body {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    color: var(--zui-color-muted-foreground);
+}

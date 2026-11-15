@@ -1,0 +1,32 @@
+.kbd-sheet {
+    width: 100%;
+    max-width: 440px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    overflow: hidden;
+}
+
+.kbd-sheet__header {
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.kbd-sheet__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.kbd-sheet__list {
+    padding: var(--zui-space-xs) 0;
+}
+
+.kbd-sheet__row {
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--zui-space-sm) var(--zui-space-lg);
+    font-size: var(--zui-type-size-sm);
+}

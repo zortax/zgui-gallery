@@ -1,0 +1,1180 @@
+.sqlw {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* Faces that take turns in one cell: the cell is as wide as the widest, only one shows. */
+.sqlw-swap {
+    display: grid;
+    align-items: center;
+}
+
+.sqlw-swap > * {
+    grid-area: 1 / 1;
+}
+
+/* A face fading out must not take the presses meant for the one fading in. The class is
+   doubled so the fade wins over a Button's own transition. */
+.sqlw-swap__face.sqlw-swap__face {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                visibility var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.sqlw-swap__face.sqlw-swap__face[data-on="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.sqlw-tip {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.sqlw-menu.sqlw-menu {
+    min-width: 220px;
+}
+
+/* ---- Toolbar ---------------------------------------------------------------------------- */
+
+.sqlw-toolbar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 48px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    white-space: nowrap;
+}
+
+.sqlw-conn {
+    flex: 0 1 196px;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 104px;
+}
+
+.sqlw-conn__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-chart-1) 18%, transparent);
+    color: color-mix(in oklab, var(--zui-color-chart-1) 80%, var(--zui-color-foreground));
+}
+
+.sqlw-conn__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 1px;
+}
+
+.sqlw-conn__name,
+.sqlw-conn__host {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sqlw-conn__name {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.sqlw-conn__host {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.sqlw-toolbar__rule.sqlw-toolbar__rule {
+    height: 26px;
+    margin: 0 var(--zui-space-xs);
+}
+
+.sqlw-run {
+    flex: none;
+}
+
+.sqlw-run__keys {
+    margin-left: 2px;
+    opacity: 0.7;
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-normal);
+}
+
+.sqlw-tx {
+    flex: none;
+}
+
+/* ---- Panes ------------------------------------------------------------------------------ */
+
+.sqlw__split.sqlw__split,
+.sqlw__work.sqlw__work {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+.sqlw-pane-head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: 36px;
+    padding: 0 var(--zui-space-xs) 0 var(--zui-space-md);
+}
+
+.sqlw-pane-head__title {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: var(--zui-type-tracking-wide);
+    text-transform: uppercase;
+}
+
+/* ---- Explorer --------------------------------------------------------------------------- */
+
+.sqlw-explorer {
+    height: 100%;
+    min-height: 0;
+    background-color: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+}
+
+.sqlw-filter.sqlw-filter {
+    flex: none;
+    width: auto;
+    margin: 0 var(--zui-space-sm) var(--zui-space-sm);
+}
+
+.sqlw-tree__area {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* The gutter is kept all the time, so opening a schema never narrows the rows. */
+.sqlw-tree__port {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.sqlw-tree {
+    position: relative;
+    min-width: 0;
+    outline: none;
+}
+
+.sqlw-tree:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+/* Every row has the same height and is placed by its transform, so rows slide. */
+.sqlw-node {
+    position: absolute;
+    top: 0;
+    left: 4px;
+    right: 4px;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 var(--zui-space-sm) 0 calc(var(--sqlw-depth) * 14px + 4px);
+    border-radius: var(--zui-radius-sm);
+    cursor: default;
+    white-space: nowrap;
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+    animation: sqlw-node-in var(--zui-motion-duration-normal) var(--zui-motion-ease-out);
+}
+
+@keyframes sqlw-node-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.sqlw-node:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 60%, transparent);
+}
+
+.sqlw-node[data-selected="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 16%, transparent);
+}
+
+.sqlw-tree:focus-within .sqlw-node[data-selected="true"] {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-primary) 55%, transparent);
+}
+
+.sqlw-node__chevron {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+    visibility: hidden;
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.sqlw-node[data-parent="true"] .sqlw-node__chevron {
+    visibility: visible;
+}
+
+.sqlw-node[data-open="true"] .sqlw-node__chevron {
+    transform: rotate(90deg);
+}
+
+.sqlw-node__chevron:hover {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 10%, transparent);
+}
+
+.sqlw-node__icon {
+    display: flex;
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.sqlw-node__icon[data-tone="database"] { color: var(--zui-color-chart-1); }
+.sqlw-node__icon[data-tone="schema"] { color: var(--zui-color-chart-4); }
+.sqlw-node__icon[data-tone="table"] { color: var(--zui-color-info); }
+.sqlw-node__icon[data-tone="view"] { color: var(--zui-color-chart-2); }
+.sqlw-node__icon[data-tone="function"] { color: var(--zui-color-chart-3); }
+.sqlw-node__icon[data-tone="unique"] { color: var(--zui-color-chart-4); }
+
+.sqlw-node__icon[data-tone="pk"],
+.sqlw-th__key[data-tone="pk"] {
+    color: var(--zui-color-warning);
+}
+
+.sqlw-node__icon[data-tone="fk"],
+.sqlw-th__key[data-tone="fk"] {
+    color: var(--zui-color-chart-5);
+}
+
+.sqlw-node__label {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sqlw-node__detail {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+    text-overflow: ellipsis;
+}
+
+/* ---- Consoles --------------------------------------------------------------------------- */
+
+.sqlw-consoles {
+    height: 100%;
+    min-height: 0;
+}
+
+.sqlw-tabs {
+    flex: none;
+    align-items: stretch;
+    height: 36px;
+    padding-right: var(--zui-space-xs);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+}
+
+.sqlw-tabs__list {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.sqlw-tabs__new.sqlw-tabs__new {
+    flex: none;
+    align-self: center;
+    margin-left: var(--zui-space-xs);
+}
+
+/* Tabs share one width, set by the type; a strip with more of them than fit scrolls to the
+   active one. */
+.sqlw-tab {
+    position: relative;
+    flex: none;
+    width: 11em;
+    align-items: center;
+    gap: 6px;
+    padding: 0 6px 0 var(--zui-space-md);
+    border-right: 1px solid var(--zui-color-border);
+    color: var(--zui-color-muted-foreground);
+    cursor: default;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.sqlw-tab:hover {
+    color: var(--zui-color-foreground);
+}
+
+/* The active tab joins the editor below it and carries a rule along its top edge. */
+.sqlw-tab[data-active="true"] {
+    background-color: var(--gallery-code-bg);
+    box-shadow: inset 0 2px 0 var(--zui-color-primary);
+    color: var(--zui-color-foreground);
+}
+
+.sqlw-tab__icon {
+    display: flex;
+    flex: none;
+    color: var(--zui-color-info);
+}
+
+.sqlw-tab__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sqlw-tab__end {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+}
+
+.sqlw-tab__end > * {
+    grid-area: 1 / 1;
+}
+
+.sqlw-tab__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted-foreground);
+    opacity: 0;
+    visibility: hidden;
+}
+
+.sqlw-tab__close.sqlw-tab__close {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.sqlw-tab[data-dirty="true"] .sqlw-tab__dot,
+.sqlw-tab[data-running="true"] .sqlw-tab__dot {
+    opacity: 1;
+    visibility: visible;
+}
+
+.sqlw-tab[data-running="true"] .sqlw-tab__dot {
+    background-color: var(--zui-color-primary);
+    animation: sqlw-pulse 1s var(--zui-motion-ease-standard) infinite alternate;
+}
+
+@keyframes sqlw-pulse {
+    from { transform: scale(0.7); }
+    to { transform: scale(1.1); }
+}
+
+/* Under the pointer, the close button takes the dot's place. */
+.sqlw-tab:hover .sqlw-tab__dot {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.sqlw-tab:hover .sqlw-tab__close.sqlw-tab__close,
+.sqlw-tab[data-active="true"]:not([data-dirty="true"]) .sqlw-tab__close.sqlw-tab__close {
+    opacity: 1;
+    visibility: visible;
+}
+
+.sqlw-editors {
+    flex: 1 1 0;
+    min-height: 0;
+    background-color: var(--gallery-code-bg);
+}
+
+/* Consoles cross-fade; the one fading out takes no presses meant for the one fading in. */
+.sqlw-editor-pane {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                visibility var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.sqlw-editor-pane[data-on="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* The decorations and gutter marks name these properties. */
+.sqlw-editor {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    padding: 6px 0;
+    background-color: var(--gallery-code-bg);
+    color: var(--gallery-code-fg);
+    font-family: var(--gallery-font-code);
+    font-size: var(--gallery-code-size);
+    line-height: 1.6;
+    --editor-current-line: color-mix(in oklab, var(--zui-color-foreground) 5%, transparent);
+    --sqlw-error: var(--zui-color-destructive);
+    --sqlw-running: color-mix(in oklab, var(--zui-color-primary) 12%, transparent);
+}
+
+/* ---- Results ---------------------------------------------------------------------------- */
+
+/* The tabs and the tools share the first row, as tall as the theme makes the tabs; the track
+   takes the second, and the three panels are stacked in the third. */
+.sqlw-results.sqlw-results {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 2px minmax(0, 1fr);
+    gap: 0;
+    height: 100%;
+    min-height: 0;
+}
+
+.sqlw-results__tabs.sqlw-results__tabs {
+    grid-area: 1 / 1;
+    height: 36px;
+    padding: 0 var(--zui-space-sm);
+    gap: var(--zui-space-xs);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.sqlw-results__tab.sqlw-results__tab {
+    flex: none;
+    height: 100%;
+    padding: 0 var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+}
+
+.sqlw-results__tab.sqlw-results__tab::after {
+    bottom: -1px;
+}
+
+.sqlw-unread {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-destructive);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.sqlw-unread[data-on="true"] {
+    opacity: 1;
+}
+
+.sqlw-results__tools {
+    grid-area: 1 / 2;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+    padding: 0 var(--zui-space-sm);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+/* Sized for "10,000 rows · 1,500 ms" in tabular figures. */
+.sqlw-summary {
+    flex: none;
+    min-width: 23ch;
+    justify-items: end;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.sqlw-summary__busy {
+    align-items: center;
+    gap: 6px;
+    color: var(--zui-color-primary);
+}
+
+.sqlw-summary__spinner.sqlw-summary__spinner {
+    width: 14px;
+    height: 14px;
+}
+
+.sqlw-export.sqlw-export {
+    flex: none;
+}
+
+/* Always there; while a statement runs, a bar sweeps along it. */
+.sqlw-track {
+    position: relative;
+    grid-area: 2 / 1 / 3 / 3;
+    overflow: hidden;
+}
+
+.sqlw-track__bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 32%;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-primary);
+    opacity: 0;
+    transform: translateX(-110%);
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.sqlw[data-running="true"] .sqlw-track__bar {
+    opacity: 1;
+    animation: sqlw-sweep 1.2s linear infinite;
+}
+
+@keyframes sqlw-sweep {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(315%); }
+}
+
+/* The three panels share one cell and cross-fade; they stay mounted. */
+.sqlw-panel.sqlw-panel {
+    display: flex;
+    grid-area: 3 / 1 / 4 / 3;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                visibility var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+/* A panel fading out takes no presses or wheel meant for the one fading in. */
+.sqlw-panel.sqlw-panel[data-state="inactive"] {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Stale content dims while the next answer is on its way. */
+.sqlw-dim {
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.sqlw[data-running="true"] .sqlw-dim {
+    opacity: 0.45;
+}
+
+/* ---- Grid ------------------------------------------------------------------------------- */
+
+.sqlw-gridhost {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* Both gutters at all times, so a short or narrow result never changes the other axis. */
+.sqlw-port {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    overflow-x: scroll;
+    overflow-y: scroll;
+    outline: none;
+}
+
+.sqlw-port:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.sqlw-port .zui-table-container.zui-table-container {
+    width: max-content;
+    overflow: visible;
+}
+
+.sqlw-grid.sqlw-grid {
+    width: max-content;
+    font-size: var(--zui-type-size-sm);
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+.sqlw-grid.sqlw-grid .zui-table__head.zui-table__head {
+    z-index: 2;
+    gap: 2px;
+    height: 32px;
+    padding: 0 0 0 var(--zui-space-sm);
+    border-right: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 55%, var(--zui-color-background));
+}
+
+/* Every body cell is exactly as tall as the row height the window is computed from. */
+.sqlw-grid.sqlw-grid .zui-table__cell.zui-table__cell {
+    height: 26px;
+    padding: 0 var(--zui-space-sm);
+    border-right: 1px solid color-mix(in oklab, var(--zui-color-border) 60%, transparent);
+    border-bottom: 1px solid color-mix(in oklab, var(--zui-color-border) 60%, transparent);
+    transition: none;
+}
+
+.sqlw-grid.sqlw-grid .sqlw-corner.sqlw-corner,
+.sqlw-grid.sqlw-grid .zui-table__row .sqlw-rownum.sqlw-rownum {
+    position: sticky;
+    left: 0;
+    padding: 0 var(--zui-space-sm);
+    border-right: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 55%, var(--zui-color-background));
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.sqlw-grid.sqlw-grid .sqlw-corner.sqlw-corner {
+    z-index: 3;
+}
+
+.sqlw-grid.sqlw-grid .zui-table__row .sqlw-rownum.sqlw-rownum {
+    z-index: 1;
+}
+
+.sqlw-spacer {
+    grid-column: 1 / -1;
+}
+
+.sqlw-grid.sqlw-grid .zui-table__row .sqlw-cell[data-sel="in"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 18%, transparent);
+}
+
+.sqlw-grid.sqlw-grid .zui-table__row .sqlw-cell[data-sel="head"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 26%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-primary) 55%, transparent);
+}
+
+.sqlw-port:focus-within .sqlw-grid .zui-table__row .sqlw-cell[data-sel="head"] {
+    box-shadow: inset 0 0 0 2px var(--zui-color-primary);
+}
+
+.sqlw-v {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sqlw-v[data-kind="uuid"] {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+.sqlw-v[data-kind="time"] {
+    color: color-mix(in oklab, var(--zui-color-foreground) 85%, var(--zui-color-muted-foreground));
+}
+
+.sqlw-v--bool {
+    color: var(--zui-color-muted-foreground);
+}
+
+.sqlw-v--bool[data-on="true"] {
+    color: var(--zui-color-success);
+}
+
+.sqlw-v--empty {
+    color: var(--zui-color-muted-foreground);
+}
+
+/* NULL is a token, never an empty cell, so it is not mistaken for an empty string. */
+.sqlw-null {
+    flex: none;
+    padding: 0 5px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-muted-foreground) 14%, transparent);
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    line-height: 1.3;
+}
+
+.sqlw-th__sort {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: default;
+    outline: none;
+}
+
+.sqlw-th__sort:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.zui-table__head[data-align="end"] .sqlw-th__sort {
+    justify-content: flex-end;
+}
+
+.sqlw-th__key {
+    display: flex;
+    flex: none;
+}
+
+.sqlw-th__name {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sqlw-th__type {
+    flex: 0 100 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-normal);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* The arrow's slot is always there; only its opacity and direction change. */
+.sqlw-th__arrow {
+    display: flex;
+    flex: none;
+    color: var(--zui-color-primary);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.sqlw-th__arrow[data-dir] {
+    opacity: 1;
+}
+
+.sqlw-th__arrow[data-dir="desc"] {
+    transform: rotate(180deg);
+}
+
+.sqlw-th__grip {
+    flex: none;
+    align-self: stretch;
+    width: 7px;
+    margin-left: auto;
+    background: transparent;
+    cursor: col-resize;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.sqlw-th__grip:hover {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 40%, transparent);
+}
+
+.sqlw-th__grip:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+/* ---- Messages --------------------------------------------------------------------------- */
+
+.sqlw-messages {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+.sqlw-messages__list {
+    padding: var(--zui-space-xs) 0;
+}
+
+.sqlw-msg {
+    align-items: flex-start;
+    gap: var(--zui-space-sm);
+    padding: 5px var(--zui-space-md);
+    border-bottom: 1px solid color-mix(in oklab, var(--zui-color-border) 50%, transparent);
+    line-height: 18px;
+}
+
+.sqlw-msg__at {
+    flex: none;
+    width: 8ch;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.sqlw-msg__icon {
+    display: flex;
+    flex: none;
+    margin-top: 2px;
+}
+
+.sqlw-msg[data-level="info"] .sqlw-msg__icon { color: var(--zui-color-info); }
+.sqlw-msg[data-level="success"] .sqlw-msg__icon { color: var(--zui-color-success); }
+.sqlw-msg[data-level="warning"] .sqlw-msg__icon { color: var(--zui-color-warning); }
+.sqlw-msg[data-level="error"] .sqlw-msg__icon { color: var(--zui-color-destructive); }
+
+.sqlw-msg__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.sqlw-msg__text {
+    overflow-wrap: anywhere;
+}
+
+.sqlw-msg[data-level="error"] .sqlw-msg__text {
+    color: color-mix(in oklab, var(--zui-color-destructive) 80%, var(--zui-color-foreground));
+}
+
+.sqlw-msg__hint {
+    color: var(--zui-color-muted-foreground);
+    overflow-wrap: anywhere;
+}
+
+.sqlw-msg__place.sqlw-msg__place {
+    flex: none;
+    height: 20px;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- Plan ------------------------------------------------------------------------------- */
+
+.sqlw-plan {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.sqlw-plan__head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 30px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid color-mix(in oklab, var(--zui-color-border) 60%, transparent);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.sqlw-plan__summary {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sqlw-plan__legend {
+    flex: none;
+    align-items: center;
+}
+
+.sqlw-plan__legend::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 5px;
+    border-radius: 2px;
+    background-color: var(--zui-color-chart-1);
+}
+
+.sqlw-plan__legend--whole::before {
+    background-color: color-mix(in oklab, var(--zui-color-chart-1) 32%, transparent);
+}
+
+.sqlw-plan__port {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.sqlw-pnode {
+    align-items: flex-start;
+    gap: var(--zui-space-md);
+    padding: 7px var(--zui-space-md) 7px calc(var(--zui-space-md) + var(--sqlw-depth) * 20px);
+    border-bottom: 1px solid color-mix(in oklab, var(--zui-color-border) 50%, transparent);
+}
+
+.sqlw-pnode:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 45%, transparent);
+}
+
+.sqlw-pnode__op {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 3px;
+}
+
+.sqlw-pnode__title {
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.sqlw-pnode__arrow {
+    display: flex;
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.sqlw-pnode__arrow[data-root="true"] {
+    visibility: hidden;
+}
+
+.sqlw-pnode__label {
+    min-width: 0;
+    overflow: hidden;
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sqlw-pnode__detail {
+    min-width: 0;
+    padding-left: 22px;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sqlw-pnode__cost {
+    flex: none;
+    width: 236px;
+    gap: 5px;
+    padding-top: 4px;
+}
+
+.sqlw-pnode__bar {
+    position: relative;
+    height: 8px;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 80%, transparent);
+    overflow: hidden;
+}
+
+.sqlw-pnode__whole,
+.sqlw-pnode__own {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: var(--zui-radius-full);
+}
+
+.sqlw-pnode__whole {
+    background-color: color-mix(in oklab, var(--zui-color-chart-1) 32%, transparent);
+}
+
+.sqlw-pnode__own {
+    background-color: var(--zui-color-chart-1);
+}
+
+.sqlw-pnode__figures {
+    justify-content: flex-end;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* ---- History ---------------------------------------------------------------------------- */
+
+.sqlw-history.sqlw-history {
+    flex: none;
+}
+
+.sqlw-history__pop.sqlw-history__pop {
+    width: 440px;
+    padding: 0;
+    color: var(--zui-color-popover-foreground);
+}
+
+.sqlw-history__head {
+    align-items: center;
+    justify-content: space-between;
+    height: 38px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.sqlw-history__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.sqlw-history__count {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.sqlw-history__list {
+    max-height: 300px;
+    padding: var(--zui-space-xs);
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.sqlw-hist {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--zui-space-sm);
+    padding: 7px var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    cursor: default;
+    outline: none;
+}
+
+.sqlw-hist:hover {
+    background-color: var(--zui-color-accent);
+}
+
+.sqlw-hist:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.sqlw-hist__icon {
+    display: flex;
+    flex: none;
+    margin-top: 1px;
+    color: var(--zui-color-success);
+}
+
+.sqlw-hist[data-state="failed"] .sqlw-hist__icon { color: var(--zui-color-destructive); }
+.sqlw-hist[data-state="cancelled"] .sqlw-hist__icon { color: var(--zui-color-warning); }
+
+.sqlw-hist__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.sqlw-hist__sql {
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sqlw-hist__meta {
+    gap: 5px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- Status bar ------------------------------------------------------------------------- */
+
+.sqlw-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 26px;
+    padding: 0 var(--zui-space-md) 0 var(--zui-space-sm);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 40%, transparent);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+/* One wrapping line that clips: items that do not fit go whole, from the end. */
+.sqlw-status__items {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
+    column-gap: var(--zui-space-md);
+    min-width: 0;
+    height: 26px;
+    overflow: hidden;
+}
+
+.sqlw-status__items > * {
+    flex: none;
+    height: 26px;
+    line-height: 26px;
+}
+
+.sqlw-status__item {
+    align-items: center;
+    gap: 6px;
+    color: var(--zui-color-muted-foreground);
+}
+
+.sqlw-status__conn {
+    color: var(--zui-color-foreground);
+}
+
+.sqlw-status__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-success);
+}
+
+.sqlw-status__tx {
+    display: flex;
+    padding: 0 6px;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-foreground);
+    cursor: default;
+    outline: none;
+}
+
+.sqlw-status__tx:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 70%, transparent);
+}
+
+.sqlw-status__tx:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.sqlw-status__ro {
+    color: var(--zui-color-warning);
+}
+
+/* Wide enough for "Ln 999, Col 999". */
+.sqlw-status__caret {
+    flex: none;
+    min-width: 15ch;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}

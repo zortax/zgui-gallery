@@ -1,0 +1,437 @@
+/* The block fills its frame; everything in it scrolls in one region that keeps its gutter. */
+.profile {
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+.profile__scroll {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    gap: var(--zui-space-2xl);
+    padding: var(--zui-space-xl) var(--zui-space-xl) var(--zui-space-2xl) var(--zui-space-2xl);
+}
+
+.profile__scroll > * {
+    flex: none;
+}
+
+/* Avatars take the theme's chart colours; the badge says whether they are around. */
+.profile-avatar.profile-avatar > .zui-avatar__fallback {
+    font-weight: var(--zui-type-weight-semibold);
+    background-color: color-mix(in oklab, var(--tone) 26%, var(--zui-color-card));
+    color: color-mix(in oklab, var(--tone) 65%, var(--zui-color-foreground));
+}
+.profile-avatar[data-tone="1"] { --tone: var(--zui-color-chart-1); }
+.profile-avatar[data-tone="2"] { --tone: var(--zui-color-chart-2); }
+.profile-avatar[data-tone="3"] { --tone: var(--zui-color-chart-3); }
+.profile-avatar[data-tone="4"] { --tone: var(--zui-color-chart-4); }
+.profile-avatar[data-tone="5"] { --tone: var(--zui-color-chart-5); }
+
+.profile-avatar.profile-avatar > .profile-avatar__status {
+    background-color: var(--zui-color-muted-foreground);
+    box-shadow: 0 0 0 2px var(--zui-color-card);
+}
+.profile-avatar.profile-avatar > .profile-avatar__status[data-status="online"] {
+    background-color: var(--zui-color-success);
+}
+.profile-avatar.profile-avatar > .profile-avatar__status[data-status="away"] {
+    background-color: var(--zui-color-warning);
+}
+
+/* The profile card. */
+.profile-card {
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-xl);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    box-shadow: var(--zui-shadow-sm);
+}
+
+.profile-card__cover {
+    position: relative;
+    height: 132px;
+}
+
+.profile-card__art {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    background-image: linear-gradient(
+        120deg,
+        color-mix(in oklab, var(--zui-color-chart-1) 70%, var(--zui-color-card)),
+        color-mix(in oklab, var(--zui-color-chart-4) 60%, var(--zui-color-card)) 55%,
+        color-mix(in oklab, var(--zui-color-chart-5) 55%, var(--zui-color-card))
+    );
+}
+
+.profile-card__shape {
+    position: absolute;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-card) 18%, transparent);
+}
+
+.profile-card__shape--1 {
+    right: 8%;
+    top: -60px;
+    width: 220px;
+    height: 220px;
+}
+
+.profile-card__shape--2 {
+    right: 26%;
+    bottom: -50px;
+    width: 110px;
+    height: 110px;
+    border: 2px solid color-mix(in oklab, var(--zui-color-card) 35%, transparent);
+    background-color: transparent;
+}
+
+.profile-card__body {
+    gap: var(--zui-space-md);
+    padding: 0 var(--zui-space-xl) var(--zui-space-xl);
+}
+
+.profile-card__top {
+    align-items: flex-end;
+    gap: var(--zui-space-md);
+    min-height: 52px;
+}
+
+/* The avatar sits over the cover's edge, ringed in the card's colour. */
+.profile-card__avatar {
+    position: absolute;
+    left: var(--zui-space-xl);
+    bottom: -48px;
+    padding: 4px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-card);
+}
+
+.profile-card__avatar .profile-avatar.profile-avatar {
+    width: 88px;
+    height: 88px;
+    font-size: var(--zui-type-size-2xl);
+}
+
+.profile-card__avatar .profile-avatar.profile-avatar > .profile-avatar__status {
+    right: 4px;
+    bottom: 4px;
+    width: 18px;
+    height: 18px;
+    box-shadow: 0 0 0 3px var(--zui-color-card);
+}
+
+.profile-card__actions {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.profile-follow.profile-follow {
+    gap: var(--zui-space-xs);
+    padding: 0 var(--zui-space-md);
+}
+
+/* "Follow" and "Following" in one cell; only the current one shows. */
+.profile-follow__label {
+    justify-items: center;
+}
+
+.profile-follow__on,
+.profile-follow.profile-follow[data-state="on"] .profile-follow__off {
+    visibility: hidden;
+}
+
+.profile-follow.profile-follow[data-state="on"] .profile-follow__on {
+    visibility: visible;
+}
+
+.profile-follow.profile-follow[data-state="off"] {
+    border-color: var(--zui-color-primary);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.profile-card__who {
+    gap: 2px;
+}
+
+.profile-card__name {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    font-size: var(--zui-type-size-xl);
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.profile-card__verified {
+    color: var(--zui-color-info);
+}
+
+.profile-card__handle {
+    color: var(--zui-color-muted-foreground);
+}
+
+.profile-card__bio {
+    max-width: 620px;
+    line-height: var(--zui-type-leading-md);
+}
+
+.profile-mention.profile-mention {
+    padding: 0 3px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-info) 14%, transparent);
+    color: color-mix(in oklab, var(--zui-color-info) 80%, var(--zui-color-foreground));
+    font-weight: var(--zui-type-weight-medium);
+    cursor: pointer;
+}
+
+.profile-mention.profile-mention:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+}
+
+.profile-card__meta {
+    flex-wrap: wrap;
+    gap: var(--zui-space-xs) var(--zui-space-xl);
+    color: var(--zui-color-muted-foreground);
+}
+
+.profile-card__fact {
+    align-items: center;
+    gap: var(--zui-space-xs);
+}
+
+.profile-card__link {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.profile-stats {
+    margin-top: var(--zui-space-xs);
+    padding-top: var(--zui-space-lg);
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.profile-stat {
+    gap: 2px;
+    padding: 0 var(--zui-space-2xl);
+    border-left: 1px solid var(--zui-color-border);
+}
+
+.profile-stat:first-child {
+    padding-left: 0;
+    border-left: none;
+}
+
+.profile-stat__value {
+    min-width: 4ch;
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-bold);
+    font-variant-numeric: tabular-nums;
+}
+
+.profile-stat__label {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* The hover card a mention opens. */
+.profile-preview.profile-preview {
+    width: 260px;
+}
+
+.profile-preview__body {
+    gap: var(--zui-space-sm);
+}
+
+.profile-preview__head {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.profile-preview__who {
+    gap: 1px;
+}
+
+.profile-preview__name {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.profile-preview__handle,
+.profile-preview__facts {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.profile-preview__facts {
+    gap: var(--zui-space-md);
+}
+
+.profile-preview__fact {
+    align-items: center;
+    gap: var(--zui-space-xs);
+}
+
+/* The team. */
+.profile-team {
+    gap: var(--zui-space-lg);
+}
+
+.profile-team__head {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.profile-team__title {
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.profile-team__online {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.profile-team__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-success);
+    animation: profile-pulse 2s ease-in-out infinite;
+}
+
+@keyframes profile-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--zui-color-success) 50%, transparent); }
+    50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--zui-color-success) 0%, transparent); }
+}
+
+.profile-team__count.profile-team__count,
+.profile-team__online-count {
+    font-variant-numeric: tabular-nums;
+}
+
+.profile-team__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--zui-space-md);
+}
+
+.profile-member.profile-member {
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-lg);
+    transition: border-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                transform var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.profile-member.profile-member:hover {
+    border-color: color-mix(in oklab, var(--zui-color-foreground) 22%, transparent);
+    transform: translateY(-2px);
+}
+
+.profile-member.profile-member[data-pending="true"] {
+    border-style: dashed;
+    animation: profile-arrive var(--zui-motion-duration-slower) var(--zui-motion-ease-out);
+}
+
+@keyframes profile-arrive {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.profile-member__top {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.profile-member__who {
+    min-width: 0;
+    gap: 1px;
+}
+
+.profile-member__name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.profile-member__title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.profile-member__foot {
+    align-items: center;
+    gap: var(--zui-space-xs);
+}
+
+/* Role badges, one colour per role. */
+.profile-role.profile-role {
+    border-color: transparent;
+    background-color: color-mix(in oklab, var(--role) 16%, transparent);
+    color: color-mix(in oklab, var(--role) 75%, var(--zui-color-foreground));
+}
+.profile-role[data-role="owner"] { --role: var(--zui-color-chart-4); }
+.profile-role[data-role="admin"] { --role: var(--zui-color-info); }
+.profile-role[data-role="member"] { --role: var(--zui-color-success); }
+.profile-role[data-role="guest"] { --role: var(--zui-color-muted-foreground); }
+.profile-role[data-role="pending"] { --role: var(--zui-color-warning); }
+
+/* The invite card. */
+.profile-invite {
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-lg);
+    border: 1px dashed var(--zui-color-border);
+    border-radius: var(--zui-radius-xl);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 30%, transparent);
+    text-align: center;
+}
+
+.profile-invite__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: var(--zui-space-xs);
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-muted-foreground);
+    box-shadow: var(--zui-shadow-xs);
+}
+
+.profile-invite__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.profile-invite__lead {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.profile-invite__field.profile-invite__field {
+    margin-top: var(--zui-space-sm);
+    background-color: var(--zui-color-background);
+}

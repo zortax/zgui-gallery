@@ -1,0 +1,1184 @@
+/* The block fills its frame and never scrolls itself; only the table, the queue and the
+   progress log scroll, each inside a pane of fixed size. */
+.dpart {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* File-system colours. They are content, like a chart's series, so they are fixed hues; a tenth
+   of the foreground lifts them on a dark theme and deepens them on a light one. The dialogs and
+   menus are portalled out of the block, so they get the same colours under their own class. */
+.dpart [data-fs="ext4"], .dpart-dialog [data-fs="ext4"], .dpart-menu [data-fs="ext4"] {
+    --fs: color-mix(in oklab, oklch(0.64 0.15 252) 90%, var(--zui-color-foreground));
+}
+.dpart [data-fs="btrfs"], .dpart-dialog [data-fs="btrfs"], .dpart-menu [data-fs="btrfs"] {
+    --fs: color-mix(in oklab, oklch(0.72 0.15 52) 90%, var(--zui-color-foreground));
+}
+.dpart [data-fs="xfs"], .dpart-dialog [data-fs="xfs"], .dpart-menu [data-fs="xfs"] {
+    --fs: color-mix(in oklab, oklch(0.8 0.14 92) 90%, var(--zui-color-foreground));
+}
+.dpart [data-fs="fat32"], .dpart-dialog [data-fs="fat32"], .dpart-menu [data-fs="fat32"] {
+    --fs: color-mix(in oklab, oklch(0.7 0.16 148) 90%, var(--zui-color-foreground));
+}
+.dpart [data-fs="ntfs"], .dpart-dialog [data-fs="ntfs"], .dpart-menu [data-fs="ntfs"] {
+    --fs: color-mix(in oklab, oklch(0.72 0.11 195) 90%, var(--zui-color-foreground));
+}
+.dpart [data-fs="swap"], .dpart-dialog [data-fs="swap"], .dpart-menu [data-fs="swap"] {
+    --fs: color-mix(in oklab, oklch(0.62 0.17 16) 90%, var(--zui-color-foreground));
+}
+.dpart [data-fs="iso9660"], .dpart-dialog [data-fs="iso9660"], .dpart-menu [data-fs="iso9660"] {
+    --fs: color-mix(in oklab, oklch(0.64 0.16 302) 90%, var(--zui-color-foreground));
+}
+.dpart [data-fs="unformatted"], .dpart-dialog [data-fs="unformatted"], .dpart-menu [data-fs="unformatted"] {
+    --fs: color-mix(in oklab, oklch(0.62 0.02 260) 90%, var(--zui-color-foreground));
+}
+.dpart [data-fs="free"], .dpart-dialog [data-fs="free"], .dpart-menu [data-fs="free"] {
+    --fs: color-mix(in oklab, var(--zui-color-muted-foreground) 45%, transparent);
+}
+
+/* ---- Header ---------------------------------------------------------------------------- */
+
+.dpart-head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 52px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 35%, var(--zui-color-background));
+}
+
+.dpart-head__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.dpart-head__titles { min-width: 0; }
+
+.dpart-head__name {
+    font-weight: var(--zui-type-weight-semibold);
+    white-space: nowrap;
+}
+
+.dpart-head__session {
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* The count is as wide as two digits whatever it says. */
+.dpart-head__count {
+    min-width: 2.6ch;
+    margin-left: 2px;
+    padding: 0 5px;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-primary-foreground) 22%, transparent);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.dpart-head__apply[data-count="0"] .dpart-head__count { visibility: hidden; }
+
+/* ---- Body ------------------------------------------------------------------------------ */
+
+.dpart__body {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.dpart__main {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* ---- Devices --------------------------------------------------------------------------- */
+
+.dpart-devices {
+    flex: none;
+    width: 224px;
+    min-height: 0;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-md) var(--zui-space-sm);
+    border-right: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 22%, var(--zui-color-background));
+}
+
+.dpart-devices__heading {
+    padding: 0 var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.dpart-devices__list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.dpart-device {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    outline: none;
+    cursor: pointer;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dpart-device:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 60%, transparent);
+}
+
+.dpart-device[data-current="true"] {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-accent-foreground);
+}
+
+.dpart-device:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.dpart-device__top {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.dpart-device__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 7%, transparent);
+    color: var(--zui-color-muted-foreground);
+}
+
+.dpart-device[data-current="true"] .dpart-device__icon { color: var(--zui-color-foreground); }
+
+.dpart-device__titles {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.dpart-device__model,
+.dpart-device__path {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dpart-device__model { font-weight: var(--zui-type-weight-medium); }
+
+.dpart-device__path {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.dpart-device__marks {
+    flex: none;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+/* The pending count keeps its box while hidden, so a row never changes shape. */
+.dpart-device__pending {
+    min-width: 2.4ch;
+    padding: 0 5px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: 16px;
+    text-align: center;
+    visibility: hidden;
+}
+
+.dpart-device__pending[data-shown="true"] { visibility: visible; }
+
+.dpart-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted-foreground);
+}
+
+.dpart-dot[data-smart="good"] { background-color: var(--zui-color-success); }
+.dpart-dot[data-smart="warning"] { background-color: var(--zui-color-warning); }
+.dpart-dot[data-smart="unavailable"] {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--zui-color-muted-foreground);
+}
+
+.dpart-mini {
+    position: relative;
+    height: 6px;
+    overflow: hidden;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-muted-foreground) 18%, transparent);
+}
+
+.dpart-mini__piece {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-right: 1px solid var(--zui-color-background);
+    background-color: var(--fs);
+}
+
+.dpart-mini__piece[data-fs="free"] { background-color: transparent; }
+
+.dpart-devices__note {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 60%, transparent);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.dpart-devices__note-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* ---- Toolbar --------------------------------------------------------------------------- */
+
+.dpart-toolbar {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    height: 44px;
+    padding: 0 var(--zui-space-sm);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+/* A vertical separator stretches to the row by default; this one is shorter and centred. */
+.dpart-toolbar__sep.dpart-toolbar__sep {
+    align-self: center;
+    height: 20px;
+    margin: 0 var(--zui-space-xs);
+}
+
+.dpart-tip__body {
+    gap: 2px;
+    max-width: 260px;
+}
+
+.dpart-tip__title { font-weight: var(--zui-type-weight-medium); }
+
+.dpart-tip__text { opacity: 0.8; }
+
+/* ---- Device header --------------------------------------------------------------------- */
+
+.dpart-dev {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 58px;
+    padding: 0 var(--zui-space-lg);
+}
+
+.dpart-dev__titles {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.dpart-dev__model,
+.dpart-dev__facts {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dpart-dev__model {
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.dpart-dev__facts {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+/* "GPT table" and "MBR table" are not quite as wide as each other, so the badge has a width. */
+.dpart-dev__table.dpart-dev__table {
+    flex: none;
+    justify-content: center;
+    width: 11ch;
+    font-variant-numeric: tabular-nums;
+}
+
+/* As wide as the longest health note, so switching disks moves nothing beside it. */
+.dpart-dev__smart {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    width: 38ch;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+/* ---- Work area: the bar and the table share one context menu ---------------------------- */
+
+.dpart-work {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.dpart-map {
+    flex: none;
+    gap: var(--zui-space-sm);
+    padding: 0 var(--zui-space-lg) var(--zui-space-md);
+}
+
+.dpart-map__frame { position: relative; }
+
+.dpart-bar {
+    position: relative;
+    height: 84px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 50%, var(--zui-color-background));
+    box-shadow: inset 0 0 0 1px var(--zui-color-border);
+}
+
+/* A piece is placed by percentages; it eases to a new place when the queue changes, and
+   follows the pointer exactly while an edge is dragged. */
+.dpart-seg {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    transition:
+        left var(--zui-motion-duration-slow) var(--zui-motion-ease-standard),
+        width var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+.dpart-bar[data-dragging="true"] .dpart-seg { transition: none; }
+
+/* The selected piece is drawn over its neighbours, so its ring and handles are whole. */
+.dpart-seg[data-selected="true"] { z-index: 1; }
+
+.dpart-seg__clip {
+    position: absolute;
+    top: 0;
+    right: 1px;
+    bottom: 0;
+    left: 1px;
+    overflow: hidden;
+    border-top: 4px solid var(--fs);
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--fs) 16%, var(--zui-color-background));
+    cursor: default;
+}
+
+.dpart-seg[data-fs="free"] .dpart-seg__clip {
+    border-top-color: transparent;
+    background-color: color-mix(in oklab, var(--zui-color-muted) 70%, var(--zui-color-background));
+}
+
+.dpart-seg__used {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    background-color: color-mix(in oklab, var(--fs) 42%, var(--zui-color-background));
+}
+
+/* Free space, and a partition with pending operations, are hatched. */
+.dpart-seg__hatch {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-image: repeating-linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--zui-color-foreground) 16%, transparent) 0px,
+        color-mix(in oklab, var(--zui-color-foreground) 16%, transparent) 2px,
+        transparent 2px,
+        transparent 8px
+    );
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.dpart-seg[data-fs="free"] .dpart-seg__hatch,
+.dpart-seg[data-pending="true"] .dpart-seg__hatch { opacity: 1; }
+
+.dpart-seg[data-selected="true"] .dpart-seg__clip {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 1px;
+}
+
+.dpart-seg__label {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    left: 8px;
+    gap: 1px;
+    transform: translateY(-50%);
+    visibility: hidden;
+}
+
+.dpart-seg[data-room] .dpart-seg__label { visibility: visible; }
+
+.dpart-seg__name {
+    align-items: center;
+    gap: 4px;
+    overflow: hidden;
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dpart-seg[data-room="size"] .dpart-seg__name { visibility: hidden; }
+
+.dpart-seg__size {
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* An edge's grip: a wide target, a thin mark that shows on the selected or hovered piece. */
+.dpart-edge {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    cursor: ew-resize;
+}
+
+.dpart-edge[data-edge="start"] { left: -5px; }
+.dpart-edge[data-edge="end"] { right: -5px; }
+
+.dpart-edge__grip {
+    width: 4px;
+    height: 30px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-foreground);
+    box-shadow: 0 0 0 2px var(--zui-color-background);
+    opacity: 0.75;
+    transition:
+        opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dpart-edge:hover .dpart-edge__grip,
+.dpart-edge[data-held="true"] .dpart-edge__grip {
+    opacity: 1;
+    transform: scaleY(1.25);
+}
+
+/* The drag's live sizes float above the edge, faded out between drags. */
+.dpart-readout {
+    position: absolute;
+    z-index: 5;
+    bottom: calc(100% + 10px);
+    left: 0;
+    gap: 3px;
+    width: 208px;
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-popover);
+    box-shadow: var(--zui-shadow-md);
+    color: var(--zui-color-popover-foreground);
+    font-size: var(--zui-type-size-xs);
+    opacity: 0;
+    transform: translateX(-50%);
+    backdrop-filter: blur(var(--gallery-surface-blur));
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+    pointer-events: none;
+}
+
+.dpart-readout[data-shown="true"] { opacity: 1; }
+
+.dpart-readout__title {
+    overflow: hidden;
+    font-weight: var(--zui-type-weight-semibold);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dpart-readout__line {
+    justify-content: space-between;
+    color: var(--zui-color-muted-foreground);
+}
+
+.dpart-readout__line--size { color: var(--zui-color-popover-foreground); }
+
+.dpart-readout__num {
+    min-width: 11ch;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.dpart-legend {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px var(--zui-space-md);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.dpart-legend__item {
+    flex: none;
+    align-items: center;
+    gap: 5px;
+}
+
+.dpart-swatch {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background-color: var(--fs);
+}
+
+.dpart-swatch[data-fs="free"],
+.dpart-swatch--pending {
+    background-color: color-mix(in oklab, var(--zui-color-muted) 70%, var(--zui-color-background));
+    background-image: repeating-linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--zui-color-foreground) 30%, transparent) 0px,
+        color-mix(in oklab, var(--zui-color-foreground) 30%, transparent) 1.5px,
+        transparent 1.5px,
+        transparent 4px
+    );
+    box-shadow: inset 0 0 0 1px var(--zui-color-border);
+}
+
+.dpart-swatch--used {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 30%, var(--zui-color-background));
+}
+
+/* ---- Table ----------------------------------------------------------------------------- */
+
+/* The rows' gutter is kept at all times, so a disk with few partitions has the same columns as
+   one with many. Columns are measured in `ch` of the table's own type, so they grow with it.
+   The ruler is what all eight need, gutter included; when the table is narrower, it drops to
+   its five most useful columns rather than scrolling sideways (the lock before a name still
+   says a partition is mounted). */
+.dpart-table__ruler {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(76.5ch + 7 * var(--zui-space-sm) + 2 * var(--zui-space-md) + 15px);
+    height: 0;
+    font-size: var(--zui-type-size-xs);
+}
+
+.dpart-table {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: auto;
+    overflow-y: scroll;
+    border-top: 1px solid var(--zui-color-border);
+    font-size: var(--zui-type-size-xs);
+    outline: none;
+}
+
+.dpart-table:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.dpart-thead,
+.dpart-tr {
+    display: grid;
+    grid-template-columns:
+        minmax(12ch, 1.1fr) minmax(12ch, 1fr) minmax(9.5ch, 1.2fr) minmax(7.5ch, 1fr)
+        9.5ch 9.5ch 9.5ch minmax(7ch, 0.8fr);
+    column-gap: var(--zui-space-sm);
+    padding: 0 var(--zui-space-md);
+}
+
+.dpart-table[data-compact="true"] .dpart-thead,
+.dpart-table[data-compact="true"] .dpart-tr {
+    grid-template-columns:
+        minmax(12ch, 1.1fr) minmax(12ch, 1fr) minmax(7.5ch, 1fr) 9.5ch 9.5ch;
+}
+
+.dpart-thead,
+.dpart-table__rows { min-width: calc(76.5ch + 7 * var(--zui-space-sm) + 2 * var(--zui-space-md)); }
+
+.dpart-table[data-compact="true"] .dpart-thead,
+.dpart-table[data-compact="true"] .dpart-table__rows {
+    min-width: calc(50.5ch + 4 * var(--zui-space-sm) + 2 * var(--zui-space-md));
+}
+
+.dpart-table[data-compact="true"] [data-col="mount-point"],
+.dpart-table[data-compact="true"] [data-col="unused"],
+.dpart-table[data-compact="true"] [data-col="flags"] { display: none; }
+
+.dpart-thead {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    align-items: center;
+    height: 30px;
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 35%, var(--zui-color-background));
+    color: var(--zui-color-muted-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.dpart-th {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dpart-th[data-numeric="true"] { text-align: right; }
+
+.dpart-table__rows { position: relative; }
+
+.dpart-tr {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    align-items: center;
+    height: 30px;
+    outline: none;
+    transition: transform var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+    animation: dpart-arrive var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+@keyframes dpart-arrive {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.dpart-tr:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 55%, transparent);
+}
+
+.dpart-tr[data-selected="true"] {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-accent-foreground);
+}
+
+.dpart-td {
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dpart-td__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dpart-td--num {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.dpart-td--muted { color: var(--zui-color-muted-foreground); }
+
+.dpart-tr[data-free="true"] .dpart-td { color: var(--zui-color-muted-foreground); }
+
+/* The mounted lock and the pending clock share one slot before the name. */
+.dpart-mark {
+    flex: none;
+    width: 16px;
+    color: var(--zui-color-muted-foreground);
+}
+
+.dpart-mark__icon {
+    display: flex;
+    align-items: center;
+    visibility: hidden;
+}
+
+.dpart-mark__icon[data-shown="true"] { visibility: visible; }
+
+.dpart-mark__icon--pending { color: var(--zui-color-primary); }
+
+/* ---- Pending operations ---------------------------------------------------------------- */
+
+.dpart-queue {
+    flex: none;
+    height: 164px;
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.dpart-queue__head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 36px;
+    padding: 0 var(--zui-space-sm) 0 var(--zui-space-lg);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 35%, var(--zui-color-background));
+}
+
+.dpart-queue__title { font-weight: var(--zui-type-weight-semibold); }
+
+.dpart-queue__count {
+    min-width: 13ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.dpart-queue__body {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.dpart-queue__port {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow-y: scroll;
+}
+
+.dpart-queue__rows { position: relative; }
+
+.dpart-op {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 28px;
+    padding: 0 var(--zui-space-lg);
+    transition: transform var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+    animation: dpart-queued var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+@keyframes dpart-queued {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.dpart-op[data-last="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 8%, transparent);
+}
+
+.dpart-op__index {
+    flex: none;
+    min-width: 2ch;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.dpart-op__icon {
+    display: flex;
+    flex: none;
+    color: var(--zui-color-primary);
+}
+
+.dpart-op[data-kind="delete"] .dpart-op__icon { color: var(--zui-color-destructive); }
+
+.dpart-op__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dpart-op__undo-hint {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    visibility: hidden;
+}
+
+.dpart-op[data-last="true"] .dpart-op__undo-hint { visibility: visible; }
+
+.dpart-op__device {
+    flex: none;
+    width: 13ch;
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+}
+
+/* The empty state floats over the list and passes presses through to it while it fades. */
+.dpart-queue__empty {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--zui-color-muted-foreground);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+    pointer-events: none;
+}
+
+.dpart-queue__empty[data-shown="true"] { opacity: 1; }
+
+.dpart-queue__empty-title {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.dpart-queue__empty-text { font-size: var(--zui-type-size-xs); }
+
+/* ---- Status bar ------------------------------------------------------------------------ */
+
+.dpart-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-lg);
+    height: 28px;
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 35%, var(--zui-color-background));
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.dpart-status__selection {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--zui-color-foreground);
+    text-overflow: ellipsis;
+}
+
+.dpart-status__slot {
+    flex: none;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+    text-overflow: ellipsis;
+}
+
+.dpart-status__device {
+    width: 14ch;
+    font-family: var(--zui-type-family-mono);
+}
+
+.dpart-status__table { width: 5ch; }
+.dpart-status__pending { width: 21ch; }
+.dpart-status__free { width: 24ch; }
+
+/* ---- Menus ----------------------------------------------------------------------------- */
+
+.dpart-fs-item__now {
+    margin-left: auto;
+    padding-left: var(--zui-space-md);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    visibility: hidden;
+}
+
+.dpart-fs-item__now[data-shown="true"] { visibility: visible; }
+
+/* ---- Dialogs --------------------------------------------------------------------------- */
+
+.dpart-dialog.dpart-dialog {
+    max-width: 520px;
+    color: var(--zui-color-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.dpart-form { gap: var(--zui-space-md); }
+
+.dpart-form__pair {
+    gap: var(--zui-space-md);
+}
+
+.dpart-form__pair > * {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.dpart-field { gap: 6px; }
+
+.dpart-field__label {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.dpart-size { gap: 6px; }
+
+.dpart-size__row {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.dpart-size__slider.dpart-size__slider {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.dpart-size__input.dpart-size__input {
+    flex: none;
+    width: 150px;
+    font-variant-numeric: tabular-nums;
+}
+
+.dpart-new__fs.dpart-new__fs { width: 100%; }
+
+/* The message line is always one line tall; the hint and the problem cross-fade in it. */
+/* The one column may not grow past the dialog for a long message: it ellipsizes instead. */
+.dpart-hint {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 20px;
+    font-size: var(--zui-type-size-xs);
+}
+
+.dpart-hint__layer {
+    min-width: 0;
+    align-items: center;
+    gap: 6px;
+    color: var(--zui-color-muted-foreground);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+    pointer-events: none;
+}
+
+.dpart-hint__layer[data-shown="true"] { opacity: 1; }
+
+.dpart-hint__layer--error { color: var(--zui-color-destructive); }
+
+.dpart-hint__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dpart-strip {
+    position: relative;
+    height: 40px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 50%, var(--zui-color-background));
+    box-shadow: inset 0 0 0 1px var(--zui-color-border);
+}
+
+.dpart-strip__piece {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+    border-top: 4px solid var(--fs);
+    border-right: 2px solid var(--zui-color-background);
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--fs) 16%, var(--zui-color-background));
+}
+
+.dpart-strip__piece[data-fs="free"] {
+    border-top-color: transparent;
+    background-color: color-mix(in oklab, var(--zui-color-muted) 70%, var(--zui-color-background));
+    background-image: repeating-linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--zui-color-foreground) 16%, transparent) 0px,
+        color-mix(in oklab, var(--zui-color-foreground) 16%, transparent) 2px,
+        transparent 2px,
+        transparent 8px
+    );
+}
+
+.dpart-strip__used {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    background-color: color-mix(in oklab, var(--fs) 42%, var(--zui-color-background));
+}
+
+.dpart-strip__label {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    left: 6px;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transform: translateY(-50%);
+}
+
+.dpart-compare { gap: 6px; }
+
+.dpart-compare__label {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.dpart-resize__after {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 var(--zui-space-md);
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 60%, transparent);
+    font-variant-numeric: tabular-nums;
+}
+
+.dpart-confirm__media.dpart-confirm__media {
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 14%, transparent);
+    color: var(--zui-color-destructive);
+}
+
+/* ---- Progress -------------------------------------------------------------------------- */
+
+/* A fixed size: nothing in it may move while it works. */
+.dpart-progress.dpart-progress {
+    width: 600px;
+    max-width: 600px;
+}
+
+.dpart-progress__now {
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 44px;
+}
+
+.dpart-progress__state {
+    flex: none;
+    width: 24px;
+    height: 24px;
+}
+
+.dpart-progress__state-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+}
+
+.dpart-progress__state-item[data-shown="true"] { visibility: visible; }
+
+.dpart-progress__state-item--done { color: var(--zui-color-success); }
+
+.dpart-progress__titles {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.dpart-progress__current,
+.dpart-progress__step {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dpart-progress__current { font-weight: var(--zui-type-weight-medium); }
+
+.dpart-progress__step {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.dpart-progress__bars { gap: 6px; }
+
+.dpart-progress__caption {
+    justify-content: space-between;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.dpart-progress__bar.dpart-progress__bar { margin-bottom: 6px; }
+
+.dpart-progress__num {
+    min-width: 8ch;
+    color: var(--zui-color-foreground);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.dpart-log { gap: 6px; }
+
+.dpart-log__heading {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.dpart-log__port {
+    height: 196px;
+    padding: var(--zui-space-sm) 0;
+    overflow-y: scroll;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 40%, var(--zui-color-background));
+}
+
+.dpart-log__line {
+    height: 20px;
+    padding: 0 var(--zui-space-md);
+    overflow: hidden;
+    font-size: var(--zui-type-size-xs);
+    line-height: 20px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dpart-log__line[data-kind="op"] { font-weight: var(--zui-type-weight-semibold); }
+
+.dpart-log__line[data-kind="step"] { padding-left: calc(var(--zui-space-md) + 14px); }
+
+.dpart-log__line[data-kind="command"] {
+    padding-left: calc(var(--zui-space-md) + 28px);
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+}
+
+.dpart-log__line[data-kind="done"] {
+    color: var(--zui-color-success);
+    font-weight: var(--zui-type-weight-medium);
+}

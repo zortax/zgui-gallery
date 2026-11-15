@@ -1,0 +1,8 @@
+.otp-label {
+    gap: var(--zui-space-sm);
+}
+
+.otp-label__hint {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

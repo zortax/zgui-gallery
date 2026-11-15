@@ -1,0 +1,20 @@
+.accordion-controlled {
+    width: 100%;
+    max-width: 480px;
+    gap: var(--zui-space-lg);
+}
+
+.accordion-controlled__toolbar {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.accordion-controlled__status {
+    margin-left: auto;
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.accordion-controlled__body {
+    color: var(--zui-color-muted-foreground);
+}

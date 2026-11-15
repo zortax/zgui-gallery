@@ -1,0 +1,30 @@
+.steps {
+    width: 100%;
+    max-width: 300px;
+    align-items: flex-start;
+    gap: var(--zui-space-md);
+}
+
+.steps__row {
+    align-items: center;
+    gap: var(--zui-space-md);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.steps__row[data-state="running"],
+.steps__row[data-state="done"] {
+    color: var(--zui-color-foreground);
+}
+
+.steps__done {
+    color: var(--zui-color-success);
+}
+
+.steps__waiting {
+    color: var(--zui-color-muted-foreground);
+}
+
+.steps__run.steps__run {
+    margin-top: var(--zui-space-sm);
+}

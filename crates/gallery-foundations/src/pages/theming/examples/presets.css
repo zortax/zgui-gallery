@@ -1,0 +1,44 @@
+.presets {
+    width: 560px;
+    gap: var(--zui-space-md);
+}
+
+.presets__controls {
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-md);
+}
+
+.presets__scheme {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Inside the nested provider these tokens are the provider's, not the page's. */
+.presets__surface {
+    padding: var(--zui-space-2xl);
+    border-radius: var(--zui-radius-xl);
+    border: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    transition: background-color var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+.presets__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zui-space-lg);
+}
+
+.presets__line {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+}
+
+.presets__actions {
+    justify-content: flex-end;
+    gap: var(--zui-space-sm);
+}

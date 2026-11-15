@@ -1,0 +1,17 @@
+.deployments {
+    width: 100%;
+    max-width: 640px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    overflow: hidden;
+}
+
+.deployments__age {
+    color: var(--zui-color-muted-foreground);
+}
+
+.branch.branch {
+    font-family: var(--zui-type-family-mono);
+}

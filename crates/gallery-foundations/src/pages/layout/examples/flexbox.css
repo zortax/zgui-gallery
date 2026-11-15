@@ -1,0 +1,62 @@
+.flexplay {
+    width: 100%;
+    gap: var(--zui-space-lg);
+}
+
+.flexplay__controls {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: center;
+    gap: var(--zui-space-sm) var(--zui-space-md);
+}
+
+.flexplay__label {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.flexplay__inline {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+.flexplay__stage {
+    display: flex;
+    gap: var(--zui-space-sm);
+    height: 220px;
+    padding: var(--zui-space-sm);
+    border: 1px dashed var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-muted);
+    overflow: hidden;
+}
+
+/* Three item sizes, so the cross-axis alignment shows. */
+.flexplay__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    min-height: 40px;
+    padding: var(--zui-space-xs) var(--zui-space-md);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.flexplay__item[data-size="1"] {
+    min-width: 72px;
+    min-height: 64px;
+    font-size: var(--zui-type-size-xl);
+}
+
+.flexplay__item[data-size="2"] {
+    min-width: 96px;
+    min-height: 52px;
+    padding-top: var(--zui-space-md);
+}

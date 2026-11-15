@@ -1,0 +1,36 @@
+.task-panel {
+    width: 100%;
+    max-width: 420px;
+    min-height: 260px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.task-panel__header {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm) var(--zui-space-sm) var(--zui-space-sm) var(--zui-space-lg);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.task-panel__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.task-panel__list {
+    padding: var(--zui-space-sm) 0;
+}
+
+.task-panel__task {
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-sm) var(--zui-space-lg);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-foreground);
+}
+
+.task-panel__task > .zui-icon {
+    color: var(--zui-color-muted-foreground);
+}

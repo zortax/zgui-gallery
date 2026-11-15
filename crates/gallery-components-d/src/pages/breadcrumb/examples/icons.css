@@ -1,0 +1,7 @@
+/* Links and the page are inline, like a web link; lay an icon and its label out in a row. */
+.breadcrumb-icons__crumb.breadcrumb-icons__crumb {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-xs);
+}

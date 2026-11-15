@@ -1,0 +1,25 @@
+.slider-rows {
+    gap: var(--zui-space-xl);
+}
+
+.slider-row {
+    gap: var(--zui-space-sm);
+}
+
+.slider-row__head {
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-md);
+    font-size: var(--zui-type-size-sm);
+}
+
+.slider-row__value {
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+.slider-row__hint {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

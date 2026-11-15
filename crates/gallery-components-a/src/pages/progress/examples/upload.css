@@ -1,0 +1,8 @@
+.upload.upload {
+    width: 100%;
+    max-width: 440px;
+}
+
+.upload__done {
+    color: var(--zui-color-success);
+}

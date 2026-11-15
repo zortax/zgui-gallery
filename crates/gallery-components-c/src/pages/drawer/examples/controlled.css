@@ -1,0 +1,21 @@
+.drawer-share__host {
+    align-items: center;
+}
+
+.drawer-share__note {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.drawer-share {
+    justify-content: center;
+    gap: var(--zui-space-md);
+    padding: 0 var(--zui-space-lg) var(--zui-space-2xl);
+}
+
+.drawer-share__target.drawer-share__target {
+    flex-direction: column;
+    width: 96px;
+    height: 88px;
+    gap: var(--zui-space-sm);
+}

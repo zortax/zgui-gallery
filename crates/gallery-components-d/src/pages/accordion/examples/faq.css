@@ -1,0 +1,51 @@
+.accordion-faq {
+    width: 100%;
+    max-width: 560px;
+    gap: var(--zui-space-xl);
+}
+
+.accordion-faq__heading {
+    gap: var(--zui-space-xs);
+}
+
+.accordion-faq__title {
+    font-size: var(--zui-type-size-xl);
+    line-height: var(--zui-type-leading-xl);
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-foreground);
+}
+
+.accordion-faq__lead {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Doubled classes outrank the accordion's own scoped rules whatever order the sheets load in. */
+.accordion-faq__list.accordion-faq__list {
+    gap: var(--zui-space-sm);
+}
+
+.accordion-faq__list .zui-accordion__item.zui-accordion__item {
+    padding: 0 var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+}
+
+.accordion-faq__list .zui-accordion__item.zui-accordion__item[data-state="open"] {
+    border-color: color-mix(in oklab, var(--zui-color-primary) 45%, var(--zui-color-border));
+}
+
+.accordion-faq__question {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.accordion-faq__icon {
+    color: var(--zui-color-muted-foreground);
+}
+
+.accordion-faq__answer {
+    gap: var(--zui-space-md);
+    color: var(--zui-color-muted-foreground);
+}

@@ -1,0 +1,870 @@
+/* The block fills its frame and never scrolls itself. */
+.fb {
+    --fb-sidebar: 186px;
+    --fb-list: 214px;
+    --fb-chrome: color-mix(in oklab, var(--zui-color-muted) 40%, var(--zui-color-background));
+    --fb-fade: var(--zui-motion-duration-normal);
+    --fb-ease: var(--zui-motion-ease-standard);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+.fb__body {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Live numbers: tabular figures in the interface's own face, so a changing digit never
+   changes a width. */
+.fb-place__count,
+.fb-list__count,
+.fb-specimen__setting,
+.fb-tune__value,
+.fb-glyph-panel__count,
+.fb-status__slot,
+.fb-cell__code,
+.fb-card__code {
+    font-variant-numeric: tabular-nums;
+    white-space: pre;
+}
+
+/* Text set in the family being looked at. The main view hands the face down as custom
+   properties; a compare lane overrides the family and the weight. */
+.fb-face {
+    font-family: var(--fb-family);
+    font-weight: var(--fb-weight);
+    font-style: var(--fb-slant);
+    letter-spacing: var(--fb-tracking);
+    font-feature-settings: var(--fb-features);
+}
+
+.fb-sized {
+    font-size: var(--fb-size);
+    line-height: var(--fb-leading);
+}
+
+/* Alternatives stacked in one cell, as large as the largest: only the one shown is visible.
+   One on its way out is still drawn while it fades, so for that moment it lets presses
+   through to the one arriving. */
+.fb-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+}
+
+.fb-stack > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    transition: opacity var(--fb-fade) var(--fb-ease), visibility 0s;
+}
+
+.fb-stack > [data-shown="false"],
+.fb-stack > [data-state="inactive"] {
+    opacity: 0;
+    visibility: hidden;
+    animation: fb-leaving var(--fb-fade) linear;
+    transition: opacity var(--fb-fade) var(--fb-ease), visibility 0s linear var(--fb-fade);
+}
+
+@keyframes fb-leaving { from { pointer-events: none; } to { pointer-events: none; } }
+@keyframes fb-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fb-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* ---- Title bar ------------------------------------------------------------------------- */
+
+.fb-title {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 48px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--fb-chrome);
+}
+
+.fb-title__brand { align-items: center; gap: var(--zui-space-sm); min-width: 0; }
+
+.fb-title__logo {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.fb-title__names { min-width: 0; }
+.fb-title__name { font-weight: var(--zui-type-weight-semibold); line-height: var(--zui-type-leading-sm); white-space: nowrap; }
+
+.fb-title__place {
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ---- Sidebar --------------------------------------------------------------------------- */
+
+.fb-sidebar {
+    box-sizing: border-box;
+    flex: none;
+    gap: var(--zui-space-sm);
+    width: var(--fb-sidebar);
+    min-height: 0;
+    padding: var(--zui-space-sm);
+    border-right: 1px solid var(--zui-color-border);
+    background-color: var(--fb-chrome);
+}
+
+.fb-search.fb-search { flex: none; width: 100%; }
+.fb-search__clear.fb-search__clear:disabled { opacity: 0; }
+
+.fb-sidebar__places {
+    flex: 1 1 auto;
+    gap: 1px;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.fb-sidebar__heading {
+    flex: none;
+    padding: var(--zui-space-sm) var(--zui-space-sm) var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+}
+
+.fb-place {
+    display: flex;
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 30px;
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    color: color-mix(in oklab, var(--zui-color-foreground) 88%, var(--zui-color-muted-foreground));
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.fb-place:hover { background-color: color-mix(in oklab, var(--zui-color-accent) 70%, transparent); }
+.fb-place:focus-visible { outline: 2px solid var(--zui-color-ring); outline-offset: -2px; }
+
+/* Selection is a tint, with the icon taking the link colour. */
+.fb-place[data-selected="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 15%, transparent);
+    color: var(--zui-color-foreground);
+}
+
+.fb-place__icon { flex: none; color: var(--zui-color-muted-foreground); }
+.fb-place[data-selected="true"] .fb-place__icon { color: var(--gallery-link); }
+
+.fb-place__label {
+    flex: 1 1 auto;
+    overflow: hidden;
+    min-width: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.fb-place__count {
+    flex: none;
+    min-width: 2ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+}
+
+/* ---- Family list ----------------------------------------------------------------------- */
+
+.fb-list {
+    flex: none;
+    width: var(--fb-list);
+    min-height: 0;
+    border-right: 1px solid var(--zui-color-border);
+}
+
+.fb-list__head,
+.fb-specimen__bar,
+.fb-glyph-panel__bar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 40px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.fb-list__title {
+    flex: 1 1 auto;
+    overflow: hidden;
+    min-width: 0;
+    font-weight: var(--zui-type-weight-semibold);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.fb-list__count {
+    flex: none;
+    min-width: 10ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+}
+
+.fb-list__body {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.fb-list__body:focus-visible { outline: 2px solid var(--zui-color-ring); outline-offset: -2px; }
+
+/* Always a gutter, so a search that leaves few rows does not widen them. */
+.fb-list__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+/* Rows sit at the top of the list and are moved into place by `translateY`; the list's
+   height follows the number of rows and slides with them. */
+.fb-list__rows {
+    position: relative;
+    overflow: hidden;
+    transition: height 320ms var(--zui-motion-ease-standard);
+}
+
+.fb-row-slot {
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    height: 54px;
+    padding: 2px var(--zui-space-xs);
+    opacity: 1;
+    transition: transform 320ms var(--zui-motion-ease-standard),
+                opacity 200ms var(--zui-motion-ease-standard);
+}
+
+.fb-row-slot[data-hidden="true"] { opacity: 0; pointer-events: none; }
+
+.fb-row {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    min-width: 0;
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.fb-row:hover { background-color: color-mix(in oklab, var(--zui-color-accent) 60%, transparent); }
+.fb-row[data-selected="true"] { background-color: color-mix(in oklab, var(--zui-color-primary) 15%, transparent); }
+
+.fb-row__meta { align-items: center; gap: 6px; min-width: 0; }
+
+.fb-name {
+    display: block;
+    overflow: hidden;
+    font-size: 17px;
+    line-height: 22px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* A search match is marked like a find highlight: a tint behind the letters, never a
+   change of weight. */
+.fb-name__run[data-hit="true"] {
+    border-radius: 2px;
+    background-color: color-mix(in oklab, var(--zui-color-warning) 38%, transparent);
+}
+
+.fb-row__detail {
+    flex: 1 1 auto;
+    overflow: hidden;
+    min-width: 0;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.fb-row[data-installed="false"] .fb-row__detail { color: color-mix(in oklab, var(--zui-color-muted-foreground) 80%, transparent); }
+
+/* The star keeps its place when it is off, so names never change width. */
+.fb-row__star {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    color: var(--zui-color-warning);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast);
+}
+
+.fb-row__star[data-on="true"] { opacity: 1; }
+.fb-row__class.fb-row__class {
+    flex: none;
+    min-width: 48px;
+    height: 18px;
+    padding: 0 6px;
+    justify-content: center;
+    font-size: 10px;
+}
+
+.fb-list__empty {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-xl);
+    color: var(--zui-color-muted-foreground);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.fb-list__empty[data-shown="true"] { opacity: 1; }
+
+/* ---- Main view ------------------------------------------------------------------------- */
+
+.fb-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+.fb-head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 64px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.fb-head__titles { flex: 1 1 auto; gap: 2px; min-width: 0; }
+
+.fb-head__name {
+    overflow: hidden;
+    font-size: 24px;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0;
+    line-height: 30px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.fb-head__about {
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.fb-install { flex: none; }
+.fb-install > * { justify-self: stretch; }
+
+/* ---- Style bar ------------------------------------------------------------------------- */
+
+.fb-style {
+    flex: none;
+    gap: 6px;
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--fb-chrome);
+}
+
+.fb-style__row { align-items: center; gap: var(--zui-space-sm); min-width: 0; }
+
+.fb-style__sample.fb-style__sample {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    font-size: 15px;
+    font-weight: var(--fb-weight);
+}
+
+.fb-style__size.fb-style__size { flex: none; width: 108px; }
+
+.fb-size { flex: none; align-items: center; gap: 2px; }
+
+.fb-size__scrub {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 28px;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+    cursor: ew-resize;
+}
+
+.fb-size__scrub:hover,
+.fb-size__scrub[data-scrubbing="true"] {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-foreground);
+}
+
+.fb-size__input.fb-size__input {
+    width: 52px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.fb-size__unit { color: var(--zui-color-muted-foreground); font-size: var(--zui-type-size-xs); }
+
+.fb-weight { flex: none; }
+/* One width per item whatever family sets its digits, so changing family never resizes the
+   strip; in the type's own unit, so it grows with themes that set larger type. The group
+   pads its items from its own rule, which this narrower strip overrides. */
+.fb-weight.fb-weight > .fb-weight__item.fb-weight__item {
+    width: 2.7em;
+    min-width: 0;
+    padding: 0 4px;
+    font-family: var(--fb-family);
+}
+
+/* The sliders give up width before the row overflows, in themes with larger type. */
+.fb-tune { flex: 0 1 auto; align-items: center; gap: 4px; min-width: 0; }
+.fb-tune__icon { display: flex; flex: none; color: var(--zui-color-muted-foreground); }
+.fb-tune__slider.fb-tune__slider { flex: 0 1 auto; width: 52px; min-width: 28px; }
+
+.fb-tune__value {
+    flex: none;
+    min-width: 4.5ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+    cursor: default;
+}
+
+/* ---- Stage: the specimen and compare mode ---------------------------------------------- */
+
+.fb-stage {
+    position: relative;
+    flex: 1 1 auto;
+}
+
+.fb-stage__specimen { display: flex; flex-direction: column; }
+
+.fb-specimen.fb-specimen {
+    flex: 1 1 auto;
+    gap: 0;
+    min-height: 0;
+}
+
+.fb-specimen__tabs.fb-specimen__tabs { height: 100%; }
+
+/* Its width follows the bar, never the numbers: 22ch where there is room, and an ellipsis
+   where a theme with larger type leaves less. */
+.fb-specimen__setting {
+    flex: 0 1 22ch;
+    overflow: hidden;
+    min-width: 0;
+    text-overflow: ellipsis;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+}
+
+.fb-specimen__panels { flex: 1 1 auto; }
+
+/* The tab panels stay mounted and stack; the inactive ones fade out instead of leaving. */
+.fb-panel.fb-panel,
+.fb-panel.fb-panel[data-state="inactive"] {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.fb-sample {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: var(--zui-space-lg) var(--zui-space-lg) var(--zui-space-lg) var(--zui-space-lg);
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.fb-sample__text { overflow-wrap: anywhere; }
+
+.fb-waterfall {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: var(--zui-space-sm) 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.fb-waterfall__row {
+    flex: none;
+    align-items: baseline;
+    gap: var(--zui-space-md);
+    min-width: 0;
+    padding: 0 var(--zui-space-lg) 0 var(--zui-space-md);
+}
+
+.fb-waterfall__size {
+    flex: none;
+    width: 3ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.fb-waterfall__line {
+    flex: 1 1 auto;
+    overflow: hidden;
+    min-width: 0;
+    font-size: var(--fb-line);
+    line-height: 1.3;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ---- Glyphs ---------------------------------------------------------------------------- */
+
+.fb-glyph-panel { flex: 1 1 auto; min-height: 0; }
+.fb-glyph-panel__bar { padding: 0 var(--zui-space-sm); }
+.fb-glyph-panel__count { min-width: 10ch; color: var(--zui-color-muted-foreground); font-size: var(--zui-type-size-xs); text-align: right; }
+
+.fb-glyphs {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* Always a gutter, so a filter that leaves two rows keeps the cells' width. */
+.fb-glyphs__port {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.fb-glyphs__port:focus-visible { outline: 2px solid var(--zui-color-ring); outline-offset: -2px; }
+
+.fb-glyphs__row {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    height: 56px;
+}
+
+.fb-cell {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    min-width: 0;
+    border-right: 1px solid color-mix(in oklab, var(--zui-color-border) 60%, transparent);
+    border-bottom: 1px solid color-mix(in oklab, var(--zui-color-border) 60%, transparent);
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.fb-cell:hover,
+.fb-cell[data-peeked="true"] { background-color: color-mix(in oklab, var(--zui-color-accent) 70%, transparent); }
+
+.fb-cell[data-picked="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 18%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-primary) 55%, transparent);
+}
+
+.fb-cell[data-empty="true"] { background-color: transparent; }
+
+.fb-cell__glyph {
+    font-size: 24px;
+    line-height: 30px;
+    white-space: pre;
+}
+
+.fb-cell__code {
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: 9px;
+    line-height: 12px;
+}
+
+/* The hover card floats over the grid and never takes the pointer from the cells under it.
+   It shows after a short rest and hides at once. */
+.fb-card {
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    width: 196px;
+    height: 176px;
+    gap: 2px;
+    padding: var(--zui-space-sm) var(--zui-space-md) var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-popover);
+    color: var(--zui-color-popover-foreground);
+    box-shadow: var(--zui-shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 120ms var(--zui-motion-ease-standard), visibility 0s linear 120ms;
+}
+
+.fb-card[data-shown="true"] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 160ms var(--zui-motion-ease-standard) 350ms, visibility 0s linear 350ms;
+}
+
+.fb-card__glyph {
+    flex: none;
+    height: 92px;
+    font-size: 72px;
+    line-height: 92px;
+    text-align: center;
+    white-space: pre;
+}
+
+.fb-card__head { align-items: baseline; gap: var(--zui-space-sm); min-width: 0; }
+.fb-card__code { flex: none; font-family: var(--zui-type-family-mono); font-size: var(--zui-type-size-xs); font-weight: var(--zui-type-weight-semibold); }
+
+.fb-card__block,
+.fb-card__name,
+.fb-card__hint {
+    overflow: hidden;
+    min-width: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.fb-card__block { color: var(--zui-color-muted-foreground); font-size: var(--zui-type-size-xs); }
+.fb-card__name { font-size: 10px; font-weight: var(--zui-type-weight-medium); letter-spacing: 0.02em; }
+.fb-card__hint { color: var(--zui-color-muted-foreground); font-size: 10px; }
+
+/* ---- Compare --------------------------------------------------------------------------- */
+
+.fb-compare {
+    gap: 0;
+    min-height: 0;
+    background-color: var(--zui-color-background);
+    animation: fb-fade-in var(--fb-fade) var(--fb-ease) both;
+}
+
+/* On its way out the panel is a picture: the pointer belongs to the specimen again. */
+.fb-compare[data-state="closed"] {
+    pointer-events: none;
+    animation: fb-fade-out var(--fb-fade) var(--fb-ease) both;
+}
+
+.fb-lane {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.fb-lane:last-child { border-bottom: none; }
+
+.fb-lane__head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 40px;
+    padding: 0 var(--zui-space-sm) 0 var(--zui-space-md);
+}
+
+.fb-lane__number {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.fb-lane__pick.fb-lane__pick { width: 200px; }
+.fb-lane__clear.fb-lane__clear:disabled { opacity: 0.35; }
+
+.fb-lane__stage {
+    flex: 1 1 auto;
+    padding: 0 var(--zui-space-lg);
+    overflow: hidden;
+}
+
+.fb-lane__sample {
+    overflow: hidden;
+    align-self: center;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.fb-lane__empty {
+    align-self: center;
+    color: var(--zui-color-muted-foreground);
+}
+
+/* ---- Info ------------------------------------------------------------------------------ */
+
+.fb-info {
+    flex: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--zui-space-sm);
+    /* In the interface's type size, so themes with larger type get a taller strip; never
+       shorter than the cards' fixed-size figures and chips need in denser ones. */
+    height: 12em;
+    min-height: 168px;
+    box-sizing: border-box;
+    padding: var(--zui-space-sm) var(--zui-space-md) var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: var(--fb-chrome);
+}
+
+.fb-info__card {
+    box-sizing: border-box;
+    gap: 4px;
+    min-width: 0;
+    min-height: 0;
+    padding: var(--zui-space-sm) calc(var(--zui-space-base) * 2.5);
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.fb-info__title {
+    flex: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-bottom: 2px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+}
+
+.fb-about__line { gap: var(--zui-space-sm); min-width: 0; font-size: var(--zui-type-size-xs); }
+.fb-about__term { flex: none; width: 4.6em; color: var(--zui-color-muted-foreground); white-space: nowrap; }
+
+.fb-about__value {
+    flex: 1 1 auto;
+    overflow: hidden;
+    min-width: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.fb-features__chips {
+    flex: 1 1 auto;
+    overflow: hidden;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 4px;
+    min-height: 0;
+}
+.fb-features__chip.fb-features__chip {
+    min-width: 36px;
+    height: 24px;
+    padding: 0 5px;
+    font-family: var(--zui-type-family-mono);
+    font-size: 11px;
+}
+
+.fb-figures__verdict {
+    flex: none;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: 11px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.fb-figures__columns { flex: 1 1 auto; gap: var(--zui-space-sm); min-height: 0; overflow: hidden; }
+.fb-figures__column { flex: 1 1 0; align-items: flex-end; gap: 1px; min-width: 0; }
+.fb-figures__label {
+    overflow: hidden;
+    max-width: 100%;
+    color: var(--zui-color-muted-foreground);
+    font-size: 10px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.fb-figures__amount { font-size: 13px; line-height: 19px; white-space: nowrap; }
+.fb-figures__column--proportional .fb-figures__amount { font-variant-numeric: proportional-nums; }
+.fb-figures__column--tabular .fb-figures__amount { font-variant-numeric: tabular-nums; }
+
+/* ---- Status bar ------------------------------------------------------------------------ */
+
+.fb-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 28px;
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: var(--fb-chrome);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.fb-status__families { min-width: 11ch; }
+.fb-status__styles { min-width: 10ch; }
+.fb-status__glyph { gap: var(--zui-space-sm); width: 300px; min-width: 0; }
+.fb-status__code { flex: none; min-width: 6ch; color: var(--zui-color-foreground); font-family: var(--zui-type-family-mono); }
+.fb-status__name { overflow: hidden; min-width: 0; text-overflow: ellipsis; }
+
+.fb-status__copied-slot { display: flex; flex: none; justify-content: flex-end; width: 140px; }
+.fb-status__copied { align-items: center; gap: 6px; color: var(--zui-color-success); opacity: 0; }
+.fb-status__copied[data-fresh="true"] { animation: fb-copied 2400ms var(--zui-motion-ease-standard) both; }
+
+@keyframes fb-copied {
+    0% { opacity: 0; }
+    8% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}

@@ -1,0 +1,32 @@
+.spin-item.spin-item {
+    width: 100%;
+    max-width: 360px;
+}
+
+.spin-amount {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.spin-row {
+    align-items: center;
+    gap: var(--zui-space-2xl);
+}
+
+/* A spinner is a ring and a dot. A size is the ring's box, the ring's width and the dot,
+   which sits on the ring: half of it over the border, half outside. */
+.spin-sm.spin-sm { width: 12px; height: 12px; border-width: 1.5px; }
+.spin-sm.spin-sm .zui-spinner__mark { width: 3px; height: 3px; margin-top: -2px; }
+
+.spin-lg.spin-lg { width: 24px; height: 24px; border-width: 3px; }
+.spin-lg.spin-lg .zui-spinner__mark { width: 6px; height: 6px; margin-top: -4.5px; }
+
+.spin-xl.spin-xl { width: 32px; height: 32px; border-width: 4px; }
+.spin-xl.spin-xl .zui-spinner__mark { width: 8px; height: 8px; margin-top: -6px; }
+
+/* The spinner is drawn in currentColor, so a colour is any text colour. */
+.spin-primary { color: var(--zui-color-primary); }
+.spin-success { color: var(--zui-color-success); }
+.spin-warning { color: var(--zui-color-warning); }
+.spin-destructive { color: var(--zui-color-destructive); }
+.spin-muted { color: var(--zui-color-muted-foreground); }

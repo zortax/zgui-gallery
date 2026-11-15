@@ -1,0 +1,9 @@
+.field-slider__head {
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.field-slider__value {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-sm);
+}

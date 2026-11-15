@@ -1,0 +1,1096 @@
+/* The plug-in window. It fills the example's fixed frame and never scrolls itself: the panels
+   sit in a grid of fixed rows, and every drawing, readout and meter keeps its box while the
+   sound plays. Figures are tabular throughout, so a changing number keeps its width. */
+.syn,
+.syn-matrix,
+.syn-save,
+.syn-presets__list {
+    --syn-edge: color-mix(in oklab, var(--zui-color-foreground) 12%, transparent);
+    --syn-bar: color-mix(in oklab, var(--zui-color-muted) 50%, var(--zui-color-background));
+    --syn-desk: color-mix(in oklab, var(--zui-color-muted) 28%, var(--zui-color-background));
+    --syn-panel: var(--zui-color-background);
+    /* Recessed wells: the drawings, the scope, the readouts. */
+    --syn-well: color-mix(in oklab, var(--zui-color-foreground) 6%, var(--zui-color-background));
+    --syn-track: color-mix(in oklab, var(--zui-color-foreground) 15%, transparent);
+    --syn-accent: var(--zui-color-primary);
+    --syn-small: calc(var(--zui-type-size-xs) * 0.92);
+    --syn-tiny: calc(var(--zui-type-size-xs) * 0.8);
+}
+
+.syn {
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--syn-desk);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Each module has an accent of its own, taken from the theme's chart colours, so a section reads
+   the same in every theme: its knobs, its drawing and its handles share it. */
+[data-accent="a"] { --syn-accent: var(--zui-color-chart-1); }
+[data-accent="b"] { --syn-accent: var(--zui-color-chart-5); }
+[data-accent="filter"],
+[data-accent="fenv"] { --syn-accent: var(--zui-color-chart-3); }
+[data-accent="amp"],
+[data-accent="scope"] { --syn-accent: var(--zui-color-chart-2); }
+[data-accent="lfo"] { --syn-accent: var(--zui-color-chart-4); }
+[data-accent="fx"] { --syn-accent: var(--zui-color-chart-1); }
+
+/* Live figures. */
+.syn-knob__value,
+.syn-readout__value,
+.syn-stat__value,
+.syn-octave__range,
+.syn-matrix__count,
+.syn-matrix__used,
+.syn-route__value,
+.syn-save__count,
+.syn-point__readout {
+    font-family: var(--zui-type-family-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Small uppercase captions. */
+.syn-option__user,
+.syn-stat__label,
+.syn-head__tag,
+.syn-knob__caption,
+.syn-octave__label,
+.syn-matrix__columns,
+.syn-scope__hint {
+    font-size: var(--syn-tiny);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Single-line labels ellipsize rather than wrap or push their neighbours. */
+.syn-head__title,
+.syn-head__tag,
+.syn-presets__name,
+.syn-presets__category,
+.syn-option__name,
+.syn-matrix__title,
+.syn-matrix__hint,
+.syn-fx-unit__name,
+.syn-save__message {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ---- Header ------------------------------------------------------------------------------ */
+
+.syn-header {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 56px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--syn-bar);
+    white-space: nowrap;
+}
+
+.syn-header > * {
+    flex: none;
+}
+
+.syn-header > .syn-header__spacer {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.syn-brand {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    margin-right: var(--zui-space-xs);
+}
+
+.syn-brand__logo {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--zui-radius-md);
+    /* The product's mark: a content colour, the same in every theme. */
+    background-image: linear-gradient(140deg, #0ea5e9, #6366f1 55%, #c026d3);
+    color: #ffffff;
+}
+
+.syn-brand__name {
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: 0.02em;
+}
+
+/* The preset browser is what gives way when a theme's larger type crowds the bar: its trigger
+   is 240px wide at most and narrower only with the frame, never with the name, which
+   ellipsizes inside it. */
+.syn-header > .syn-presets {
+    flex: 0 1 auto;
+    min-width: 0;
+    align-items: center;
+    gap: 2px;
+}
+
+.syn-presets__trigger.syn-presets__trigger {
+    flex: 0 1 auto;
+    width: 240px;
+    min-width: 0;
+    background-color: var(--syn-well);
+}
+
+.syn-presets__shown {
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    gap: var(--zui-space-xs);
+}
+
+.syn-presets__category {
+    flex: none;
+    padding: 1px 5px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 14%, transparent);
+    color: var(--zui-color-foreground);
+    font-size: var(--syn-tiny);
+    font-weight: var(--zui-type-weight-medium);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.syn-presets__name {
+    flex: 0 1 auto;
+    font-weight: var(--zui-type-weight-medium);
+}
+
+/* Changed since loaded: always in place, faded in. */
+.syn-presets__modified {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--zui-color-warning, var(--zui-color-primary));
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.syn-presets__modified[data-shown="true"] {
+    opacity: 1;
+}
+
+.syn-presets__save[data-pending="true"].syn-presets__save {
+    color: var(--zui-color-warning, var(--zui-color-primary));
+}
+
+.syn-option {
+    gap: var(--zui-space-sm);
+}
+
+.syn-option__name {
+    flex: 1 1 auto;
+}
+
+.syn-option__user {
+    flex: none;
+}
+
+.syn-presets__list.syn-presets__list {
+    max-height: 360px;
+}
+
+.syn-matrix__trigger.syn-matrix__trigger {
+    gap: var(--zui-space-xs);
+    margin-left: var(--zui-space-xs);
+}
+
+.syn-matrix__count {
+    min-width: 2ch;
+    padding: 0 4px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--syn-well);
+    text-align: center;
+    font-size: var(--syn-small);
+}
+
+/* Voices and output. */
+.syn-stat {
+    justify-content: center;
+    gap: 3px;
+}
+
+.syn-stat__value {
+    font-size: var(--syn-small);
+}
+
+.syn-voices {
+    flex: none;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.syn-voices .syn-stat__value {
+    min-width: 7ch;
+    text-align: right;
+    color: var(--zui-color-muted-foreground);
+    transition: color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.syn-voices[data-busy="true"] .syn-stat__value {
+    color: var(--zui-color-foreground);
+}
+
+.syn-meter {
+    width: 132px;
+}
+
+.syn-meter__top {
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.syn-meter__value {
+    min-width: 8ch;
+    text-align: right;
+}
+
+.syn-meter__bars {
+    height: 11px;
+}
+
+.syn-meter__sides {
+    justify-content: space-between;
+    height: 100%;
+}
+
+/* Each bar is the full gradient; the cover hides what is above the level. */
+.syn-meter__track {
+    position: relative;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background-image: linear-gradient(
+        90deg,
+        var(--zui-color-success, var(--zui-color-chart-2)) 0%,
+        var(--zui-color-success, var(--zui-color-chart-2)) 70%,
+        var(--zui-color-warning, var(--zui-color-chart-3)) 86%,
+        var(--zui-color-destructive) 100%
+    );
+}
+
+.syn-meter__cover {
+    position: absolute;
+    inset: 0;
+    transform-origin: right center;
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 14%, var(--syn-bar));
+}
+
+.syn-meter__peak {
+    position: relative;
+    height: 100%;
+}
+
+.syn-meter__peak-line {
+    position: absolute;
+    top: -1px;
+    bottom: -1px;
+    left: -1px;
+    width: 2px;
+    border-radius: 1px;
+    background-color: var(--zui-color-foreground);
+    opacity: 0.8;
+}
+
+/* The master knob: caption and readout beside it. */
+.syn-master {
+    padding-left: var(--zui-space-sm);
+    border-left: 1px solid var(--syn-edge);
+}
+
+/* ---- Body -------------------------------------------------------------------------------- */
+
+.syn__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* The module rows are as tall as their contents, which have fixed heights, so they differ
+       only from theme to theme; the keyboard takes what is left. */
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px;
+}
+
+.syn-panel {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    gap: 6px;
+    padding: 8px 10px 8px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--syn-panel);
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.syn-fx {
+    grid-column: span 2;
+}
+
+.syn-keys {
+    grid-column: 1 / -1;
+}
+
+/* A panel's heading row: its name, and its own controls on the right. Fixed height, so a
+   select or a switch in it never changes the panel below. */
+.syn-head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 28px;
+}
+
+.syn-head__title {
+    flex: 1 1 auto;
+    font-size: var(--syn-small);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    /* The accent leans towards the text colour, so a pale chart colour still reads. */
+    color: color-mix(in oklab, var(--syn-accent) 72%, var(--zui-color-foreground));
+}
+
+.syn-head__tag {
+    flex: 0 1 auto;
+}
+
+.syn-head__end {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+}
+
+.syn-head__label {
+    font-size: var(--syn-small);
+    color: var(--zui-color-muted-foreground);
+}
+
+.syn-head__select.syn-head__select,
+.syn-lfo__shape.syn-lfo__shape {
+    flex: none;
+    width: calc(var(--zui-type-size-sm) * 6.5 + 36px);
+}
+
+.syn-row {
+    flex: none;
+    align-items: flex-start;
+    justify-content: space-around;
+    gap: 2px;
+}
+
+/* A switched-off oscillator or bypassed effect dims; nothing moves. */
+.syn-osc[data-off="true"] .syn-wave,
+.syn-osc[data-off="true"] .syn-osc__knobs,
+.syn-fx-unit[data-off="true"] .syn-row {
+    opacity: 0.4;
+}
+
+.syn-wave,
+.syn-osc__knobs,
+.syn-fx-unit .syn-row {
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+/* ---- Knobs ------------------------------------------------------------------------------- */
+
+.syn-knob {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+}
+
+.syn-knob[data-disabled="true"] {
+    opacity: 0.35;
+}
+
+.syn-knob__caption {
+    line-height: 1.2;
+}
+
+.syn-knob__trigger,
+.syn-knob__control {
+    border-radius: 50%;
+}
+
+.syn-knob__control:focus-visible,
+.syn-point:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 2px;
+}
+
+.syn-knob__face {
+    width: 34px;
+    height: 34px;
+}
+
+/* Every drawing fills its box and strokes in its module's accent. */
+.syn-knob__travel,
+.syn-knob__arc,
+.syn-wave__canvas,
+.syn-response__canvas,
+.syn-graph__canvas,
+.syn-lfo__canvas,
+.syn-scope__canvas {
+    width: 100%;
+    height: 100%;
+    color: var(--syn-accent);
+}
+
+.syn-knob__travel.syn-knob__travel {
+    color: var(--syn-track);
+}
+
+.syn-knob__cap {
+    margin: 6px;
+    border: 1px solid var(--syn-edge);
+    border-radius: 50%;
+    background-image: linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--zui-color-foreground) 16%, var(--zui-color-background)),
+        color-mix(in oklab, var(--zui-color-foreground) 5%, var(--zui-color-background))
+    );
+    box-shadow: 0 1px 2px color-mix(in oklab, #000000 30%, transparent);
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.syn-knob__control:hover .syn-knob__cap,
+.syn-knob__control[data-turning="true"] .syn-knob__cap {
+    transform: scale(1.08);
+}
+
+.syn-knob[data-disabled="true"] .syn-knob__control:hover .syn-knob__cap {
+    transform: none;
+}
+
+.syn-knob__dial {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.syn-knob__tick {
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    width: 2px;
+    height: 7px;
+    margin-left: -1px;
+    border-radius: 1px;
+    background-color: var(--zui-color-foreground);
+}
+
+/* The readout's slot is as wide as its longest value. */
+.syn-knob__value {
+    min-width: 8ch;
+    font-size: var(--syn-tiny);
+    line-height: 1.3;
+    text-align: center;
+    color: var(--zui-color-foreground);
+}
+
+/* An inline knob: the knob, then its caption over its readout. */
+.syn-knob[data-layout="inline"] {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    justify-items: start;
+    column-gap: var(--zui-space-sm);
+    row-gap: 0;
+}
+
+.syn-knob[data-layout="inline"] .syn-knob__trigger {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+}
+
+.syn-knob[data-layout="inline"] .syn-knob__caption {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+}
+
+.syn-knob[data-layout="inline"] .syn-knob__value {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    text-align: left;
+    font-size: var(--syn-small);
+}
+
+/* ---- Oscillators ------------------------------------------------------------------------- */
+
+.syn-wave {
+    flex: none;
+    height: 48px;
+    padding: 4px 6px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--syn-well);
+}
+
+.syn-osc__knobs {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-items: center;
+    row-gap: 4px;
+}
+
+/* ---- Filter ------------------------------------------------------------------------------ */
+
+.syn-filter__types {
+    flex: none;
+}
+
+.syn-response,
+.syn-graph {
+    flex: none;
+    padding: 7px 8px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--syn-well);
+}
+
+.syn-response {
+    height: 100px;
+    padding-bottom: 16px;
+}
+
+.syn-response__plot,
+.syn-graph__plot {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Frequency labels hang under the plot, centred on their lines. */
+.syn-response__label {
+    position: absolute;
+    top: 100%;
+    margin-top: 2px;
+    transform: translateX(-50%);
+    font-size: var(--syn-tiny);
+    line-height: 1.1;
+    color: var(--zui-color-muted-foreground);
+}
+
+.syn-response__sweep {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.syn-response__sweep[data-shown="true"] {
+    opacity: 1;
+}
+
+.syn-response__sweep-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1px;
+    width: 2px;
+    background-color: color-mix(in oklab, var(--syn-accent) 55%, transparent);
+}
+
+/* ---- Handles on the drawings ------------------------------------------------------------- */
+
+/* A handle is centred on its point, over the dot that follows a note; growing on hover is a
+   transform. */
+.syn-point {
+    position: absolute;
+    z-index: 1;
+    width: 12px;
+    height: 12px;
+    margin-top: -6px;
+    margin-left: -6px;
+    border: 2px solid var(--syn-accent);
+    border-radius: 50%;
+    background-color: var(--syn-panel);
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.syn-point:hover,
+.syn-point[data-active="true"] {
+    transform: scale(1.3);
+    background-color: var(--syn-accent);
+}
+
+.syn-point--filter {
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    margin-left: -7px;
+}
+
+/* The filter's values float beside its handle while it is held or hovered. */
+.syn-point__readout {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    margin-left: 8px;
+    padding: 2px 6px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--zui-color-popover);
+    color: var(--zui-color-popover-foreground);
+    box-shadow: 0 1px 3px color-mix(in oklab, #000000 25%, transparent);
+    font-size: var(--syn-tiny);
+    white-space: nowrap;
+    transform: translateY(-50%) scale(0.77);
+    transform-origin: left center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.syn-point[data-flip="true"] .syn-point__readout {
+    left: auto;
+    right: 100%;
+    margin-left: 0;
+    margin-right: 8px;
+    transform-origin: right center;
+}
+
+.syn-point[data-active="true"] .syn-point__readout {
+    opacity: 1;
+}
+
+/* The dot that follows a note: two full-size layers, one moved across, one up and down. */
+.syn-playhead {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.syn-playhead[data-shown="true"] {
+    opacity: 1;
+}
+
+.syn-playhead__layer {
+    position: absolute;
+    inset: 0;
+}
+
+.syn-playhead__dot {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--zui-color-foreground);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--syn-accent) 45%, transparent);
+}
+
+/* ---- Envelopes --------------------------------------------------------------------------- */
+
+.syn-graph {
+    height: 76px;
+}
+
+.syn-readouts {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.syn-readout {
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+    padding: 3px 4px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--syn-well);
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.syn-readout[data-active="true"] {
+    background-color: color-mix(in oklab, var(--syn-accent) 22%, var(--syn-well));
+}
+
+.syn-readout__label {
+    font-size: var(--syn-tiny);
+    font-weight: var(--zui-type-weight-semibold);
+    color: color-mix(in oklab, var(--syn-accent) 72%, var(--zui-color-foreground));
+}
+
+.syn-readout__value {
+    min-width: 6ch;
+    font-size: var(--syn-tiny);
+    text-align: right;
+}
+
+/* ---- LFO --------------------------------------------------------------------------------- */
+
+.syn-graph--lfo {
+    height: 52px;
+}
+
+.syn-lfo__controls {
+    align-items: center;
+}
+
+/* ---- Effects ----------------------------------------------------------------------------- */
+
+.syn-fx__units {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 8px;
+}
+
+.syn-fx-unit {
+    flex: 1 1 0;
+    min-width: 0;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--syn-well);
+}
+
+.syn-fx-unit__head {
+    flex: 0 1 auto;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.syn-fx-unit__knobs {
+    flex: 1 1 auto;
+    align-items: center;
+}
+
+.syn-fx-unit__name {
+    font-size: var(--syn-small);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+/* ---- Scope ------------------------------------------------------------------------------- */
+
+.syn-scope__screen {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 4px 6px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 9%, var(--zui-color-background));
+    align-items: center;
+    justify-items: center;
+}
+
+/* Above the flat trace rather than across it. */
+.syn-scope__hint {
+    align-self: start;
+    margin-top: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.syn-scope__hint[data-shown="true"] {
+    opacity: 1;
+}
+
+/* ---- Keyboard ---------------------------------------------------------------------------- */
+
+.syn-keys {
+    flex-direction: row;
+    gap: 12px;
+    padding: 8px;
+}
+
+.syn-octave {
+    flex: none;
+    width: 140px;
+    gap: 4px;
+    justify-content: center;
+}
+
+.syn-octave__row {
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.syn-octave__range {
+    min-width: 7ch;
+    font-size: var(--syn-small);
+    text-align: center;
+}
+
+.syn-octave__hint {
+    align-items: center;
+    gap: 6px;
+    font-size: var(--syn-tiny);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* The piano is content: ivory and ebony in every theme, lit with the theme's first chart
+   colour, which every theme keeps saturated. */
+.syn-piano {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--zui-radius-sm);
+    background-color: #0b0b0d;
+}
+
+.syn-key {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    transition: background-color 60ms linear;
+}
+
+.syn-key--white {
+    bottom: 0;
+    padding-bottom: 6px;
+    border-right: 1px solid #b9b9c0;
+    border-radius: 0 0 3px 3px;
+    background-image: linear-gradient(180deg, #f2f2f4 0%, #fbfbfc 70%, #e6e6ea 100%);
+    color: #3f3f46;
+}
+
+.syn-key--black {
+    z-index: 1;
+    height: 62%;
+    padding-bottom: 5px;
+    border-radius: 0 0 3px 3px;
+    background-image: linear-gradient(180deg, #2a2a30 0%, #16161a 85%, #2c2c33 100%);
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.45);
+    color: #d4d4d8;
+}
+
+.syn-key[data-on="true"] {
+    background-image: linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--zui-color-chart-1) 70%, #ffffff),
+        var(--zui-color-chart-1)
+    );
+    color: #ffffff;
+}
+
+.syn-key--black[data-on="true"] {
+    background-image: linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--zui-color-chart-1) 60%, #000000),
+        color-mix(in oklab, var(--zui-color-chart-1) 85%, #000000)
+    );
+}
+
+.syn-key__letter {
+    font-size: var(--syn-tiny);
+    font-weight: var(--zui-type-weight-semibold);
+    line-height: 1;
+    opacity: 0.75;
+}
+
+.syn-key__name {
+    font-size: var(--syn-tiny);
+    line-height: 1;
+    opacity: 0.6;
+}
+
+/* ---- Modulation matrix ------------------------------------------------------------------- */
+
+.syn-matrix.syn-matrix {
+    width: auto;
+    padding: 0;
+}
+
+.syn-matrix__panel {
+    width: 540px;
+    gap: 8px;
+    padding: 12px;
+    color: var(--zui-color-popover-foreground);
+}
+
+.syn-matrix__head {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.syn-matrix__heading {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.syn-matrix__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.syn-matrix__hint {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.syn-matrix__used {
+    flex: none;
+    min-width: 6ch;
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+    color: var(--zui-color-muted-foreground);
+}
+
+.syn-matrix__columns {
+    display: grid;
+    grid-template-columns: 136px 136px minmax(0, 1fr);
+    column-gap: 22px;
+    padding: 0 2px;
+}
+
+/* Six slots of fixed height: the empty slots under, the routes over them. */
+.syn-matrix__rows {
+    position: relative;
+    height: 240px;
+}
+
+.syn-matrix__empty,
+.syn-route {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    align-items: center;
+}
+
+.syn-matrix__empty {
+    justify-content: center;
+    border: 1px dashed var(--syn-edge);
+    border-radius: var(--zui-radius-sm);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.syn-matrix__empty[data-filled="true"] {
+    visibility: hidden;
+}
+
+.syn-route {
+    gap: 6px;
+    padding: 0 2px;
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.syn-route__source.syn-route__source,
+.syn-route__dest.syn-route__dest {
+    flex: none;
+    width: 136px;
+}
+
+.syn-route__arrow {
+    flex: none;
+    display: flex;
+    color: var(--zui-color-muted-foreground);
+}
+
+.syn-route__amount.syn-route__amount {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.syn-route__value {
+    flex: none;
+    min-width: 6ch;
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+}
+
+.syn-route__remove.syn-route__remove {
+    flex: none;
+}
+
+.syn-matrix__add.syn-matrix__add {
+    align-self: flex-start;
+    gap: var(--zui-space-xs);
+}
+
+/* ---- Save dialog ------------------------------------------------------------------------- */
+
+.syn-save__form {
+    gap: 12px;
+}
+
+.syn-save__field {
+    gap: 6px;
+}
+
+.syn-save__labels {
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.syn-save__count {
+    min-width: 7ch;
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+    color: var(--zui-color-muted-foreground);
+}
+
+.syn-save__count[data-over="true"] {
+    color: var(--zui-color-destructive);
+}
+
+.syn-save__category.syn-save__category {
+    width: 100%;
+}
+
+/* The reserved line: always one line tall, faded in while there is something to say. */
+.syn-save__message {
+    display: block;
+    min-height: 1.4em;
+    margin-top: -4px;
+    font-size: var(--zui-type-size-xs);
+    line-height: 1.4;
+    color: var(--zui-color-destructive);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.syn-save__message[data-shown="true"] {
+    opacity: 1;
+}
+
+/* The category headings in the preset list read as headings, not as presets. */
+.syn-presets__list .zui-menu__label.zui-menu__label {
+    padding-top: 8px;
+    font-size: var(--syn-tiny);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--zui-color-muted-foreground);
+}

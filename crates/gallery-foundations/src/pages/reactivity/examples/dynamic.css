@@ -1,0 +1,89 @@
+.dynamic {
+    width: 440px;
+    align-items: center;
+    gap: var(--zui-space-lg);
+}
+
+.dynamic__stage {
+    align-self: stretch;
+    height: 168px;
+}
+
+.dynamic__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--zui-space-sm);
+    animation: dynamic-in var(--zui-motion-duration-slow) var(--zui-motion-ease-out);
+}
+
+.dynamic__tile {
+    gap: 2px;
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.dynamic__value {
+    font-size: var(--zui-type-size-xl);
+    line-height: var(--zui-type-leading-xl);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.dynamic__name {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.dynamic__list {
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    animation: dynamic-in var(--zui-motion-duration-slow) var(--zui-motion-ease-out);
+}
+
+.dynamic__line {
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    font-size: var(--zui-type-size-sm);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.dynamic__line:last-child {
+    border-bottom-width: 0px;
+}
+
+.dynamic__value-sm {
+    font-family: var(--zui-type-family-mono);
+    color: var(--zui-color-muted-foreground);
+}
+
+.dynamic__chart {
+    height: 100%;
+    align-items: flex-end;
+    gap: var(--zui-space-md);
+    padding: 0 var(--zui-space-lg);
+    animation: dynamic-in var(--zui-motion-duration-slow) var(--zui-motion-ease-out);
+}
+
+.dynamic__bar-cell {
+    flex: 1 1 0;
+    height: 100%;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--zui-space-xs);
+}
+
+.dynamic__bar {
+    width: 100%;
+    max-height: 130px;
+    border-radius: var(--zui-radius-sm) var(--zui-radius-sm) 0 0;
+    background-color: var(--zui-color-primary);
+}
+
+@keyframes dynamic-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0px); }
+}

@@ -1,0 +1,46 @@
+.stopwatch {
+    width: 300px;
+    align-items: center;
+    gap: var(--zui-space-lg);
+}
+
+.stopwatch__time {
+    font-family: var(--zui-type-family-mono);
+    font-size: 44px;
+    line-height: 52px;
+    font-weight: var(--zui-type-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--zui-color-foreground);
+}
+
+.stopwatch__actions {
+    gap: var(--zui-space-sm);
+}
+
+.stopwatch__laps {
+    align-self: stretch;
+    gap: 2px;
+}
+
+.stopwatch__lap {
+    padding: var(--zui-space-xs) var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+    animation: stopwatch-lap var(--zui-motion-duration-slow) var(--zui-motion-ease-out);
+}
+
+.stopwatch__lap:first-child {
+    background-color: var(--zui-color-muted);
+    color: var(--zui-color-foreground);
+}
+
+.stopwatch__lap-time {
+    font-family: var(--zui-type-family-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+@keyframes stopwatch-lap {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0px); }
+}

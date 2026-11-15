@@ -1,0 +1,18 @@
+.icon-tones {
+    gap: var(--zui-space-md);
+    font-size: var(--zui-type-size-sm);
+}
+
+.icon-tones__row {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.icon-tone-success { color: var(--zui-color-success); }
+.icon-tone-warning { color: var(--zui-color-warning); }
+.icon-tone-danger { color: var(--zui-color-destructive); }
+.icon-tone-muted { color: var(--zui-color-muted-foreground); }
+
+.icon-own-fill {
+    --zgui-fill: var(--zui-color-info);
+}

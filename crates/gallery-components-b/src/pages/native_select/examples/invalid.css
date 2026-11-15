@@ -1,0 +1,13 @@
+.ns-invalid {
+    gap: var(--zui-space-sm);
+}
+
+.ns-invalid__error {
+    color: var(--zui-color-destructive);
+    font-size: var(--zui-type-size-sm);
+}
+
+.ns-invalid__ok {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

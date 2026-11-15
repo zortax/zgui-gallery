@@ -1,0 +1,177 @@
+/* Synthwave.
+
+   Outrun after midnight: hot magenta and cyan neon on deep indigo, a sunset grid under
+   the page, gradient buttons, glowing edges, and surfaces that settle down from a zoom. */
+
+/* --- shape: corners, density, type, depth and motion -------------------------- */
+
+--zui-radius-base: 6px;
+--zui-space-base: 4px;
+--zui-type-family-sans: "Space Grotesk", "Inter", sans-serif;
+--zui-type-family-mono: "JetBrains Mono", "Geist Mono", monospace;
+--zui-shadow-xs: 0 0 0 1px oklch(0.72 0.22 340 / 25%);
+--zui-shadow-sm: 0 0 0 1px oklch(0.72 0.22 340 / 30%), 0 0 18px -4px oklch(0.72 0.24 340 / 45%);
+--zui-shadow-md: 0 0 0 1px oklch(0.75 0.2 200 / 35%), 0 0 28px -6px oklch(0.75 0.2 200 / 45%), 0 18px 40px -16px oklch(0 0 0 / 70%);
+--zui-shadow-lg: 0 0 0 1px oklch(0.72 0.22 340 / 40%), 0 0 40px -8px oklch(0.72 0.24 340 / 50%), 0 24px 56px -18px oklch(0 0 0 / 75%);
+--zui-shadow-xl: 0 0 0 1px oklch(0.72 0.22 340 / 45%), 0 0 56px -10px oklch(0.72 0.24 340 / 55%), 0 32px 72px -20px oklch(0 0 0 / 80%);
+--zui-motion-duration-fast: 120ms;
+--zui-motion-duration-normal: 180ms;
+--zui-motion-duration-slow: 240ms;
+--zui-motion-duration-slower: 320ms;
+--zui-motion-duration-slowest: 480ms;
+--zui-motion-ease-standard: cubic-bezier(0.25, 1, 0.5, 1);
+--zui-motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+--zui-surface-enter-scale: 1.06;
+--zui-surface-enter-duration: 220ms;
+--zui-surface-enter-ease: cubic-bezier(0.16, 1, 0.3, 1);
+--zui-scrim-blur: 6px;
+
+/* --- colour ------------------------------------------------------------------ */
+
+/* Surfaces. */
+--zui-color-background: #170f2a;
+--zui-color-foreground: #f4eeff;
+--zui-color-card: #201638;
+--zui-color-card-foreground: #f4eeff;
+--zui-color-popover: #22183c;
+--zui-color-popover-foreground: #f4eeff;
+
+/* Actions. */
+--zui-color-primary: #ff7edb;
+--zui-color-primary-foreground: #1b0a24;
+--zui-color-secondary: #2e2350;
+--zui-color-secondary-foreground: #f4eeff;
+
+/* Quiet planes and highlights. */
+--zui-color-muted: #241a3f;
+--zui-color-muted-foreground: #b9addf;
+--zui-color-accent: #34285c;
+--zui-color-accent-foreground: #ffffff;
+
+/* Tones. */
+--zui-color-destructive: #fe4450;
+--zui-color-destructive-foreground: #1b0a24;
+--zui-color-success: #72f1b8;
+--zui-color-success-foreground: #0a2418;
+--zui-color-warning: #fede5d;
+--zui-color-warning-foreground: #241c00;
+--zui-color-info: #36f9f6;
+--zui-color-info-foreground: #04201f;
+
+/* Lines, focus and the scrim. */
+--zui-color-border: oklch(0.72 0.2 340 / 30%);
+--zui-color-input: oklch(0.8 0.14 200 / 38%);
+--zui-color-ring: #36f9f6;
+--zui-color-scrim: oklch(0.08 0.04 300 / 60%);
+
+/* Chart series. */
+--zui-color-chart-1: #ff7edb;
+--zui-color-chart-2: #36f9f6;
+--zui-color-chart-3: #fede5d;
+--zui-color-chart-4: #72f1b8;
+--zui-color-chart-5: #f97e72;
+
+/* The sidebar. */
+--zui-color-sidebar: #120b21;
+--zui-color-sidebar-foreground: #e2d8ff;
+--zui-color-sidebar-primary: #36f9f6;
+--zui-color-sidebar-primary-foreground: #0b0614;
+--zui-color-sidebar-accent: #271c45;
+--zui-color-sidebar-accent-foreground: #ffffff;
+--zui-color-sidebar-border: oklch(0.72 0.2 340 / 22%);
+--zui-color-sidebar-ring: #36f9f6;
+
+/* Tooltips. */
+--zui-color-tooltip: #36f9f6;
+--zui-color-tooltip-foreground: #0b0614;
+--zui-color-tooltip-border: #36f9f6;
+
+/* Control details. */
+--zui-color-control-switch-thumb: #f4eeff;
+--zui-color-control-switch-thumb-on: #1b0a24;
+
+/* --- the gallery chrome ------------------------------------------------------- */
+
+--gallery-window-radius: 8px;
+--gallery-heading-weight: 700;
+--gallery-heading-tracking: 0.06em;
+--gallery-heading-transform: uppercase;
+--gallery-backdrop-image: linear-gradient(180deg, transparent 0%, transparent 52%, oklch(0.5 0.24 330 / 18%) 78%, oklch(0.62 0.22 40 / 22%) 100%), repeating-linear-gradient(90deg, oklch(0.75 0.2 330 / 7%) 0px, oklch(0.75 0.2 330 / 7%) 1px, transparent 1px, transparent 56px), repeating-linear-gradient(0deg, oklch(0.8 0.15 200 / 6%) 0px, oklch(0.8 0.15 200 / 6%) 1px, transparent 1px, transparent 56px);
+--gallery-titlebar: #120b21;
+--gallery-preview-bg: #1b1231;
+--gallery-code-bg: #120b21;
+--gallery-code-border: oklch(0.72 0.2 340 / 30%);
+--neon-pink: 0 0 14px oklch(0.75 0.22 340 / 70%);
+--neon-cyan: 0 0 14px oklch(0.88 0.15 195 / 70%);
+
+/* --- code: editor, syntax and terminal ---------------------------------------- */
+
+/* The editor surface. */
+--editor-bg: #1b1430;
+--editor-fg: #f4eeff;
+--editor-selection: #463465;
+--editor-cursor: #ff7edb;
+--editor-cursor-text: #1b1430;
+--editor-current-line: #221a37;
+--editor-gutter-bg: #1b1430;
+--editor-gutter-fg: #5b5480;
+--editor-gutter-current-fg: #c9bff0;
+--editor-scrollbar-thumb: oklch(1 0 0 / 10%);
+--editor-scrollbar-track: transparent;
+
+/* Syntax, by tree-sitter capture name. */
+--syntax-attribute: #fe4450;
+--syntax-comment: #8a84b8;
+--syntax-comment-doc: #5b5480;
+--syntax-constant: #f97e72;
+--syntax-constant-builtin: #f97e72;
+--syntax-constructor: #fede5d;
+--syntax-embedded: #f4eeff;
+--syntax-escape: #f97e72;
+--syntax-function: #36f9f6;
+--syntax-function-builtin: #36f9f6;
+--syntax-function-macro: #fe4450;
+--syntax-function-method: #36f9f6;
+--syntax-keyword: #ff7edb;
+--syntax-label: #ff7edb;
+--syntax-module: #2ee2fa;
+--syntax-number: #f97e72;
+--syntax-operator: #2ee2fa;
+--syntax-property: #c9bff0;
+--syntax-punctuation: #c9bff0;
+--syntax-punctuation-bracket: #c9bff0;
+--syntax-punctuation-delimiter: #8a84b8;
+--syntax-punctuation-special: #f97e72;
+--syntax-string: #72f1b8;
+--syntax-string-special: #f97e72;
+--syntax-tag: #fe4450;
+--syntax-type: #fede5d;
+--syntax-type-builtin: #fede5d;
+--syntax-variable: #f4eeff;
+--syntax-variable-builtin: #fe4450;
+--syntax-variable-parameter: #f97e72;
+
+/* The terminal. */
+--terminal-background: #1b1430;
+--terminal-foreground: #f4eeff;
+--terminal-cursor: #ff7edb;
+--terminal-cursor-text: #1b1430;
+--terminal-selection: #463465;
+--terminal-match: #2e2350;
+--terminal-match-current: #fede5d;
+--terminal-black: #2a2139;
+--terminal-red: #fe4450;
+--terminal-green: #72f1b8;
+--terminal-yellow: #fede5d;
+--terminal-blue: #03edf9;
+--terminal-magenta: #ff7edb;
+--terminal-cyan: #36f9f6;
+--terminal-white: #f4eeff;
+--terminal-bright-black: #5b5480;
+--terminal-bright-red: #ff6e7a;
+--terminal-bright-green: #9ff7cf;
+--terminal-bright-yellow: #fff09a;
+--terminal-bright-blue: #6ff4fb;
+--terminal-bright-magenta: #ffa6e8;
+--terminal-bright-cyan: #7cfbf9;
+--terminal-bright-white: #ffffff;

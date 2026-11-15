@@ -1,0 +1,86 @@
+/* Code blocks: a read-only zgui-editor on the theme's code surface. */
+
+.code-block {
+    position: relative;
+    min-width: 0;
+    border: 1px solid var(--gallery-code-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--gallery-code-bg);
+    overflow: hidden;
+    --gallery-code-line: calc(var(--gallery-code-size) * 1.55);
+}
+
+.code-block.code-block[data-framed="false"] {
+    border-width: 0;
+    border-radius: 0;
+}
+
+.code-block__header {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-height: 36px;
+    padding: 0 var(--zui-space-xs) 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--gallery-code-border);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.code-block__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family: var(--gallery-font-code);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* One child. A long text gets a body of fixed height, and the editor scrolls inside it. The editor
+ * pads itself, so its scrollbar sits against the panel's edge and scrolled text runs to it. */
+.code-block__body {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* A short text is as tall as its lines. The editor's own sheet sets `flex: 1; min-height: 0` at
+ * one class of specificity, which a long text keeps so the editor fills the body. */
+.code-block:not([data-scrolls="true"]) .code-block__editor.code-block__editor {
+    flex: none;
+}
+
+.code-block__editor {
+    padding: var(--zui-space-md);
+    background-color: transparent;
+    color: var(--gallery-code-fg);
+    font-family: var(--gallery-font-code);
+    font-size: var(--gallery-code-size);
+    line-height: var(--gallery-code-line);
+    tab-size: 4;
+    --editor-cursor: transparent;
+    --editor-cursor-text: var(--gallery-code-fg);
+    --editor-gutter-bg: transparent;
+    /* A snippet has no line the reader is on; editor themes that mark one are left out. */
+    --editor-current-line: transparent;
+    --editor-gutter-current-fg: var(--editor-gutter-fg);
+}
+
+.code-block__editor:focus-within {
+    --editor-cursor: var(--zui-color-primary);
+}
+
+.code-block__float {
+    position: absolute;
+    top: var(--zui-space-xs);
+    right: var(--zui-space-xs);
+    opacity: 0.55;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.code-block:hover .code-block__float {
+    opacity: 1;
+}
+
+.gallery-copy[data-copied="true"] {
+    color: var(--zui-color-success);
+}

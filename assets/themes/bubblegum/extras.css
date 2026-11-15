@@ -1,0 +1,82 @@
+/* Bubblegum: squishy. Buttons and fields are pills, buttons stand on a chunky 3D bottom edge
+ * that a press squashes, cards have thick candy borders, and everything bounces. */
+
+/* Every selector ends in :not(.gallery-isolate *), so these rules stay out of the theme
+ * previews, which draw other themes inside this one. */
+
+.zui-button.zui-button:not(.gallery-isolate *) {
+    border-radius: var(--zui-radius-full);
+    font-weight: 700;
+    border-width: 2px;
+    border-bottom-width: 4px;
+    transition-property: transform, background-color, border-color, color, box-shadow;
+}
+.zui-button.zui-button[data-variant="default"]:not(.gallery-isolate *) {
+    border-color: color-mix(in oklab, var(--zui-color-primary) 72%, var(--bubble-press));
+}
+.zui-button.zui-button[data-variant="secondary"]:not(.gallery-isolate *) {
+    border-color: color-mix(in oklab, var(--zui-color-secondary) 72%, oklch(0.4 0.1 230));
+}
+.zui-button.zui-button[data-variant="destructive"]:not(.gallery-isolate *) {
+    border-color: color-mix(in oklab, var(--zui-color-destructive) 70%, black);
+}
+.zui-button.zui-button[data-variant="outline"]:not(.gallery-isolate *) {
+    border-color: var(--zui-color-input);
+    background-color: var(--zui-color-card);
+}
+.zui-button.zui-button[data-variant="ghost"]:not(.gallery-isolate *),
+.zui-button.zui-button[data-variant="link"]:not(.gallery-isolate *) { border-color: transparent; }
+.zui-button.zui-button:hover:not(.gallery-isolate *) { transform: translateY(-1px); }
+.zui-button.zui-button:active:not(.gallery-isolate *) {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+}
+.zui-button.zui-button:focus-visible:not(.gallery-isolate *) {
+    --zui-button-ring: 0 0 0 4px color-mix(in oklab, var(--zui-color-ring) 45%, transparent);
+}
+
+:where(field).zui-field:not(.gallery-isolate *),
+.zui-select.zui-select:not(.gallery-isolate *),
+.zui-native-select.zui-native-select:not(.gallery-isolate *) {
+    border-radius: var(--zui-radius-full);
+    border-width: 2px;
+    padding-left: 16px;
+}
+:where(field).zui-field:not(.gallery-isolate *),
+.zui-select.zui-select:not(.gallery-isolate *) { padding-right: 16px; }
+:where(editor).zui-field:not(.gallery-isolate *) { border-width: 2px; border-radius: var(--zui-radius-xl); }
+:where(field).zui-field:focus-visible:not(.gallery-isolate *),
+:where(editor).zui-field:focus-visible:not(.gallery-isolate *),
+.zui-select.zui-select:focus-visible:not(.gallery-isolate *) {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--zui-color-ring) 40%, transparent);
+}
+
+.zui-card.zui-card:not(.gallery-isolate *) {
+    border-width: 2px;
+    border-radius: calc(var(--zui-radius-base) * 1.6);
+    box-shadow: var(--zui-shadow-sm);
+}
+.zui-card__title.zui-card__title:not(.gallery-isolate *) { font-size: var(--zui-type-size-lg); font-weight: 700; }
+.zui-checkbox.zui-checkbox:not(.gallery-isolate *) { border-radius: 6px; border-width: 2px; width: 18px; height: 18px; }
+.zui-radio-group__item.zui-radio-group__item:not(.gallery-isolate *) { border-width: 2px; width: 18px; height: 18px; }
+.zui-badge.zui-badge:not(.gallery-isolate *) { font-weight: 700; padding: 2px 10px; }
+.zui-tabs__list.zui-tabs__list[data-variant="default"]:not(.gallery-isolate *) { border-radius: var(--zui-radius-full); padding: 4px; }
+.zui-tabs__trigger.zui-tabs__trigger:not(.gallery-isolate *) { border-radius: var(--zui-radius-full); }
+.zui-tabs__trigger.zui-tabs__trigger[data-state="active"]:not(.gallery-isolate *) {
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+.zui-progress.zui-progress:not(.gallery-isolate *) { height: 12px; }
+.zui-slider.zui-slider > .zui-slider__track:not(.gallery-isolate *) { height: 10px; }
+.zui-slider.zui-slider > .zui-slider__thumb:not(.gallery-isolate *) {
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    border-width: 3px;
+}
+.zui-alert.zui-alert:not(.gallery-isolate *) { border-width: 2px; border-radius: var(--zui-radius-xl); }
+.example__frame.example__frame:not(.gallery-isolate *) { border-width: 2px; border-radius: 28px; }
+.zui-button.zui-button[data-variant="link"]:not(.gallery-isolate *) { color: var(--gallery-link); }
+
+/* Links and the open code toggle are set in --gallery-link, which this theme keeps readable where
+ * its primary is a fill colour too pale for text. */

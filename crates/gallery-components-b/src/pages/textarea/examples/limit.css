@@ -1,0 +1,19 @@
+.textarea-limit {
+    width: 380px;
+    gap: var(--zui-space-sm);
+}
+
+.textarea-limit__head {
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.textarea-limit__count {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-family: var(--zui-type-family-mono);
+}
+
+.textarea-limit__count[data-state="low"] {
+    color: var(--zui-color-destructive);
+}

@@ -1,0 +1,23 @@
+.collapsible-disabled {
+    width: 100%;
+    max-width: 380px;
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+}
+
+.collapsible-disabled__trigger.collapsible-disabled__trigger {
+    width: 100%;
+}
+
+.collapsible-disabled__hint {
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-normal);
+    color: var(--zui-color-muted-foreground);
+}
+
+.collapsible-disabled__body {
+    padding-top: var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}

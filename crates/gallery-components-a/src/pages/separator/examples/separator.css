@@ -1,0 +1,25 @@
+.sep-demo {
+    width: 100%;
+    max-width: 420px;
+    gap: var(--zui-space-lg);
+}
+
+.sep-demo__intro {
+    gap: var(--zui-space-xs);
+}
+
+.sep-demo__title {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.sep-muted {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* A row's height comes from its text, and a vertical separator stretches to it. */
+.sep-demo__links {
+    align-items: stretch;
+    gap: var(--zui-space-lg);
+    font-size: var(--zui-type-size-sm);
+}

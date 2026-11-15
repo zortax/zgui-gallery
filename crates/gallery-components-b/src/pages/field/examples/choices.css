@@ -1,0 +1,18 @@
+.plan-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zui-space-md);
+}
+
+.plan-card {
+    padding: var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    transition-property: border-color, background-color;
+    transition-duration: var(--zui-motion-duration-normal);
+}
+
+.plan-card[data-chosen="true"] {
+    border-color: var(--zui-color-primary);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 6%, transparent);
+}

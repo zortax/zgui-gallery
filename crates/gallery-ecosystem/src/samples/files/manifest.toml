@@ -1,0 +1,18 @@
+[package]
+name = "calc"
+version = "0.3.0"
+edition = "2024"
+description = "A small calculator with a hand-written lexer"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+zgui = "0.1"
+zgui-ui = "0.1"
+zgui-editor = { git = "https://github.com/zortax/zgui-editor", features = ["lang-rust"] }
+
+[dev-dependencies]
+proptest = "1.5"
+
+[profile.release]
+lto = true
+codegen-units = 1

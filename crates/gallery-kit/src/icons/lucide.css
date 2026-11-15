@@ -1,0 +1,6 @@
+/* Lucide art is stroked and unfilled. The stroke width is in the icon's own 24-unit space. */
+.lucide {
+    --zgui-fill: none;
+    --zgui-stroke: currentColor;
+    --zgui-stroke-width: var(--gallery-icon-stroke, 2px);
+}

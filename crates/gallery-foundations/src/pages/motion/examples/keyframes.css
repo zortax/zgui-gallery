@@ -1,0 +1,102 @@
+.keyframes {
+    align-items: center;
+    gap: var(--zui-space-3xl);
+}
+
+.keyframes__feed {
+    width: 300px;
+    gap: var(--zui-space-xs);
+}
+
+/* A staggered entrance: one animation, delayed by the row's index. `both` holds the first
+ * keyframe during the delay, so a row does not flash before it starts. */
+.keyframes__row {
+    --i: 0;
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    transform: translateY(0px);
+    animation: feed-in var(--zui-motion-duration-slower) var(--zui-motion-ease-out) both;
+    animation-delay: calc(var(--i) * 90ms);
+}
+
+.keyframes__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-info);
+}
+
+.keyframes__text {
+    gap: 0px;
+}
+
+.keyframes__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.keyframes__time {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.keyframes__side {
+    align-items: center;
+    gap: var(--zui-space-xl);
+}
+
+/* A repeating animation: the bell rings, rests, rings again. */
+.keyframes__bell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted);
+    color: var(--zui-color-foreground);
+}
+
+.keyframes__bell > .lucide {
+    transform: rotate(0deg);
+    animation: bell-ring 2400ms var(--zui-motion-ease-standard) infinite;
+}
+
+.keyframes__ping {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 10px;
+    height: 10px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-destructive);
+    transform: scale(1);
+    animation: ping 1200ms var(--zui-motion-ease-out) infinite;
+}
+
+@keyframes feed-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0px); }
+}
+
+@keyframes bell-ring {
+    0% { transform: rotate(0deg); }
+    5% { transform: rotate(16deg); }
+    10% { transform: rotate(-14deg); }
+    15% { transform: rotate(10deg); }
+    20% { transform: rotate(-6deg); }
+    25% { transform: rotate(0deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes ping {
+    0% { transform: scale(1); opacity: 1; }
+    70% { transform: scale(2.2); opacity: 0; }
+    100% { transform: scale(2.2); opacity: 0; }
+}

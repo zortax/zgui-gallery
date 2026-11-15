@@ -1,0 +1,28 @@
+.sep-vertical {
+    align-items: center;
+    gap: var(--zui-space-2xl);
+}
+
+.sep-toolbar {
+    align-items: center;
+    gap: 2px;
+    padding: var(--zui-space-xs);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    box-shadow: var(--zui-shadow-sm);
+}
+
+/* Shorter than the buttons, with a little air either side. */
+.sep-rule.sep-rule {
+    align-self: center;
+    height: 18px;
+    margin: 0 var(--zui-space-xs);
+}
+
+.sep-meta {
+    align-items: stretch;
+    gap: var(--zui-space-md);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}

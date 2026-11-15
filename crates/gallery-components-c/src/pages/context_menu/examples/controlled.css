@@ -1,0 +1,23 @@
+.context-target {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 220px;
+    height: 120px;
+    border: 1px dashed var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.context-log {
+    align-items: flex-start;
+    gap: var(--zui-space-xs);
+    min-width: 180px;
+}
+
+.context-log__line {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

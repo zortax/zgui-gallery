@@ -1,0 +1,9 @@
+.input-demo {
+    width: 320px;
+    gap: var(--zui-space-sm);
+}
+
+.input-demo__hint {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

@@ -1,0 +1,15 @@
+.combobox-demo {
+    width: 320px;
+    gap: var(--zui-space-sm);
+}
+
+.combobox-demo__chosen {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.combobox-demo__list.combobox-demo__list {
+    min-width: 320px;
+}

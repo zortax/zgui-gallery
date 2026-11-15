@@ -1,0 +1,242 @@
+/* The introduction page: the hero, the topic cards and the quick links. */
+
+.intro-hero {
+    position: relative;
+    align-items: center;
+    gap: var(--zui-space-2xl);
+    padding: var(--zui-space-2xl);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-2xl);
+    background-color: var(--zui-color-card);
+    background-image: radial-gradient(
+            circle at 85% 20%,
+            color-mix(in oklab, var(--zui-color-info) 26%, transparent),
+            transparent 55%
+        ),
+        radial-gradient(
+            circle at 60% 110%,
+            color-mix(in oklab, var(--zui-color-chart-3) 30%, transparent),
+            transparent 50%
+        );
+    color: var(--zui-color-card-foreground);
+    overflow: hidden;
+}
+
+.intro-hero__text {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: var(--zui-space-md);
+}
+
+.intro-hero__badge.intro-hero__badge {
+    align-self: flex-start;
+    gap: var(--zui-space-xs);
+}
+
+.intro-hero__title {
+    font-family: var(--gallery-font-heading);
+    font-size: 34px;
+    line-height: 40px;
+    font-weight: var(--gallery-heading-weight);
+    letter-spacing: var(--gallery-heading-tracking);
+    text-transform: var(--gallery-heading-transform);
+}
+
+.intro-hero__lead {
+    font-size: var(--zui-type-size-md);
+    line-height: var(--zui-type-leading-md);
+    color: var(--zui-color-muted-foreground);
+}
+
+.intro-hero__actions {
+    flex-wrap: wrap;
+    gap: var(--zui-space-sm);
+    margin-top: var(--zui-space-sm);
+}
+
+/* Three small cards, stacked and offset, each floating gently. */
+.intro-art {
+    flex: none;
+    width: 270px;
+    gap: var(--zui-space-sm);
+}
+
+.intro-art__card {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-popover);
+    color: var(--zui-color-popover-foreground);
+    box-shadow: var(--zui-shadow-lg);
+    transform: translateY(0px);
+    animation: intro-float 6s var(--zui-motion-ease-standard) infinite;
+}
+
+.intro-art__card--top {
+    margin-right: var(--zui-space-2xl);
+}
+
+.intro-art__card--mid {
+    align-items: stretch;
+    margin-left: var(--zui-space-2xl);
+    animation-delay: -2s;
+}
+
+.intro-art__card--low {
+    margin-right: var(--zui-space-lg);
+    animation-delay: -4s;
+}
+
+.intro-art__lines {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 0px;
+}
+
+.intro-art__row {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.intro-art__name {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.intro-art__meta {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.intro-art__ok {
+    color: var(--zui-color-success);
+}
+
+@keyframes intro-float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+}
+
+/* The topic cards. */
+
+.intro-topics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--zui-space-md);
+}
+
+.intro-topic {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-xl);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    cursor: pointer;
+    transform: translateY(0px);
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-out),
+        border-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        box-shadow var(--zui-motion-duration-normal) var(--zui-motion-ease-out);
+}
+
+.intro-topic:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--zui-color-primary) 45%, var(--zui-color-border));
+    box-shadow: var(--zui-shadow-md);
+}
+
+.intro-topic__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: var(--zui-space-sm);
+    border-radius: var(--zui-radius-lg);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 12%, transparent);
+    color: var(--gallery-link, var(--zui-color-primary));
+}
+
+.intro-topic__title {
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.intro-topic__text {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.intro-topic__more {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    margin-top: auto;
+    padding-top: var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+    color: var(--gallery-link, var(--zui-color-primary));
+}
+
+.intro-topic__more > .lucide {
+    transform: translateX(0px);
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-out);
+}
+
+.intro-topic:hover .intro-topic__more > .lucide {
+    transform: translateX(3px);
+}
+
+/* The quick links. */
+
+.intro-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--zui-space-sm);
+}
+
+.intro-link {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    color: var(--zui-color-foreground);
+    cursor: pointer;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.intro-link:hover {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-accent-foreground);
+}
+
+.intro-link__icon {
+    color: var(--zui-color-muted-foreground);
+}
+
+.intro-link__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 0px;
+}
+
+.intro-link__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.intro-link__note {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.intro-link__chevron {
+    color: var(--zui-color-muted-foreground);
+}

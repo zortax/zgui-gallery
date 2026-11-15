@@ -1,0 +1,42 @@
+.families {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--zui-space-md);
+    width: 100%;
+}
+
+.family {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.family__sample {
+    font-size: 40px;
+    line-height: 48px;
+}
+
+.family__text {
+    gap: 2px;
+}
+
+.family__name {
+    font-size: var(--zui-type-size-md);
+    font-weight: 600;
+}
+
+.family__note {
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.family__weights {
+    flex-wrap: wrap;
+    gap: 0 var(--zui-space-sm);
+    margin-top: var(--zui-space-xs);
+    font-size: var(--zui-type-size-sm);
+}

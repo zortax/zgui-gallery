@@ -1,0 +1,60 @@
+/* Room under the bar for the open panel. */
+.nav-demo {
+    min-height: 290px;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.nav-demo__intro {
+    display: grid;
+    grid-template-columns: 200px 260px;
+    gap: var(--zui-space-sm);
+}
+
+.nav-demo__hero.nav-demo__hero {
+    justify-content: flex-end;
+    gap: var(--zui-space-sm);
+    min-height: 200px;
+    padding: var(--zui-space-lg);
+    border-radius: var(--zui-radius-md);
+    background-image: linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--zui-color-muted) 50%, transparent),
+        var(--zui-color-muted)
+    );
+}
+
+.nav-demo__brand {
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-foreground);
+}
+
+.nav-demo__grid {
+    display: grid;
+    grid-template-columns: 240px 240px;
+    gap: var(--zui-space-xs);
+}
+
+.nav-demo__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+    color: var(--zui-color-foreground);
+}
+
+.nav-demo__text {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Panel links stack their content; these put the icon beside the label. */
+.nav-demo__list .nav-demo__icon-link.nav-demo__icon-link {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.nav-demo__list {
+    width: 200px;
+}

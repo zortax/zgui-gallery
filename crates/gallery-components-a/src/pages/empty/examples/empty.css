@@ -1,0 +1,45 @@
+.empty-actions {
+    gap: var(--zui-space-sm);
+    justify-content: center;
+}
+
+.empty-muted-link.empty-muted-link {
+    color: var(--zui-color-muted-foreground);
+}
+
+.empty-outline.empty-outline {
+    width: 100%;
+    border-width: 1px;
+    border-color: var(--zui-color-border);
+}
+
+.empty-muted.empty-muted {
+    width: 100%;
+    background-image: linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--zui-color-muted) 60%, transparent),
+        transparent
+    );
+}
+
+.empty-pair {
+    width: 100%;
+}
+
+.empty-code.empty-code {
+    font-size: calc(var(--zui-type-size-3xl) * 1.6);
+    line-height: calc(var(--zui-type-leading-3xl) * 1.45);
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: -0.04em;
+    color: var(--zui-color-muted-foreground);
+}
+
+.empty-search.empty-search {
+    width: 100%;
+}
+
+.empty-help {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+}

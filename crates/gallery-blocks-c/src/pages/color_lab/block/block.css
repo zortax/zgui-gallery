@@ -1,0 +1,949 @@
+/* The window. It fills the example's fixed frame and never scrolls itself. Figures are tabular
+   throughout, so a changing number keeps its width. */
+.lab {
+    --lab-edge: color-mix(in oklab, var(--zui-color-foreground) 14%, transparent);
+    --lab-pane: color-mix(in oklab, var(--zui-color-muted) 25%, var(--zui-color-background));
+    --lab-bar: color-mix(in oklab, var(--zui-color-muted) 45%, var(--zui-color-background));
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.lab__body {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Colour codes and channel values. */
+.lab-copy__value,
+.lab-swatch__value,
+.lab-plane__readout,
+.lab-scrub,
+.lab-number.lab-number,
+.lab-scale__readout,
+.lab-group__readout,
+.lab-well__value,
+.lab-menu-value,
+.lab-status__current,
+.lab-status__under,
+.lab-status__history {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* Secondary text. */
+.lab-toolbar__file,
+.lab-pane-head__meta,
+.lab-copy__value,
+.lab-swatch__value,
+.lab-scrub,
+.lab-channel__unit,
+.lab-scale__readout,
+.lab-hex__hint,
+.lab-group__readout,
+.lab-well__label,
+.lab-well__more,
+.lab-contrast__level,
+.lab-contrast__verdict,
+.lab-menu-value {
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Single-line labels ellipsize rather than wrap or push their neighbours. */
+.lab-toolbar__file,
+.lab-pane-head__meta,
+.lab-swatch__name,
+.lab-swatch__value,
+.lab-hex__line > *,
+.lab-group__readout,
+.lab-hint__text,
+.lab-well__value,
+.lab-contrast__verdict,
+.lab-status__current,
+.lab-status__nearest {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ---- Toolbar ----------------------------------------------------------------------------- */
+
+.lab-toolbar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: 48px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--lab-bar);
+}
+
+.lab-toolbar__brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    margin-right: var(--zui-space-xs);
+}
+
+.lab-toolbar__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--zui-radius-md);
+    background-image: conic-gradient(from 210deg, #f0645a, #f59e0b, #8fe3c8, #2f6feb, #a78bfa, #f0645a);
+    color: #ffffff;
+}
+
+.lab-toolbar__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.lab-toolbar__file {
+    font-size: var(--zui-type-size-xs);
+}
+
+.lab-toolbar__divider {
+    flex: none;
+    width: 1px;
+    height: 20px;
+    margin: 0 var(--zui-space-xs);
+    background-color: var(--zui-color-border);
+}
+
+.lab-toolbar__copy.lab-toolbar__copy {
+    margin-right: var(--zui-space-sm);
+}
+
+.lab-copy__format {
+    width: 6ch;
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.lab-copy__value {
+    min-width: 24ch;
+}
+
+/* ---- Shared pane parts ------------------------------------------------------------------- */
+
+.lab-pane-head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 52px;
+    padding: 0 var(--zui-space-sm) 0 var(--zui-space-md);
+}
+
+.lab-pane-head__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.lab-pane-head__title,
+.lab-section__title {
+    color: var(--zui-color-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.lab-pane-head__meta {
+    font-size: var(--zui-type-size-xs);
+}
+
+.lab-checker {
+    width: 100%;
+    height: 100%;
+}
+
+/* ---- Library ------------------------------------------------------------------------------ */
+
+/* Sized in the pane's own type, so names keep their room in a theme with large text. */
+.lab-library {
+    flex: none;
+    width: max(212px, 17em);
+    min-height: 0;
+    border-right: 1px solid var(--zui-color-border);
+    background-color: var(--lab-pane);
+}
+
+/* The gutter is always there, so the rows keep their width as the list grows past the pane. */
+.lab-library__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: scroll;
+    padding: 0 var(--zui-space-xs) var(--zui-space-sm) var(--zui-space-sm);
+}
+
+.lab-library__rows {
+    position: relative;
+    flex: none;
+}
+
+.lab-swatch-slot.lab-swatch-slot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 34px;
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+    animation: lab-arrive var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+@keyframes lab-arrive {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.lab-swatch {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 34px;
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    cursor: default;
+}
+
+.lab-swatch:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 70%, transparent);
+}
+
+.lab-swatch[data-selected="true"] {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-accent-foreground);
+}
+
+.lab-swatch:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.lab-swatch__chip {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--zui-radius-sm);
+    overflow: hidden;
+}
+
+.lab-swatch__paint {
+    width: 100%;
+    height: 100%;
+    box-shadow: inset 0 0 0 1px var(--lab-edge);
+}
+
+.lab-swatch__name {
+    flex: 1 1 auto;
+}
+
+/* The value column has one width per format, so the column lines up down the list. */
+.lab-swatch__value {
+    flex: none;
+    width: 9ch;
+    text-align: right;
+}
+
+.lab-library[data-format="rgb"] .lab-swatch__value { width: 11ch; }
+.lab-library[data-format="oklch"] .lab-swatch__value { width: 12ch; }
+
+.lab-swatch[data-renaming="true"] .lab-swatch__name,
+.lab-swatch[data-renaming="true"] .lab-swatch__value {
+    visibility: hidden;
+}
+
+.lab-swatch__rename.lab-swatch__rename {
+    position: absolute;
+    top: 4px;
+    left: 34px;
+    right: 4px;
+    width: auto;
+    height: 26px;
+    padding: 0 6px;
+}
+
+/* ---- Recent -------------------------------------------------------------------------------- */
+
+.lab-recent {
+    flex: none;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm) var(--zui-space-md) var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.lab-recent__head {
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+/* The slots make the grid. Each chip is one slot's size, laid over the first slot and moved
+   from there by its transform. */
+.lab-recent__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+}
+
+.lab-recent__slot,
+.lab-recent__chip {
+    aspect-ratio: 1;
+    border-radius: var(--zui-radius-sm);
+}
+
+.lab-recent__slot {
+    box-shadow: inset 0 0 0 1px var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 50%, transparent);
+}
+
+.lab-recent__chip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc((100% - 18px) / 7);
+    box-shadow: inset 0 0 0 1px var(--lab-edge);
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+    animation: lab-arrive var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.lab-recent__chip[data-current="true"] {
+    outline: 2px solid var(--zui-color-foreground);
+    outline-offset: 1px;
+}
+
+.lab-recent__chip:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 1px;
+}
+
+/* ---- Picker -------------------------------------------------------------------------------- */
+
+.lab-picker {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-md);
+}
+
+/* The plane is the hue, under white from the left and black from the bottom. */
+.lab-plane {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    border-radius: var(--zui-radius-lg);
+    cursor: crosshair;
+    box-shadow: inset 0 0 0 1px var(--lab-edge);
+}
+
+.lab-plane:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 2px;
+}
+
+.lab-plane__white,
+.lab-plane__black {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--zui-radius-lg);
+}
+
+.lab-plane__white {
+    background-image: linear-gradient(to right, #ffffff, rgb(255 255 255 / 0));
+}
+
+.lab-plane__black {
+    background-image: linear-gradient(to top, #000000, rgb(0 0 0 / 0));
+}
+
+.lab-plane__handle {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35), 0 2px 6px rgb(0 0 0 / 0.35);
+    transform: translate(-50%, -50%);
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.lab-plane[data-dragging="true"] .lab-plane__handle {
+    transform: translate(-50%, -50%) scale(1.25);
+}
+
+/* A floating tag above the handle while it is dragged; below it near the top edge. */
+.lab-plane__readout {
+    position: absolute;
+    padding: 2px 6px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--zui-color-popover);
+    color: var(--zui-color-popover-foreground);
+    box-shadow: var(--zui-shadow-md);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, -34px);
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.lab-plane__readout[data-below="true"] {
+    transform: translate(-50%, 16px);
+}
+
+.lab-plane[data-dragging="true"] .lab-plane__readout {
+    opacity: 1;
+}
+
+.lab-strips {
+    flex: none;
+    gap: var(--zui-space-sm);
+}
+
+/* ---- Channels ------------------------------------------------------------------------------ */
+
+.lab-channel {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 28px;
+}
+
+.lab-scrub {
+    flex: none;
+    width: 14px;
+    font-weight: var(--zui-type-weight-medium);
+    text-align: center;
+    cursor: ew-resize;
+}
+
+.lab-scrub:hover,
+.lab-scrub[data-scrubbing="true"] {
+    color: var(--zui-color-primary);
+}
+
+.lab-channel__unit {
+    flex: none;
+    width: 12px;
+    font-size: var(--zui-type-size-xs);
+}
+
+.lab-number.lab-number {
+    flex: none;
+    width: 58px;
+    height: 24px;
+    padding: 0 6px;
+    text-align: right;
+}
+
+.lab-track {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 14px;
+    cursor: pointer;
+}
+
+.lab-track[data-size="strip"] {
+    height: 18px;
+}
+
+.lab-track:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 3px;
+    border-radius: var(--zui-radius-sm);
+}
+
+.lab-track__rail {
+    width: 100%;
+    height: 100%;
+    border-radius: 7px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px var(--lab-edge);
+}
+
+.lab-track[data-size="strip"] .lab-track__rail {
+    border-radius: var(--zui-radius-md);
+}
+
+.lab-track__fill {
+    width: 100%;
+    height: 100%;
+}
+
+/* Where sRGB runs out of chroma for this lightness and hue. */
+.lab-track__limit {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 2px;
+    margin-left: -1px;
+    border-radius: 1px;
+    background-color: var(--zui-color-foreground);
+    opacity: 0.55;
+}
+
+.lab-track__thumb {
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4), 0 1px 4px rgb(0 0 0 / 0.35);
+    transform: translate(-50%, -50%);
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.lab-track[data-size="strip"] .lab-track__thumb {
+    width: 10px;
+    height: 24px;
+    border-radius: 4px;
+}
+
+.lab-track[data-dragging="true"] .lab-track__thumb {
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+/* ---- Scale ---------------------------------------------------------------------------------- */
+
+.lab-scale {
+    flex: none;
+    gap: var(--zui-space-sm);
+}
+
+.lab-scale__head {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 26px;
+}
+
+.lab-scale__readout {
+    min-width: 15ch;
+}
+
+.lab-scale__cells {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    gap: 2px;
+}
+
+.lab-scale__cell {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+    height: 52px;
+    padding-bottom: 5px;
+    overflow: hidden;
+    border-radius: var(--zui-radius-sm);
+    box-shadow: inset 0 0 0 1px var(--lab-edge);
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.lab-scale__cell:hover {
+    transform: scale(1.08);
+}
+
+.lab-scale__cell:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 2px;
+}
+
+.lab-scale__cell[data-ink="light"] { color: rgb(255 255 255 / 0.92); }
+.lab-scale__cell[data-ink="dark"] { color: rgb(0 0 0 / 0.78); }
+
+.lab-scale__cell[data-base="true"] {
+    box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.lab-scale__name {
+    font-size: 10px;
+    font-weight: var(--zui-type-weight-semibold);
+    font-variant-numeric: normal;
+}
+
+/* ---- Inspector ------------------------------------------------------------------------------ */
+
+/* Its content never changes height, so whether it scrolls depends on the theme alone. */
+.lab-inspector {
+    flex: none;
+    width: 316px;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-left: 1px solid var(--zui-color-border);
+    background-color: var(--lab-pane);
+}
+
+.lab-section {
+    flex: none;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm) var(--zui-space-md) var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.lab-section > .lab-section__title,
+.lab-contrast__head {
+    padding-top: var(--zui-space-xs);
+}
+
+.lab-section__head {
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 30px;
+}
+
+.lab-models__switch.lab-models__switch {
+    flex: 1 1 auto;
+}
+
+.lab-models__switch > * {
+    flex: 1 1 0;
+}
+
+/* The three models share one cell; the active one fades in over the others. A panel that is
+   fading out stays visible until its transition ends, and with opacity below one it paints
+   above the active panel, so it also stops taking the pointer at once. */
+.lab-model {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        visibility var(--zui-motion-duration-normal);
+}
+
+.lab-model[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.lab-current {
+    align-items: flex-start;
+    gap: var(--zui-space-md);
+}
+
+.lab-preview {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--zui-radius-md);
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px var(--lab-edge);
+}
+
+.lab-preview__halves {
+    width: 100%;
+    height: 100%;
+}
+
+.lab-preview__new,
+.lab-preview__old {
+    flex: 1 1 0;
+}
+
+.lab-preview__old {
+    cursor: pointer;
+}
+
+.lab-hex {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: var(--zui-space-xs);
+}
+
+.lab-hex__input.lab-hex__input {
+    font-family: var(--zui-type-family-mono);
+    letter-spacing: 0.04em;
+}
+
+/* The hint and the error share one cell; only one of them is visible. */
+.lab-hex__line {
+    min-height: 16px;
+    font-size: var(--zui-type-size-xs);
+}
+
+.lab-hex__line > * {
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.lab-hex__error {
+    color: var(--zui-color-destructive);
+    opacity: 0;
+}
+
+.lab-hex__line[data-error="true"] .lab-hex__hint { opacity: 0; }
+.lab-hex__line[data-error="true"] .lab-hex__error { opacity: 1; }
+
+.lab-group__head {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 26px;
+}
+
+.lab-group__readout {
+    flex: 1 1 auto;
+}
+
+.lab-hint {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: 18px;
+    color: var(--zui-color-warning);
+    font-size: var(--zui-type-size-xs);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.lab-hint[data-shown="true"] {
+    opacity: 1;
+}
+
+/* ---- Contrast ------------------------------------------------------------------------------- */
+
+/* The contrast section takes whatever height the pane has left, and its sample grows into it. */
+.lab-contrast {
+    flex: 1 1 auto;
+    min-height: 0;
+    border-bottom: none;
+}
+
+.lab-contrast__head {
+    align-items: baseline;
+    gap: var(--zui-space-sm);
+}
+
+.lab-contrast__verdict {
+    flex: 1 1 auto;
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+}
+
+.lab-contrast__wells {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: var(--zui-space-xs);
+    row-gap: 4px;
+}
+
+.lab-contrast__swap {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+}
+
+/* Doubled, so the background well, which is a menu button, takes the same shape. */
+.lab-well.lab-well {
+    min-width: 0;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 6px;
+    border-radius: var(--zui-radius-md);
+    box-shadow: inset 0 0 0 1px var(--zui-color-border);
+}
+
+.lab-well--menu.lab-well--menu {
+    justify-content: flex-start;
+    gap: 4px;
+}
+
+.lab-well__chip {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--zui-radius-sm);
+    box-shadow: inset 0 0 0 1px var(--lab-edge);
+}
+
+.lab-well__label {
+    padding-right: var(--zui-space-xs);
+    font-size: var(--zui-type-size-xs);
+}
+
+.lab-well__more {
+    flex: none;
+}
+
+.lab-well__value {
+    flex: 1 1 auto;
+    text-align: left;
+    font-weight: var(--zui-type-weight-normal);
+}
+
+.lab-contrast__sample {
+    flex: 1 0 auto;
+    justify-content: center;
+    gap: 2px;
+    min-height: 64px;
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border-radius: var(--zui-radius-md);
+    box-shadow: inset 0 0 0 1px var(--zui-color-border);
+    overflow: hidden;
+}
+
+.lab-contrast__large {
+    font-size: 20px;
+    font-weight: var(--zui-type-weight-bold);
+    white-space: nowrap;
+}
+
+.lab-contrast__normal {
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.lab-contrast__actions {
+    gap: var(--zui-space-sm);
+    margin-top: var(--zui-space-xs);
+}
+
+.lab-contrast__pill {
+    padding: 4px 12px;
+    border-radius: var(--zui-radius-md);
+    font-size: 12px;
+    font-weight: var(--zui-type-weight-semibold);
+    white-space: nowrap;
+}
+
+.lab-contrast__pill--outline {
+    box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.lab-contrast__grid {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    column-gap: var(--zui-space-md);
+    row-gap: var(--zui-space-xs);
+}
+
+.lab-contrast__ratio {
+    min-width: 7ch;
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.lab-contrast__level {
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    text-align: center;
+}
+
+.lab-contrast__kind {
+    font-size: var(--zui-type-size-xs);
+}
+
+/* Both verdicts live in one cell; the badge is as wide as the wider of them. */
+.lab-verdict__slot > * {
+    align-items: center;
+    gap: 3px;
+}
+
+.lab-verdict[data-pass="true"] .lab-verdict__fail,
+.lab-verdict[data-pass="false"] .lab-verdict__pass {
+    visibility: hidden;
+}
+
+.lab-verdict.lab-verdict {
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.lab-verdict.lab-verdict[data-pass="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-success) 16%, transparent);
+    color: color-mix(in oklab, var(--zui-color-success) 75%, var(--zui-color-foreground));
+    border-color: color-mix(in oklab, var(--zui-color-success) 40%, transparent);
+}
+
+.lab-verdict.lab-verdict[data-pass="false"] {
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 12%, transparent);
+    color: color-mix(in oklab, var(--zui-color-destructive) 75%, var(--zui-color-foreground));
+    border-color: color-mix(in oklab, var(--zui-color-destructive) 35%, transparent);
+}
+
+/* ---- Menus ---------------------------------------------------------------------------------- */
+
+/* Menus open outside the lab, so they spell out the edge colour. */
+.lab-menu-chip {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: var(--zui-radius-sm);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-foreground) 16%, transparent);
+}
+
+.lab-menu-name {
+    flex: 1 1 auto;
+    min-width: 12ch;
+}
+
+.lab-backgrounds__scroll.lab-backgrounds__scroll {
+    max-height: 220px;
+}
+
+/* ---- Status line ---------------------------------------------------------------------------- */
+
+.lab-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 28px;
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: var(--lab-bar);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.lab-status__chip {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px var(--lab-edge);
+}
+
+.lab-status__current,
+.lab-status__under,
+.lab-status__nearest,
+.lab-status__history {
+    color: var(--zui-color-foreground);
+}
+
+.lab-status__current,
+.lab-status__under,
+.lab-status__history,
+.lab-status__label {
+    flex: none;
+}
+
+.lab-status__current { width: 30ch; }
+.lab-status__under { width: 10ch; }
+.lab-status__history { width: 7ch; }
+
+/* The one slot that takes the slack, so nothing else in the line depends on its text. */
+.lab-status__nearest {
+    flex: 1 1 0;
+}
+
+.lab-status__divider {
+    flex: none;
+    width: 1px;
+    height: 14px;
+    background-color: var(--zui-color-border);
+}

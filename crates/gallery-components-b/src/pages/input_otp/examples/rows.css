@@ -1,0 +1,17 @@
+.otp-rows {
+    gap: var(--zui-space-lg);
+}
+
+.otp-rows__row {
+    align-items: center;
+    gap: var(--zui-space-lg);
+}
+
+.otp-rows__name {
+    flex: none;
+    width: 6em;
+    white-space: nowrap;
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}

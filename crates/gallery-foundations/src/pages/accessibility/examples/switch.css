@@ -1,0 +1,60 @@
+.plain-switches {
+    width: 300px;
+    gap: var(--zui-space-md);
+}
+
+.plain-switch {
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.plain-switch__caption {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.plain-switch__track {
+    display: flex;
+    width: 44px;
+    height: 24px;
+    padding: 2px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-input);
+    cursor: pointer;
+    transition: background-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.plain-switch__thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-background);
+    box-shadow: var(--zui-shadow-sm);
+    transform: translateX(0px);
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.plain-switch__track:checked {
+    background-color: var(--zui-color-primary);
+}
+
+.plain-switch__track:checked > .plain-switch__thumb {
+    transform: translateX(20px);
+    background-color: var(--zui-color-primary-foreground);
+}
+
+/* Keyboard users must see where focus is. */
+.plain-switch__track:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 2px;
+}
+
+.plain-switches__note {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}

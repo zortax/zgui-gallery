@@ -1,0 +1,65 @@
+.video {
+    width: 100%;
+    max-width: 440px;
+    gap: var(--zui-space-md);
+}
+
+.video__frame.video__frame {
+    border-radius: var(--zui-radius-xl);
+    overflow: hidden;
+}
+
+.video__stage {
+    position: relative;
+}
+
+.video__poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video__shade {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent 55%);
+}
+
+/* The overlay sits on a picture, not on the theme, so its colours are fixed. */
+.video__play.video__play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: var(--zui-radius-full);
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #111111;
+}
+
+.video__play.video__play:hover {
+    background-color: #ffffff;
+}
+
+.video__length.video__length {
+    position: absolute;
+    right: var(--zui-space-md);
+    bottom: var(--zui-space-md);
+    background-color: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    font-family: var(--zui-type-family-mono);
+}
+
+.video__meta {
+    gap: 2px;
+}
+
+.video__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.video__channel {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}

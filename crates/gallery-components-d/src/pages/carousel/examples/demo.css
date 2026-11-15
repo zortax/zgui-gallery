@@ -1,0 +1,19 @@
+/* The arrows hang 48px outside the strip, so the frame leaves room for them. */
+.carousel-demo {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 var(--zui-space-3xl);
+}
+
+.carousel-demo__card.carousel-demo__card {
+    height: 200px;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-demo__number {
+    font-size: var(--zui-type-size-3xl);
+    line-height: var(--zui-type-leading-3xl);
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-card-foreground);
+}

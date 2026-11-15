@@ -1,0 +1,1334 @@
+/* The block's own colours, also on the note editor, which is portalled out of the block. */
+.reader,
+.reader-note-editor {
+    --reader-chrome: color-mix(in oklab, var(--zui-color-muted) 38%, var(--zui-color-background));
+    --reader-desk: color-mix(in oklab, var(--zui-color-muted) 82%, var(--zui-color-foreground) 9%);
+    --reader-bar: 44px;
+    --reader-side-w: 236px;
+    --reader-hover: color-mix(in oklab, var(--zui-color-foreground) 6%, transparent);
+    --reader-fade: var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.reader {
+    position: relative;
+    flex: 1 1 auto;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+.reader-tool.reader-tool {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.reader-tool.reader-tool:hover,
+.reader-tool.reader-tool[data-state="on"] {
+    color: var(--zui-color-foreground);
+}
+
+/* ---- the toolbar ------------------------------------------------------------------------- */
+
+/* Three parts: the middle one is centred whatever the outer two hold. */
+.reader-toolbar {
+    display: grid;
+    flex: none;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: var(--reader-bar);
+    padding: 0 var(--zui-space-sm);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--reader-chrome);
+}
+
+.reader-toolbar__start,
+.reader-toolbar__end {
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+}
+
+.reader-toolbar__end {
+    justify-content: flex-end;
+}
+
+.reader-toolbar__rule.reader-toolbar__rule {
+    flex: none;
+    height: 20px;
+    margin: 0 var(--zui-space-xs);
+}
+
+.reader-tools.reader-tools {
+    flex: none;
+    gap: 2px;
+}
+
+.reader-toolbar__file {
+    flex: 1 1 0;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+    padding: 0 var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.reader-toolbar__name {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+/* The highlighter's ink. The inks are what goes on the paper, so they are the paper's colours. */
+.reader-ink.reader-ink {
+    flex: none;
+    gap: 2px;
+    padding: 0 var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.reader-ink__swatch {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18);
+}
+
+[data-ink="yellow"] { --reader-ink: rgb(250 214 72); --reader-ink-soft: rgb(255 220 60 / 0.5); }
+[data-ink="green"] { --reader-ink: rgb(126 206 132); --reader-ink-soft: rgb(110 210 120 / 0.42); }
+[data-ink="pink"] { --reader-ink: rgb(244 150 190); --reader-ink-soft: rgb(250 130 180 / 0.4); }
+
+.reader-ink__swatch {
+    background-color: var(--reader-ink);
+}
+
+/* The page buttons and the page field. */
+.reader-pagenav {
+    align-items: center;
+    gap: var(--zui-space-xs);
+}
+
+.reader-pagenav__field.reader-pagenav__field {
+    flex: none;
+    width: 52px;
+    height: 28px;
+    padding: 0 var(--zui-space-xs);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.reader-pagenav__total {
+    flex: none;
+    min-width: 4ch;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+/* The zoom's trigger: the percentage shares one cell with the widest it can be. */
+.reader-zoom.reader-zoom {
+    flex: none;
+    gap: 2px;
+    padding: 0 var(--zui-space-xs) 0 var(--zui-space-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.reader-zoom__value {
+    display: grid;
+    justify-items: end;
+}
+
+.reader-zoom__value > * {
+    grid-area: 1 / 1;
+}
+
+.reader-zoom__widest {
+    visibility: hidden;
+}
+
+/* ---- the body ---------------------------------------------------------------------------- */
+
+.reader-body {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* The sidebar slides shut by its own width; its content keeps its width and is clipped. Once
+   shut it is hidden, so Tab and a screen reader pass it by. */
+.reader-side {
+    flex: none;
+    width: 0;
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: width var(--reader-fade), visibility 0s linear var(--zui-motion-duration-normal);
+}
+
+.reader-side[data-open] {
+    width: var(--reader-side-w);
+    visibility: visible;
+    transition: width var(--reader-fade), visibility 0s;
+}
+
+.reader-side__tabs.reader-side__tabs {
+    display: grid;
+    width: var(--reader-side-w);
+    height: 100%;
+    gap: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 40px minmax(0, 1fr);
+    border-right: 1px solid var(--zui-color-border);
+    background-color: var(--reader-chrome);
+}
+
+.reader-side__tabs.reader-side__tabs .reader-side__bar.reader-side__bar {
+    grid-row: 1;
+    grid-column: 1;
+    justify-content: flex-start;
+    gap: var(--zui-space-xs);
+    width: 100%;
+    height: 40px;
+    padding: 0 var(--zui-space-sm);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.reader-side__tab.reader-side__tab {
+    flex: none;
+    height: 100%;
+    gap: var(--zui-space-xs);
+    padding: 0 var(--zui-space-sm);
+    border-radius: 0;
+}
+
+.reader-side__tab.reader-side__tab::after {
+    bottom: 0;
+}
+
+.reader-side__count {
+    min-width: 2ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+/* The three panels share one cell and cross-fade; each keeps its scroll position. The panel going
+   away is still on screen while it fades, so it lets presses through to the one coming in. */
+.reader-side__panel.reader-side__panel {
+    display: flex;
+    grid-row: 2;
+    grid-column: 1;
+    min-height: 0;
+    opacity: 1;
+    visibility: inherit;
+    transition: opacity var(--reader-fade), visibility 0s;
+}
+
+.reader-side__panel.reader-side__panel[data-state="inactive"] {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--reader-fade), visibility 0s linear var(--zui-motion-duration-normal);
+}
+
+/* ---- thumbnails -------------------------------------------------------------------------- */
+
+/* The side lists keep their gutter, so their rows never change width as they fill. */
+.reader-thumbs,
+.reader-outline,
+.reader-annots {
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    outline: none;
+}
+
+.reader-thumbs,
+.reader-outline {
+    flex: 1 1 0;
+}
+
+.reader-thumbs__list {
+    padding: 12px 0;
+}
+
+.reader-thumb {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    height: var(--reader-thumb-row);
+    padding-top: 2px;
+    cursor: default;
+}
+
+.reader-thumb__paper {
+    position: relative;
+    flex: none;
+    width: var(--reader-thumb-w);
+    height: calc(var(--reader-thumb-w) * 1.4151);
+    overflow: hidden;
+    border-radius: 1px;
+    background-color: #fff;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 1px 3px rgb(0 0 0 / 0.22);
+    outline: 2px solid transparent;
+    outline-offset: 3px;
+    transition: outline-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.reader-thumb:hover .reader-thumb__paper {
+    outline-color: color-mix(in oklab, var(--zui-color-ring) 45%, transparent);
+}
+
+.reader-thumb[data-current] .reader-thumb__paper {
+    outline-color: var(--zui-color-ring);
+}
+
+.reader-thumb__number {
+    min-width: 3ch;
+    padding: 0 var(--zui-space-sm);
+    border-radius: 999px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    line-height: 18px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.reader-thumb[data-current] .reader-thumb__number {
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.reader-thumbs:focus-visible .reader-thumb[data-current] .reader-thumb__number {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 2px;
+}
+
+/* ---- the outline ------------------------------------------------------------------------- */
+
+.reader-outline__list {
+    padding: var(--zui-space-sm) var(--zui-space-xs);
+}
+
+.reader-outline__row {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 28px;
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-foreground);
+    cursor: default;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.reader-outline__row[data-level="2"] {
+    padding-left: calc(var(--zui-space-sm) + 12px);
+    color: var(--zui-color-muted-foreground);
+}
+
+.reader-outline__row:hover {
+    background-color: var(--reader-hover);
+}
+
+.reader-outline__row[data-reading] {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-accent-foreground);
+}
+
+.reader-outline:focus-visible .reader-outline__row[data-cursor] {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.reader-outline__num {
+    flex: none;
+    min-width: 2.2ch;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.reader-outline__title {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.reader-outline__page {
+    flex: none;
+    min-width: 2ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- annotations ------------------------------------------------------------------------- */
+
+.reader-notes-pane {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.reader-annots__rows {
+    position: relative;
+    margin: var(--zui-space-sm) var(--zui-space-xs);
+    transition: height var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+@keyframes reader-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Each row is placed at its index; a change of index slides it there. */
+.reader-annot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    align-items: flex-start;
+    gap: var(--zui-space-sm);
+    height: 56px;
+    padding: var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    cursor: default;
+    transition: transform var(--zui-motion-duration-slow) var(--zui-motion-ease-standard),
+        background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+    animation: reader-fade-in var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+.reader-annot:hover {
+    background-color: var(--reader-hover);
+}
+
+.reader-annot[data-selected] {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-accent-foreground);
+}
+
+.reader-annots:focus-visible .reader-annot[data-selected] {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.reader-annot__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--reader-ink);
+    color: rgb(40 32 0);
+}
+
+.reader-annot__text {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 2px;
+}
+
+.reader-annot__summary {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    line-height: 20px;
+}
+
+.reader-annot__meta {
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    line-height: 16px;
+}
+
+.reader-annot[data-selected] .reader-annot__meta {
+    color: color-mix(in oklab, var(--zui-color-accent-foreground) 70%, transparent);
+}
+
+.reader-annot__by {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.reader-annot__page {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+}
+
+.reader-annot__delete.reader-annot__delete {
+    flex: none;
+    visibility: hidden;
+    color: var(--zui-color-muted-foreground);
+}
+
+.reader-annot:hover .reader-annot__delete,
+.reader-annot[data-selected] .reader-annot__delete {
+    visibility: visible;
+}
+
+.reader-annots__empty {
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-xl) var(--zui-space-lg);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    text-align: center;
+    opacity: 0;
+    /* Its opacity puts it in a layer of its own over the list, so it lets presses through. */
+    pointer-events: none;
+    transition: opacity var(--reader-fade);
+}
+
+.reader-annots__empty[data-shown] {
+    opacity: 1;
+}
+
+.reader-annots__empty-title {
+    color: var(--zui-color-foreground);
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+/* ---- the view ---------------------------------------------------------------------------- */
+
+.reader-stage {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* The vertical gutter is always kept, so the width the pages fit never changes. */
+.reader-port {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    overflow-x: auto;
+    overflow-y: scroll;
+    background-color: var(--reader-desk);
+    outline: none;
+}
+
+.reader-port:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.reader-port[data-tool="highlight"] {
+    cursor: text;
+}
+
+.reader-port[data-tool="note"] {
+    cursor: crosshair;
+}
+
+/* As wide as the view, or as the widest page and its margins; the pages are centred in it. The
+   reader's arithmetic in geometry.rs assumes exactly this. */
+.reader-pages {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--reader-gap);
+    min-width: 100%;
+    width: max-content;
+    padding: var(--reader-pad);
+    box-sizing: border-box;
+}
+
+.reader-slot {
+    position: relative;
+    flex: none;
+    background-color: #fff;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 2px 6px rgb(0 0 0 / 0.22);
+}
+
+/* A sheet of paper at 100%, scaled and turned into its slot from its top-left corner: in the
+   view, in a thumbnail and on the presentation's stage. */
+.reader-sheet,
+.reader-thumb__sheet,
+.reader-present__sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 595px;
+    height: 842px;
+    transform-origin: 0 0;
+}
+
+/* ---- a sheet of paper -------------------------------------------------------------------- */
+
+/* The paper is the document, not the interface: it is white, its type is the paper's own and its
+   sizes are in points at 100%, in every theme. */
+.reader-paper {
+    position: relative;
+    width: 595px;
+    height: 842px;
+    color: #1c1c1c;
+    font-family: Newsreader;
+    font-size: 10.2px;
+    line-height: 14px;
+}
+
+.reader-hl-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.reader-paper__content {
+    position: relative;
+    height: 100%;
+    padding: 64px 60px 66px;
+    box-sizing: border-box;
+}
+
+.reader-runhead {
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    top: 34px;
+    justify-content: space-between;
+    padding-bottom: 3px;
+    border-bottom: 0.5px solid #8a8a8a;
+    color: #4a4a4a;
+    font-size: 8px;
+    line-height: 10px;
+    font-style: italic;
+}
+
+.reader-paper__body {
+    flex: 1 1 0;
+    min-height: 0;
+    gap: 12px;
+}
+
+.reader-band {
+    flex: none;
+}
+
+.reader-band.reader-band--cols {
+    flex: 1 1 0;
+    min-height: 0;
+    gap: 19px;
+}
+
+.reader-col {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.reader-folio {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 34px;
+    font-size: 9px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.reader-title {
+    align-items: center;
+    gap: 4px;
+    padding-top: 6px;
+    text-align: center;
+}
+
+.reader-title__text {
+    max-width: 430px;
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 600;
+}
+
+.reader-title__authors {
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 14px;
+}
+
+.reader-title__places {
+    font-size: 8.5px;
+    line-height: 11px;
+    font-style: italic;
+    color: #444;
+}
+
+.reader-title__note {
+    margin-top: 4px;
+    color: #666;
+    font-size: 7.5px;
+    line-height: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.reader-abstract {
+    gap: 3px;
+    margin: 10px 26px 0;
+}
+
+.reader-abstract__head {
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.reader-abstract__text {
+    font-size: 9.8px;
+    text-align: justify;
+}
+
+.reader-keywords {
+    margin: 4px 26px 2px;
+    font-size: 9px;
+    line-height: 12px;
+}
+
+.reader-keywords__head {
+    font-weight: 600;
+    font-style: italic;
+}
+
+.reader-h {
+    margin: 9px 0 3px;
+    font-weight: 600;
+}
+
+.reader-h[data-level="1"] {
+    font-size: 10.6px;
+}
+
+.reader-h[data-level="2"] {
+    margin-top: 6px;
+    font-style: italic;
+}
+
+.reader-col > .reader-h:first-child {
+    margin-top: 0;
+}
+
+.reader-h__num {
+    margin-right: 6px;
+}
+
+.reader-p {
+    text-align: justify;
+}
+
+.reader-p[data-indent] {
+    text-indent: 12px;
+}
+
+.reader-items {
+    gap: 2px;
+    margin: 2px 0 3px;
+}
+
+.reader-li {
+    text-align: justify;
+}
+
+.reader-eq {
+    position: relative;
+    justify-content: center;
+    margin: 6px 0;
+    font-size: 10.4px;
+    font-style: italic;
+}
+
+.reader-eq__num {
+    position: absolute;
+    right: 0;
+    font-style: normal;
+}
+
+.reader-figure {
+    gap: 6px;
+    margin: 4px 0 10px;
+}
+
+.reader-caption {
+    font-size: 8.8px;
+    line-height: 12px;
+    text-align: justify;
+}
+
+.reader-caption__label {
+    font-weight: 600;
+}
+
+.reader-table {
+    gap: 5px;
+    margin: 2px 0 6px;
+}
+
+.reader-tab {
+    display: grid;
+    column-gap: 10px;
+    border-top: 0.8px solid #222;
+    border-bottom: 0.8px solid #222;
+    font-size: 8.8px;
+    line-height: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.reader-td {
+    padding: 1px 0;
+    white-space: nowrap;
+}
+
+.reader-td[data-align="right"] {
+    text-align: right;
+}
+
+.reader-td[data-edge="head"] {
+    padding: 3px 0 2px;
+    border-bottom: 0.5px solid #222;
+    font-weight: 600;
+}
+
+.reader-td[data-edge="last"] {
+    padding-bottom: 3px;
+}
+
+.reader-refs {
+    gap: 4px;
+    font-size: 8.6px;
+    line-height: 12px;
+}
+
+.reader-ref {
+    gap: 5px;
+}
+
+.reader-ref__n {
+    flex: none;
+    width: 20px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.reader-ref__text {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.reader-notes {
+    flex: none;
+    gap: 2px;
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.reader-notes__rule {
+    width: 64px;
+    height: 0.5px;
+    margin-bottom: 3px;
+    background-color: #555;
+}
+
+.reader-note {
+    font-size: 8px;
+    line-height: 10px;
+    text-align: justify;
+}
+
+/* Search marks and highlights are drawn on the paper, so they are the colours of ink on paper. */
+.reader-hit {
+    background-color: rgb(255 214 0 / 0.42);
+}
+
+.reader-hit[data-current] {
+    background-color: rgb(255 138 0 / 0.72);
+}
+
+.reader-hl__line {
+    position: absolute;
+    border-radius: 1px;
+    background-color: var(--reader-ink-soft);
+}
+
+.reader-hl[data-selected] .reader-hl__line {
+    box-shadow: 0 0 0 1px var(--reader-ink);
+}
+
+/* ---- figures ----------------------------------------------------------------------------- */
+
+.reader-art {
+    color: #333;
+    font-family: Inter;
+    font-size: 7px;
+    line-height: 9px;
+}
+
+.reader-plot {
+    gap: 3px;
+}
+
+.reader-plot__legend {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 10px;
+}
+
+.reader-plot__key {
+    align-items: center;
+    gap: 4px;
+}
+
+.reader-plot__swatch {
+    width: 10px;
+    height: 3px;
+    background-color: var(--reader-series);
+}
+
+.reader-plot__ytitle,
+.reader-plot__xtitle {
+    color: #555;
+}
+
+.reader-plot__xtitle {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.reader-plot__area {
+    position: relative;
+    height: 132px;
+    margin-left: 22px;
+    margin-right: 12px;
+}
+
+.reader-plot__grid,
+.reader-plot__line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.reader-plot__grid {
+    color: #c4c4c4;
+}
+
+.reader-plot__line {
+    color: var(--reader-series);
+}
+
+.reader-plot__ytick {
+    position: absolute;
+    right: calc(100% + 4px);
+    transform: translateY(-50%);
+    font-size: 6.5px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.reader-plot__xtick {
+    position: absolute;
+    top: calc(100% + 4px);
+    transform: translateX(-50%);
+    font-size: 6.5px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.reader-ink-observed { --reader-series: #3a6db3; }
+.reader-ink-forecast { --reader-series: #e07b24; }
+.reader-ink-target { --reader-series: #8c8c8c; }
+.reader-ink-all { --reader-series: #8c8c8c; }
+.reader-ink-prob { --reader-series: #8d67b3; }
+.reader-ink-react { --reader-series: #3a9a8c; }
+.reader-ink-tide { --reader-series: #e07b24; }
+
+.reader-bars__rule {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0.5px;
+    background-color: #c4c4c4;
+}
+
+.reader-bars__groups {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: space-around;
+    border-left: 0.8px solid #c4c4c4;
+}
+
+.reader-bars__group {
+    position: relative;
+    align-items: center;
+    height: 100%;
+}
+
+.reader-bars__bars {
+    flex: 1 1 0;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.reader-bar {
+    width: 8px;
+    background-color: var(--reader-series);
+}
+
+.reader-bars__label {
+    position: absolute;
+    top: calc(100% + 4px);
+    white-space: nowrap;
+    font-size: 6.5px;
+}
+
+.reader-art--bars .reader-plot__area {
+    height: 118px;
+    margin-bottom: 12px;
+}
+
+.reader-heat {
+    display: grid;
+    grid-template-columns: 34px repeat(6, minmax(0, 1fr));
+    gap: 1px;
+}
+
+.reader-heat__corner,
+.reader-heat__head {
+    align-self: center;
+    color: #555;
+    font-size: 6.5px;
+    text-align: center;
+}
+
+.reader-heat__cell {
+    height: 21px;
+    color: #1c1c1c;
+    line-height: 21px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.reader-heat__cell[data-dark] {
+    color: #fff;
+}
+
+.reader-art--heat .reader-plot__xtitle {
+    margin-top: 5px;
+}
+
+.reader-diagram {
+    position: relative;
+    width: 475px;
+    height: 166px;
+    margin-top: 6px;
+}
+
+.reader-diagram__arrows {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.reader-diagram__arrows--data {
+    color: #333;
+}
+
+.reader-diagram__arrows--control {
+    color: #3a6db3;
+}
+
+.reader-diagram__node {
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 2px;
+    border: 0.8px solid #333;
+    border-radius: 3px;
+    box-sizing: border-box;
+    background-color: #fff;
+    text-align: center;
+}
+
+.reader-diagram__node[data-kind="data"] {
+    background-color: #f2f0e8;
+}
+
+.reader-diagram__node[data-kind="act"] {
+    background-color: #fff2c9;
+}
+
+.reader-diagram__node[data-kind="tide"] {
+    border-color: #3a6db3;
+    background-color: #e8f0fa;
+}
+
+.reader-diagram__name {
+    font-size: 7.5px;
+    font-weight: 600;
+}
+
+.reader-diagram__detail {
+    color: #555;
+    font-size: 6.5px;
+}
+
+.reader-diagram__label {
+    position: absolute;
+    color: #555;
+    font-size: 6.5px;
+    font-style: italic;
+}
+
+/* ---- notes ------------------------------------------------------------------------------- */
+
+.reader-pin {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 5px 5px 5px 1px;
+    background-color: rgb(250 214 72);
+    color: rgb(70 52 0);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+    cursor: default;
+    outline: none;
+}
+
+.reader-pin:hover {
+    background-color: rgb(255 224 96);
+}
+
+.reader-pin[data-selected],
+.reader-pin:focus-visible {
+    box-shadow: 0 0 0 2px var(--zui-color-ring), 0 1px 3px rgb(0 0 0 / 0.3);
+}
+
+/* An invisible box over the open note's pin, for its editor to be placed against. It is laid
+   over the pin, so it lets presses through to it. */
+.reader-pin-anchor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+}
+
+.reader-note-editor.reader-note-editor {
+    width: 288px;
+    padding: var(--zui-space-md);
+}
+
+.reader-note-form {
+    gap: var(--zui-space-sm);
+}
+
+.reader-note-form__head {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.reader-note-form__by {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.reader-note-form__text.reader-note-form__text {
+    height: 96px;
+}
+
+.reader-note-form__foot {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.reader-note-form__delete.reader-note-form__delete {
+    color: var(--zui-color-destructive);
+}
+
+/* ---- floating over the view -------------------------------------------------------------- */
+
+@keyframes reader-find-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.reader-find {
+    position: absolute;
+    top: var(--zui-space-sm);
+    right: 24px;
+    align-items: center;
+    gap: 2px;
+    height: 40px;
+    padding: 0 var(--zui-space-xs) 0 var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-popover);
+    color: var(--zui-color-popover-foreground);
+    box-shadow: var(--zui-shadow-md);
+    transition: opacity var(--reader-fade), transform var(--reader-fade);
+    animation: reader-find-in var(--reader-fade);
+}
+
+.reader-find[data-state="closed"] {
+    opacity: 0;
+    transform: translateY(-6px);
+}
+
+.reader-find > .zui-icon {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.reader-find__input.reader-find__input {
+    width: 190px;
+    height: 28px;
+    margin: 0 var(--zui-space-xs);
+}
+
+/* "No matches" and "3 of 17" share one cell, as wide as the wider. */
+.reader-find__count {
+    display: grid;
+    min-width: 10ch;
+    margin-right: var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.reader-find__count > * {
+    grid-area: 1 / 1;
+    text-align: right;
+    visibility: hidden;
+}
+
+.reader-find__count > [data-shown] {
+    visibility: visible;
+}
+
+.reader-find__none {
+    color: var(--zui-color-destructive);
+}
+
+/* The pills are read, not pressed: they let presses through to the pages under them. */
+.reader-pill {
+    position: absolute;
+    left: 50%;
+    bottom: var(--zui-space-lg);
+    padding: 6px 14px;
+    border-radius: 999px;
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 86%, transparent);
+    color: var(--zui-color-background);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: opacity var(--reader-fade);
+}
+
+.reader-pill[data-shown] {
+    opacity: 1;
+}
+
+.reader-pill > * {
+    visibility: hidden;
+}
+
+.reader-pill > [data-shown] {
+    visibility: visible;
+}
+
+.reader-pill--zoom {
+    top: 50%;
+    bottom: auto;
+    padding: 8px 18px;
+    font-size: var(--zui-type-size-lg);
+    font-variant-numeric: tabular-nums;
+    transform: translate(-50%, -50%);
+}
+
+/* ---- presenting -------------------------------------------------------------------------- */
+
+/* A presentation is shown on black in every theme, as a projector shows it. */
+.reader-present,
+.reader-present__stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.reader-present__stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    outline: none;
+    animation: reader-fade-in var(--reader-fade);
+}
+
+.reader-present__slot {
+    position: relative;
+    flex: none;
+    overflow: hidden;
+    background-color: #fff;
+    animation: reader-fade-in var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+
+.reader-present__hud {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    gap: 14px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background-color: rgb(255 255 255 / 0.1);
+    color: rgb(255 255 255 / 0.72);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    transform: translateX(-50%);
+}

@@ -1,0 +1,61 @@
+.sk-loading {
+    width: 100%;
+    max-width: 380px;
+    align-items: center;
+    gap: var(--zui-space-lg);
+}
+
+.sk-loading__card.sk-loading__card {
+    width: 100%;
+}
+
+.sk-loading__body.sk-loading__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zui-space-lg);
+}
+
+.sk-loading__row {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.sk-loading__avatar.sk-loading__avatar {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: var(--zui-radius-full);
+}
+
+.sk-loading__lines {
+    flex: 1 1 auto;
+}
+
+.sk-loading__name {
+    font-size: var(--zui-type-size-md);
+    line-height: var(--zui-type-leading-md);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.sk-loading__muted {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.sk-loading__bio {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+}
+
+/* Each bar fills a line of the text it stands for, less a little air above and below, so both
+   states are the same height and the swap does not move the card. */
+.sk-loading__line-md.sk-loading__line-md {
+    height: calc(var(--zui-type-leading-md) * 0.7);
+    margin: calc(var(--zui-type-leading-md) * 0.15) 0;
+}
+
+.sk-loading__line-sm.sk-loading__line-sm {
+    height: calc(var(--zui-type-leading-sm) * 0.6);
+    margin: calc(var(--zui-type-leading-sm) * 0.2) 0;
+}

@@ -1,0 +1,47 @@
+.order {
+    width: 440px;
+    gap: var(--zui-space-lg);
+}
+
+.order__controls {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+}
+
+.order__cards {
+    gap: var(--zui-space-md);
+}
+
+.order__card {
+    flex: 1 1 0;
+    padding: var(--zui-space-xl) var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    text-align: center;
+    font-weight: var(--zui-type-weight-medium);
+    transition: border-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+/* The ring shows for keyboard and programmatic focus, not for a press. */
+.order__card:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 2px;
+}
+
+.order__card:focus {
+    border-color: var(--zui-color-primary);
+}
+
+.order__card.skipped {
+    opacity: 0.5;
+    border-style: dashed;
+}
+
+.order__status {
+    margin-left: auto;
+    color: var(--zui-color-muted-foreground);
+}

@@ -1,0 +1,991 @@
+/* The window. It fills the example's fixed frame and never scrolls itself. Figures are tabular
+   throughout, so a changing number keeps its width. */
+.sv {
+    --sv-pane: color-mix(in oklab, var(--zui-color-muted) 25%, var(--zui-color-background));
+    --sv-bar: color-mix(in oklab, var(--zui-color-muted) 45%, var(--zui-color-background));
+    --sv-field: color-mix(in oklab, var(--zui-color-muted) 70%, transparent);
+    --sv-pick: color-mix(in oklab, var(--zui-color-primary) 22%, var(--sv-pane));
+    --sv-hover: color-mix(in oklab, var(--zui-color-accent) 70%, transparent);
+    /* Pane headings line up across the window; they grow with a theme's larger controls. */
+    --sv-head: max(36px, 2.65em);
+    /* The viewport's own chrome sits on the render, which is content and the same in every
+       theme, so its selection orange and axis colours are fixed, as in every 3D editor. */
+    --sv-select: #ff8c1f;
+    --sv-x: #e5484d;
+    --sv-y: #46a758;
+    --sv-z: #3e7bfa;
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.sv__body {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Single-line labels ellipsize rather than wrap or push their neighbours. */
+.sv-toolbar__file,
+.sv-toolbar__meta,
+.sv-pane-head__meta,
+.sv-row__name,
+.sv-step__label,
+.sv-properties__title,
+.sv-properties__meta,
+.sv-prop__text,
+.sv-swatch-field__name,
+.sv-status__hint,
+.sv-status__picked,
+.sv-vhead__view,
+.sv-stats__name,
+.sv-switch-row__hint,
+.sv-readout {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Secondary text. */
+.sv-toolbar__meta,
+.sv-pane-head__meta,
+.sv-row__detail,
+.sv-step__index,
+.sv-properties__meta,
+.sv-section__title,
+.sv-prop__text,
+.sv-status,
+.sv-field__scrub,
+.sv-slider__value,
+.sv-switch-row__hint,
+.sv-readout,
+.sv-swatches__current {
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Small print. */
+.sv-toolbar__meta,
+.sv-pane-head__meta,
+.sv-pane-head__title,
+.sv-section__title,
+.sv-row__detail,
+.sv-step__index,
+.sv-vhead__view,
+.sv-properties__meta,
+.sv-prop__label,
+.sv-field__scrub,
+.sv-field__input.sv-field__input,
+.sv-switch-row__hint,
+.sv-slider__value,
+.sv-preset.sv-preset,
+.sv-readout,
+.sv-swatches__title,
+.sv-swatches__current,
+.sv-status {
+    font-size: var(--zui-type-size-xs);
+}
+
+/* X, Y and Z take their axis colour, in the gizmo and on the fields. */
+.sv [data-axis="x"] {
+    --sv-axis: var(--sv-x);
+}
+
+.sv [data-axis="y"] {
+    --sv-axis: var(--sv-y);
+}
+
+.sv [data-axis="z"] {
+    --sv-axis: var(--sv-z);
+}
+
+.sv-tip {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+/* Alternatives in one `stack` cell: the shown one is visible, the others keep their size. */
+.sv-alt {
+    visibility: hidden;
+}
+
+.sv-alt[data-shown="true"] {
+    visibility: visible;
+}
+
+/* ---- Bars and headings --------------------------------------------------------------------- */
+
+.sv-toolbar,
+.sv-pane-head,
+.sv-vhead,
+.sv-properties__head,
+.sv-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: 0 var(--zui-space-md);
+}
+
+.sv-toolbar,
+.sv-vhead,
+.sv-status {
+    background-color: var(--sv-bar);
+}
+
+.sv-toolbar,
+.sv-pane-head,
+.sv-vhead,
+.sv-properties__head {
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.sv-pane-head,
+.sv-vhead,
+.sv-properties__head {
+    min-height: var(--sv-head);
+}
+
+.sv-pane-head {
+    justify-content: space-between;
+}
+
+.sv-pane-head__title,
+.sv-section__title {
+    flex: none;
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.sv-divider {
+    flex: none;
+    width: 1px;
+    height: 20px;
+    margin: 0 var(--zui-space-xs);
+    background-color: var(--zui-color-border);
+}
+
+.sv-spacer {
+    flex: 1 1 auto;
+    min-width: var(--zui-space-sm);
+}
+
+/* ---- Toolbar ------------------------------------------------------------------------------- */
+
+.sv-toolbar {
+    gap: 2px;
+    height: 46px;
+    padding-right: var(--zui-space-sm);
+}
+
+.sv-toolbar__brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 230px;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    margin-right: var(--zui-space-xs);
+}
+
+.sv-toolbar__logo {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--zui-radius-md);
+    background-image: linear-gradient(135deg, #b44d12, #ff8c1f 60%, #ffc27a);
+    color: #ffffff;
+}
+
+.sv-toolbar__titles,
+.sv-toolbar__file-row {
+    min-width: 0;
+    gap: 1px;
+}
+
+.sv-toolbar__file-row {
+    align-items: center;
+    gap: var(--zui-space-xs);
+}
+
+.sv-toolbar__file {
+    font-weight: var(--zui-type-weight-semibold);
+    line-height: 1.2;
+}
+
+.sv-toolbar__meta {
+    line-height: 1.2;
+}
+
+/* Always there, so the file name never moves when it appears. */
+.sv-toolbar__dirty {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background-color: var(--zui-color-muted-foreground);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast);
+}
+
+.sv-toolbar__dirty[data-on="true"] {
+    opacity: 1;
+}
+
+.sv-add.sv-add {
+    flex: none;
+    gap: var(--zui-space-xs);
+    margin-right: var(--zui-space-xs);
+}
+
+.sv-toolbar__views {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+}
+
+.sv-toolbar__view.sv-toolbar__view {
+    padding: 0 var(--zui-space-sm);
+}
+
+/* ---- Left column: outliner and history ----------------------------------------------------- */
+
+/* The side panes give the viewport the room: narrow by default, roomier in a wide window.
+   Sized in the pane's own type, so names keep their room in a theme with large text. */
+.sv-side {
+    flex: none;
+    width: clamp(196px, 14em, 240px);
+    min-height: 0;
+    border-right: 1px solid var(--zui-color-border);
+    background-color: var(--sv-pane);
+}
+
+/* Room for every row the tree can have, so it never scrolls and never resizes the history. */
+.sv-outliner {
+    flex: none;
+}
+
+.sv-outliner__port {
+    height: 236px;
+    padding: var(--zui-space-xs);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.sv-tree {
+    position: relative;
+    flex: none;
+    border-radius: var(--zui-radius-md);
+    transition: height var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+/* Rows and steps have one height and are placed by `transform` from their index. */
+.sv-row,
+.sv-step {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    align-items: center;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-foreground);
+}
+
+.sv-row {
+    height: 28px;
+    gap: 2px;
+    padding: 0 2px 0 calc(2px + var(--sv-indent, 0px));
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        background-color var(--zui-motion-duration-fast);
+}
+
+.sv-row:hover,
+.sv-step:hover {
+    background-color: var(--sv-hover);
+}
+
+.sv-row[data-selected="true"],
+.sv-step[data-state="current"] {
+    background-color: var(--sv-pick);
+}
+
+.sv-tree:focus-visible,
+.sv-swatch:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 2px;
+}
+
+.sv-step:focus-visible,
+.sv-stage:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+/* Small square buttons on a row. */
+.sv-row__twisty,
+.sv-row__eye,
+.sv-row__icon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.sv-row__twisty {
+    width: 16px;
+    height: 16px;
+}
+
+.sv-row__eye {
+    width: 22px;
+    height: 22px;
+}
+
+.sv-row__eye .sv-alt {
+    display: flex;
+}
+
+.sv-row__twisty:hover,
+.sv-row__eye:hover {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-foreground);
+}
+
+.sv-row__twisty .zui-icon.zui-icon,
+.sv-row__eye .zui-icon.zui-icon,
+.sv-step__mark .zui-icon.zui-icon {
+    width: 12px;
+    height: 12px;
+}
+
+.sv-row__twisty > * {
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.sv-row__twisty[data-open="true"] > * {
+    transform: rotate(90deg);
+}
+
+.sv-row__icon {
+    width: 20px;
+}
+
+.sv-row__icon .zui-icon.zui-icon {
+    width: 14px;
+    height: 14px;
+}
+
+/* Objects take the orange of the viewport's selection, the camera and the sun their own
+   content colours, as in Blender's outliner. */
+.sv-row__icon[data-kind="object"] {
+    color: var(--sv-select);
+}
+
+.sv-row__icon[data-kind="camera"] {
+    color: #8e7cf0;
+}
+
+.sv-row__icon[data-kind="sun"] {
+    color: #e6b23c;
+}
+
+.sv-row__name {
+    flex: 1 1 auto;
+    padding-left: 2px;
+}
+
+.sv-row__detail {
+    flex: none;
+    padding: 0 var(--zui-space-xs);
+}
+
+.sv-row[data-hidden="true"] .sv-row__name,
+.sv-row[data-hidden="true"] .sv-row__icon {
+    opacity: 0.45;
+}
+
+.sv-row[data-renaming="true"] .sv-row__name {
+    opacity: 0;
+}
+
+/* The rename field lies over the name, at the row's own height. */
+.sv-row__rename.sv-row__rename {
+    position: absolute;
+    top: 2px;
+    left: calc(38px + var(--sv-indent, 0px));
+    right: 26px;
+    width: auto;
+    height: 24px;
+    min-height: 0;
+    padding: 0 var(--zui-space-xs);
+}
+
+.sv-history {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* The list's length varies, so its gutter is always there and its rows keep their width. */
+.sv-history__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: scroll;
+    padding: var(--zui-space-xs) 2px var(--zui-space-xs) var(--zui-space-xs);
+}
+
+.sv-history__rows {
+    position: relative;
+    flex: none;
+}
+
+.sv-step {
+    height: 24px;
+    display: flex;
+    flex-direction: row;
+    gap: var(--zui-space-sm);
+    padding: 0 var(--zui-space-xs) 0 var(--zui-space-sm);
+    transition: background-color var(--zui-motion-duration-fast), opacity var(--zui-motion-duration-fast);
+}
+
+.sv-step[data-state="undone"] {
+    opacity: 0.5;
+}
+
+.sv-step__index {
+    flex: none;
+    min-width: 2ch;
+}
+
+.sv-step__label {
+    flex: 1 1 auto;
+}
+
+.sv-step__mark {
+    flex: none;
+    display: flex;
+    color: var(--zui-color-primary);
+}
+
+/* ---- Viewport ------------------------------------------------------------------------------ */
+
+.sv-viewport {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+.sv-vhead {
+    gap: 2px;
+    padding-right: var(--zui-space-sm);
+}
+
+/* As wide as "Bottom Orthographic", so the header never shifts as the view changes; it gives
+   way to the toggles when the viewport is narrow. */
+.sv-vhead__view {
+    flex: 0 1 auto;
+    width: 20ch;
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.sv-vhead__toggle.sv-vhead__toggle,
+.sv-shading__item.sv-shading__item {
+    flex: none;
+    padding: 0;
+    width: 30px;
+    min-width: 30px;
+}
+
+.sv-shading__item.sv-shading__item[data-state="on"],
+.sv-vhead__toggle.sv-vhead__toggle[data-state="on"] {
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.sv-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    background-color: #2b2d31;
+}
+
+.sv-stage[data-drag="orbit"] {
+    cursor: move;
+}
+
+.sv-stage[data-drag="pan"] {
+    cursor: grabbing;
+}
+
+.sv-stage__canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* What floats over the render: placed, so nothing it shows lays anything out, and it lets
+   presses through to the stage. */
+.sv-stage__overlays {
+    position: absolute;
+    top: var(--zui-space-sm);
+    left: var(--zui-space-sm);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-normal);
+}
+
+.sv-stage__overlays[data-on="true"] {
+    opacity: 1;
+}
+
+/* Text over the render reads light on a dark glass in every theme, as in every 3D editor. */
+.sv-stats {
+    gap: 1px;
+    padding: 5px var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    background-color: rgba(14, 15, 18, 0.58);
+    color: #eef0f3;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.sv-stats__line {
+    align-items: center;
+    gap: 6px;
+}
+
+.sv-stats__label {
+    flex: none;
+    width: 6.5ch;
+    color: rgba(238, 240, 243, 0.72);
+}
+
+.sv-stats__value {
+    white-space: pre;
+}
+
+.sv-stats__name {
+    width: 21ch;
+}
+
+.sv-stats__idle {
+    color: rgba(238, 240, 243, 0.62);
+}
+
+.sv-stats__fixed {
+    font-family: var(--zui-type-family-mono);
+}
+
+/* The navigation gizmo. Its parts are placed by transforms from its centre. */
+.sv-gizmo {
+    position: absolute;
+    top: var(--zui-space-sm);
+    right: var(--zui-space-sm);
+    width: 84px;
+    height: 84px;
+}
+
+.sv-gizmo__disc {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 76px;
+    height: 76px;
+    border-radius: 38px;
+    background-color: rgba(255, 255, 255, 0);
+    transition: background-color var(--zui-motion-duration-fast);
+}
+
+.sv-gizmo:hover .sv-gizmo__disc {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.sv-gizmo__axis {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+}
+
+.sv-gizmo__line {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 1px;
+    height: 2px;
+    transform-origin: 0 50%;
+    background-color: var(--sv-axis);
+}
+
+.sv-gizmo__ball {
+    position: absolute;
+    top: -9px;
+    left: -9px;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background-color: var(--sv-axis);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+    color: #101114;
+    font-family: var(--zui-type-family-sans);
+    font-size: 11px;
+    font-weight: var(--zui-type-weight-bold);
+}
+
+.sv-gizmo__axis[data-end="negative"] .sv-gizmo__ball {
+    top: -7px;
+    left: -7px;
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
+    background-color: color-mix(in oklab, var(--sv-axis) 35%, rgba(20, 21, 24, 0.7));
+    box-shadow: inset 0 0 0 1.5px var(--sv-axis);
+}
+
+.sv-gizmo__ball:hover {
+    box-shadow: 0 0 0 2px #ffffff;
+}
+
+/* ---- Properties ---------------------------------------------------------------------------- */
+
+.sv-properties {
+    flex: none;
+    width: clamp(236px, 17em, 300px);
+    min-height: 0;
+    border-left: 1px solid var(--zui-color-border);
+    background-color: var(--sv-pane);
+}
+
+.sv-properties__icon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--sv-field);
+}
+
+.sv-properties__title {
+    flex: 1 1 auto;
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.sv-properties__meta {
+    flex: 0 1 auto;
+    max-width: 45%;
+}
+
+/* The panels never change height and fit even the large themes, so this only scrolls in a
+   theme with taller fields than it was laid out for. */
+.sv-properties__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* The world, camera and object panels share one cell; the active one fades in over the
+   others. A panel fading out is still visible for a moment, so it stops taking the pointer at
+   once. */
+.sv-properties__pane {
+    min-width: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        visibility var(--zui-motion-duration-normal);
+}
+
+.sv-properties__pane[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.sv-panel,
+.sv-prop,
+.sv-prop__value,
+.sv-field,
+.sv-slider,
+.sv-switch-row {
+    min-width: 0;
+}
+
+.sv-section {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.sv-prop {
+    min-height: 28px;
+    align-items: flex-start;
+    gap: var(--zui-space-sm);
+}
+
+/* As tall as one field, so the label sits beside the first of a group. */
+.sv-prop__label {
+    flex: none;
+    width: 6em;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.sv-prop__value {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* X, Y and Z joined into one block of fields, as Blender stacks them. */
+.sv-group {
+    gap: 1px;
+    overflow: hidden;
+    border-radius: var(--zui-radius-md);
+}
+
+.sv-group > .sv-field {
+    border-radius: 0;
+}
+
+/* A scrubbable number: the letter on the left drags the value. */
+.sv-field {
+    height: 28px;
+    align-items: center;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--sv-field);
+    box-shadow: inset 0 0 0 1px transparent;
+    transition: box-shadow var(--zui-motion-duration-fast);
+}
+
+.sv-field:hover {
+    box-shadow: inset 0 0 0 1px var(--zui-color-border);
+}
+
+.sv-field[data-off="true"] {
+    opacity: 0.5;
+}
+
+.sv-field__scrub {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 100%;
+    border-radius: var(--zui-radius-md);
+    font-weight: var(--zui-type-weight-semibold);
+    cursor: ew-resize;
+}
+
+.sv-field__scrub[data-axis] {
+    color: var(--sv-axis, var(--zui-color-muted-foreground));
+}
+
+.sv-field__scrub[data-scrubbing="true"],
+.sv-field__scrub:hover {
+    background-color: var(--zui-color-accent);
+}
+
+.sv-field__input.sv-field__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    height: 100%;
+    min-height: 0;
+    padding: 0 var(--zui-space-xs) 0 0;
+    border: none;
+    box-shadow: none;
+    background-color: transparent;
+}
+
+/* The field's own ring is turned off with its border, so focus gets one inside the field. */
+.sv-field__input.sv-field__input:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--zui-color-ring);
+}
+
+.sv-name.sv-name {
+    width: 100%;
+    height: 30px;
+    min-height: 0;
+}
+
+.sv-switch-row {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.sv-swatch-field.sv-swatch-field {
+    width: 100%;
+    justify-content: flex-start;
+    gap: var(--zui-space-sm);
+    padding: 0 var(--zui-space-sm) 0 6px;
+}
+
+.sv-swatch-field__chip,
+.sv-swatch {
+    flex: none;
+    border-radius: var(--zui-radius-sm);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-foreground) 18%, transparent);
+}
+
+.sv-swatch-field__chip {
+    width: 18px;
+    height: 18px;
+}
+
+.sv-swatch-field__name {
+    flex: 1 1 auto;
+    text-align: left;
+}
+
+.sv-slider {
+    height: 28px;
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.sv-slider__track.sv-slider__track {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.sv-slider__value {
+    flex: none;
+    min-width: 4.5ch;
+    text-align: right;
+}
+
+.sv-presets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.sv-preset.sv-preset {
+    min-width: 0;
+    padding: 0 4px;
+}
+
+.sv-preset.sv-preset[data-current="true"] {
+    background-color: var(--sv-pick);
+    border-color: var(--zui-color-primary);
+}
+
+.sv-projection.sv-projection {
+    width: 100%;
+}
+
+.sv-projection.sv-projection > * {
+    flex: 1 1 0;
+}
+
+.sv-reset.sv-reset {
+    align-self: flex-start;
+}
+
+/* The swatch popover. */
+.sv-swatches__panel {
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-popover-foreground);
+}
+
+.sv-swatches__head {
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--zui-space-md);
+}
+
+.sv-swatches__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.sv-swatches__grid {
+    display: grid;
+    grid-template-columns: repeat(8, 22px);
+    gap: 6px;
+}
+
+.sv-swatch {
+    width: 22px;
+    height: 22px;
+    transition: transform var(--zui-motion-duration-fast);
+}
+
+.sv-swatch:hover {
+    transform: scale(1.12);
+}
+
+.sv-swatch[data-current="true"] {
+    outline: 2px solid var(--zui-color-foreground);
+    outline-offset: 2px;
+}
+
+/* ---- Status line --------------------------------------------------------------------------- */
+
+.sv-status {
+    height: 26px;
+    border-top: 1px solid var(--zui-color-border);
+    white-space: nowrap;
+}
+
+.sv-status .sv-divider {
+    height: 12px;
+    margin: 0;
+}
+
+.sv-status__hints {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.sv-status__shading,
+.sv-status__picked {
+    flex: none;
+    color: var(--zui-color-foreground);
+}
+
+.sv-status__shading {
+    min-width: 16ch;
+}
+
+.sv-status__picked {
+    width: 24ch;
+}
+
+.sv-status__version {
+    flex: none;
+}
+
+/* A wide window has room for roomier side panes. */
+@media (min-width: 1680px) {
+    .sv-side {
+        width: clamp(212px, 14.5em, 260px);
+    }
+
+    .sv-properties {
+        width: clamp(280px, 19.5em, 340px);
+    }
+
+    .sv-prop__label {
+        width: 7em;
+    }
+}

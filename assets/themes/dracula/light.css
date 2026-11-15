@@ -1,0 +1,171 @@
+/* Dracula, Alucard.
+
+   Zeno Rocha's vivid night and its Alucard day. 10px corners, purple actions, pink
+   focus rings with a gap, and surfaces that pop in with a little overshoot. */
+
+/* --- shape: corners, density, type, depth and motion -------------------------- */
+
+--zui-radius-base: 10px;
+--zui-space-base: 4px;
+--zui-type-family-sans: Geist, "Inter", ui-sans-serif, sans-serif;
+--zui-type-family-mono: "JetBrains Mono", "Geist Mono", monospace;
+--zui-shadow-xs: 0 1px 2px oklch(0 0 0 / 8%);
+--zui-shadow-sm: 0 2px 8px -2px oklch(0.15 0.03 285 / 14%);
+--zui-shadow-md: 0 12px 32px -12px oklch(0.15 0.05 285 / 24%);
+--zui-shadow-lg: 0 20px 44px -14px oklch(0.15 0.05 285 / 28%);
+--zui-shadow-xl: 0 28px 60px -18px oklch(0.15 0.05 285 / 32%);
+--zui-motion-duration-fast: 100ms;
+--zui-motion-duration-normal: 150ms;
+--zui-motion-duration-slow: 200ms;
+--zui-motion-duration-slower: 300ms;
+--zui-motion-duration-slowest: 450ms;
+--zui-motion-ease-standard: cubic-bezier(0.3, 0, 0.2, 1);
+--zui-motion-ease-out: cubic-bezier(0.15, 0.85, 0.3, 1.1);
+--zui-surface-enter-scale: 0.92;
+--zui-surface-enter-duration: 170ms;
+--zui-surface-enter-ease: cubic-bezier(0.2, 0.9, 0.3, 1.15);
+--zui-scrim-blur: 4px;
+
+/* --- colour ------------------------------------------------------------------ */
+
+/* Surfaces. */
+--zui-color-background: #fffbeb;
+--zui-color-foreground: #1f1f1f;
+--zui-color-card: #fffdf5;
+--zui-color-card-foreground: #1f1f1f;
+--zui-color-popover: #fffdf5;
+--zui-color-popover-foreground: #1f1f1f;
+
+/* Actions. */
+--zui-color-primary: #644ac9;
+--zui-color-primary-foreground: #fffbeb;
+--zui-color-secondary: #efecdc;
+--zui-color-secondary-foreground: #1f1f1f;
+
+/* Quiet planes and highlights. */
+--zui-color-muted: #f3efdc;
+--zui-color-muted-foreground: #635d43;
+--zui-color-accent: #ece7d2;
+--zui-color-accent-foreground: #1f1f1f;
+
+/* Tones. */
+--zui-color-destructive: #cb3a2a;
+--zui-color-destructive-foreground: #ffffff;
+--zui-color-success: #14710a;
+--zui-color-success-foreground: #ffffff;
+--zui-color-warning: #a34d14;
+--zui-color-warning-foreground: #ffffff;
+--zui-color-info: #036a96;
+--zui-color-info-foreground: #ffffff;
+
+/* Lines, focus and the scrim. */
+--zui-color-border: #e4dfc8;
+--zui-color-input: #cfcfde;
+--zui-color-ring: #a3144d;
+--zui-color-scrim: oklch(0.3 0.03 285 / 30%);
+
+/* Chart series. */
+--zui-color-chart-1: #644ac9;
+--zui-color-chart-2: #a3144d;
+--zui-color-chart-3: #036a96;
+--zui-color-chart-4: #14710a;
+--zui-color-chart-5: #a34d14;
+
+/* The sidebar. */
+--zui-color-sidebar: #f6f1de;
+--zui-color-sidebar-foreground: #1f1f1f;
+--zui-color-sidebar-primary: #644ac9;
+--zui-color-sidebar-primary-foreground: #fffbeb;
+--zui-color-sidebar-accent: #ece7d2;
+--zui-color-sidebar-accent-foreground: #1f1f1f;
+--zui-color-sidebar-border: #e4dfc8;
+--zui-color-sidebar-ring: #a3144d;
+
+/* Tooltips. */
+--zui-color-tooltip: #1f1f1f;
+--zui-color-tooltip-foreground: #fffbeb;
+--zui-color-tooltip-border: #1f1f1f;
+
+/* --- the gallery chrome ------------------------------------------------------- */
+
+--gallery-window-radius: 12px;
+--gallery-heading-weight: 700;
+--gallery-heading-tracking: -0.025em;
+--gallery-code-bg: #f6f1de;
+--gallery-titlebar: #f6f1de;
+
+/* --- code: editor, syntax and terminal ---------------------------------------- */
+
+/* The editor surface. */
+--editor-bg: #fffbeb;
+--editor-fg: #1f1f1f;
+--editor-selection: #cfcfde;
+--editor-cursor: #1f1f1f;
+--editor-cursor-text: #fffbeb;
+--editor-current-line: #efeddc;
+--editor-gutter-bg: #fffbeb;
+--editor-gutter-fg: #6c664b;
+--editor-gutter-current-fg: #2c2b31;
+--editor-scrollbar-thumb: oklch(0 0 0 / 14%);
+--editor-scrollbar-track: transparent;
+--editor-search: #dedccf;
+--editor-search-current: #846e15;
+--editor-search-current-text: #fffbeb;
+--editor-indent-guide: #dedccf;
+
+/* Syntax, by tree-sitter capture name. */
+--syntax-attribute: #cb3a2a;
+--syntax-comment: #6c664b;
+--syntax-comment-doc: #6c664b;
+--syntax-constant: #a34d14;
+--syntax-constant-builtin: #a34d14;
+--syntax-constructor: #846e15;
+--syntax-embedded: #1f1f1f;
+--syntax-escape: #a34d14;
+--syntax-function: #644ac9;
+--syntax-function-builtin: #644ac9;
+--syntax-function-macro: #cb3a2a;
+--syntax-function-method: #644ac9;
+--syntax-keyword: #a3144d;
+--syntax-label: #a3144d;
+--syntax-module: #036a96;
+--syntax-number: #a34d14;
+--syntax-operator: #036a96;
+--syntax-property: #2c2b31;
+--syntax-punctuation: #2c2b31;
+--syntax-punctuation-bracket: #2c2b31;
+--syntax-punctuation-delimiter: #6c664b;
+--syntax-punctuation-special: #a34d14;
+--syntax-string: #14710a;
+--syntax-string-special: #a34d14;
+--syntax-tag: #cb3a2a;
+--syntax-type: #846e15;
+--syntax-type-builtin: #846e15;
+--syntax-variable: #1f1f1f;
+--syntax-variable-builtin: #cb3a2a;
+--syntax-variable-parameter: #a34d14;
+
+/* The terminal. */
+--terminal-background: #fffbeb;
+--terminal-foreground: #1f1f1f;
+--terminal-cursor: #1f1f1f;
+--terminal-cursor-text: #fffbeb;
+--terminal-selection: #cfcfde;
+--terminal-match: #dedccf;
+--terminal-match-current: #846e15;
+--terminal-black: oklch(0.3 0.01 260); /* the palette's own is #fffbeb, unreadable as black */
+--terminal-red: #cb3a2a;
+--terminal-green: #14710a;
+--terminal-yellow: #846e15;
+--terminal-blue: #644ac9;
+--terminal-magenta: #a3144d;
+--terminal-cyan: #036a96;
+--terminal-white: #1f1f1f;
+--terminal-bright-black: #6c664b;
+--terminal-bright-red: #d74c3d;
+--terminal-bright-green: #198d0c;
+--terminal-bright-yellow: #9e841a;
+--terminal-bright-blue: #7862d0;
+--terminal-bright-magenta: #bf185a;
+--terminal-bright-cyan: #047fb4;
+--terminal-bright-white: #2c2b31;

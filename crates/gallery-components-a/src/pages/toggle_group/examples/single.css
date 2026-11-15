@@ -1,0 +1,10 @@
+.tg-single {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.tg-value {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

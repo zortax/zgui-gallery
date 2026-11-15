@@ -1,0 +1,992 @@
+/* The window. It fills the example's fixed frame and never scrolls itself. Figures are tabular
+   throughout, so a changing number keeps its width. */
+.ps {
+    --ps-pane: color-mix(in oklab, var(--zui-color-muted) 25%, var(--zui-color-background));
+    --ps-bar: color-mix(in oklab, var(--zui-color-muted) 45%, var(--zui-color-background));
+    --ps-canvas: color-mix(in oklab, var(--zui-color-muted) 80%, var(--zui-color-background));
+    --ps-field: color-mix(in oklab, var(--zui-color-muted) 70%, transparent);
+    --ps-active: color-mix(in oklab, var(--zui-color-primary) 16%, var(--ps-pane));
+    --ps-column: color-mix(in oklab, var(--zui-color-primary) 7%, transparent);
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.ps__body {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Single-line labels ellipsize rather than wrap or push their neighbours. */
+.ps-toolbar__file,
+.ps-toolbar__meta,
+.ps-section__meta,
+.ps-layer__name,
+.ps-status__hint,
+.ps-timeline__frame,
+.ps-editor__meta {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Secondary text. */
+.ps-toolbar__meta,
+.ps-section__meta,
+.ps-brush-options__label,
+.ps-colours__role,
+.ps-timeline__label,
+.ps-timeline__count,
+.ps-timeline__frame,
+.ps-status,
+.ps-field__scrub,
+.ps-preview__counter,
+.ps-editor__meta,
+.ps-channel__letter {
+    color: var(--zui-color-muted-foreground);
+}
+
+.ps-tip {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+/* Two or more glyphs in one cell; only the one in use shows, so the cell keeps the size of the
+   largest. */
+.ps-swap__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+}
+
+.ps-swap__item[data-shown="true"] {
+    visibility: visible;
+}
+
+/* ---- Toolbar ----------------------------------------------------------------------------- */
+
+.ps-toolbar {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    height: 46px;
+    padding: 0 var(--zui-space-sm) 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--ps-bar);
+}
+
+.ps-toolbar__brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 290px;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    margin-right: var(--zui-space-xs);
+}
+
+/* The app's mark is content: a tiny pixel-art palette, the same in every theme. */
+.ps-toolbar__logo {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--zui-radius-md);
+    background-image: linear-gradient(135deg, #e43b44, #f77622 50%, #feae34);
+    color: #ffffff;
+}
+
+.ps-toolbar__titles {
+    min-width: 0;
+    gap: 1px;
+}
+
+.ps-toolbar__file {
+    font-weight: var(--zui-type-weight-semibold);
+    line-height: 1.2;
+}
+
+.ps-toolbar__meta {
+    font-size: var(--zui-type-size-xs);
+    line-height: 1.2;
+}
+
+.ps-toolbar__divider {
+    flex: none;
+    width: 1px;
+    height: 20px;
+    margin: 0 var(--zui-space-xs);
+    background-color: var(--zui-color-border);
+}
+
+.ps-brush-options {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.ps-brush-options__label {
+    font-size: var(--zui-type-size-xs);
+}
+
+.ps-brush-size__item.ps-brush-size__item {
+    width: 30px;
+    min-width: 30px;
+    padding: 0;
+}
+
+/* Each size shows its footprint: a square as many pixels wide, times two. */
+.ps-brush-size__dot {
+    display: block;
+    width: 2px;
+    height: 2px;
+    background-color: currentColor;
+}
+
+.ps-brush-size__dot[data-size="2"] { width: 4px; height: 4px; }
+.ps-brush-size__dot[data-size="3"] { width: 6px; height: 6px; }
+.ps-brush-size__dot[data-size="4"] { width: 8px; height: 8px; }
+
+.ps-brush-options__mirror.ps-brush-options__mirror,
+.ps-timeline__onion.ps-timeline__onion {
+    gap: var(--zui-space-xs);
+    padding: 0 var(--zui-space-sm);
+}
+
+/* A pressed toggle reads at a glance: tinted in the primary colour. */
+.ps-brush-options__mirror.ps-brush-options__mirror[data-state="on"],
+.ps-timeline__onion.ps-timeline__onion[data-state="on"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 18%, transparent);
+    box-shadow: inset 0 0 0 1px var(--zui-color-primary);
+    color: var(--zui-color-foreground);
+}
+
+.ps-zoom {
+    flex: none;
+    align-items: center;
+    gap: 1px;
+}
+
+.ps-zoom__value.ps-zoom__value {
+    padding: 0 var(--zui-space-xs);
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.ps-zoom__slot {
+    justify-items: center;
+}
+
+.ps-zoom__widest {
+    visibility: hidden;
+}
+
+.ps-toolbar__export.ps-toolbar__export {
+    gap: var(--zui-space-xs);
+}
+
+/* ---- Tools ------------------------------------------------------------------------------- */
+
+.ps-rail {
+    flex: none;
+    align-items: center;
+    width: 46px;
+    padding: var(--zui-space-sm) 0;
+    border-right: 1px solid var(--zui-color-border);
+    background-color: var(--ps-pane);
+}
+
+.ps-tools.ps-tools {
+    flex: none;
+}
+
+.ps-tools__item.ps-tools__item {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    padding: 0;
+}
+
+.ps-tools__item.ps-tools__item[data-state="on"] {
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+/* ---- Canvas ------------------------------------------------------------------------------ */
+
+.ps-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--ps-canvas);
+    cursor: crosshair;
+}
+
+.ps-stage:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.ps-stage[data-cursor="grab"] { cursor: grab; }
+.ps-stage[data-cursor="grabbing"] { cursor: grabbing; }
+.ps-stage[data-cursor="move"] { cursor: move; }
+.ps-stage[data-cursor="eyedropper"] { cursor: copy; }
+
+/* The sprite at its zoomed size, placed by the camera's `translate()`. */
+.ps-world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25), 0 12px 32px rgb(0 0 0 / 0.28);
+}
+
+.ps-pixels,
+.ps-grid,
+.ps-ants {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* The brush's footprint: a white line inside a black one, readable on any colour. */
+.ps-brush {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.9), 0 0 0 1px rgb(20 20 37 / 0.9);
+    opacity: 0;
+}
+
+.ps-brush[data-shown="true"] {
+    opacity: 1;
+}
+
+.ps-brush[data-mirror="true"] {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55), 0 0 0 1px rgb(20 20 37 / 0.55);
+}
+
+.ps-mirror-axis {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    margin-left: -0.5px;
+    pointer-events: none;
+    background-color: #ff0044;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast);
+}
+
+.ps-mirror-axis[data-shown="true"] {
+    opacity: 0.7;
+}
+
+/* Why a press drew nothing: a pill over the top of the canvas that fades in and out. */
+.ps-notice {
+    position: absolute;
+    top: var(--zui-space-md);
+    left: 50%;
+    transform: translateX(-50%) translateY(-4px);
+    padding: var(--zui-space-xs) var(--zui-space-md);
+    border-radius: 999px;
+    background-color: var(--zui-color-foreground);
+    color: var(--zui-color-background);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.ps-notice[data-shown="true"] {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0px);
+}
+
+/* ---- Right panel ------------------------------------------------------------------------- */
+
+/* Sized in the panel's own type, so a theme with large text widens it and keeps every label
+   whole. Its content never changes length; only the largest type makes it scroll. */
+.ps-side {
+    flex: none;
+    width: max(280px, 21em);
+    min-height: 0;
+    overflow-y: auto;
+    border-left: 1px solid var(--zui-color-border);
+    background-color: var(--ps-pane);
+}
+
+.ps-section {
+    flex: none;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm) var(--zui-space-md) var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.ps-section__head {
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-sm);
+    min-height: 28px;
+}
+
+.ps-section__title,
+.ps-timeline__label {
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.ps-section__meta {
+    flex: 1 1 auto;
+    font-size: var(--zui-type-size-xs);
+}
+
+/* Preview: a fixed box, whatever the scale, so 2× and 4× change only the picture. */
+.ps-preview__well {
+    flex: none;
+    height: 148px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--ps-canvas);
+    box-shadow: inset 0 0 0 1px var(--zui-color-border);
+}
+
+.ps-preview__sprite {
+    position: relative;
+    flex: none;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2), 0 6px 16px rgb(0 0 0 / 0.22);
+}
+
+.ps-preview__canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.ps-preview__scale.ps-preview__scale .zui-toggle-group__item {
+    min-width: 34px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ps-preview__controls {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+}
+
+.ps-preview__fps {
+    flex: none;
+    width: 82px;
+    margin-left: var(--zui-space-xs);
+}
+
+.ps-preview__counter {
+    flex: 1 1 auto;
+    min-width: 7ch;
+    text-align: right;
+    font-size: var(--zui-type-size-xs);
+}
+
+/* Colours: the primary over the secondary, as in every paint program. */
+.ps-colours {
+    padding-top: var(--zui-space-md);
+}
+
+.ps-colours__body {
+    align-items: center;
+    gap: var(--zui-space-xs);
+}
+
+.ps-colours__swap.ps-colours__swap,
+.ps-colours__edit.ps-colours__edit {
+    flex: none;
+}
+
+.ps-wells {
+    flex: none;
+    margin-right: var(--zui-space-sm);
+    width: 46px;
+    height: 46px;
+}
+
+.ps-well {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--zui-radius-sm);
+    box-shadow: 0 0 0 1px var(--zui-color-background), 0 0 0 2px var(--zui-color-border);
+}
+
+.ps-well--primary {
+    justify-self: start;
+    align-self: start;
+}
+
+.ps-well--secondary {
+    justify-self: end;
+    align-self: end;
+}
+
+.ps-colours__codes {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: var(--zui-space-xs);
+}
+
+.ps-colours__code {
+    align-items: baseline;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-xs);
+}
+
+.ps-colours__role {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ps-colours__hex {
+    flex: none;
+    min-width: 7ch;
+    font-family: var(--zui-type-family-mono);
+}
+
+.ps-colours__hex--primary {
+    color: var(--zui-color-foreground);
+}
+
+/* Palette: eight swatches a row, filling the panel's width. */
+.ps-palette {
+    flex: 1 1 auto;
+    border-bottom: none;
+}
+
+.ps-palette__grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 3px;
+}
+
+.ps-swatch {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18);
+    transition: transform var(--zui-motion-duration-fast);
+}
+
+.ps-swatch:hover {
+    transform: scale(1.12);
+}
+
+.ps-swatch:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 1px;
+}
+
+.ps-swatch[data-primary="true"] {
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25), 0 0 0 2px var(--zui-color-foreground);
+}
+
+/* Which button holds a swatch: a mark in the top-left corner for the primary colour, the
+   bottom-right for the secondary. */
+.ps-swatch__mark {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 1px;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 1px #181425;
+    opacity: 0;
+}
+
+.ps-swatch__mark--primary {
+    left: 2px;
+    top: 2px;
+}
+
+.ps-swatch__mark--secondary {
+    right: 2px;
+    bottom: 2px;
+    background-color: #181425;
+    box-shadow: 0 0 0 1px #ffffff;
+}
+
+.ps-swatch[data-primary="true"] .ps-swatch__mark--primary,
+.ps-swatch[data-secondary="true"] .ps-swatch__mark--secondary {
+    opacity: 1;
+}
+
+/* The colour editor, in a popover. */
+.ps-editor.ps-editor {
+    width: 260px;
+}
+
+.ps-editor__panel {
+    gap: var(--zui-space-md);
+}
+
+.ps-editor__head {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.ps-editor__swatch {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--zui-radius-md);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.2);
+}
+
+.ps-editor__titles {
+    min-width: 0;
+    gap: 2px;
+}
+
+.ps-editor__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.ps-editor__meta {
+    font-size: var(--zui-type-size-xs);
+}
+
+.ps-editor__hex.ps-editor__hex {
+    font-family: var(--zui-type-family-mono);
+}
+
+.ps-channel {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.ps-channel__letter {
+    flex: none;
+    width: 2ch;
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.ps-channel__slider.ps-channel__slider {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ps-channel__value {
+    flex: none;
+    min-width: 3ch;
+    text-align: right;
+    font-size: var(--zui-type-size-xs);
+    font-family: var(--zui-type-family-mono);
+}
+
+/* ---- Scrubbable fields ------------------------------------------------------------------- */
+
+.ps-field {
+    min-width: 0;
+    height: 26px;
+    align-items: center;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--ps-field);
+    box-shadow: inset 0 0 0 1px transparent;
+    transition: box-shadow var(--zui-motion-duration-fast);
+}
+
+.ps-field:hover {
+    box-shadow: inset 0 0 0 1px var(--zui-color-border);
+}
+
+.ps-field__scrub {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 100%;
+    padding: 0 var(--zui-space-xs);
+    font-size: 10px;
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: 0.04em;
+    cursor: ew-resize;
+}
+
+.ps-field__scrub .zui-icon.zui-icon {
+    width: 13px;
+    height: 13px;
+}
+
+.ps-field__scrub[data-scrubbing="true"],
+.ps-field__scrub:hover {
+    color: var(--zui-color-foreground);
+}
+
+.ps-field__input.ps-field__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    height: 100%;
+    min-height: 0;
+    padding: 0 var(--zui-space-sm) 0 0;
+    border: none;
+    box-shadow: none;
+    background-color: transparent;
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- Timeline ---------------------------------------------------------------------------- */
+
+.ps-timeline {
+    --ps-head: 312px;
+    flex: none;
+    height: 192px;
+    border-top: 1px solid var(--zui-color-border);
+    background-color: var(--ps-pane);
+}
+
+.ps-timeline__bar {
+    flex: none;
+    align-items: center;
+    height: 38px;
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--ps-bar);
+}
+
+.ps-timeline__layer-tools {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    width: var(--ps-head);
+    height: 100%;
+    padding: 0 var(--zui-space-sm);
+    border-right: 1px solid var(--zui-color-border);
+}
+
+.ps-timeline__frame-tools {
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    gap: 2px;
+    padding: 0 var(--zui-space-md) 0 var(--zui-space-sm);
+}
+
+.ps-timeline__frame {
+    font-size: var(--zui-type-size-xs);
+}
+
+.ps-timeline__head {
+    flex: none;
+    height: 26px;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.ps-timeline__corner {
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    width: var(--ps-head);
+    padding: 0 var(--zui-space-md);
+    border-right: 1px solid var(--zui-color-border);
+}
+
+.ps-timeline__count {
+    min-width: 2ch;
+    font-size: var(--zui-type-size-xs);
+}
+
+.ps-frame-heads {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: var(--zui-space-xs);
+}
+
+.ps-frame-head {
+    position: absolute;
+    left: 0;
+    top: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 20px;
+    margin-left: 1px;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        background-color var(--zui-motion-duration-fast);
+}
+
+.ps-frame-head:hover {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-foreground);
+}
+
+.ps-frame-head[data-playing="true"] {
+    box-shadow: inset 0 0 0 1px var(--zui-color-primary);
+}
+
+.ps-frame-head[data-current="true"] {
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+/* The layer list's length changes, so it keeps its scrollbar gutter at all times. */
+.ps-timeline__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: scroll;
+}
+
+.ps-timeline__rows {
+    position: relative;
+    flex: none;
+}
+
+.ps-layer {
+    --ps-row: var(--ps-pane);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    display: flex;
+    flex-direction: row;
+    border-bottom: 1px solid color-mix(in oklab, var(--zui-color-border) 60%, transparent);
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.ps-layer:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.ps-layer__head {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    width: var(--ps-head);
+    padding: 0 var(--zui-space-sm) 0 var(--zui-space-xs);
+    border-right: 1px solid var(--zui-color-border);
+    background-color: var(--ps-row);
+    transition: background-color var(--zui-motion-duration-fast);
+}
+
+.ps-layer:hover {
+    --ps-row: color-mix(in oklab, var(--zui-color-accent) 70%, var(--ps-pane));
+}
+
+.ps-layer[data-active="true"] {
+    --ps-row: var(--ps-active);
+}
+
+.ps-toggle {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.ps-toggle .zui-icon.zui-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.ps-toggle:hover {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-foreground);
+}
+
+.ps-toggle:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+/* A hidden or locked layer is what needs noticing, so the "off" glyph is the bright one. */
+.ps-toggle[data-off="true"] {
+    color: var(--zui-color-foreground);
+}
+
+.ps-layer__name-slot {
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    margin-left: var(--zui-space-xs);
+}
+
+.ps-layer__name {
+    display: block;
+    align-self: center;
+}
+
+.ps-layer[data-hidden="true"] .ps-layer__name {
+    opacity: 0.5;
+}
+
+.ps-layer__rename.ps-layer__rename {
+    align-self: center;
+    background-color: var(--zui-color-background);
+    width: 100%;
+    height: 24px;
+    min-height: 0;
+    padding: 0 var(--zui-space-xs);
+}
+
+.ps-layer__opacity {
+    flex: none;
+    width: 78px;
+}
+
+.ps-layer__cels {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: var(--zui-space-xs);
+}
+
+.ps-cel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 29px;
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        background-color var(--zui-motion-duration-fast);
+}
+
+.ps-cel:hover {
+    background-color: var(--zui-color-accent);
+}
+
+.ps-cel[data-current="true"] {
+    background-color: var(--ps-column);
+}
+
+.ps-cel[data-active="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 22%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-primary) 70%, transparent);
+}
+
+/* A ring for an empty cel, a dot for one with pixels; the ring's width never changes. */
+.ps-cel__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1.5px var(--zui-color-muted-foreground);
+}
+
+.ps-cel[data-filled="true"] .ps-cel__dot {
+    background-color: var(--zui-color-foreground);
+    box-shadow: inset 0 0 0 1.5px var(--zui-color-foreground);
+}
+
+/* ---- Status line ------------------------------------------------------------------------- */
+
+.ps-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 26px;
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: var(--ps-bar);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.ps-status__divider {
+    flex: none;
+    width: 1px;
+    height: 12px;
+    background-color: var(--zui-color-border);
+}
+
+.ps-status__tool {
+    min-width: 10ch;
+    color: var(--zui-color-foreground);
+}
+
+.ps-status__coord {
+    min-width: 3ch;
+    text-align: right;
+    color: var(--zui-color-foreground);
+}
+
+.ps-status__chip {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25);
+}
+
+/* No colour under the pointer: a struck-through empty chip. */
+.ps-status__chip[data-clear="true"] {
+    background-image: linear-gradient(
+        135deg,
+        transparent 45%,
+        var(--zui-color-muted-foreground) 45%,
+        var(--zui-color-muted-foreground) 55%,
+        transparent 55%
+    );
+}
+
+.ps-status__hex {
+    min-width: 8ch;
+    font-family: var(--zui-type-family-mono);
+    color: var(--zui-color-foreground);
+}
+
+.ps-status__selection {
+    min-width: 9ch;
+    color: var(--zui-color-foreground);
+}
+
+.ps-status__frame {
+    min-width: 6ch;
+    color: var(--zui-color-foreground);
+}
+
+.ps-status__zoom {
+    min-width: 6ch;
+    text-align: right;
+    color: var(--zui-color-foreground);
+}
+
+.ps-status__hint {
+    flex: 1 1 auto;
+    text-align: right;
+}

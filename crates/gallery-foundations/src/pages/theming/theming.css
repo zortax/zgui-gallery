@@ -1,0 +1,65 @@
+/* The gallery theme picker on the Theming page. */
+
+.theming-picker {
+    gap: var(--zui-space-md);
+}
+
+.theming-picker__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--zui-space-sm);
+}
+
+.theming-choice {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+    padding: var(--zui-space-xs) var(--zui-space-sm) var(--zui-space-xs) var(--zui-space-xs);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    cursor: pointer;
+    transition: border-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        box-shadow var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.theming-choice:hover {
+    border-color: color-mix(in oklab, var(--zui-color-primary) 40%, var(--zui-color-border));
+}
+
+.theming-choice[data-active="true"] {
+    border-color: var(--zui-color-primary);
+    box-shadow: 0 0 0 1px var(--zui-color-primary);
+}
+
+/* The palette is content: each theme's own colours, read from its files. */
+.theming-choice__palette {
+    flex: none;
+    align-items: center;
+    gap: 3px;
+    padding: 5px 6px;
+    border: 1px solid transparent;
+    border-radius: var(--zui-radius-sm);
+}
+
+.theming-choice__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: var(--zui-radius-full);
+}
+
+.theming-choice__name {
+    min-width: 0;
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.theming-files {
+    min-width: 0;
+}

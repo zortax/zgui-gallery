@@ -1,0 +1,780 @@
+.logcon {
+    /* The log's type: the theme's smallest size, capped so a line of a long message still fits. */
+    --logcon-mono-size: min(var(--zui-type-size-xs), 12.5px);
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* Each level has a colour from the theme's status and chart palette. */
+.logcon [data-level="debug"] { --level: var(--zui-color-muted-foreground); }
+.logcon [data-level="info"] { --level: var(--zui-color-info); }
+.logcon [data-level="notice"] { --level: var(--zui-color-chart-2); }
+.logcon [data-level="warning"] { --level: var(--zui-color-warning); }
+.logcon [data-level="error"] { --level: var(--zui-color-destructive); }
+.logcon [data-level="critical"] { --level: var(--zui-color-destructive); }
+
+/* ---- Toolbar ---------------------------------------------------------------------------- */
+
+.logcon-toolbar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 52px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.logcon-brand {
+    flex: 0 1 190px;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 96px;
+}
+
+.logcon-brand__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-chart-1) 18%, transparent);
+    color: color-mix(in oklab, var(--zui-color-chart-1) 80%, var(--zui-color-foreground));
+}
+
+.logcon-brand__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 1px;
+}
+
+.logcon-brand__name,
+.logcon-brand__host {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.logcon-brand__name {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.logcon-brand__host {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.logcon-toolbar__rule.logcon-toolbar__rule {
+    height: 28px;
+    margin: 0 var(--zui-space-xs);
+}
+
+/* Both faces share one cell; the cell is as wide as the wider one. */
+.logcon-swap {
+    display: grid;
+}
+
+.logcon-swap > * {
+    grid-area: 1 / 1;
+}
+
+.logcon-swap__face {
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-xs);
+    opacity: 0;
+    visibility: hidden;
+}
+
+.logcon-swap__face[data-on="true"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+.logcon-stream.logcon-stream[data-paused="true"] {
+    color: var(--zui-color-warning);
+}
+
+.logcon-range {
+    flex: none;
+}
+
+/* The field gives way only down to what its placeholder and match count need. */
+.logcon-find.logcon-find {
+    flex: 1 1 340px;
+    min-width: 260px;
+    max-width: 420px;
+}
+
+/* Wide enough for "9,999 / 9,999", the longest count the field shows. */
+.logcon-find__count {
+    width: 13ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* ---- Level bar -------------------------------------------------------------------------- */
+
+.logcon-levels {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 44px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+}
+
+.logcon-levels__group.logcon-levels__group {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+/* The group's own rule for its items names the group, an attribute and the item, so this one
+   names one more class to win. */
+.logcon-levels__group.logcon-levels__group > .logcon-level.logcon-level {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: var(--zui-space-sm);
+    padding: 0 var(--zui-space-sm);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* An item that is off keeps its place and its count; only its colour fades. */
+.logcon-level[data-state="off"] .logcon-chip {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--level) 45%, transparent);
+    color: var(--zui-color-muted-foreground);
+}
+
+.logcon-level__count {
+    flex: none;
+    min-width: 6ch;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.logcon-level[data-state="on"] .logcon-level__count {
+    color: var(--zui-color-foreground);
+}
+
+.logcon-reset {
+    flex: none;
+}
+
+/* ---- Body ------------------------------------------------------------------------------- */
+
+.logcon__body {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.logcon__split.logcon__split {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+.logcon-pane-head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 36px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    white-space: nowrap;
+}
+
+.logcon-pane-head__title {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: var(--zui-type-tracking-wide);
+    text-transform: uppercase;
+}
+
+.logcon-pane-head__meta {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* ---- Sources ---------------------------------------------------------------------------- */
+
+/* Sized in the theme's type, so a theme with larger type still shows every source name. */
+.logcon-sources {
+    flex: none;
+    width: 16em;
+    min-height: 0;
+    border-right: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+}
+
+.logcon-sources__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: var(--zui-space-xs);
+}
+
+.logcon-sources__heading {
+    padding: var(--zui-space-sm) var(--zui-space-sm) var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.logcon-source {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 28px;
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    cursor: pointer;
+    outline: none;
+}
+
+.logcon-source[data-nested="true"] {
+    padding-left: 22px;
+}
+
+.logcon-source:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 60%, transparent);
+}
+
+.logcon-source[data-selected="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 16%, transparent);
+}
+
+.logcon-source:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.logcon-source__icon {
+    display: flex;
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.logcon-source[data-selected="true"] .logcon-source__icon {
+    color: var(--zui-color-primary);
+}
+
+.logcon-source__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.logcon-source__count {
+    flex: none;
+    min-width: 7ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* ---- Log -------------------------------------------------------------------------------- */
+
+.logcon-log {
+    height: 100%;
+    min-height: 0;
+    outline: none;
+}
+
+.logcon-log:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+/* The header and the rows share their column widths, in the log's own `ch`. */
+.logcon-head,
+.logcon-row {
+    align-items: center;
+    gap: 1.5ch;
+    padding: 0 var(--zui-space-md);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--logcon-mono-size);
+    white-space: nowrap;
+}
+
+.logcon-head {
+    flex: none;
+    height: 28px;
+    border-bottom: 1px solid var(--zui-color-border);
+    color: var(--zui-color-muted-foreground);
+}
+
+.logcon-head__label {
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-xs);
+}
+
+.logcon-head__time,
+.logcon-row__time {
+    flex: none;
+    width: 12ch;
+}
+
+.logcon-head__level,
+.logcon-chip {
+    flex: none;
+    width: calc(6ch + 10px);
+}
+
+.logcon-head__source,
+.logcon-row__source {
+    flex: none;
+    width: 14ch;
+}
+
+.logcon-head__message {
+    flex: 1 1 auto;
+}
+
+.logcon-log__body {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.logcon-log__area {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+/* The gutter is kept all the time, so the rows are as wide with three lines as with 100,000. */
+.logcon-rows.logcon-rows {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: scroll;
+}
+
+.logcon-slot {
+    height: 100%;
+}
+
+.logcon-row {
+    height: 100%;
+    cursor: default;
+}
+
+.logcon-row:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 55%, transparent);
+}
+
+.logcon-row[data-level="critical"] {
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 10%, transparent);
+}
+
+.logcon-row[data-selected="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 20%, transparent);
+}
+
+.logcon-log:focus-within .logcon-row[data-selected="true"] {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-primary) 55%, transparent);
+}
+
+.logcon-row__time {
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.logcon-chip {
+    display: block;
+    box-sizing: border-box;
+    padding: 1px 5px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--level) 16%, transparent);
+    color: color-mix(in oklab, var(--level) 85%, var(--zui-color-foreground));
+    font-family: var(--zui-type-family-mono);
+    font-size: 10px;
+    font-weight: var(--zui-type-weight-semibold);
+    line-height: 14px;
+    text-align: center;
+}
+
+.logcon-chip[data-level="critical"] {
+    background-color: var(--zui-color-destructive);
+    color: var(--zui-color-destructive-foreground);
+}
+
+.logcon-row__source {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: color-mix(in oklab, var(--zui-color-foreground) 75%, var(--zui-color-muted-foreground));
+}
+
+.logcon-row__message {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.logcon-row[data-level="debug"] .logcon-row__message {
+    color: var(--zui-color-muted-foreground);
+}
+
+.logcon-row[data-level="error"] .logcon-row__message,
+.logcon-row[data-level="critical"] .logcon-row__message {
+    color: color-mix(in oklab, var(--zui-color-destructive) 70%, var(--zui-color-foreground));
+}
+
+.logcon-run[data-hit="true"] {
+    border-radius: 2px;
+    background-color: color-mix(in oklab, var(--zui-color-warning) 38%, transparent);
+    color: var(--zui-color-foreground);
+}
+
+.logcon-row[data-current="true"] .logcon-run[data-hit="true"] {
+    background-color: var(--zui-color-warning);
+    color: var(--zui-color-warning-foreground);
+}
+
+/* ---- What floats over the log ----------------------------------------------------------- */
+
+.logcon-pill {
+    position: absolute;
+    bottom: var(--zui-space-md);
+    left: 50%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: 30px;
+    padding: 0 var(--zui-space-md);
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+    box-shadow: var(--zui-shadow-md);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(8px) scale(0.96);
+    transition:
+        opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out),
+        transform var(--zui-motion-duration-normal) var(--zui-motion-ease-out);
+}
+
+.logcon-pill[data-on="true"] {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0px) scale(1);
+}
+
+.logcon-pill:hover {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 88%, var(--zui-color-foreground));
+}
+
+.logcon-pill:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 2px;
+}
+
+.logcon-none {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-lg);
+    color: var(--zui-color-muted-foreground);
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.logcon-none[data-on="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.logcon-none__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted);
+}
+
+.logcon-none__title {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.logcon-none__text {
+    max-width: 320px;
+    font-size: var(--zui-type-size-xs);
+}
+
+/* ---- Detail pane ------------------------------------------------------------------------ */
+
+.logcon-detail {
+    height: 100%;
+    min-height: 0;
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 22%, var(--zui-color-background));
+}
+
+.logcon-detail__head {
+    padding-right: var(--zui-space-sm);
+}
+
+.logcon-detail__place {
+    flex: 0 1 auto;
+}
+
+.logcon-detail__body {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.logcon-detail__entry {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.logcon-detail__empty.logcon-detail__empty {
+    flex: 1 1 0;
+    min-height: 0;
+    border: none;
+}
+
+.logcon-summary {
+    flex: 0 0 40%;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    border-right: 1px solid var(--zui-color-border);
+}
+
+.logcon-summary__inner {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-md);
+}
+
+.logcon-summary__who {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.logcon-summary__source {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--logcon-mono-size);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.logcon-summary__time,
+.logcon-summary__unit {
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--logcon-mono-size);
+    font-variant-numeric: tabular-nums;
+}
+
+.logcon-summary__message {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--logcon-mono-size);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.logcon-fields {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+.logcon-fields__head,
+.logcon-field {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: 0 var(--zui-space-md);
+    white-space: nowrap;
+}
+
+.logcon-fields__head {
+    height: 28px;
+    border-bottom: 1px solid var(--zui-color-border);
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--logcon-mono-size);
+}
+
+/* Fields differ in number from line to line, so the gutter is reserved all the time. */
+.logcon-fields__scroll {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.logcon-field {
+    height: 24px;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--logcon-mono-size);
+}
+
+.logcon-field:nth-child(even) {
+    background-color: color-mix(in oklab, var(--zui-color-muted) 35%, transparent);
+}
+
+.logcon-field:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 60%, transparent);
+}
+
+.logcon-field__key {
+    flex: none;
+    width: 22ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--zui-color-muted-foreground);
+}
+
+.logcon-field__value {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---- Status bar ------------------------------------------------------------------------- */
+
+.logcon-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 30px;
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 40%, var(--zui-color-background));
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.logcon-status__slot {
+    display: grid;
+    flex: none;
+}
+
+.logcon-status__slot > * {
+    grid-area: 1 / 1;
+}
+
+.logcon-status__word {
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.logcon-status__word[data-on="true"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+.logcon-status__dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-warning);
+}
+
+.logcon-status__dot--live {
+    background-color: var(--zui-color-success);
+    animation: logcon-pulse 1.6s var(--zui-motion-ease-standard) infinite;
+}
+
+@keyframes logcon-pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.35; }
+    100% { opacity: 1; }
+}
+
+.logcon-status__item {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.logcon-status__value {
+    flex: none;
+    color: var(--zui-color-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Wide enough for "100,000 of 100,000" and "12.5 lines/s". */
+.logcon-status__shown {
+    min-width: 18ch;
+}
+
+.logcon-status__rate {
+    min-width: 12ch;
+}
+
+.logcon-status__waiting {
+    min-width: 13ch;
+    color: var(--zui-color-warning);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.logcon-status__waiting[data-on="true"] {
+    opacity: 1;
+}
+
+.logcon-status__since {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The path is the one thing in the bar that gives way. */
+.logcon-status__journal {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: var(--zui-type-family-mono);
+}

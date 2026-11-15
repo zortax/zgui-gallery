@@ -1,0 +1,29 @@
+/* Oldworld: zdt's compact desk. Controls are one step shorter, cards are flat planes told apart
+ * by tone, and tags are square-ish rather than pills. */
+
+/* Every selector ends in :not(.gallery-isolate *), so these rules stay out of the theme
+ * previews, which draw other themes inside this one. */
+
+.zui-button.zui-button[data-size="md"]:not(.gallery-isolate *) { height: 30px; }
+.zui-button.zui-button[data-size="sm"]:not(.gallery-isolate *) { height: 26px; }
+.zui-button.zui-button[data-size="lg"]:not(.gallery-isolate *) { height: 34px; }
+.zui-button.zui-button[data-size="icon"]:not(.gallery-isolate *) { width: 30px; height: 30px; }
+.zui-button.zui-button[data-size="icon-sm"]:not(.gallery-isolate *) { width: 26px; height: 26px; }
+:where(field).zui-field:not(.gallery-isolate *),
+.zui-select.zui-select:not(.gallery-isolate *),
+.zui-native-select.zui-native-select:not(.gallery-isolate *),
+.zui-toggle.zui-toggle:not(.gallery-isolate *) { height: 30px; min-width: 30px; }
+:where(field).zui-field:not(.gallery-isolate *) { padding: 4px 10px; }
+
+.zui-card.zui-card:not(.gallery-isolate *) { box-shadow: none; }
+.zui-badge.zui-badge:not(.gallery-isolate *) { border-radius: var(--zui-radius-sm); }
+
+.zui-tabs__list.zui-tabs__list[data-variant="default"]:not(.gallery-isolate *) {
+    background-color: transparent;
+    border: 1px solid var(--zui-color-border);
+}
+.zui-tabs__trigger.zui-tabs__trigger[data-state="active"]:not(.gallery-isolate *) {
+    background-color: var(--zui-color-accent);
+    border-color: transparent;
+    box-shadow: none;
+}

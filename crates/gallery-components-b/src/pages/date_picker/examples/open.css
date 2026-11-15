@@ -1,0 +1,29 @@
+.meeting {
+    align-items: center;
+    gap: var(--zui-space-lg);
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+}
+
+.meeting__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-muted);
+}
+
+.meeting__text {
+    gap: var(--zui-space-xs);
+}
+
+.meeting__title {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.meeting .zui-date-picker__trigger.zui-date-picker__trigger {
+    width: 17em;
+}

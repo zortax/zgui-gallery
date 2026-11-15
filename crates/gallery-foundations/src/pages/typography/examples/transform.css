@@ -1,0 +1,25 @@
+.controls {
+    align-items: flex-start;
+    gap: var(--zui-space-2xl);
+}
+
+.controls__panel {
+    width: 260px;
+    gap: var(--zui-space-sm);
+}
+
+.controls__label {
+    margin-top: var(--zui-space-xs);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.controls__sample {
+    width: 320px;
+    padding: var(--zui-space-lg);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-muted);
+    color: var(--zui-color-foreground);
+    font-size: var(--zui-type-size-lg);
+}

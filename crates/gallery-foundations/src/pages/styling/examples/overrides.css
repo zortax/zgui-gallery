@@ -1,0 +1,21 @@
+/* (0,1,0): the button's variant rule is (0,2,0), so this fill never applies. */
+.weak {
+    background-color: var(--zui-color-info);
+}
+
+/* (0,3,0): beats the variant rule however the sheets are ordered. */
+.strong.strong[data-variant="default"] {
+    background-color: var(--zui-color-info);
+    color: var(--zui-color-info-foreground);
+}
+
+/* (0,2,0): beats the button's base rule, which holds the radius and the padding. */
+.pill.pill {
+    border-radius: var(--zui-radius-full);
+    padding: 0 var(--zui-space-xl);
+}
+
+.overrides {
+    align-items: center;
+    gap: var(--zui-space-md);
+}

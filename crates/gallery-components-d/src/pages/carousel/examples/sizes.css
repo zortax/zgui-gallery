@@ -1,0 +1,22 @@
+.carousel-sizes {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 var(--zui-space-3xl);
+}
+
+/* A third of the viewport per slide: three in view, one step moves one. */
+.carousel-sizes__item.carousel-sizes__item {
+    flex-basis: 33.333%;
+}
+
+.carousel-sizes__card.carousel-sizes__card {
+    height: 120px;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-sizes__number {
+    font-size: var(--zui-type-size-2xl);
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-card-foreground);
+}

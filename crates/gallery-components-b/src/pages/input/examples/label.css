@@ -1,0 +1,7 @@
+.input-labels {
+    gap: var(--zui-space-lg);
+}
+
+.input-labels__field {
+    gap: var(--zui-space-sm);
+}

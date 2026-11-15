@@ -1,0 +1,114 @@
+/* Defaults for every custom property the gallery reads beyond the zgui-ui token set.
+ *
+ * A theme file overrides any of these. Each default is derived from the zgui-ui tokens, so a
+ * theme that declares only `--zui-*` names still gets a coherent code, editor and terminal
+ * palette. This sheet is installed before the theme's own `:root` sheet, so the theme wins. */
+
+:root {
+    /* Page chrome. */
+    --gallery-backdrop: var(--zui-color-background);
+    /* Text in the accent colour; themes with a pale accent declare a darker one. */
+    --gallery-link: var(--zui-color-primary);
+    --gallery-window-radius: 10px;
+    --gallery-font-heading: var(--zui-type-family-sans);
+    --gallery-font-code: var(--zui-type-family-mono);
+    --gallery-heading-weight: 650;
+    --gallery-heading-tracking: -0.02em;
+    --gallery-heading-transform: none;
+    --gallery-surface-blur: 0px;
+    --gallery-icon-stroke: 2px;
+    --gallery-preview-bg: var(--zui-color-background);
+    --gallery-preview-pattern: none;
+    --gallery-titlebar: color-mix(in oklab, var(--zui-color-sidebar) 70%, var(--zui-color-background));
+
+    /* Code blocks. */
+    --gallery-code-bg: color-mix(in oklab, var(--zui-color-muted) 55%, var(--zui-color-background));
+    --gallery-code-fg: var(--zui-color-foreground);
+    --gallery-code-border: var(--zui-color-border);
+    --gallery-code-size: 13px;
+
+    /* zgui-editor. */
+    --editor-selection: color-mix(in oklab, var(--zui-color-info) 30%, transparent);
+    --editor-selection-inactive: color-mix(in oklab, var(--zui-color-muted-foreground) 22%, transparent);
+    --editor-cursor: var(--zui-color-primary);
+    --editor-cursor-text: var(--zui-color-primary-foreground);
+    --editor-gutter-bg: transparent;
+    --editor-gutter-fg: color-mix(in oklab, var(--zui-color-muted-foreground) 55%, transparent);
+    --editor-gutter-current-fg: var(--zui-color-foreground);
+    --editor-scrollbar-thumb: color-mix(in oklab, var(--zui-color-foreground) 22%, transparent);
+    --editor-scrollbar-track: transparent;
+
+    /* Syntax colours, shared by code blocks and the editor. */
+    --syntax-comment: var(--zui-color-muted-foreground);
+    --syntax-keyword: color-mix(in oklch, var(--zui-color-info) 55%, var(--zui-color-destructive));
+    --syntax-function: var(--zui-color-info);
+    --syntax-function-macro: color-mix(in oklch, var(--zui-color-info) 40%, var(--zui-color-success));
+    --syntax-string: var(--zui-color-success);
+    --syntax-escape: var(--zui-color-warning);
+    --syntax-number: var(--zui-color-warning);
+    --syntax-boolean: var(--zui-color-warning);
+    --syntax-constant: var(--zui-color-warning);
+    --syntax-constant-builtin: var(--zui-color-warning);
+    --syntax-type: color-mix(in oklch, var(--zui-color-warning) 65%, var(--zui-color-success));
+    --syntax-type-builtin: color-mix(in oklch, var(--zui-color-warning) 65%, var(--zui-color-success));
+    --syntax-constructor: color-mix(in oklch, var(--zui-color-warning) 65%, var(--zui-color-success));
+    --syntax-attribute: color-mix(in oklch, var(--zui-color-warning) 50%, var(--zui-color-muted-foreground));
+    --syntax-label: color-mix(in oklch, var(--zui-color-destructive) 70%, var(--zui-color-warning));
+    --syntax-property: color-mix(in oklch, var(--zui-color-info) 45%, var(--zui-color-foreground));
+    --syntax-variable: var(--zui-color-foreground);
+    --syntax-variable-builtin: color-mix(in oklch, var(--zui-color-destructive) 70%, var(--zui-color-warning));
+    --syntax-variable-parameter: color-mix(in oklch, var(--zui-color-foreground) 80%, var(--zui-color-warning));
+    --syntax-module: color-mix(in oklch, var(--zui-color-foreground) 70%, var(--zui-color-info));
+    --syntax-operator: color-mix(in oklab, var(--zui-color-foreground) 70%, transparent);
+    --syntax-punctuation: color-mix(in oklab, var(--zui-color-foreground) 55%, transparent);
+    --syntax-tag: var(--zui-color-destructive);
+    --syntax-punctuation-special: color-mix(in oklch, var(--zui-color-warning) 60%, var(--zui-color-foreground));
+
+    /* The prose captures zgui-editor emits for Markdown. */
+    --syntax-text-title: var(--zui-color-foreground);
+    --syntax-text-literal: var(--syntax-string);
+    --syntax-text-uri: var(--zui-color-info);
+    --syntax-text-reference: color-mix(in oklch, var(--zui-color-info) 60%, var(--zui-color-foreground));
+    --syntax-text-emphasis: color-mix(in oklch, var(--zui-color-foreground) 80%, var(--zui-color-warning));
+    --syntax-text-strong: var(--zui-color-foreground);
+
+    /* zgui-terminal. */
+    --terminal-background: var(--gallery-code-bg);
+    --terminal-foreground: var(--zui-color-foreground);
+    --terminal-cursor: var(--zui-color-primary);
+    --terminal-cursor-text: var(--zui-color-primary-foreground);
+    --terminal-selection: color-mix(in oklab, var(--zui-color-info) 30%, transparent);
+    /* Black and white are absolute rather than relative to the page, so a light theme's black is
+     * still dark and a dark theme's white is still light. */
+    --terminal-black: color-mix(in oklab, var(--zui-color-muted-foreground) 25%, oklch(0.24 0 0));
+    --terminal-red: var(--zui-color-destructive);
+    --terminal-green: var(--zui-color-success);
+    --terminal-yellow: var(--zui-color-warning);
+    --terminal-blue: var(--zui-color-info);
+    --terminal-magenta: color-mix(in oklch, var(--zui-color-info) 50%, var(--zui-color-destructive));
+    --terminal-cyan: color-mix(in oklch, var(--zui-color-info) 50%, var(--zui-color-success));
+    --terminal-white: color-mix(in oklab, var(--zui-color-muted-foreground) 25%, oklch(0.86 0 0));
+    --terminal-bright-black: color-mix(in oklab, var(--zui-color-muted-foreground) 40%, oklch(0.5 0 0));
+    --terminal-bright-red: color-mix(in oklab, var(--zui-color-destructive) 80%, white);
+    --terminal-bright-green: color-mix(in oklab, var(--zui-color-success) 80%, white);
+    --terminal-bright-yellow: color-mix(in oklab, var(--zui-color-warning) 80%, white);
+    --terminal-bright-blue: color-mix(in oklab, var(--zui-color-info) 80%, white);
+    --terminal-bright-magenta: color-mix(in oklch, var(--zui-color-info) 40%, var(--zui-color-destructive));
+    --terminal-bright-cyan: color-mix(in oklch, var(--zui-color-info) 40%, var(--zui-color-success));
+    --terminal-bright-white: oklch(0.97 0 0);
+}
+
+/* The root element's own `font-family: var(--zui-type-family-sans)` does not reach its
+ * descendants (they fall back to the user-agent `system-ui`), so the theme's type is stated again
+ * on the box that wraps the window and on the overlay root that portalled surfaces hang from. */
+.gallery-theme {
+    display: contents;
+}
+
+.gallery-theme,
+overlay_root {
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    color: var(--zui-color-foreground);
+}

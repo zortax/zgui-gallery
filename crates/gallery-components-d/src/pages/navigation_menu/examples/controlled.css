@@ -1,0 +1,11 @@
+.nav-controlled {
+    min-height: 220px;
+    align-items: center;
+    gap: var(--zui-space-lg);
+}
+
+.nav-controlled__state {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

@@ -1,0 +1,25 @@
+.icon-sizes {
+    align-items: center;
+    gap: var(--zui-space-2xl);
+}
+
+.icon-sizes__row {
+    align-items: flex-end;
+    gap: var(--zui-space-2xl);
+}
+
+.icon-sizes__case {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.icon-sizes__case > .zui-icon {
+    color: var(--zui-color-foreground);
+}
+
+.icon-sizes__big {
+    --zui-icon-md: 40px;
+}

@@ -1,0 +1,29 @@
+.hover-sentence {
+    align-items: baseline;
+    gap: var(--zui-space-xs);
+    font-size: var(--zui-type-size-sm);
+}
+
+.hover-repo.hover-repo {
+    width: 320px;
+    gap: var(--zui-space-sm);
+}
+
+.hover-repo__name {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.hover-repo__stats {
+    gap: var(--zui-space-lg);
+}
+
+/* The language swatch is content: Rust's colour on GitHub. */
+.hover-repo__lang {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--zui-radius-full);
+    background-color: #dea584;
+}

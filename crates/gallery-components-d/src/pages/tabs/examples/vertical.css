@@ -1,0 +1,29 @@
+.tabs-vertical {
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Doubled class: the tab set's own `gap` would otherwise win. */
+.tabs-vertical.tabs-vertical {
+    gap: var(--zui-space-xl);
+}
+
+.tabs-vertical__list.tabs-vertical__list {
+    width: 168px;
+    align-items: stretch;
+}
+
+.tabs-vertical__panel {
+    gap: var(--zui-space-sm);
+}
+
+.tabs-vertical__title {
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-foreground);
+}
+
+.tabs-vertical__text {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}

@@ -1,0 +1,7 @@
+.table-demo {
+    width: 100%;
+}
+
+.table-demo__invoice {
+    font-weight: var(--zui-type-weight-medium);
+}

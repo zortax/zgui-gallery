@@ -1,0 +1,10 @@
+.live-form {
+    width: 100%;
+    max-width: 420px;
+    gap: var(--zui-space-lg);
+}
+
+.live-form__row {
+    gap: var(--zui-space-sm);
+    align-items: center;
+}

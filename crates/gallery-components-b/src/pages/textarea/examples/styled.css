@@ -1,0 +1,20 @@
+.textarea-tall.textarea-tall {
+    min-height: 140px;
+}
+
+.textarea-code.textarea-code {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-sm);
+    background-color: var(--zui-color-muted);
+}
+
+.textarea-quiet.textarea-quiet {
+    border-color: transparent;
+    background-color: color-mix(in oklab, var(--zui-color-muted) 50%, transparent);
+}
+
+.textarea-quiet.textarea-quiet:focus-visible {
+    border-color: var(--zui-color-ring);
+    background-color: transparent;
+}

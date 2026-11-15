@@ -1,0 +1,37 @@
+.context-canvas {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 420px;
+    height: 200px;
+    overflow: hidden;
+    border: 1px dashed var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-muted);
+}
+
+.context-canvas__grid {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(21, 20px);
+    grid-auto-rows: 20px;
+}
+
+.context-canvas__cell {
+    border-right: 1px solid var(--zui-color-border);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.context-canvas__hint {
+    position: relative;
+    padding: var(--zui-space-xs) var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-background);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}

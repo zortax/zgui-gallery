@@ -1,0 +1,16 @@
+.ns-state {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.ns-state__value {
+    padding: 2px var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--zui-color-muted);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}

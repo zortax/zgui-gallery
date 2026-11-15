@@ -1,0 +1,4 @@
+.chart-kinds {
+    align-items: center;
+    gap: var(--zui-space-lg);
+}

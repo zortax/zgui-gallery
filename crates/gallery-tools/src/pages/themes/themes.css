@@ -1,0 +1,196 @@
+/* The theme gallery. The tiles are drawn in the active theme; the miniature panels inside them
+ * are drawn in their own theme's tokens, which a nested provider declares on their subtree. */
+
+.themes {
+    gap: var(--zui-space-xl);
+    min-width: 0;
+}
+
+.themes__toolbar {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.themes__filter.themes__filter {
+    flex: 1 1 auto;
+    max-width: 520px;
+}
+
+.themes__count {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+    white-space: nowrap;
+}
+
+.themes__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--zui-space-xl);
+}
+
+.themes__empty {
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-3xl);
+}
+
+.themes__empty-title {
+    font-size: var(--zui-type-size-lg);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* One tile. */
+
+.theme-tile {
+    gap: var(--zui-space-sm);
+    min-width: 0;
+    padding: var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-xl);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    transition: border-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        box-shadow var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.theme-tile:hover {
+    border-color: color-mix(in oklab, var(--zui-color-primary) 45%, var(--zui-color-border));
+}
+
+.theme-tile[data-active="true"] {
+    border-color: var(--zui-color-primary);
+    box-shadow: 0 0 0 1px var(--zui-color-primary);
+}
+
+.theme-tile__head {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--zui-space-md);
+}
+
+.theme-tile__title {
+    gap: var(--zui-space-xs);
+    min-width: 0;
+}
+
+.theme-tile__name {
+    font-size: var(--zui-type-size-xl);
+    line-height: var(--zui-type-leading-xl);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--zui-color-card-foreground);
+}
+
+.theme-tile__tags {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--zui-space-xs);
+}
+
+.theme-tile__apply.theme-tile__apply,
+.theme-tile__active.theme-tile__active {
+    flex: none;
+}
+
+.theme-tile__description {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    color: var(--zui-color-card-foreground);
+}
+
+.theme-tile__facts {
+    font-family: var(--gallery-font-code);
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.theme-tile__previews {
+    flex-direction: row;
+    gap: var(--zui-space-md);
+    padding-top: var(--zui-space-sm);
+    min-width: 0;
+}
+
+/* The frame around one miniature, in the active theme. */
+
+.theme-mini-frame {
+    flex: 1 1 0;
+    gap: var(--zui-space-xs);
+    min-width: 0;
+}
+
+.theme-mini-frame__caption {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 24px;
+}
+
+.theme-mini-frame__scheme {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    font-weight: var(--zui-type-weight-medium);
+    letter-spacing: var(--zui-type-tracking-wide);
+    text-transform: uppercase;
+    color: var(--zui-color-muted-foreground);
+}
+
+/* The miniature itself, in its own theme: every value below resolves against the tokens the
+ * nested provider declares. Type is stated outright because it inherits from the window. */
+
+.theme-mini {
+    gap: var(--zui-space-md);
+    min-width: 0;
+    padding: var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-xl);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    box-shadow: var(--zui-shadow-sm);
+    /* A window theme may light every glyph from the root; a preview shows its own type plain. */
+    text-shadow: none;
+}
+
+.theme-mini__bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--zui-space-sm);
+}
+
+.theme-mini__heading {
+    gap: 2px;
+    min-width: 0;
+}
+
+.theme-mini__title {
+    font-size: var(--zui-type-size-md);
+    line-height: var(--zui-type-leading-md);
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-foreground);
+}
+
+.theme-mini__hint {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.theme-mini__controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.theme-mini__actions {
+    flex-direction: row;
+    gap: var(--zui-space-sm);
+}

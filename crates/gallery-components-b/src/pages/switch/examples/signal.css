@@ -1,0 +1,36 @@
+.dark-row {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.dark-preview {
+    width: 320px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    transition-property: background-color, color;
+    transition-duration: var(--zui-motion-duration-slow);
+}
+
+/* The preview shows an editor theme, so its two colours are content. */
+.dark-preview[data-dark="true"] {
+    background-color: oklch(0.21 0.01 260);
+    color: oklch(0.92 0.01 260);
+}
+
+.dark-preview__bar {
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--zui-space-xs) var(--zui-space-xs) var(--zui-space-xs) var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    font-size: var(--zui-type-size-xs);
+}
+
+.dark-preview[data-dark="true"] .zui-button {
+    color: oklch(0.92 0.01 260);
+}
+
+.dark-preview__code {
+    padding: var(--zui-space-md);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}

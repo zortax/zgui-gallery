@@ -1,0 +1,15 @@
+.avatar-cases {
+    gap: var(--zui-space-2xl);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.avatar-case {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.avatar-case__note {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

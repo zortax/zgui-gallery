@@ -1,0 +1,9 @@
+.ns-demo {
+    gap: var(--zui-space-sm);
+}
+
+.ns-demo__hint {
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}

@@ -1,0 +1,814 @@
+.keymap {
+    /* One key of the drawn keyboard is this tall; its width comes from the board's width. */
+    --keymap-key: 34px;
+    /* Command, keybinding, when, source: the rows and the sticky headings share these tracks. */
+    --keymap-cols: minmax(0, 1fr) 248px minmax(0, 0.72fr) 116px;
+    --keymap-line: color-mix(in oklab, var(--zui-color-border) 70%, transparent);
+    --keymap-chrome: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+    --keymap-case: color-mix(in oklab, var(--zui-color-muted) 75%, var(--zui-color-background));
+    --keymap-cap: color-mix(in oklab, var(--zui-color-card) 80%, var(--zui-color-muted));
+    --keymap-edge: color-mix(in oklab, var(--zui-color-foreground) 16%, transparent);
+    --keymap-ease: cubic-bezier(0.2, 0, 0, 1);
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* The categories' colours are content, like a legend's: seven hues spaced around the wheel at one
+   lightness and chroma, so no two meet in any theme. A theme's chart palette has five colours and
+   no promise that they differ from one another. */
+.keymap [data-cat="file"] { --cat: oklch(0.64 0.16 255); }
+.keymap [data-cat="edit"] { --cat: oklch(0.66 0.15 150); }
+.keymap [data-cat="selection"] { --cat: oklch(0.74 0.15 75); }
+.keymap [data-cat="view"] { --cat: oklch(0.62 0.18 300); }
+.keymap [data-cat="go"] { --cat: oklch(0.68 0.12 205); }
+.keymap [data-cat="debug"] { --cat: oklch(0.62 0.19 25); }
+.keymap [data-cat="terminal"] { --cat: oklch(0.66 0.17 345); }
+
+/* What a two-stroke keybinding's first key looks like: hatched, like a key that waits for more. */
+.keymap {
+    --keymap-hatch: repeating-linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--zui-color-foreground) 16%, transparent) 0px,
+        color-mix(in oklab, var(--zui-color-foreground) 16%, transparent) 2px,
+        transparent 2px,
+        transparent 6px
+    );
+}
+
+/* Stacked slots: every layer of one cell is laid out, and only the one marked shown is seen. */
+.keymap-message__icon > *,
+.keymap-message__texts > *,
+.keymap-message__actions,
+.keymap-source > *,
+.keymap-head__arrow > *,
+.keymap-inspector__mods > *,
+.keymap-inspector__body > *,
+.keymap-keybox,
+.keymap-reset {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--zui-motion-duration-fast) var(--keymap-ease),
+                visibility 0s linear var(--zui-motion-duration-fast);
+}
+
+.keymap-message__icon > [data-shown="true"],
+.keymap-message__texts > [data-shown="true"],
+.keymap-message__actions[data-shown="true"],
+.keymap-source > [data-shown="true"],
+.keymap-head__arrow > [data-shown="true"],
+.keymap-inspector__mods > [data-shown="true"],
+.keymap-inspector__body > [data-shown="true"],
+.keymap-keybox[data-shown="true"],
+.keymap-reset[data-shown="true"] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--zui-motion-duration-normal) var(--keymap-ease),
+                visibility 0s linear 0s;
+}
+
+/* ---- The title bar ------------------------------------------------------------------------- */
+
+.keymap-title {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 52px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.keymap-title__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-chart-1) 16%, transparent);
+    color: color-mix(in oklab, var(--zui-color-chart-1) 80%, var(--zui-color-foreground));
+}
+
+.keymap-title__text {
+    min-width: 0;
+    gap: 2px;
+}
+
+.keymap-title__name { font-weight: var(--zui-type-weight-semibold); }
+
+.keymap-title__path {
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* ---- The keyboard -------------------------------------------------------------------------- */
+
+.keymap-deck {
+    flex: none;
+    gap: var(--zui-space-md);
+    padding: 14px var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--keymap-chrome);
+}
+
+.keymap-deck__main {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 10px;
+}
+
+.keymap-board {
+    display: grid;
+    /* 18.5 units of four quarter-unit columns each; see `layout.rs`. */
+    grid-template-columns: repeat(74, minmax(0, 1fr));
+    grid-template-rows: var(--keymap-key) 8px repeat(5, var(--keymap-key));
+    padding: 6px;
+    border-radius: calc(var(--zui-radius-md) + 4px);
+    background-color: var(--keymap-case);
+    box-shadow: inset 0 1px 2px color-mix(in oklab, var(--zui-color-foreground) 10%, transparent),
+                0 0 0 1px var(--zui-color-border);
+    outline: none;
+}
+
+.keymap-board:focus-visible {
+    box-shadow: inset 0 1px 2px color-mix(in oklab, var(--zui-color-foreground) 10%, transparent),
+                0 0 0 2px var(--zui-color-ring);
+}
+
+.keymap-key {
+    min-width: 0;
+    padding: 2px;
+    cursor: pointer;
+}
+
+.keymap-key__face {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    height: 100%;
+    min-width: 0;
+    padding: 3px 5px;
+    overflow: hidden;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--keymap-cap);
+    color: var(--zui-color-foreground);
+    box-shadow: inset 0 -2px 0 var(--keymap-edge), 0 0 0 1px color-mix(in oklab, var(--zui-color-foreground) 9%, transparent);
+    font-size: 11px;
+    line-height: 1.15;
+    white-space: nowrap;
+    transition: transform 70ms var(--keymap-ease),
+                background-color var(--zui-motion-duration-fast) var(--keymap-ease),
+                box-shadow var(--zui-motion-duration-fast) var(--keymap-ease),
+                color var(--zui-motion-duration-fast) var(--keymap-ease);
+}
+
+.keymap-key__upper {
+    color: var(--zui-color-muted-foreground);
+    font-size: 9px;
+}
+
+.keymap-key__label { font-size: 12px; }
+
+/* Named keys print their name small and low, as keyboards do. */
+.keymap-key[data-kind="named"] .keymap-key__face,
+.keymap-key[data-kind="modifier"] .keymap-key__face {
+    justify-content: flex-end;
+}
+
+.keymap-key[data-kind="named"] .keymap-key__label,
+.keymap-key[data-kind="modifier"] .keymap-key__label,
+.keymap-key[data-kind="short"] .keymap-key__label {
+    color: var(--zui-color-muted-foreground);
+    font-size: 10px;
+}
+
+.keymap-key[data-kind="short"] .keymap-key__face {
+    justify-content: flex-end;
+    padding: 3px 3px;
+}
+
+.keymap-key[data-kind="short"] .keymap-key__label { font-size: 9px; }
+
+.keymap-key:hover .keymap-key__face {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 6%, var(--keymap-cap));
+}
+
+/* A key that runs a command in the layer shown takes its category's colour, with a lit edge. */
+.keymap-key[data-cat] .keymap-key__face {
+    background-color: color-mix(in oklab, var(--cat) 24%, var(--keymap-cap));
+    box-shadow: inset 0 -2px 0 var(--cat), 0 0 0 1px color-mix(in oklab, var(--cat) 35%, transparent);
+}
+
+.keymap-key[data-cat]:hover .keymap-key__face {
+    background-color: color-mix(in oklab, var(--cat) 34%, var(--keymap-cap));
+}
+
+.keymap-key[data-prefix="true"] .keymap-key__face {
+    background-image: var(--keymap-hatch);
+}
+
+.keymap-key[data-held="true"] .keymap-key__face,
+.keymap-key[data-held="true"]:hover .keymap-key__face {
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+    box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--zui-color-primary-foreground) 30%, transparent);
+}
+
+.keymap-key[data-held="true"] .keymap-key__label { color: var(--zui-color-primary-foreground); }
+
+.keymap-key[data-inspected="true"] .keymap-key__face {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 1px;
+}
+
+/* A key held down sinks into the case and lights up. */
+.keymap-key[data-down="true"] .keymap-key__face,
+.keymap-key[data-down="true"]:hover .keymap-key__face {
+    transform: translateY(1px);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 70%, var(--keymap-cap));
+    color: var(--zui-color-primary-foreground);
+    box-shadow: inset 0 1px 2px color-mix(in oklab, var(--zui-color-foreground) 25%, transparent),
+                0 0 0 2px var(--zui-color-ring);
+}
+
+.keymap-key[data-down="true"] .keymap-key__label,
+.keymap-key[data-down="true"] .keymap-key__upper { color: var(--zui-color-primary-foreground); }
+
+.keymap-legend {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 14px;
+    height: 16px;
+    padding: 0 4px;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.keymap-legend__item {
+    flex: none;
+    align-items: center;
+    gap: 6px;
+}
+
+.keymap-legend__swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background-color: var(--cat);
+}
+
+.keymap-legend__item[data-prefix="true"] .keymap-legend__swatch {
+    background-color: var(--keymap-cap);
+    background-image: var(--keymap-hatch);
+    box-shadow: 0 0 0 1px var(--keymap-edge);
+}
+
+/* ---- The key panel ------------------------------------------------------------------------- */
+
+.keymap-inspector {
+    flex: none;
+    width: 256px;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: calc(var(--zui-radius-md) + 4px);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.keymap-inspector__layer {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 38px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.keymap-inspector__caption {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.keymap-inspector__mods { align-items: center; }
+
+.keymap-inspector__none {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.keymap-kbd--held.keymap-kbd--held {
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.keymap-inspector__body {
+    flex: 1 1 0;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+}
+
+.keymap-inspector__empty {
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 24px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    text-align: center;
+}
+
+.keymap-inspector__key {
+    min-height: 0;
+}
+
+.keymap-inspector__head {
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px 8px;
+}
+
+.keymap-inspector__cap {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 8px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--keymap-cap);
+    box-shadow: inset 0 -2px 0 var(--keymap-edge), 0 0 0 1px var(--zui-color-border);
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+}
+
+.keymap-inspector__title {
+    min-width: 0;
+    gap: 2px;
+}
+
+.keymap-inspector__name,
+.keymap-inspector__count {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.keymap-inspector__name { font-weight: var(--zui-type-weight-semibold); }
+
+.keymap-inspector__count {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.keymap-inspector__list {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 0 6px 6px;
+    overflow-y: auto;
+}
+
+.keymap-insp-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 6px 8px;
+    border-radius: var(--zui-radius-md);
+    cursor: pointer;
+    outline: none;
+}
+
+.keymap-insp-item:hover { background-color: var(--zui-color-accent); }
+
+.keymap-insp-item:focus-visible { box-shadow: inset 0 0 0 2px var(--zui-color-ring); }
+
+.keymap-insp-item[data-here="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 9%, transparent);
+}
+
+.keymap-insp-item__top {
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.keymap-insp-item__title {
+    min-width: 0;
+    overflow: hidden;
+    font-size: var(--zui-type-size-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.keymap-insp-item .keymap-kbd.keymap-kbd {
+    height: 18px;
+    min-width: 18px;
+    font-size: 10px;
+}
+
+/* ---- The toolbar --------------------------------------------------------------------------- */
+
+.keymap-toolbar {
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    height: 52px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.keymap-search.keymap-search {
+    flex: 1 1 320px;
+    min-width: 180px;
+    max-width: 320px;
+}
+
+.keymap-search__slot {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    align-self: stretch;
+    align-items: center;
+    min-width: 0;
+}
+
+.keymap-search__input { min-width: 0; }
+
+/* Searching by keystroke, the field fades out under the keycaps drawn over it; it keeps the
+   focus and the presses. */
+.keymap-search__input.keymap-search__input {
+    transition: opacity var(--zui-motion-duration-fast) var(--keymap-ease);
+}
+
+.keymap-search[data-keys="true"] .keymap-search__input.keymap-search__input { opacity: 0; }
+
+.keymap-keybox {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    align-items: center;
+    gap: 6px;
+    padding: 0 4px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* The hint floats, so the keycaps typed start where it did. */
+.keymap-keybox__placeholder {
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--zui-color-muted-foreground);
+    opacity: 0;
+}
+
+.keymap-keybox__placeholder[data-shown="true"] { opacity: 1; }
+
+/* An addon's control is smaller than the field, so the group stays the field's height. */
+.keymap-search .zui-toggle.keymap-search__record {
+    height: 24px;
+    min-width: 24px;
+    padding: 0 4px;
+}
+
+.keymap-toolbar__user {
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.keymap-count {
+    min-width: 19ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* ---- The table ----------------------------------------------------------------------------- */
+
+.keymap-table {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.keymap-table__area.keymap-table__area {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* The scrollbar's gutter is kept whether or not a search leaves enough rows to scroll, so the
+   columns never shift when the list gets short. */
+.keymap-body {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    outline: none;
+}
+
+.keymap-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: var(--keymap-cols);
+    height: var(--keymap-head);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-background);
+}
+
+.keymap-head__cell {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 0 12px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    cursor: pointer;
+    outline: none;
+}
+
+.keymap-head__cell:hover,
+.keymap-head__cell[data-sorted="true"] { color: var(--zui-color-foreground); }
+
+.keymap-head__cell:focus-visible { box-shadow: inset 0 0 0 2px var(--zui-color-ring); }
+
+.keymap-head__arrow { opacity: 0; }
+
+.keymap-head__cell:hover .keymap-head__arrow { opacity: 0.45; }
+
+.keymap-head__cell[data-sorted="true"] .keymap-head__arrow { opacity: 1; }
+
+.keymap-canvas {
+    position: relative;
+    flex: none;
+}
+
+/* Rows are placed by a transform from their index, so a sort or a filter slides them. */
+.keymap-row {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: var(--keymap-cols);
+    align-items: center;
+    height: var(--keymap-row);
+    border-bottom: 1px solid var(--keymap-line);
+    outline: none;
+    transition: transform var(--zui-motion-duration-normal) var(--keymap-ease),
+                background-color var(--zui-motion-duration-fast) var(--keymap-ease);
+}
+
+.keymap-row:hover { background-color: color-mix(in oklab, var(--zui-color-foreground) 3%, transparent); }
+
+.keymap-row[data-active="true"] { background-color: var(--zui-color-accent); }
+
+.keymap-row[data-focused="true"] { box-shadow: inset 0 0 0 1px var(--zui-color-ring); }
+
+.keymap-row[data-clash="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-warning) 14%, transparent);
+}
+
+.keymap-cell {
+    align-items: center;
+    min-width: 0;
+    height: 100%;
+    padding: 0 12px;
+    overflow: hidden;
+}
+
+.keymap-cell--command { gap: 10px; }
+
+.keymap-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--cat);
+}
+
+.keymap-command {
+    flex: 1 1 auto;
+    align-items: baseline;
+    min-width: 0;
+    gap: 10px;
+}
+
+.keymap-command__title { flex: 0 1 auto; }
+
+.keymap-line,
+.keymap-command__id,
+.keymap-cell--when {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.keymap-line { display: block; }
+
+.keymap-run[data-hit="true"] {
+    color: color-mix(in oklab, var(--zui-color-chart-1) 70%, var(--zui-color-foreground));
+    background-color: color-mix(in oklab, var(--zui-color-chart-1) 18%, transparent);
+}
+
+.keymap-command__id {
+    flex: 1 1 0;
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: 11px;
+}
+
+.keymap-cell--keys { align-items: center; }
+
+.keymap-keys {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.keymap-keys[data-hidden="true"] { visibility: hidden; }
+
+.keymap-chips {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.keymap-stroke.keymap-stroke { gap: 3px; }
+
+/* Keycaps in a line of text: a cap face with a lower edge, as on the drawn keyboard, so they read
+   on a selected row as well as on a plain one. */
+.keymap-kbd.keymap-kbd {
+    background-color: var(--keymap-cap);
+    color: var(--zui-color-foreground);
+    box-shadow: inset 0 -1px 0 var(--keymap-edge), 0 0 0 1px color-mix(in oklab, var(--zui-color-foreground) 10%, transparent);
+}
+
+.keymap-none { color: var(--zui-color-muted-foreground); }
+
+.keymap-cell--when {
+    display: flex;
+    align-items: center;
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: 11px;
+}
+
+.keymap-cell--when[data-empty="true"] { font-family: var(--zui-type-family-sans); }
+
+.keymap-cell--source {
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.keymap-source { justify-items: start; }
+
+/* ---- The recorder -------------------------------------------------------------------------- */
+
+.keymap-recorder {
+    align-items: center;
+    align-self: center;
+    gap: 6px;
+    height: 28px;
+    min-width: 0;
+    padding: 0 8px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-background);
+    box-shadow: 0 0 0 1px var(--zui-color-ring),
+                0 0 0 4px color-mix(in oklab, var(--zui-color-ring) 22%, transparent);
+    outline: none;
+}
+
+.keymap-recorder__dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--zui-color-destructive);
+    animation: keymap-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes keymap-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.keymap-recorder__held .keymap-kbd.keymap-kbd { opacity: 0.55; }
+
+.keymap-recorder__hint {
+    color: var(--zui-color-muted-foreground);
+    white-space: nowrap;
+}
+
+.keymap-recorder__hint:not([data-shown="true"]) { display: none; }
+
+/* ---- What floats over an empty table ------------------------------------------------------- */
+
+.keymap-empty {
+    position: absolute;
+    top: var(--keymap-head);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--zui-color-muted-foreground);
+    animation: keymap-fade-in var(--zui-motion-duration-normal) var(--keymap-ease);
+    transition: opacity var(--zui-motion-duration-fast) var(--keymap-ease);
+}
+
+.keymap-empty[data-state="closed"] { opacity: 0; }
+
+@keyframes keymap-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.keymap-empty__title {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.keymap-empty__hint { font-size: var(--zui-type-size-xs); }
+
+/* ---- The line under the table -------------------------------------------------------------- */
+
+.keymap-message {
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: var(--keymap-chrome);
+    color: var(--zui-color-muted-foreground);
+    transition: background-color var(--zui-motion-duration-normal) var(--keymap-ease);
+}
+
+.keymap-message[data-kind="clash"],
+.keymap-message[data-kind="conflict"] {
+    background-color: color-mix(in oklab, var(--zui-color-warning) 12%, var(--keymap-chrome));
+    color: var(--zui-color-foreground);
+}
+
+.keymap-message__icon { flex: none; }
+
+.keymap-message[data-kind="recording"] .keymap-message__icon { color: var(--zui-color-destructive); }
+
+.keymap-message[data-kind="clash"] .keymap-message__icon,
+.keymap-message[data-kind="conflict"] .keymap-message__icon {
+    color: color-mix(in oklab, var(--zui-color-warning) 85%, var(--zui-color-foreground));
+}
+
+.keymap-message[data-kind="done"] .keymap-message__icon { color: var(--zui-color-success); }
+
+.keymap-message__texts {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.keymap-message__text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.keymap-message__actions {
+    flex: none;
+    align-items: center;
+    gap: 6px;
+}

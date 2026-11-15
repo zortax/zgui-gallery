@@ -1,0 +1,400 @@
+/* The sign-in screen. Every value is a token, so it follows the active theme. */
+
+.auth {
+    flex: 1 1 auto;
+    min-height: 0;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+}
+
+/* Brand panel. */
+
+.auth-brand {
+    flex: 0 0 42%;
+    min-width: 0;
+    padding: var(--zui-space-2xl);
+    border-right: 1px solid var(--zui-color-border);
+    background-image: linear-gradient(160deg,
+        color-mix(in oklab, var(--zui-color-chart-1) 30%, var(--zui-color-muted)),
+        color-mix(in oklab, var(--zui-color-chart-4) 24%, var(--zui-color-background)) 60%,
+        var(--zui-color-background));
+}
+
+.auth-brand__logo {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.auth-brand__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-foreground);
+    color: var(--zui-color-background);
+}
+
+.auth-brand__quote {
+    gap: var(--zui-space-lg);
+}
+
+.auth-brand__words {
+    font-size: var(--zui-type-size-lg);
+    line-height: var(--zui-type-leading-lg);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.auth-brand__author {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.auth-brand__name {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.auth-brand__role {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* The form side. */
+
+/* The steps' cell never changes height, so whether this pane overflows depends on the theme
+   only, never on what the reader does, and its scrollbar never comes and goes. */
+.auth__main {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    align-items: center;
+    overflow-y: auto;
+    padding: var(--zui-space-xl);
+}
+
+/* All steps in one cell; `margin: auto` centres it and still lets a tall cell scroll. */
+.auth__steps {
+    width: 100%;
+    max-width: 400px;
+    margin: auto 0;
+}
+
+.auth__panel {
+    gap: var(--zui-space-lg);
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        visibility var(--zui-motion-duration-normal);
+}
+
+/* A panel stays visible until its fade-out ends, so the one leaving takes no presses: a click
+   during the fade reaches the one arriving. */
+.auth__panel:not([data-shown="true"]) {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* The code and done steps, centred in the cell the forms keep tall. */
+.auth__later {
+    align-self: center;
+}
+
+.auth-verify,
+.auth-done {
+    gap: var(--zui-space-xl);
+    animation: auth-step-in var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+@keyframes auth-step-in {
+    0% { opacity: 0; transform: translateY(6px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Alternatives that share one grid cell; only the one marked on is seen. */
+.auth__swap > * {
+    justify-self: center;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        visibility var(--zui-motion-duration-fast);
+}
+
+.auth__swap > :not([data-on="true"]) {
+    visibility: hidden;
+    opacity: 0;
+}
+
+.auth__heading {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    text-align: center;
+}
+
+.auth__title {
+    font-size: var(--zui-type-size-2xl);
+    line-height: var(--zui-type-leading-2xl);
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.auth__lead {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.auth__tabs.auth__tabs {
+    gap: var(--zui-space-lg);
+}
+
+/* Both tab panels in one cell, cross-fading, instead of the hidden one leaving the flow. */
+.auth__panes > .zui-tabs__content.zui-tabs__content {
+    display: flex;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        visibility var(--zui-motion-duration-normal);
+}
+
+.auth__panes > .zui-tabs__content[data-state="inactive"] {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.auth__tab-list.auth__tab-list {
+    width: 100%;
+}
+
+.auth__tab-list.auth__tab-list .zui-tabs__trigger {
+    flex: 1 1 0;
+}
+
+.auth__legal {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    text-align: center;
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Forms. */
+
+.auth-form {
+    gap: var(--zui-space-lg);
+}
+
+.auth-form .zui-form.zui-form {
+    gap: var(--zui-space-sm);
+}
+
+/* A field's message line: always one line tall, it fades in rather than pushing the next field
+   down. */
+.auth-hint {
+    height: var(--zui-type-leading-xs);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-destructive);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.auth-hint[data-shown="true"] {
+    opacity: 1;
+}
+
+.auth-form__pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--zui-space-md);
+}
+
+.auth-form__label-row {
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* A text link, flush with the field's edge rather than inset like a button. */
+.auth-form__forgot.auth-form__forgot {
+    height: auto;
+    padding: 0;
+}
+
+.auth-form__check {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+/* A consent line can wrap, so it gets the body leading instead of a label's single line. */
+.auth-form__check .zui-label.zui-label {
+    line-height: var(--zui-type-leading-sm);
+}
+
+.auth-form__submit.auth-form__submit {
+    width: 100%;
+    margin-top: var(--zui-space-sm);
+}
+
+/* The submit label and its busy twin share one cell. */
+.auth-busy > * {
+    justify-self: center;
+    align-self: center;
+}
+
+.auth-busy__working {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.auth-busy[data-busy="true"] > .auth-busy__idle,
+.auth-busy:not([data-busy="true"]) > .auth-busy__working {
+    visibility: hidden;
+}
+
+.auth-social {
+    gap: var(--zui-space-lg);
+}
+
+.auth-social__buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--zui-space-sm);
+}
+
+.auth-social__rule {
+    align-items: center;
+    gap: var(--zui-space-md);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+    white-space: nowrap;
+}
+
+.auth-social__line.auth-social__line {
+    flex: 1 1 auto;
+    width: auto;
+}
+
+/* Password strength. */
+
+.auth-strength {
+    gap: var(--zui-space-sm);
+}
+
+.auth-strength__head {
+    align-items: center;
+    gap: var(--zui-space-md);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.auth-strength__bar.auth-strength__bar {
+    flex: 1 1 auto;
+}
+
+/* As wide as "Strong", whichever word shows. */
+.auth-strength__level {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.auth-strength__word {
+    justify-self: end;
+}
+
+.auth-strength__word:not([data-on="true"]) {
+    visibility: hidden;
+}
+
+.auth-strength[data-level="weak"] { --auth-strength: var(--zui-color-destructive); }
+.auth-strength[data-level="fair"] { --auth-strength: var(--zui-color-warning); }
+.auth-strength[data-level="good"] { --auth-strength: var(--zui-color-info); }
+.auth-strength[data-level="strong"] { --auth-strength: var(--zui-color-success); }
+
+.auth-strength .auth-strength__level {
+    color: var(--auth-strength, var(--zui-color-muted-foreground));
+}
+
+.auth-strength .zui-progress__fill.zui-progress__fill {
+    background-color: var(--auth-strength, var(--zui-color-primary));
+}
+
+.auth-strength__bar.auth-strength__bar {
+    height: 6px;
+}
+
+.auth-strength__rules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--zui-space-xs) var(--zui-space-md);
+}
+
+.auth-strength__rule {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.auth-strength__rule[data-met="true"] {
+    color: var(--zui-color-success);
+}
+
+/* Verification and done. */
+
+.auth-verify,
+.auth-done {
+    align-items: center;
+}
+
+.auth-verify .auth__heading,
+.auth-done .auth__heading {
+    width: 100%;
+}
+
+.auth-verify__icon,
+.auth-done__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted);
+}
+
+.auth-done__icon {
+    background-color: color-mix(in oklab, var(--zui-color-success) 16%, transparent);
+    color: var(--zui-color-success);
+}
+
+.auth-verify__code {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.auth-verify__note > * {
+    justify-self: center;
+    font-size: var(--zui-type-size-xs);
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        visibility var(--zui-motion-duration-fast);
+}
+
+.auth-verify__hint {
+    color: var(--zui-color-muted-foreground);
+}
+
+.auth-verify__error {
+    color: var(--zui-color-destructive);
+}
+
+.auth-verify__note[data-wrong="true"] > .auth-verify__hint,
+.auth-verify__note:not([data-wrong="true"]) > .auth-verify__error {
+    visibility: hidden;
+    opacity: 0;
+}
+
+.auth-verify__links {
+    justify-content: space-between;
+    width: 100%;
+}

@@ -1,0 +1,32 @@
+.virtual-contacts.virtual-contacts {
+    width: 100%;
+    max-width: 420px;
+    height: 400px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+}
+
+.virtual-contacts__row {
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 100%;
+    padding: 0 var(--zui-space-lg);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.virtual-contacts__who {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.virtual-contacts__name {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+    color: var(--zui-color-card-foreground);
+}
+
+.virtual-contacts__email {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

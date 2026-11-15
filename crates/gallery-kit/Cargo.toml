@@ -1,0 +1,25 @@
+[package]
+name = "gallery-kit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Shared building blocks of the zgui gallery: docs layout, code blocks, icons, themes and navigation"
+build = "build.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+zgui.workspace = true
+zgui-ui.workspace = true
+zgui-ui-tokens.workspace = true
+zgui-ui-icons.workspace = true
+zgui-ui-primitives.workspace = true
+zgui-editor.workspace = true
+smallvec = "1"
+tree-sitter = "0.26"
+tree-sitter-css = "0.25"
+
+[build-dependencies]
+serde_json = "1"

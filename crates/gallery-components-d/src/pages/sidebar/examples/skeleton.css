@@ -1,0 +1,24 @@
+.sidebar-skeleton {
+    width: 100%;
+    gap: var(--zui-space-lg);
+}
+
+.sidebar-skeleton__switch {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.sidebar-skeleton__frame {
+    height: 360px;
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+}
+
+.sidebar-skeleton__page {
+    padding: var(--zui-space-lg);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}

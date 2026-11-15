@@ -1,0 +1,307 @@
+/* The kitchen sink: a dense grid of tiles. Every value comes from the theme's tokens, so the page
+ * is a picture of the theme and nothing else. */
+
+.sink {
+    gap: var(--zui-space-lg);
+    min-width: 0;
+}
+
+.sink__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--zui-space-lg);
+}
+
+.sink__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--zui-space-lg);
+    align-items: start;
+}
+
+.sink__col {
+    gap: var(--zui-space-lg);
+    min-width: 0;
+}
+
+.sink__card.sink__card {
+    min-width: 0;
+}
+
+.sink__card--flush .zui-card__content {
+    padding-inline: 0;
+}
+
+.sink__stat.sink__stat {
+    padding-block: var(--zui-space-lg);
+}
+
+.sink__stat-body {
+    gap: var(--zui-space-sm);
+    padding-inline: var(--zui-space-lg);
+}
+
+.sink__stat-icon {
+    display: flex;
+    color: var(--zui-color-muted-foreground);
+}
+
+.sink__stat-value {
+    font-family: var(--gallery-font-heading);
+    font-size: var(--zui-type-size-2xl);
+    line-height: var(--zui-type-leading-2xl);
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: var(--zui-type-tracking-tight);
+    color: var(--zui-color-card-foreground);
+}
+
+.sink__toolbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-xl);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 40%, transparent);
+}
+
+.sink__form {
+    gap: var(--zui-space-md);
+    min-width: 0;
+}
+
+.sink__field {
+    gap: var(--zui-space-sm);
+    min-width: 0;
+}
+
+.sink__row {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+}
+
+.sink__row--fill > * {
+    flex: 1 1 0;
+}
+
+.sink__row--between {
+    justify-content: space-between;
+}
+
+.sink__wrap {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.sink__stack {
+    gap: var(--zui-space-md);
+}
+
+.sink__stack-tight {
+    gap: 2px;
+    min-width: 0;
+}
+
+.sink__grow {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.sink__center {
+    align-items: center;
+}
+
+.sink__divider {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.sink__overline {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--zui-type-tracking-wide);
+    color: var(--zui-color-muted-foreground);
+    white-space: nowrap;
+}
+
+.sink__label {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    font-weight: var(--zui-type-weight-medium);
+    color: var(--zui-color-foreground);
+}
+
+.sink__hint {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.sink__mono {
+    font-family: var(--zui-type-family-mono);
+}
+
+.sink__settings {
+    gap: var(--zui-space-xs);
+    padding-top: var(--zui-space-sm);
+}
+
+.sink__setting {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-sm) 0;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.sink__setting-text {
+    gap: 2px;
+    min-width: 0;
+}
+
+.sink__plan {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.sink__select.sink__select {
+    width: 100%;
+}
+
+.sink__member {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.sink__member-text {
+    gap: 0px;
+}
+
+.sink__skeleton-avatar.sink__skeleton-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--zui-radius-full);
+    flex: none;
+}
+
+.sink__skeleton-lines {
+    gap: var(--zui-space-sm);
+}
+
+.sink__skeleton-line.sink__skeleton-line {
+    height: 12px;
+    width: 100%;
+}
+
+.sink__skeleton-line--short.sink__skeleton-line--short {
+    width: 60%;
+}
+
+.sink__popover-form {
+    padding-top: var(--zui-space-md);
+}
+
+.sink__popover-label {
+    width: 64px;
+    flex: none;
+}
+
+.sink__sheet-body {
+    padding: 0 var(--zui-space-lg);
+}
+
+.sink__hovercard {
+    align-items: flex-start;
+    gap: var(--zui-space-md);
+}
+
+/* A calendar paints the page colour by default; on a card it takes the card's instead. */
+.sink__card .zui-calendar.zui-calendar {
+    background-color: transparent;
+}
+
+.sink__card--calendar .zui-card__content.zui-card__content {
+    padding-inline: var(--zui-space-md);
+}
+
+/* The code strip: a highlighted snippet beside a terminal in the theme's own palette. */
+.sink__code {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--zui-space-lg);
+    align-items: stretch;
+}
+
+.sink__terminal {
+    gap: 2px;
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border: 1px solid var(--gallery-code-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--terminal-background);
+    color: var(--terminal-foreground);
+    font-family: var(--gallery-font-code);
+    font-size: var(--gallery-code-size);
+    line-height: 20px;
+}
+
+.sink__terminal-line {
+    flex-direction: row;
+    flex-wrap: wrap;
+    white-space: pre;
+    color: var(--terminal-foreground);
+}
+
+.sink__term-prompt { color: var(--terminal-blue); }
+.sink__term-arrow { color: var(--terminal-magenta); }
+.sink__term-ok { color: var(--terminal-green); font-weight: var(--zui-type-weight-bold); }
+.sink__term-warn { color: var(--terminal-yellow); font-weight: var(--zui-type-weight-bold); }
+.sink__term-info { color: var(--terminal-cyan); }
+.sink__term-dir { color: var(--terminal-blue); font-weight: var(--zui-type-weight-bold); }
+.sink__term-exec { color: var(--terminal-bright-green); }
+.sink__term-err { color: var(--terminal-red); }
+
+.sink__swatches {
+    gap: 4px;
+    margin-top: auto;
+    padding-top: var(--zui-space-md);
+}
+
+.sink__swatch-row {
+    flex-direction: row;
+    gap: 4px;
+}
+
+.sink__swatch {
+    flex: 1 1 0;
+    height: 22px;
+    border-radius: var(--zui-radius-sm);
+    border: 1px solid color-mix(in oklab, var(--terminal-foreground) 12%, transparent);
+}
+
+/* Initials tinted with the theme's chart colours, as a team list would colour its people. */
+.sink__avatar--1 .zui-avatar__fallback.zui-avatar__fallback {
+    background-color: color-mix(in oklab, var(--zui-color-chart-1) 28%, var(--zui-color-card));
+    color: color-mix(in oklab, var(--zui-color-chart-1) 55%, var(--zui-color-card-foreground));
+}
+.sink__avatar--2 .zui-avatar__fallback.zui-avatar__fallback {
+    background-color: color-mix(in oklab, var(--zui-color-chart-2) 28%, var(--zui-color-card));
+    color: color-mix(in oklab, var(--zui-color-chart-2) 55%, var(--zui-color-card-foreground));
+}
+.sink__avatar--3 .zui-avatar__fallback.zui-avatar__fallback {
+    background-color: color-mix(in oklab, var(--zui-color-chart-3) 28%, var(--zui-color-card));
+    color: color-mix(in oklab, var(--zui-color-chart-3) 55%, var(--zui-color-card-foreground));
+}
+.sink .zui-avatar-group > * {
+    box-shadow: 0 0 0 2px var(--zui-color-card);
+}

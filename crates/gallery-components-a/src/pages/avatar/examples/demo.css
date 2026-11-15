@@ -1,0 +1,13 @@
+.avatar-demo {
+    align-items: center;
+    gap: var(--zui-space-2xl);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* A rounded square instead of a disc: the avatar, its picture and its initials all follow. */
+.squircle.squircle,
+.squircle.squircle > .zui-avatar__image,
+.squircle.squircle > .zui-avatar__fallback {
+    border-radius: var(--zui-radius-lg);
+}

@@ -1,0 +1,34 @@
+.stepper {
+    width: 100%;
+    max-width: 340px;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.stepper__label {
+    gap: 2px;
+}
+
+.stepper__title {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.stepper__hint {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* The count sits between the buttons as part of the strip, at a fixed width. */
+.stepper__value.stepper__value {
+    justify-content: center;
+    min-width: 44px;
+    padding: 0;
+    background-color: transparent;
+    box-shadow: none;
+    border-color: var(--zui-color-control-outline-border);
+}

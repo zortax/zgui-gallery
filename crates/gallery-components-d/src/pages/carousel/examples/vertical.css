@@ -1,0 +1,43 @@
+/* The arrows sit 48px above and below the strip. */
+.carousel-vertical {
+    width: 100%;
+    max-width: 360px;
+    margin: var(--zui-space-3xl) 0;
+}
+
+/* Two slides in view: each is the gutter above it plus a padded card of two lines, with room
+   for the card border. */
+.carousel-vertical__track.carousel-vertical__track {
+    height: calc(
+        2 * (3 * var(--zui-space-lg) + 2 * var(--zui-type-leading-sm) + var(--zui-space-sm))
+    );
+}
+
+/* Half the track per slide. */
+.carousel-vertical__item.carousel-vertical__item {
+    flex-basis: 50%;
+}
+
+.carousel-vertical__card.carousel-vertical__card {
+    height: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-lg);
+}
+
+.carousel-vertical__title,
+.carousel-vertical__text {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    white-space: nowrap;
+}
+
+.carousel-vertical__title {
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-card-foreground);
+}
+
+.carousel-vertical__text {
+    color: var(--zui-color-muted-foreground);
+}

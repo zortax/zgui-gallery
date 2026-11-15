@@ -1,0 +1,13 @@
+.radio-demo {
+    gap: var(--zui-space-md);
+}
+
+.radio-demo__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.radio-demo__choice {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}

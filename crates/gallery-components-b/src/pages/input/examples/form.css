@@ -1,0 +1,23 @@
+.profile-form {
+    width: 440px;
+}
+
+.profile-form__fields {
+    gap: var(--zui-space-lg);
+}
+
+.profile-form__pair {
+    gap: var(--zui-space-md);
+}
+
+.profile-form__field {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: var(--zui-space-sm);
+}
+
+.profile-form__saved {
+    margin-left: auto;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

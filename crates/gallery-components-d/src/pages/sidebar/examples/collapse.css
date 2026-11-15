@@ -1,0 +1,35 @@
+.sidebar-collapse {
+    width: 100%;
+    gap: var(--zui-space-lg);
+}
+
+.sidebar-collapse__controls {
+    align-items: center;
+    gap: var(--zui-space-lg);
+    flex-wrap: wrap;
+}
+
+.sidebar-collapse__switch {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.sidebar-collapse__frame {
+    height: 400px;
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+}
+
+.sidebar-collapse__page {
+    flex: 1 1 auto;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-md) var(--zui-space-lg);
+}
+
+.sidebar-collapse__note {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}

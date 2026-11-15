@@ -1,0 +1,32 @@
+.item-stack {
+    width: 100%;
+    max-width: 460px;
+    gap: var(--zui-space-lg);
+}
+
+.item-muted-text {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.item-panel {
+    width: 100%;
+    max-width: 460px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.item-inline {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.item-open {
+    color: var(--zui-color-success);
+}
+
+.item-draft {
+    color: var(--zui-color-muted-foreground);
+}

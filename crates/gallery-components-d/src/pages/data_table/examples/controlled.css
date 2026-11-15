@@ -1,0 +1,20 @@
+.data-table-controlled {
+    width: 100%;
+    gap: var(--zui-space-md);
+}
+
+.data-table-controlled__bar {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    flex-wrap: wrap;
+}
+
+.data-table-controlled__search.data-table-controlled__search {
+    width: 220px;
+}
+
+.data-table-controlled__label {
+    margin-left: auto;
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}

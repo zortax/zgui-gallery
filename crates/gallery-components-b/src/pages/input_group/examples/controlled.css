@@ -1,0 +1,9 @@
+.transfer {
+    width: 100%;
+    gap: var(--zui-space-sm);
+}
+
+.transfer__fee {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

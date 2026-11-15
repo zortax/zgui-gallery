@@ -1,0 +1,25 @@
+.sk-dash {
+    width: 100%;
+    gap: var(--zui-space-lg);
+}
+
+.sk-dash__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--zui-space-lg);
+}
+
+.sk-dash__stat-head.sk-dash__stat-head {
+    gap: var(--zui-space-md);
+}
+
+.sk-dash__chart {
+    height: 160px;
+    align-items: flex-end;
+    gap: var(--zui-space-md);
+}
+
+.sk-dash__bar.sk-dash__bar {
+    flex: 1 1 0;
+    border-radius: var(--zui-radius-sm) var(--zui-radius-sm) 0 0;
+}

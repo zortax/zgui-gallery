@@ -1,0 +1,31 @@
+.presence-row.presence-row {
+    gap: var(--zui-space-xl);
+}
+
+.presence.presence[data-status="online"] {
+    background-color: var(--zui-color-success);
+}
+
+.presence.presence[data-status="away"] {
+    background-color: var(--zui-color-warning);
+}
+
+.presence.presence[data-status="busy"] {
+    background-color: var(--zui-color-destructive);
+}
+
+.presence.presence[data-status="offline"] {
+    background-color: var(--zui-color-muted-foreground);
+}
+
+/* A larger mark with room for a tick. */
+.verified.verified {
+    width: 16px;
+    height: 16px;
+    right: -2px;
+    bottom: -2px;
+}
+
+.verified__tick.verified__tick {
+    --zui-icon-size: 10px;
+}

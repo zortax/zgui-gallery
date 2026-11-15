@@ -1,0 +1,12 @@
+.term-echo {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    background-color: var(--terminal-background);
+}
+
+.term-echo__terminal {
+    width: 100%;
+    height: 100%;
+    color: var(--terminal-foreground);
+}

@@ -1,0 +1,38 @@
+.track-demo {
+    width: 520px;
+    gap: var(--zui-space-lg);
+}
+
+.track-demo__controls {
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-md);
+}
+
+.track {
+    --ease: var(--zui-motion-ease-standard);
+    position: relative;
+    height: 56px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted);
+}
+
+/* A resting transform keeps the motion on the cheap placement path: only the matrix changes. */
+.track__puck {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-primary);
+    box-shadow: var(--zui-shadow-md);
+    transform: translateX(0px);
+    transition: transform var(--zui-motion-duration-slowest) var(--ease),
+        background-color var(--zui-motion-duration-slowest) var(--ease);
+}
+
+.track__puck[data-side="end"] {
+    transform: translateX(464px);
+    background-color: var(--zui-color-info);
+}

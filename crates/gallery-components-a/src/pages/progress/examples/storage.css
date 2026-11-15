@@ -1,0 +1,50 @@
+.storage.storage {
+    width: 100%;
+    max-width: 420px;
+}
+
+.storage__body.storage__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zui-space-lg);
+}
+
+/* A taller bar that turns amber as it fills past the warning line. */
+.storage__bar.storage__bar {
+    height: 10px;
+    background-color: color-mix(in oklab, var(--zui-color-warning) 20%, transparent);
+}
+
+.storage__bar.storage__bar > .zui-progress__fill {
+    background-color: var(--zui-color-warning);
+}
+
+.storage__legend {
+    justify-content: space-between;
+    gap: var(--zui-space-md);
+}
+
+.storage__usage {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.storage__name {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-foreground);
+}
+
+.storage__amount {
+    font-size: var(--zui-type-size-xs);
+}
+
+.storage__footer.storage__footer {
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.storage__warning {
+    color: var(--zui-color-warning);
+}

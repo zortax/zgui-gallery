@@ -1,0 +1,8 @@
+.checkbox-label {
+    gap: var(--zui-space-md);
+}
+
+.checkbox-label__row {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}

@@ -1,0 +1,13 @@
+pub(crate) mod arrival_slots;
+pub(crate) mod booking;
+pub(crate) mod confirm_dialog;
+pub(crate) mod data;
+pub(crate) mod guest_counter;
+pub(crate) mod hotel_header;
+pub(crate) mod price_breakdown;
+pub(crate) mod reservation;
+pub(crate) mod room_option;
+pub(crate) mod room_picker;
+pub(crate) mod stay_calendar;
+pub(crate) mod step;
+pub(crate) mod summary_card;

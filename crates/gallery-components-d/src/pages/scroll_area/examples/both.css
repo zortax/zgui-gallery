@@ -1,0 +1,27 @@
+.scroll-both.scroll-both {
+    width: 100%;
+    max-width: 600px;
+    height: 280px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+}
+
+.scroll-both__grid {
+    display: grid;
+    grid-template-columns: 80px repeat(12, 96px);
+    width: max-content;
+    font-size: var(--zui-type-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.scroll-both__cell {
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    text-align: right;
+    color: var(--zui-color-foreground);
+}
+
+.scroll-both__head {
+    font-weight: var(--zui-type-weight-medium);
+    color: var(--zui-color-muted-foreground);
+}

@@ -1,0 +1,330 @@
+.activity {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    padding: 0 var(--zui-space-2xl);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+.activity__header {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-xl) 0 var(--zui-space-md);
+}
+
+.activity__titles {
+    gap: 2px;
+}
+
+.activity__title {
+    font-size: var(--zui-type-size-xl);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.activity__titles {
+    min-width: 0;
+}
+
+.activity__subtitle {
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.activity__filter.activity__filter[data-active="true"] {
+    border-color: var(--zui-color-ring);
+    color: var(--zui-color-foreground);
+    box-shadow: 0 0 0 1px var(--zui-color-ring);
+}
+
+.activity__tabs.activity__tabs {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 0;
+}
+
+.activity__tab-list.activity__tab-list {
+    flex: none;
+    width: 100%;
+    justify-content: flex-start;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.activity__tab-list .zui-tabs__trigger.zui-tabs__trigger {
+    flex: none;
+    gap: var(--zui-space-xs);
+    padding: 0 var(--zui-space-md);
+}
+
+/* Room for two digits whatever the count, so a tab never changes width. With nothing unread the
+   count fades but keeps its place. */
+.activity__count.activity__count {
+    min-width: calc(2ch + 12px);
+    padding: 0 6px;
+    justify-content: center;
+    border-radius: var(--zui-radius-full);
+    font-variant-numeric: tabular-nums;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility 0s;
+}
+
+.activity__count.activity__count[data-none="true"] {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility 0s linear var(--zui-motion-duration-normal);
+}
+
+.activity__panel.activity__panel {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.activity-feed {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+}
+
+/* The feed keeps its scrollbar's gutter, so a filter that leaves three entries does not widen
+   them. */
+.activity-feed .zui-scroll-area__viewport.zui-scroll-area__viewport {
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.activity-feed__groups {
+    gap: var(--zui-space-lg);
+    padding: var(--zui-space-md) 0 var(--zui-space-2xl);
+}
+
+/* A day. */
+.activity-day {
+    gap: var(--zui-space-xs);
+}
+
+.activity-day__title {
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: var(--zui-type-tracking-wide);
+    text-transform: uppercase;
+}
+
+.activity-day__items {
+    gap: 2px;
+}
+
+/* An entry. */
+.activity-item {
+    align-items: flex-start;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-md);
+    border-radius: var(--zui-radius-lg);
+    cursor: default;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.activity-item:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 55%, transparent);
+}
+
+.activity-item[data-unread="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 5%, transparent);
+}
+
+.activity-item[data-unread="true"]:hover {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 9%, transparent);
+}
+
+.activity-item__who {
+    position: relative;
+    flex: none;
+}
+
+/* Avatars take the theme's chart colours. */
+.activity-avatar.activity-avatar > .zui-avatar__fallback {
+    font-weight: var(--zui-type-weight-semibold);
+    background-color: color-mix(in oklab, var(--tone) 24%, var(--zui-color-card));
+    color: color-mix(in oklab, var(--tone) 65%, var(--zui-color-foreground));
+}
+.activity-avatar[data-tone="1"] { --tone: var(--zui-color-chart-1); }
+.activity-avatar[data-tone="2"] { --tone: var(--zui-color-chart-2); }
+.activity-avatar[data-tone="3"] { --tone: var(--zui-color-chart-3); }
+.activity-avatar[data-tone="4"] { --tone: var(--zui-color-chart-4); }
+.activity-avatar[data-tone="5"] { --tone: var(--zui-color-chart-5); }
+
+/* The kind of entry, as a small disc on the avatar's corner. */
+.activity-item__kind {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--kind);
+    color: var(--zui-color-background);
+    box-shadow: 0 0 0 2px var(--zui-color-background);
+    --zui-icon-sm: 11px;
+}
+
+.activity-item[data-kind="comment"] { --kind: var(--zui-color-info); }
+.activity-item[data-kind="mention"] { --kind: var(--zui-color-chart-4); }
+.activity-item[data-kind="review"] { --kind: var(--zui-color-chart-2); }
+.activity-item[data-kind="deploy"] { --kind: var(--zui-color-success); }
+.activity-item[data-kind="invite"] { --kind: var(--zui-color-warning); }
+
+.activity-item__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: var(--zui-space-sm);
+}
+
+.activity-item__sentence {
+    color: var(--zui-color-muted-foreground);
+    line-height: var(--zui-type-leading-sm);
+}
+
+.activity-item__actor,
+.activity-item__target {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.activity-item__time {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.activity-item__side {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    width: 24px;
+}
+
+.activity-item__dot {
+    width: 8px;
+    height: 8px;
+    margin-top: calc((var(--zui-type-leading-sm) - 8px) / 2);
+    border-radius: var(--zui-radius-full);
+    background-color: transparent;
+}
+
+.activity-item[data-unread="true"] .activity-item__dot {
+    background-color: var(--zui-color-primary);
+}
+
+.activity-item__flip.activity-item__flip {
+    opacity: 0;
+    color: var(--zui-color-muted-foreground);
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.activity-item:hover .activity-item__flip.activity-item__flip,
+.activity-item__flip.activity-item__flip:focus-visible {
+    opacity: 1;
+}
+
+/* What an entry shows under its sentence. */
+.activity-quote {
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 50%, transparent);
+    color: var(--zui-color-foreground);
+}
+
+.activity-pull {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.activity-pull__state.activity-pull__state {
+    gap: var(--zui-space-xs);
+}
+
+.activity-pull__state.activity-pull__state[data-merged="true"] {
+    border-color: transparent;
+    background-color: color-mix(in oklab, var(--zui-color-chart-4) 22%, transparent);
+    color: color-mix(in oklab, var(--zui-color-chart-4) 70%, var(--zui-color-foreground));
+}
+
+.activity-pull__branch {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+.activity-deploy {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.activity-deploy__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-success);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--zui-color-success) 25%, transparent);
+}
+
+/* The question and the answer in one cell, cross-fading. The side fading out stops taking the
+   pointer at once, so a press during the fade cannot answer twice. */
+.activity-invite {
+    justify-items: start;
+    align-items: center;
+}
+
+.activity-invite > * {
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility 0s;
+}
+
+.activity-invite__ask {
+    gap: var(--zui-space-sm);
+}
+
+.activity-invite__done,
+.activity-invite[data-answered="true"] .activity-invite__ask {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility 0s linear var(--zui-motion-duration-normal);
+}
+
+.activity-invite__done {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    color: var(--zui-color-success);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.activity-invite[data-answered="true"] .activity-invite__done {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility 0s;
+}
+
+.activity-empty.activity-empty {
+    margin-top: var(--zui-space-2xl);
+}

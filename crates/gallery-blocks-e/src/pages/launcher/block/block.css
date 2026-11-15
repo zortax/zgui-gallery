@@ -1,0 +1,1269 @@
+/* The desktop fills its frame and never scrolls itself. */
+.launcher {
+    --launcher-ease: var(--zui-motion-ease-standard);
+    --launcher-move: 220ms;
+    --launcher-fade: 160ms;
+    --launcher-radius: calc(var(--zui-radius-lg) + 4px);
+    --launcher-hover: color-mix(in oklab, var(--zui-color-foreground) 5%, transparent);
+    --launcher-pick: color-mix(in oklab, var(--zui-color-foreground) 9%, transparent);
+    --launcher-hit: color-mix(in oklab, var(--zui-color-chart-1) 55%, var(--zui-color-foreground));
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: #0b1230;
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+    outline: none;
+}
+
+/* Live numbers: tabular figures, so a changing digit never changes a width. */
+.launcher-bar__time,
+.launcher-bar__battery,
+.launcher-answer__value,
+.launcher-footer__count,
+.launcher-clip__age,
+.launcher-pv__big,
+.launcher-meta__value {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Single-line labels ellipsize rather than wrap. */
+.launcher-answer__value,
+.launcher-answer__caption,
+.launcher-line,
+.launcher-row__subtitle,
+.launcher-pv__title,
+.launcher-pv__subtitle,
+.launcher-pv__big,
+.launcher-meta__value,
+.launcher-action__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* What shows and hides in place: the modes' panels, the calculator's hint and card, the rows,
+   headings and cells the search hides, and the previews. Each fades where it stands and is
+   hidden once it has faded; while it fades out it is still visible, so it lets presses
+   through to what comes in. */
+.launcher-panel,
+.launcher-answer__idle,
+.launcher-answer__card,
+.launcher-head,
+.launcher-row,
+.launcher-cell,
+.launcher-pv,
+.launcher-pv__clip > * {
+    transition: opacity var(--launcher-fade) var(--launcher-ease),
+                transform var(--launcher-move) var(--launcher-ease),
+                background-color var(--zui-motion-duration-fast) var(--launcher-ease),
+                visibility 0s;
+}
+
+.launcher-panel[data-shown="false"],
+.launcher-answer__idle[data-shown="false"],
+.launcher-answer__card[data-shown="false"],
+.launcher-head[data-hidden="true"],
+.launcher-row[data-hidden="true"],
+.launcher-cell[data-hidden="true"],
+.launcher-pv[data-shown="false"],
+.launcher-pv__clip > [data-shown="false"] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--launcher-fade) var(--launcher-ease),
+                transform var(--launcher-move) var(--launcher-ease),
+                background-color var(--zui-motion-duration-fast) var(--launcher-ease),
+                visibility 0s linear var(--launcher-fade);
+}
+
+/* ---- Wallpaper: the picture's colours are its own -------------------------------------- */
+
+.launcher-wall {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background-image: linear-gradient(165deg, #0a1433 0%, #172457 36%, #2c2158 64%, #45224f 100%);
+}
+
+.launcher-wall__glow,
+.launcher-wall__dune {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.launcher-wall__glow--warm {
+    left: 52%;
+    top: 34%;
+    width: 680px;
+    height: 680px;
+    background-image: radial-gradient(circle, rgba(255, 176, 120, 0.55) 0%, rgba(255, 140, 100, 0.18) 38%, rgba(255, 140, 100, 0) 68%);
+}
+
+.launcher-wall__glow--cool {
+    left: -16%;
+    top: -34%;
+    width: 760px;
+    height: 760px;
+    background-image: radial-gradient(circle, rgba(92, 150, 255, 0.5) 0%, rgba(92, 150, 255, 0.12) 40%, rgba(92, 150, 255, 0) 68%);
+}
+
+.launcher-wall__glow--rose {
+    left: 14%;
+    top: 46%;
+    width: 640px;
+    height: 520px;
+    background-image: radial-gradient(circle, rgba(226, 96, 178, 0.38) 0%, rgba(226, 96, 178, 0) 66%);
+}
+
+.launcher-wall__dune--far {
+    left: -24%;
+    right: 4%;
+    top: 70%;
+    height: 640px;
+    background-image: linear-gradient(180deg, #2b2457 0%, #191539 30%);
+}
+
+.launcher-wall__dune--near {
+    left: 34%;
+    right: -44%;
+    top: 79%;
+    height: 640px;
+    background-image: linear-gradient(180deg, #1a1638 0%, #0d0b20 30%);
+}
+
+/* ---- Top panel ------------------------------------------------------------------------- */
+
+.launcher-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    box-sizing: border-box;
+    height: 30px;
+    padding: 0 8px;
+    background-color: color-mix(in oklab, var(--zui-color-background) 74%, transparent);
+    backdrop-filter: blur(18px);
+    color: var(--zui-color-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.launcher-bar__start { justify-self: start; align-items: center; }
+
+.launcher-bar__search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 3px 0 8px;
+    border-radius: var(--zui-radius-sm);
+    cursor: pointer;
+    transition: background-color var(--zui-motion-duration-fast) var(--launcher-ease);
+}
+
+.launcher-bar__search:hover { background-color: color-mix(in oklab, var(--zui-color-foreground) 8%, transparent); }
+.launcher-bar__search[data-open="true"] { background-color: color-mix(in oklab, var(--zui-color-foreground) 12%, transparent); }
+
+.launcher-bar__search:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 1px;
+}
+
+.launcher-bar__keys .zui-kbd.zui-kbd {
+    height: 16px;
+    min-width: 16px;
+    padding: 0 4px;
+    font-size: 10px;
+}
+
+.launcher-bar__clock {
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.launcher-bar__time { min-width: 5ch; }
+
+.launcher-bar__tray {
+    justify-self: end;
+    align-items: center;
+    gap: 10px;
+    padding: 0 6px;
+}
+
+.launcher-bar__battery {
+    align-items: center;
+    gap: 4px;
+}
+
+.launcher-bar__bell {
+    display: grid;
+    place-items: center;
+}
+
+.launcher-bar__swap {
+    grid-area: 1 / 1;
+    display: flex;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity var(--zui-motion-duration-fast) var(--launcher-ease),
+                transform var(--zui-motion-duration-fast) var(--launcher-ease);
+}
+
+.launcher-bar__swap[data-on="true"] { opacity: 1; transform: scale(1); }
+
+/* ---- The hint while the window is away, and the HUD ------------------------------------ */
+
+/* Only the pill takes presses; around it they reach the desktop. */
+.launcher-hint {
+    pointer-events: none;
+    position: absolute;
+    top: 318px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--zui-motion-duration-normal) var(--launcher-ease),
+                visibility 0s linear var(--zui-motion-duration-normal);
+}
+
+.launcher-hint[data-shown="true"] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--zui-motion-duration-slow) var(--launcher-ease) 900ms,
+                visibility 0s;
+}
+
+.launcher-hint__pill {
+    pointer-events: auto;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-popover) 72%, transparent);
+    backdrop-filter: blur(16px);
+    color: var(--zui-color-popover-foreground);
+    white-space: nowrap;
+}
+
+/* Presses go through to the desktop: the HUD only tells. */
+.launcher-huds {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.launcher-hud {
+    position: absolute;
+    left: 50%;
+    bottom: 64px;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    box-sizing: border-box;
+    padding: 0 18px 0 14px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-popover) 86%, transparent);
+    backdrop-filter: blur(20px);
+    box-shadow: var(--zui-shadow-lg);
+    color: var(--zui-color-popover-foreground);
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-50%);
+    animation: launcher-hud 2600ms var(--launcher-ease) forwards;
+}
+
+.launcher-hud__glyph { font-size: 18px; }
+
+@keyframes launcher-hud {
+    0% { opacity: 0; transform: translateX(-50%) translateY(14px) scale(0.96); }
+    10% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    82% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(4px) scale(0.98); }
+}
+
+/* An opening app's icon zooms up out of the middle of where the window was. */
+.launcher-zoom {
+    position: absolute;
+    left: 50%;
+    top: 303px;
+    width: 72px;
+    height: 72px;
+    margin-left: -36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: calc(var(--zui-radius-lg) + 6px);
+    color: #ffffff;
+    --zui-icon-lg: 36px;
+    opacity: 0;
+    animation: launcher-zoom 900ms var(--launcher-ease) forwards;
+}
+
+@keyframes launcher-zoom {
+    0% { opacity: 0; transform: scale(0.7); }
+    22% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(2.4); }
+}
+
+/* ---- The window -------------------------------------------------------------------------- */
+
+.launcher-window {
+    position: absolute;
+    z-index: 3;
+    top: 92px;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 760px;
+    height: 494px;
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--launcher-radius);
+    background-color: color-mix(in oklab, var(--zui-color-popover) 92%, transparent);
+    backdrop-filter: blur(28px);
+    box-shadow: var(--zui-shadow-lg);
+    color: var(--zui-color-popover-foreground);
+    transform: translateX(-50%);
+    transform-origin: 50% 40%;
+    transition: opacity var(--launcher-fade) var(--launcher-ease),
+                transform 200ms var(--launcher-ease),
+                visibility 0s;
+}
+
+/* Hidden only once it has faded, and visible as soon as it starts coming back. While it fades
+   out it is still visible, so it lets presses through to the desktop. */
+.launcher-window[data-open="false"] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-50%) scale(0.95);
+    transition: opacity 140ms var(--launcher-ease),
+                transform 180ms var(--launcher-ease),
+                visibility 0s linear 180ms;
+}
+
+/* ---- Search -------------------------------------------------------------------------------- */
+
+.launcher-search {
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    height: 58px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+/* The four chips share one cell, as wide as the widest. */
+.launcher-chips {
+    display: grid;
+    flex: none;
+    align-items: center;
+}
+
+.launcher-chip {
+    grid-area: 1 / 1;
+    justify-self: start;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    height: 26px;
+    padding: 0 10px 0 8px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-secondary);
+    color: var(--zui-color-secondary-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity var(--zui-motion-duration-fast) var(--launcher-ease),
+                transform var(--zui-motion-duration-fast) var(--launcher-ease);
+}
+
+.launcher-chip[data-shown="true"] { opacity: 1; transform: scale(1); }
+
+.launcher-chip--all {
+    background-color: transparent;
+    color: var(--zui-color-muted-foreground);
+    padding-left: 2px;
+}
+
+.launcher-search__field.launcher-search__field {
+    flex: 1 1 auto;
+    height: 56px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    font-size: var(--zui-type-size-lg);
+}
+
+/* The caret marks the field; the window around it is the focus. */
+.launcher-search__field.launcher-search__field:focus-visible {
+    border: none;
+    box-shadow: none;
+}
+
+/* ---- Body: the panels and the preview ------------------------------------------------------ */
+
+.launcher-body {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.launcher-panels {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+}
+
+/* The three modes share one cell and cross-fade. */
+.launcher-panel {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.launcher-panel[data-shown="false"] { transform: translateY(6px); }
+
+.launcher-root,
+.launcher-emoji,
+.launcher-clips {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* ---- The calculator's row ------------------------------------------------------------------ */
+
+.launcher-answer {
+    flex: none;
+    display: grid;
+    margin: 8px 10px 2px;
+    height: 58px;
+}
+
+.launcher-answer__idle,
+.launcher-answer__card {
+    grid-area: 1 / 1;
+    align-items: center;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.launcher-answer__idle {
+    gap: 4px;
+    padding: 0 8px;
+    border: 1px dashed var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.launcher-answer__idle .zui-icon { margin-right: 4px; }
+
+/* A reason waits for a pause in the typing, so `5 km in mil` on its way to miles stays quiet. */
+.launcher-answer__problem { color: var(--zui-color-foreground); }
+.launcher-answer__problem .zui-icon { color: var(--zui-color-destructive); }
+.launcher-answer__problem[data-shown="true"] {
+    transition: opacity var(--launcher-fade) var(--launcher-ease) 450ms,
+                visibility 0s linear 450ms;
+}
+
+.launcher-answer__sample {
+    font-family: var(--zui-type-family-mono);
+    color: var(--zui-color-foreground);
+}
+
+.launcher-answer__card {
+    gap: 14px;
+    padding: 0 14px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 4%, transparent);
+    cursor: default;
+}
+
+.launcher-answer__card:hover { background-color: var(--launcher-hover); }
+.launcher-answer__card[data-selected="true"] { background-color: var(--launcher-pick); }
+
+.launcher-answer__card[data-shown="false"] { transform: scale(0.98); }
+
+.launcher-answer__side {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 2px;
+}
+
+.launcher-answer__value {
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.launcher-answer__caption {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.launcher-answer__arrow {
+    display: flex;
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.launcher-answer__copy {
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* ---- Lists ------------------------------------------------------------------------------------ */
+
+.launcher-list {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Always keeps its gutter, so a short list is exactly as wide as a long one. */
+.launcher-list__scroll {
+    position: absolute;
+    inset: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    padding: 0 4px 0 10px;
+}
+
+.launcher-list__rows {
+    position: relative;
+    margin-bottom: 8px;
+    transition: height var(--launcher-move) var(--launcher-ease);
+}
+
+.launcher-head,
+.launcher-row {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    box-sizing: border-box;
+}
+
+.launcher-head {
+    display: flex;
+    align-items: flex-end;
+    height: 30px;
+    padding: 0 8px 7px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+}
+
+.launcher-row {
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 10px 0 8px;
+    border-radius: var(--zui-radius-md);
+    cursor: default;
+}
+
+.launcher-row:hover { background-color: var(--launcher-hover); }
+.launcher-row[data-selected="true"] { background-color: var(--launcher-pick); }
+
+/* A result's icon tile and a clip's mark share one size. */
+.launcher-icon,
+.launcher-clip-icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    border-radius: calc(var(--zui-radius-sm) + 1px);
+    --zui-icon-sm: 14px;
+}
+
+.launcher-icon { color: #ffffff; }
+
+.launcher-icon[data-large="true"] {
+    width: 44px;
+    height: 44px;
+    border-radius: calc(var(--zui-radius-md) + 2px);
+    --zui-icon-lg: 24px;
+}
+
+.launcher-row__text {
+    flex: 1 1 auto;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* One block box of inline runs, so the whole title ellipsizes. */
+.launcher-line { display: block; }
+
+.launcher-row__title {
+    flex: 0 1 auto;
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.launcher-run[data-hit="true"] {
+    color: var(--launcher-hit);
+    background-color: color-mix(in oklab, var(--zui-color-chart-1) 16%, transparent);
+}
+
+.launcher-row__subtitle {
+    flex: 1 1 0;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.launcher-row__star {
+    display: flex;
+    flex: none;
+    color: var(--zui-color-chart-3);
+    opacity: 0;
+    --zui-icon-sm: 13px;
+    transition: opacity var(--zui-motion-duration-fast) var(--launcher-ease);
+}
+
+.launcher-row__star[data-on="true"] { opacity: 1; }
+
+.launcher-acc {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.launcher-row .zui-kbd.zui-kbd,
+.launcher-answer__copy .zui-kbd.zui-kbd,
+.launcher-footer .zui-kbd.zui-kbd {
+    background-color: var(--launcher-pick);
+}
+
+/* What floats over an empty list, so nothing moves when it appears. */
+.launcher-empty {
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 24px;
+    color: var(--zui-color-muted-foreground);
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--zui-motion-duration-normal) var(--launcher-ease) 120ms,
+                visibility 0s linear var(--zui-motion-duration-normal);
+}
+
+.launcher-empty[data-shown="true"] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--zui-motion-duration-normal) var(--launcher-ease) 120ms,
+                visibility 0s;
+}
+
+.launcher-empty__title {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.launcher-empty__hint { font-size: var(--zui-type-size-xs); }
+
+/* ---- The strip over the emoji and the clips ---------------------------------------------- */
+
+.launcher-strip {
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    height: 44px;
+    margin-top: 6px;
+    padding: 0 12px;
+}
+
+.launcher-tabs {
+    align-items: center;
+    gap: 2px;
+}
+
+.launcher-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 30px;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+    cursor: pointer;
+    transition: background-color var(--zui-motion-duration-fast) var(--launcher-ease),
+                color var(--zui-motion-duration-fast) var(--launcher-ease);
+}
+
+.launcher-tab:hover { background-color: var(--launcher-hover); color: var(--zui-color-foreground); }
+
+.launcher-tab[data-current="true"] {
+    background-color: var(--launcher-pick);
+    color: var(--zui-color-foreground);
+}
+
+.launcher-tab:disabled { opacity: 0.35; }
+
+.launcher-tone.launcher-tone { margin-left: auto; gap: 4px; }
+.launcher-tone__hand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.launcher-filter.launcher-filter { gap: 2px; }
+
+/* ---- The emoji grid ---------------------------------------------------------------------- */
+
+.launcher-grid {
+    position: relative;
+    width: 432px;
+    margin: 0 auto 8px;
+    transition: height var(--launcher-move) var(--launcher-ease);
+}
+
+.launcher-cell {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: var(--zui-radius-md);
+    cursor: default;
+}
+
+.launcher-cell:hover { background-color: var(--launcher-hover); }
+
+.launcher-cell[data-selected="true"] {
+    background-color: var(--launcher-pick);
+    box-shadow: inset 0 0 0 1.5px var(--zui-color-ring);
+}
+
+.launcher-cell__glyph {
+    font-size: 26px;
+    line-height: 1;
+}
+
+/* ---- Clipboard rows -------------------------------------------------------------------- */
+
+.launcher-clip { animation: launcher-arrive 260ms var(--launcher-ease); }
+
+@keyframes launcher-arrive {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.launcher-clip-icon {
+    background-color: var(--zui-color-muted);
+    color: var(--zui-color-muted-foreground);
+}
+
+.launcher-clip-icon--color { border: 1px solid var(--zui-color-border); }
+
+.launcher-clip-icon--image {
+    border: 1px solid var(--zui-color-border);
+    background-image: linear-gradient(180deg, #7aa7e8 0%, #c9d6f0 48%, #3a5f7a 50%, #24394c 100%);
+}
+
+.launcher-clip__title { flex: 1 1 auto; }
+.launcher-clip__age { min-width: 7ch; text-align: right; }
+
+/* ---- Preview pane ---------------------------------------------------------------------- */
+
+.launcher-preview {
+    flex: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    width: 272px;
+    border-left: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 2%, transparent);
+}
+
+.launcher-pv {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    gap: 12px;
+    padding: 16px;
+}
+
+.launcher-pv--empty {
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--zui-color-muted-foreground);
+}
+
+.launcher-pv__head {
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.launcher-pv__titles {
+    gap: 2px;
+    min-width: 0;
+}
+
+.launcher-pv__title {
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.launcher-pv__subtitle {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.launcher-pv__subtitle--mono { font-family: var(--zui-type-family-mono); }
+
+.launcher-pv__desc {
+    color: color-mix(in oklab, var(--zui-color-foreground) 82%, transparent);
+    font-size: var(--zui-type-size-sm);
+    line-height: 1.5;
+}
+
+.launcher-pv__section { gap: 0; }
+
+.launcher-pv__label {
+    padding-bottom: 6px;
+    margin-bottom: 2px;
+    border-bottom: 1px solid var(--zui-color-border);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.launcher-meta {
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    height: 25px;
+    min-width: 0;
+}
+
+.launcher-meta__label {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.launcher-meta__value {
+    font-size: var(--zui-type-size-xs);
+}
+
+.launcher-meta__value[data-mono="true"] { font-family: var(--zui-type-family-mono); }
+
+.launcher-pv__code {
+    padding: 8px 10px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--zui-color-muted);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    overflow-wrap: anywhere;
+}
+
+.launcher-pv__result {
+    gap: 4px;
+    padding: 6px 0 2px;
+}
+
+.launcher-pv__big {
+    font-size: var(--zui-type-size-2xl);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.launcher-pv__emoji {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    height: 118px;
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-muted);
+    font-size: 64px;
+    line-height: 1;
+}
+
+/* The four kinds of clip share one cell of one height. */
+.launcher-pv__clip {
+    display: grid;
+    flex: none;
+    height: 150px;
+}
+
+.launcher-pv__clip > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+}
+
+.launcher-pv__text {
+    overflow: hidden;
+    padding: 10px 12px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-muted);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.launcher-pv__page {
+    justify-content: center;
+    gap: 6px;
+    padding: 14px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+}
+
+.launcher-pv__url {
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    overflow-wrap: anywhere;
+}
+
+.launcher-pv__swatch {
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 10px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+}
+
+.launcher-pv__hex {
+    padding: 3px 8px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-popover) 88%, transparent);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* ---- Thumbnails: the drawings' colours are their own ------------------------------------- */
+
+.launcher-thumb {
+    display: grid;
+    flex: none;
+    height: 150px;
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+}
+
+.launcher-pv__picture { display: flex; flex-direction: column; }
+.launcher-pv__picture .launcher-thumb { height: 100%; }
+
+.launcher-thumb__art {
+    grid-area: 1 / 1;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity var(--launcher-fade) var(--launcher-ease);
+}
+
+.launcher-thumb__art[data-shown="true"] { opacity: 1; }
+
+.launcher-thumb__art--page,
+.launcher-thumb__art--text { background-color: #dfe3ea; }
+
+.launcher-thumb__sheet {
+    position: absolute;
+    left: 50%;
+    top: 14px;
+    width: 120px;
+    height: 160px;
+    margin-left: -60px;
+    padding: 14px 12px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(20, 30, 50, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.launcher-thumb__heading {
+    width: 70%;
+    height: 7px;
+    border-radius: 2px;
+    background-color: #283041;
+}
+
+.launcher-thumb__line {
+    height: 4px;
+    border-radius: 2px;
+    background-color: #c6ccd7;
+}
+
+.launcher-thumb__line--short { width: 60%; }
+
+.launcher-thumb__chart {
+    height: 30px;
+    border-radius: 2px;
+    background-image: linear-gradient(90deg, #dc2626 0%, #dc2626 22%, #ffffff 22%, #ffffff 26%, #f59e0b 26%, #f59e0b 52%, #ffffff 52%, #ffffff 56%, #2563eb 56%, #2563eb 100%);
+    opacity: 0.85;
+}
+
+.launcher-thumb__art--sheet { background-color: #f6f8f7; }
+
+.launcher-thumb__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(180deg, #16a34a 0%, #16a34a 16%, rgba(0, 0, 0, 0) 16%),
+        repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 21px, #d5dbd8 21px, #d5dbd8 22px),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 59px, #d5dbd8 59px, #d5dbd8 60px);
+}
+
+.launcher-thumb__art--photo {
+    background-image: linear-gradient(180deg, #f6b98a 0%, #e98a7a 30%, #8f6aa8 58%, #2b3a6b 100%);
+}
+
+.launcher-thumb__sun {
+    position: absolute;
+    left: 58%;
+    top: 26%;
+    width: 120px;
+    height: 120px;
+    margin-left: -60px;
+    border-radius: 50%;
+    background-image: radial-gradient(circle, #fff3d6 0%, #ffd29a 30%, rgba(255, 200, 150, 0) 68%);
+}
+
+.launcher-thumb__ridge {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    top: 52%;
+    height: 220px;
+    border-radius: 45% 55% 0 0;
+    background-image: linear-gradient(180deg, #2a2a52 0%, #1a1a38 40%);
+}
+
+.launcher-thumb__water {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 74%;
+    bottom: 0;
+    background-image: linear-gradient(180deg, #3c4f86 0%, #1b2547 100%);
+}
+
+.launcher-thumb__art--mockup {
+    background-image: linear-gradient(160deg, #4c3fb8 0%, #7c3aed 50%, #d9468a 100%);
+}
+
+.launcher-thumb__window {
+    position: absolute;
+    left: 50%;
+    top: 30px;
+    width: 160px;
+    height: 96px;
+    margin-left: -80px;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-radius: 8px;
+    background-color: rgba(24, 24, 32, 0.86);
+}
+
+.launcher-thumb__field {
+    height: 12px;
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.launcher-thumb__window .launcher-thumb__line { background-color: rgba(255, 255, 255, 0.24); }
+
+.launcher-thumb__art--code { background-color: #1d2230; }
+
+.launcher-thumb__code {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    right: 30px;
+    bottom: 0;
+    background-image:
+        repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 9px, #1d2230 9px, #1d2230 16px),
+        linear-gradient(90deg, #c792ea 0%, #c792ea 18%, #89ddff 18%, #89ddff 46%, #c3e88d 46%, #c3e88d 78%, rgba(0, 0, 0, 0) 78%);
+}
+
+/* ---- Footer ---------------------------------------------------------------------------- */
+
+.launcher-footer {
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 42px;
+    padding: 0 8px 0 14px;
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 3%, transparent);
+}
+
+.launcher-footer__context {
+    display: grid;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.launcher-footer__where,
+.launcher-footer__toast {
+    grid-area: 1 / 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity var(--launcher-fade) var(--launcher-ease),
+                transform var(--launcher-move) var(--launcher-ease);
+}
+
+.launcher-footer__toast { color: var(--zui-color-success); }
+
+.launcher-footer__count {
+    min-width: 11ch;
+    padding-left: 8px;
+    border-left: 1px solid var(--zui-color-border);
+    font-weight: var(--zui-type-weight-normal);
+}
+
+.launcher-footer__where[data-shown="true"],
+.launcher-footer__toast[data-shown="true"] {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.launcher-footer__end {
+    flex: none;
+    align-items: center;
+    gap: 4px;
+}
+
+.launcher-footer__verbs {
+    display: grid;
+    justify-items: end;
+}
+
+.launcher-footer__verb {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--launcher-ease);
+}
+
+.launcher-footer__verb[data-shown="true"] { opacity: 1; }
+
+.launcher-footer__rule {
+    width: 1px;
+    height: 16px;
+    margin: 0 2px;
+    background-color: var(--zui-color-border);
+}
+
+/* ---- The actions panel and the skin tones ------------------------------------------------ */
+
+.launcher-actions.launcher-actions {
+    width: 316px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.launcher-actions__list.launcher-actions__list { max-height: 260px; }
+
+.launcher-action { gap: 10px; }
+
+.launcher-action__label { flex: 1 1 auto; }
+
+.launcher-action__keys { flex: none; margin-left: auto; }
+
+.launcher-action[data-danger="true"] { color: var(--zui-color-destructive); }
+
+.launcher-tones.launcher-tones { padding: 10px; }
+
+.launcher-tones__body { gap: 8px; }
+
+.launcher-tones__title,
+.launcher-tones__name {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.launcher-tones__row { gap: 4px; }
+
+.launcher-tones__choice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--zui-radius-md);
+    font-size: 22px;
+    cursor: pointer;
+    transition: background-color var(--zui-motion-duration-fast) var(--launcher-ease);
+}
+
+.launcher-tones__choice:hover { background-color: color-mix(in oklab, var(--zui-color-foreground) 5%, transparent); }
+
+.launcher-tones__choice[data-on="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 9%, transparent);
+    box-shadow: inset 0 0 0 1.5px var(--zui-color-ring);
+}
+
+.launcher-tones__choice:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 1px;
+}

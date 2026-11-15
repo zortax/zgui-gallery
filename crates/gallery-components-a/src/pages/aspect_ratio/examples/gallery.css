@@ -1,0 +1,31 @@
+/* Square tiles in a grid: the columns set the width, the ratio sets the height. */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--zui-space-md);
+    width: 100%;
+}
+
+.photo {
+    gap: var(--zui-space-sm);
+}
+
+.photo__frame.photo__frame {
+    border-radius: var(--zui-radius-lg);
+    overflow: hidden;
+}
+
+.photo__image {
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform var(--zui-motion-duration-slow) var(--zui-motion-ease-out);
+}
+
+.photo__image:hover {
+    transform: scale(1.06);
+}
+
+.photo__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}

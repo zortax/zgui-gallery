@@ -1,0 +1,20 @@
+.tags {
+    width: 320px;
+    gap: var(--zui-space-sm);
+}
+
+.tags__list {
+    flex-wrap: wrap;
+    gap: var(--zui-space-xs);
+    min-height: 24px;
+}
+
+.tags__badge.tags__badge {
+    gap: 2px;
+    padding-right: 2px;
+}
+
+.tags__remove.tags__remove {
+    width: 16px;
+    height: 16px;
+}

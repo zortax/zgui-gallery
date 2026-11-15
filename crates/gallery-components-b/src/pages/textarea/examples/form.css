@@ -1,0 +1,27 @@
+.feedback {
+    width: 460px;
+}
+
+.feedback__fields {
+    gap: var(--zui-space-lg);
+}
+
+.feedback__field {
+    gap: var(--zui-space-sm);
+}
+
+.feedback__details.feedback__details {
+    min-height: 120px;
+}
+
+.feedback__footer {
+    justify-content: flex-end;
+}
+
+.feedback__sent {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    margin-right: auto;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

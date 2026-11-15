@@ -1,0 +1,21 @@
+.kbd-demo {
+    align-items: center;
+    gap: var(--zui-space-lg);
+}
+
+.kbd-plus {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.kbd-sentence {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.kbd-tip {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}

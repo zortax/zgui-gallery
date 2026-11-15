@@ -1,0 +1,27 @@
+.stats {
+    display: grid;
+    /* As many columns as fit at sixteen characters of body text each. */
+    grid-template-columns: repeat(auto-fit, minmax(calc(var(--zui-type-size-sm) * 16), 1fr));
+    gap: var(--zui-space-lg);
+    width: 100%;
+}
+
+.stat.stat {
+    gap: var(--zui-space-lg);
+    background-image: linear-gradient(
+        to top,
+        color-mix(in oklab, var(--zui-color-primary) 5%, var(--zui-color-card)),
+        var(--zui-color-card)
+    );
+}
+
+.stat__value.stat__value {
+    font-size: var(--zui-type-size-2xl);
+    line-height: var(--zui-type-leading-2xl);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.stat__footer.stat__footer {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}

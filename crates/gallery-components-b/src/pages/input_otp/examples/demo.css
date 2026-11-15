@@ -1,0 +1,32 @@
+.otp-demo {
+    width: 380px;
+}
+
+.otp-demo__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zui-space-md);
+}
+
+.otp-demo__status {
+    align-items: flex-start;
+    gap: var(--zui-space-sm);
+    min-height: var(--zui-type-leading-sm);
+    line-height: var(--zui-type-leading-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* Centres the icon or spinner on the first line when the message wraps. */
+.otp-demo__mark {
+    flex: none;
+    margin-top: calc((var(--zui-type-leading-sm) - var(--zui-icon-size)) / 2);
+}
+
+.otp-demo__status[data-status="wrong"] {
+    color: var(--zui-color-destructive);
+}
+
+.otp-demo__status[data-status="verified"] {
+    color: var(--zui-color-foreground);
+}

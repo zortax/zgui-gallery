@@ -1,0 +1,8 @@
+.select-w.select-w {
+    width: 180px;
+}
+
+.select-row {
+    align-items: center;
+    gap: var(--zui-space-md);
+}

@@ -1,0 +1,9 @@
+.accordion-demo {
+    width: 100%;
+    max-width: 480px;
+}
+
+.accordion-demo__body {
+    gap: var(--zui-space-md);
+    color: var(--zui-color-muted-foreground);
+}

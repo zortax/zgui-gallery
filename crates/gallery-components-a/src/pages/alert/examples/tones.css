@@ -1,0 +1,27 @@
+.alert-tones {
+    width: 100%;
+    max-width: 560px;
+    gap: var(--zui-space-lg);
+}
+
+.tone-success.tone-success,
+.tone-warning.tone-warning,
+.tone-info.tone-info {
+    --tone: var(--zui-color-success);
+    border-color: color-mix(in oklab, var(--tone) 40%, var(--zui-color-border));
+    background-color: color-mix(in oklab, var(--tone) 8%, var(--zui-color-card));
+}
+
+.tone-warning.tone-warning {
+    --tone: var(--zui-color-warning);
+}
+
+.tone-info.tone-info {
+    --tone: var(--zui-color-info);
+}
+
+.tone-success .zui-alert__icon,
+.tone-warning .zui-alert__icon,
+.tone-info .zui-alert__icon {
+    color: var(--tone);
+}

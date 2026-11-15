@@ -1,0 +1,7 @@
+.combobox-pair {
+    gap: var(--zui-space-md);
+}
+
+.combobox-pair > * {
+    width: 220px;
+}

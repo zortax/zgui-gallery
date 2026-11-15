@@ -1,0 +1,8 @@
+.accordion-always-open {
+    width: 100%;
+    max-width: 480px;
+}
+
+.accordion-always-open__body {
+    color: var(--zui-color-muted-foreground);
+}

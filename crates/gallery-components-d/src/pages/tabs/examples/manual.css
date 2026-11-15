@@ -1,0 +1,18 @@
+.tabs-manual {
+    width: 100%;
+    max-width: 520px;
+}
+
+.tabs-manual__panel {
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.tabs-manual__count {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

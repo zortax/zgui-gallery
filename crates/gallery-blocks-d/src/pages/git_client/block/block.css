@@ -1,0 +1,1541 @@
+.gitc {
+    /* Code and hashes: the theme's smallest size, capped so a diff line still fits. */
+    --gitc-mono: min(var(--zui-type-size-xs), 12.5px);
+    /* Lane colours, from the theme's chart palette. */
+    --gitc-lane-0: var(--zui-color-chart-1);
+    --gitc-lane-1: var(--zui-color-chart-2);
+    --gitc-lane-2: var(--zui-color-chart-3);
+    --gitc-lane-3: var(--zui-color-chart-4);
+    --gitc-lane-4: var(--zui-color-chart-5);
+    --gitc-lane-5: color-mix(in oklch, var(--zui-color-chart-2) 50%, var(--zui-color-chart-3));
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+.gitc [data-color="0"] { --lane: var(--gitc-lane-0); }
+.gitc [data-color="1"] { --lane: var(--gitc-lane-1); }
+.gitc [data-color="2"] { --lane: var(--gitc-lane-2); }
+.gitc [data-color="3"] { --lane: var(--gitc-lane-3); }
+.gitc [data-color="4"] { --lane: var(--gitc-lane-4); }
+.gitc [data-color="5"] { --lane: var(--gitc-lane-5); }
+
+.gitc [data-status="modified"] { --status: var(--zui-color-warning); }
+.gitc [data-status="added"] { --status: var(--zui-color-success); }
+.gitc [data-status="deleted"] { --status: var(--zui-color-destructive); }
+.gitc [data-status="renamed"] { --status: var(--zui-color-info); }
+
+/* Both faces of a swap share one cell; the cell is as wide as the wider one. */
+.gitc-swap {
+    display: grid;
+}
+
+.gitc-swap > * {
+    grid-area: 1 / 1;
+}
+
+.gitc-swap__face {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-xs);
+    opacity: 0;
+    visibility: hidden;
+}
+
+.gitc-swap__face[data-on="true"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Single-line labels ellipsize rather than wrap or push what is beside them. */
+.gitc-pane-head__meta,
+.gitc-repo__name,
+.gitc-repo__path,
+.gitc-switcher__name,
+.gitc-newbranch__hint,
+.gitc-group__title,
+.gitc-side__name,
+.gitc-side__url,
+.gitc-stash__message,
+.gitc-col,
+.gitc-commit__text,
+.gitc-pill__name,
+.gitc-commit__name,
+.gitc-meta__email,
+.gitc-meta__date,
+.gitc-file__name,
+.gitc-file__dir,
+.gitc-diff-head__path,
+.gitc-hunk__section,
+.gitc-entry__name,
+.gitc-entry__dir,
+.gitc-composer__email,
+.gitc-composer__hint,
+.gitc-status__head,
+.gitc-status__upstream,
+.gitc-status__message {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Rows and entries: hover and selection are fills, focus is a ring, and none of them changes a
+   size. A list that holds the focus outlines its selected row. */
+.gitc-group__head.gitc-group__head:hover,
+.gitc-side:hover,
+.gitc-commit:hover,
+.gitc-file:hover,
+.gitc-entry:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 60%, transparent);
+}
+
+.gitc-side[data-selected="true"],
+.gitc-commit[data-selected="true"],
+.gitc-file[data-selected="true"],
+.gitc-entry[data-picked="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 18%, transparent);
+}
+
+.gitc-side:focus-visible,
+.gitc-file:focus-visible,
+.gitc-commits:focus-visible,
+.gitc-stage:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.gitc-commits:focus-within .gitc-commit[data-selected="true"],
+.gitc-stage:focus-within .gitc-entry[data-picked="true"] {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-primary) 55%, transparent);
+}
+
+/* Layers that share a cell and cross-fade: the two views, the two diff layouts, and a diff's
+   empty state over its hunks. A layer stays visible until its fade-out ends, so the one leaving
+   takes no presses: a click during the fade reaches the layer arriving. */
+.gitc__view,
+.gitc-diff__pane,
+.gitc-diff__empty {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out),
+        visibility var(--zui-motion-duration-fast);
+}
+
+.gitc__view {
+    transition:
+        opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-out),
+        visibility var(--zui-motion-duration-normal);
+}
+
+.gitc__view:not([data-on="true"]),
+.gitc-diff__pane:not([data-on="true"]),
+.gitc-diff__empty:not([data-on="true"]) {
+    pointer-events: none;
+}
+
+.gitc__view[data-on="true"],
+.gitc-diff__pane[data-on="true"],
+.gitc-diff__empty[data-on="true"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Scroll regions. What they hold varies in length (sections fold, commits have messages and
+   files of every length, diffs one hunk or ten), so each keeps its scrollbar gutter at all
+   times and nothing beside it changes width. */
+.gitc-sidebar__scroll,
+.gitc-commits__rows.gitc-commits__rows,
+.gitc-meta__message,
+.gitc-files__scroll,
+.gitc-diff__pane,
+.gitc-stage__scroll {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.gitc-pane-head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 32px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    white-space: nowrap;
+}
+
+/* Headings of panes, lists and sidebar sections. */
+.gitc-pane-head__title,
+.gitc-sidebar__heading,
+.gitc-group__head.gitc-group__head {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: var(--zui-type-tracking-wide);
+    text-transform: uppercase;
+}
+
+.gitc-pane-head__meta {
+    flex: 1 1 auto;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.gitc-letter {
+    display: block;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--status) 18%, transparent);
+    color: color-mix(in oklab, var(--status) 85%, var(--zui-color-foreground));
+    font-family: var(--zui-type-family-mono);
+    font-size: 10px;
+    font-weight: var(--zui-type-weight-bold);
+    line-height: 16px;
+    text-align: center;
+}
+
+/* Initials in each author's own colour. */
+.gitc-avatar.gitc-avatar {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    font-size: 8px;
+}
+
+.gitc-avatar[data-author="0"] { --who: var(--zui-color-chart-1); }
+.gitc-avatar[data-author="1"] { --who: var(--zui-color-chart-2); }
+.gitc-avatar[data-author="2"] { --who: var(--zui-color-chart-3); }
+.gitc-avatar[data-author="3"] { --who: var(--zui-color-chart-4); }
+.gitc-avatar[data-author="4"] { --who: var(--zui-color-chart-5); }
+.gitc-avatar[data-author="5"] { --who: var(--zui-color-muted-foreground); }
+
+.gitc-avatar .zui-avatar__fallback.zui-avatar__fallback {
+    background-color: color-mix(in oklab, var(--who) 24%, var(--zui-color-background));
+    color: color-mix(in oklab, var(--who) 75%, var(--zui-color-foreground));
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+/* ---- Toolbar ---------------------------------------------------------------------------- */
+
+.gitc-toolbar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 50px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+/* The name gives way first, down to the icon, when the theme's type is large. */
+.gitc-repo {
+    flex: 0 100 auto;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 32px;
+}
+
+.gitc-repo__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-chart-1) 18%, transparent);
+    color: color-mix(in oklab, var(--zui-color-chart-1) 80%, var(--zui-color-foreground));
+}
+
+.gitc-repo__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 1px;
+}
+
+.gitc-repo__name {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.gitc-repo__path {
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: 11px;
+}
+
+.gitc-switcher {
+    flex: 0 1 205px;
+    align-items: center;
+    gap: 6px;
+    min-width: 130px;
+}
+
+.gitc-switcher__icon {
+    display: flex;
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.gitc-switcher > * {
+    min-width: 0;
+}
+
+.gitc-switcher__option {
+    gap: var(--zui-space-md);
+}
+
+.gitc-switcher__name {
+    flex: 1 1 auto;
+}
+
+.gitc-switcher__meta {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.gitc-toolbar__rule.gitc-toolbar__rule {
+    height: 26px;
+    margin: 0 var(--zui-space-xs);
+}
+
+.gitc-toolbar__group {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+}
+
+.gitc-op__icon {
+    flex: none;
+}
+
+/* The count is always laid out; it only fades in, so the buttons after it never move. */
+.gitc-op__count {
+    display: block;
+    flex: none;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+    font-size: 10px;
+    font-weight: var(--zui-type-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 16px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.gitc-op__count[data-on="true"] {
+    opacity: 1;
+}
+
+.gitc-op__spinner.gitc-op__spinner {
+    width: 14px;
+    height: 14px;
+}
+
+.gitc-newbranch.gitc-newbranch {
+    width: 300px;
+}
+
+.gitc-newbranch__form {
+    gap: var(--zui-space-sm);
+    margin-top: var(--zui-space-sm);
+}
+
+/* Always there, so the checkbox and the buttons below never move. */
+.gitc-newbranch__hint {
+    display: block;
+    min-height: 16px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.gitc-newbranch__hint[data-bad="true"] {
+    color: var(--zui-color-destructive);
+}
+
+.gitc-newbranch__switch {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+}
+
+.gitc-newbranch__actions {
+    justify-content: flex-end;
+    gap: var(--zui-space-sm);
+    margin-top: var(--zui-space-xs);
+}
+
+/* ---- Body ------------------------------------------------------------------------------- */
+
+.gitc__body {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* One cell for both views, as big as the pane and no bigger, whatever they hold. */
+.gitc__main {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+}
+
+.gitc__view {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* ---- Sidebar ---------------------------------------------------------------------------- */
+
+/* Sized in the theme's type, so a theme with larger type still shows the branch names. */
+.gitc-sidebar {
+    flex: none;
+    width: 19em;
+    font-size: var(--zui-type-size-xs);
+    min-height: 0;
+    border-right: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+}
+
+.gitc-sidebar__scroll {
+    padding: var(--zui-space-xs);
+}
+
+.gitc-sidebar__heading,
+.gitc-group__head.gitc-group__head {
+    height: 26px;
+    padding: 0 var(--zui-space-sm);
+}
+
+.gitc-sidebar__heading {
+    display: block;
+    line-height: 26px;
+}
+
+.gitc-group {
+    flex: none;
+    margin-top: var(--zui-space-xs);
+}
+
+.gitc-group__head.gitc-group__head {
+    justify-content: flex-start;
+    gap: 6px;
+    border-radius: var(--zui-radius-sm);
+    cursor: pointer;
+}
+
+.gitc-group__chevron {
+    display: flex;
+    flex: none;
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-out);
+}
+
+.gitc-group__chevron .lucide {
+    width: 12px;
+    height: 12px;
+}
+
+.gitc-group__head[data-state="open"] .gitc-group__chevron {
+    transform: rotate(90deg);
+}
+
+.gitc-group__icon {
+    display: flex;
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.gitc-group__title {
+    flex: 1 1 auto;
+}
+
+.gitc-group__count {
+    flex: none;
+    min-width: 3ch;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* A remote under "Remotes" reads as an entry, not as another section. */
+.gitc-group[data-nested="true"] {
+    margin-top: 0;
+}
+
+.gitc-group[data-nested="true"] > .gitc-group__head.gitc-group__head {
+    color: var(--zui-color-foreground);
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-normal);
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.gitc-group[data-nested="true"] .gitc-group__count {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.gitc-group__items {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.gitc-side {
+    display: flex;
+    flex-direction: row;
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 26px;
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    cursor: pointer;
+    outline: none;
+}
+
+.gitc-side[data-nested="true"] {
+    padding-left: 26px;
+}
+
+/* A branch made in this session grows into its place, so the entries below it slide. */
+.gitc-side[data-fresh="true"] {
+    overflow: hidden;
+    animation: gitc-grow var(--zui-motion-duration-normal) var(--zui-motion-ease-out);
+}
+
+@keyframes gitc-grow {
+    0% { height: 0px; opacity: 0; }
+    100% { height: 26px; opacity: 1; }
+}
+
+.gitc-side__icon {
+    display: flex;
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.gitc-side__icon.gitc-swap {
+    display: grid;
+}
+
+.gitc-side__icon .lucide {
+    width: 15px;
+    height: 15px;
+}
+
+.gitc-side[data-selected="true"] .gitc-side__icon {
+    color: var(--zui-color-primary);
+}
+
+/* The checked-out branch: a tick and its name in the foreground colour at full strength. */
+.gitc-side[data-current="true"] .gitc-side__icon {
+    color: var(--zui-color-success);
+}
+
+.gitc-side[data-current="true"] .gitc-side__name {
+    color: var(--zui-color-foreground);
+}
+
+.gitc-side__name {
+    flex: 1 1 auto;
+}
+
+.gitc-side__meta {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.gitc-side__url {
+    display: block;
+    height: 20px;
+    padding-left: 26px;
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: 10.5px;
+    line-height: 18px;
+}
+
+.gitc-stash {
+    position: relative;
+    flex: none;
+    align-items: center;
+}
+
+.gitc-stash__entry.gitc-stash__entry {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: auto;
+    min-height: 40px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    padding-right: 30px;
+}
+
+.gitc-stash__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 1px;
+}
+
+.gitc-stash__name {
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: 10.5px;
+}
+
+.gitc-stash__message {
+    font-size: var(--zui-type-size-xs);
+}
+
+.gitc-stash__pop.gitc-stash__pop {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.gitc-stash:hover .gitc-stash__pop.gitc-stash__pop,
+.gitc-stash__pop.gitc-stash__pop:focus-visible {
+    opacity: 1;
+}
+
+/* ---- History ---------------------------------------------------------------------------- */
+
+.gitc-history.gitc-history,
+.gitc-details.gitc-details,
+.gitc-changes__top.gitc-changes__top {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* What a resizable panel holds fills it. */
+.gitc-commits,
+.gitc-details__info,
+.gitc-diff,
+.gitc-changes,
+.gitc-stage {
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+.gitc-commits {
+    outline: none;
+}
+
+/* The header and the rows share their columns. The header keeps a scrollbar gutter of its own,
+   as the rows do, so the right-hand columns line up whatever the scrollbar's width. */
+.gitc-commits__head,
+.gitc-commit {
+    align-items: center;
+    padding-right: var(--zui-space-sm);
+    white-space: nowrap;
+}
+
+.gitc-commits__head {
+    flex: none;
+    height: 28px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    border-bottom: 1px solid var(--zui-color-border);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.gitc-col {
+    flex: none;
+}
+
+.gitc-col--graph {
+    width: var(--gitc-graph-w);
+    padding-left: 8px;
+    box-sizing: border-box;
+}
+
+.gitc-col--subject {
+    flex: 1 1 0;
+}
+
+/* Sized in the rows' type, so the header and the rows agree in every theme. */
+.gitc-col--author {
+    width: calc(var(--zui-type-size-sm) * 9.5);
+    padding-left: var(--zui-space-sm);
+    box-sizing: border-box;
+}
+
+.gitc-col--date {
+    width: calc(var(--zui-type-size-sm) * 7);
+    padding-left: var(--zui-space-sm);
+    box-sizing: border-box;
+}
+
+.gitc-col--hash {
+    width: calc(var(--gitc-mono) * 4.4 + 16px);
+    padding-left: var(--zui-space-sm);
+    box-sizing: border-box;
+}
+
+.gitc-commits__rows.gitc-commits__rows {
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-out);
+}
+
+/* While a fetch or a pull runs, the history it may change dims and stays where it is. */
+.gitc-commits[data-stale="true"] .gitc-commits__rows {
+    opacity: 0.55;
+}
+
+.gitc-commit {
+    height: 100%;
+    cursor: default;
+}
+
+.gitc-graph {
+    position: relative;
+    height: 100%;
+    padding: 0;
+    overflow: visible;
+}
+
+.gitc-lane {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.gitc-lane-c0 { color: var(--gitc-lane-0); }
+.gitc-lane-c1 { color: var(--gitc-lane-1); }
+.gitc-lane-c2 { color: var(--gitc-lane-2); }
+.gitc-lane-c3 { color: var(--gitc-lane-3); }
+.gitc-lane-c4 { color: var(--gitc-lane-4); }
+.gitc-lane-c5 { color: var(--gitc-lane-5); }
+
+.gitc-graph__dot {
+    position: absolute;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    box-sizing: border-box;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--lane);
+    box-shadow: 0 0 0 2px var(--zui-color-background);
+}
+
+/* A merge is a ring; the commit HEAD is on wears a second ring. */
+.gitc-commit[data-merge="true"] .gitc-graph__dot {
+    border: 2px solid var(--lane);
+    background-color: var(--zui-color-background);
+}
+
+.gitc-commit[data-head="true"] .gitc-graph__dot {
+    box-shadow:
+        0 0 0 2px var(--zui-color-background),
+        0 0 0 4px var(--lane);
+}
+
+.gitc-commit__cells {
+    flex: 1 1 0;
+    align-items: center;
+    min-width: 0;
+    height: 100%;
+}
+
+.gitc-commit__subject {
+    align-items: center;
+    gap: 4px;
+}
+
+.gitc-commit__text {
+    flex: 1 1 auto;
+}
+
+.gitc-commit[data-merge="true"] .gitc-commit__text {
+    color: var(--zui-color-muted-foreground);
+}
+
+.gitc-pill {
+    flex: none;
+    align-items: center;
+    gap: 3px;
+    max-width: 180px;
+    height: 18px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--lane) 16%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--lane) 40%, transparent);
+    color: color-mix(in oklab, var(--lane) 70%, var(--zui-color-foreground));
+    font-size: 11px;
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.gitc-pill .lucide {
+    flex: none;
+    width: 11px;
+    height: 11px;
+}
+
+.gitc-pill[data-head="true"] {
+    background-color: var(--lane);
+    box-shadow: none;
+    color: var(--zui-color-background);
+}
+
+.gitc-pill[data-kind="tag"] {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-muted-foreground) 45%, transparent);
+    color: var(--zui-color-foreground);
+}
+
+.gitc-pill[data-kind="remote"] {
+    background-color: transparent;
+}
+
+.gitc-commit__author {
+    align-items: center;
+    gap: 6px;
+}
+
+.gitc-commit__name {
+    color: color-mix(in oklab, var(--zui-color-foreground) 80%, var(--zui-color-muted-foreground));
+}
+
+.gitc-commit__date {
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.gitc-commit__hash {
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--gitc-mono);
+}
+
+/* ---- Commit details --------------------------------------------------------------------- */
+
+.gitc-details__info {
+    background-color: color-mix(in oklab, var(--zui-color-muted) 18%, var(--zui-color-background));
+}
+
+.gitc-meta {
+    flex: 1.5 1 0;
+    min-height: 0;
+}
+
+.gitc-meta__facts {
+    display: grid;
+    flex: none;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-auto-rows: 22px;
+    align-items: center;
+    column-gap: var(--zui-space-md);
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.gitc-meta__key {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.gitc-meta__value {
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.gitc-meta__name {
+    flex: none;
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.gitc-meta__email {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.gitc-meta__date {
+    font-variant-numeric: tabular-nums;
+}
+
+.gitc-meta__hash {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--gitc-mono);
+}
+
+.gitc-meta__parent.gitc-meta__parent {
+    height: 20px;
+    padding: 0 2px;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--gitc-mono);
+}
+
+.gitc-meta__none {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.gitc-meta__message {
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-sm) var(--zui-space-md);
+}
+
+.gitc-meta__subject {
+    font-weight: var(--zui-type-weight-semibold);
+    line-height: 1.4;
+}
+
+.gitc-meta__body {
+    color: color-mix(in oklab, var(--zui-color-foreground) 78%, var(--zui-color-muted-foreground));
+    font-size: var(--zui-type-size-xs);
+    line-height: 1.55;
+    white-space: pre-wrap;
+}
+
+.gitc-files {
+    flex: 1 1 0;
+    min-height: 0;
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.gitc-files__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: var(--zui-space-xs);
+}
+
+.gitc-file {
+    display: flex;
+    flex-direction: row;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    cursor: pointer;
+    outline: none;
+    white-space: nowrap;
+}
+
+.gitc-file__name {
+    flex: 0 1 auto;
+}
+
+.gitc-file__dir {
+    flex: 1 1 0;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.gitc-file__added,
+.gitc-file__removed,
+.gitc-diff-head__added,
+.gitc-diff-head__removed {
+    flex: none;
+    min-width: 4ch;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--gitc-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.gitc-file__added,
+.gitc-diff-head__added {
+    color: var(--zui-color-success);
+}
+
+.gitc-file__removed,
+.gitc-diff-head__removed {
+    color: var(--zui-color-destructive);
+}
+
+/* ---- Diff ------------------------------------------------------------------------------- */
+
+.gitc-diff-head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 40px;
+    padding: 0 var(--zui-space-sm) 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    white-space: nowrap;
+}
+
+.gitc-diff-head__letter {
+    display: flex;
+    flex: none;
+    width: 16px;
+}
+
+.gitc-diff-head__path {
+    flex: 1 1 auto;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--gitc-mono);
+}
+
+.gitc-diff-head__hunks {
+    flex: none;
+    min-width: 7ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.gitc-diff-head__mode {
+    flex: none;
+    margin-left: var(--zui-space-xs);
+}
+
+.gitc-diff__body {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.gitc-diff__content {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* One cell for both layouts, as big as the pane. */
+.gitc-diff__modes {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+}
+
+.gitc-diff__hunks {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm);
+}
+
+.gitc-diff__empty {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--zui-color-background);
+}
+
+.gitc-diff__empty .zui-empty.zui-empty {
+    border: none;
+}
+
+.gitc-hunk {
+    flex: none;
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--gallery-code-bg);
+}
+
+.gitc-hunk__head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 30px;
+    padding: 0 4px 0 var(--zui-space-sm);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-info) 8%, var(--zui-color-background));
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--gitc-mono);
+    white-space: nowrap;
+    transition: background-color var(--zui-motion-duration-normal) var(--zui-motion-ease-out);
+}
+
+.gitc-hunk[data-staged="true"] .gitc-hunk__head {
+    background-color: color-mix(in oklab, var(--zui-color-success) 14%, var(--zui-color-background));
+}
+
+.gitc-hunk__range {
+    flex: none;
+    color: color-mix(in oklab, var(--zui-color-info) 80%, var(--zui-color-foreground));
+}
+
+.gitc-hunk__section {
+    flex: 1 1 0;
+    color: var(--zui-color-muted-foreground);
+}
+
+.gitc-hunk__state {
+    display: block;
+    flex: none;
+    padding: 0 6px;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-success) 22%, transparent);
+    color: color-mix(in oklab, var(--zui-color-success) 75%, var(--zui-color-foreground));
+    font-family: var(--zui-type-family-sans);
+    font-size: 11px;
+    line-height: 18px;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.gitc-hunk__state[data-on="true"] {
+    opacity: 1;
+}
+
+.gitc-hunk__action.gitc-hunk__action {
+    flex: none;
+    font-family: var(--zui-type-family-sans);
+}
+
+.gitc-hunk__sides {
+    flex: none;
+}
+
+.gitc-hunk__sides > .gitc-code {
+    flex: 1 1 0;
+}
+
+.gitc-hunk__sides > .gitc-code + .gitc-code {
+    border-left: 1px solid var(--zui-color-border);
+}
+
+/* A read-only editor per hunk. The bands, words and marks name these properties. */
+.gitc-code {
+    flex: none;
+    min-width: 0;
+    padding: 2px 0;
+    background-color: var(--gallery-code-bg);
+    color: var(--gallery-code-fg);
+    font-family: var(--gallery-font-code);
+    font-size: var(--gitc-mono);
+    line-height: 1.6;
+    cursor: text;
+    --editor-cursor: transparent;
+    --editor-current-line: transparent;
+    --editor-gutter-fg: color-mix(in oklab, var(--zui-color-muted-foreground) 70%, transparent);
+    /* A diff has no current line: the caret's line number looks like every other. */
+    --editor-gutter-current-fg: color-mix(in oklab, var(--zui-color-muted-foreground) 70%, transparent);
+    --gitc-added-line: color-mix(in oklab, var(--zui-color-success) 15%, transparent);
+    --gitc-removed-line: color-mix(in oklab, var(--zui-color-destructive) 14%, transparent);
+    --gitc-filler-line: color-mix(in oklab, var(--zui-color-muted-foreground) 9%, transparent);
+    --gitc-added-word: color-mix(in oklab, var(--zui-color-success) 32%, transparent);
+    --gitc-removed-word: color-mix(in oklab, var(--zui-color-destructive) 30%, transparent);
+    --gitc-added-mark: var(--zui-color-success);
+    --gitc-removed-mark: var(--zui-color-destructive);
+}
+
+/* ---- Working copy ----------------------------------------------------------------------- */
+
+.gitc-stage {
+    outline: none;
+    background-color: color-mix(in oklab, var(--zui-color-muted) 18%, var(--zui-color-background));
+}
+
+.gitc-stage__rows {
+    position: relative;
+    flex: none;
+    transition: height var(--zui-motion-duration-normal) var(--zui-motion-ease-out);
+}
+
+/* Every row sits at the top and is moved into place, so a move is a slide. */
+.gitc-stage__slot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    transition: transform 260ms var(--zui-motion-ease-out);
+}
+
+.gitc-stage__head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 32px;
+    padding: 0 var(--zui-space-xs) 0 var(--zui-space-md);
+    white-space: nowrap;
+}
+
+.gitc-stage__head--staged {
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.gitc-stage__count {
+    display: block;
+    flex: none;
+    min-width: 2ch;
+    padding: 0 6px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted);
+    color: var(--zui-color-muted-foreground);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    line-height: 18px;
+    text-align: center;
+}
+
+.gitc-stage__none {
+    display: block;
+    height: 26px;
+    padding: 0 var(--zui-space-md);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    line-height: 26px;
+}
+
+.gitc-entry {
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    margin: 0 var(--zui-space-xs);
+    padding: 0 2px 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    cursor: default;
+    white-space: nowrap;
+}
+
+.gitc-entry__name {
+    flex: 0 1 auto;
+}
+
+.gitc-entry__dir {
+    flex: 1 1 0;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.gitc-entry__toggle.gitc-entry__toggle {
+    flex: none;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.gitc-entry:hover .gitc-entry__toggle.gitc-entry__toggle,
+.gitc-entry[data-picked="true"] .gitc-entry__toggle.gitc-entry__toggle {
+    opacity: 1;
+}
+
+/* ---- Composer --------------------------------------------------------------------------- */
+
+.gitc-composer {
+    flex: none;
+    height: 196px;
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 25%, var(--zui-color-background));
+}
+
+.gitc-composer__head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 38px;
+    padding: 0 var(--zui-space-md);
+    white-space: nowrap;
+}
+
+.gitc-composer__name {
+    flex: none;
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.gitc-composer__email {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.gitc-composer__amend {
+    display: flex;
+    flex-direction: row;
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-xs);
+    cursor: pointer;
+}
+
+/* The rulers and the placeholder are sized in this box's `ch`, the editor's own font. */
+.gitc-message {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0 var(--zui-space-md);
+    overflow: hidden;
+    border: 1px solid var(--zui-color-input);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-background);
+    font-family: var(--gallery-font-code);
+    font-size: var(--gitc-mono);
+    line-height: 1.6;
+    --gitc-message-pad: 10px;
+}
+
+.gitc-message:focus-within {
+    border-color: var(--zui-color-ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--zui-color-ring) 30%, transparent);
+}
+
+.gitc-message__editor {
+    padding: 6px var(--gitc-message-pad);
+    color: var(--zui-color-foreground);
+    font-family: var(--gallery-font-code);
+    font-size: var(--gitc-mono);
+    line-height: 1.6;
+    --editor-current-line: transparent;
+    --gitc-over-soft: color-mix(in oklab, var(--zui-color-warning) 30%, transparent);
+    --gitc-over-hard: color-mix(in oklab, var(--zui-color-destructive) 32%, transparent);
+    --gitc-over-blank: color-mix(in oklab, var(--zui-color-destructive) 12%, transparent);
+}
+
+.gitc-message__ruler {
+    position: absolute;
+    width: 1px;
+    pointer-events: none;
+}
+
+/* Column 50 is a hairline beside the summary line; column 72 is a rule the whole height. */
+.gitc-message__ruler--soft {
+    top: 4px;
+    left: calc(var(--gitc-message-pad) + 50ch);
+    height: calc(1.6em + 4px);
+    background-color: color-mix(in oklab, var(--zui-color-warning) 40%, transparent);
+    opacity: 0.6;
+}
+
+.gitc-message__ruler--hard {
+    top: 0;
+    bottom: 0;
+    left: calc(var(--gitc-message-pad) + 72ch);
+    background-color: color-mix(in oklab, var(--zui-color-border) 90%, transparent);
+}
+
+.gitc-message__placeholder {
+    position: absolute;
+    top: 6px;
+    left: var(--gitc-message-pad);
+    right: var(--gitc-message-pad);
+    color: var(--zui-color-muted-foreground);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.gitc-message__placeholder > * {
+    min-height: 1.6em;
+    white-space: nowrap;
+}
+
+.gitc-message__placeholder[data-on="true"] {
+    opacity: 1;
+}
+
+.gitc-composer__foot {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 46px;
+    padding: 0 var(--zui-space-md);
+    white-space: nowrap;
+}
+
+.gitc-composer__hint {
+    flex: 1 1 0;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.gitc-composer__hint[data-warn="true"] {
+    color: color-mix(in oklab, var(--zui-color-warning) 80%, var(--zui-color-foreground));
+}
+
+.gitc-composer__count {
+    flex: none;
+    min-width: 6ch;
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--gitc-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.gitc-composer__count[data-level="soft"] {
+    color: var(--zui-color-warning);
+}
+
+.gitc-composer__count[data-level="hard"] {
+    color: var(--zui-color-destructive);
+}
+
+.gitc-commit-button.gitc-commit-button {
+    flex: none;
+}
+
+/* ---- Status bar ------------------------------------------------------------------------- */
+
+.gitc-status {
+    position: relative;
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 28px;
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 40%, var(--zui-color-background));
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+/* Always there along the top edge; it fills while an operation runs and fades when it ends. */
+.gitc-status__track {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-slow) var(--zui-motion-ease-out);
+}
+
+.gitc-status__track[data-on="true"] {
+    opacity: 1;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.gitc-status__fill {
+    width: 100%;
+    height: 100%;
+    background-color: var(--zui-color-primary);
+    transform-origin: left center;
+    transition: transform 120ms linear;
+}
+
+/* The branch and its upstream have slots of their own, so a checkout moves nothing after them. */
+.gitc-status__branch {
+    flex: none;
+    align-items: center;
+    gap: 4px;
+    width: 13em;
+    color: var(--zui-color-foreground);
+}
+
+.gitc-status__head {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.gitc-status__sync {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+}
+
+.gitc-status__count {
+    min-width: 2ch;
+    color: var(--zui-color-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.gitc-status__upstream {
+    flex: none;
+    width: 13em;
+}
+
+.gitc-status__op {
+    flex: 1 1 0;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.gitc-status__dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted-foreground);
+}
+
+.gitc-status__op[data-tone="busy"] .gitc-status__dot {
+    background-color: var(--zui-color-primary);
+    animation: gitc-pulse 1.2s var(--zui-motion-ease-standard) infinite;
+}
+
+.gitc-status__op[data-tone="done"] .gitc-status__dot {
+    background-color: var(--zui-color-success);
+}
+
+.gitc-status__op[data-tone="failed"] .gitc-status__dot {
+    background-color: var(--zui-color-destructive);
+}
+
+.gitc-status__op[data-tone="busy"] .gitc-status__message {
+    color: var(--zui-color-foreground);
+}
+
+.gitc-status__op[data-tone="failed"] .gitc-status__message {
+    color: var(--zui-color-destructive);
+}
+
+@keyframes gitc-pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.35; }
+    100% { opacity: 1; }
+}
+
+.gitc-status__message {
+    font-family: var(--zui-type-family-mono);
+    font-size: 11px;
+}
+
+/* Wide enough for "99 unstaged · 99 staged". */
+.gitc-status__wc {
+    flex: none;
+    min-width: 21ch;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}

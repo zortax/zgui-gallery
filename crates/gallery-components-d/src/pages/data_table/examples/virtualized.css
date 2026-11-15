@@ -1,0 +1,8 @@
+.data-table-virtual {
+    width: 100%;
+}
+
+/* Pin the row height so it is exactly the row_size the window is computed from. */
+.data-table-virtual .zui-table__row .zui-table__cell.zui-table__cell {
+    height: 40px;
+}

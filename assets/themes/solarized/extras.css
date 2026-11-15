@@ -1,0 +1,13 @@
+/* Solarized: the classic. Fields are filled with the second background, tags are square, and
+ * the active tab is the primary blue. */
+
+/* Every selector ends in :not(.gallery-isolate *), so these rules stay out of the theme
+ * previews, which draw other themes inside this one. */
+
+:where(field).zui-field:not(.gallery-isolate *),
+:where(editor).zui-field:not(.gallery-isolate *),
+.zui-select.zui-select:not(.gallery-isolate *),
+.zui-native-select.zui-native-select:not(.gallery-isolate *) { background-color: var(--zui-color-muted); }
+.zui-badge.zui-badge:not(.gallery-isolate *) { border-radius: var(--zui-radius-sm); }
+.zui-tabs__trigger.zui-tabs__trigger[data-state="active"]:not(.gallery-isolate *) { color: var(--zui-color-primary); }
+.zui-card.zui-card:not(.gallery-isolate *) { box-shadow: var(--zui-shadow-xs); }

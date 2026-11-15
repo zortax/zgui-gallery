@@ -1,0 +1,1385 @@
+/* The window. It fills the example's fixed frame and never scrolls itself: the bin scrolls
+   up and down, and the timeline scrolls sideways by a transform. Figures are tabular
+   throughout, so a changing number keeps its width. */
+.vt {
+    --vt-pane: color-mix(in oklab, var(--zui-color-muted) 25%, var(--zui-color-background));
+    --vt-bar: color-mix(in oklab, var(--zui-color-muted) 45%, var(--zui-color-background));
+    --vt-well: color-mix(in oklab, var(--zui-color-foreground) 7%, var(--zui-color-background));
+    --vt-field: color-mix(in oklab, var(--zui-color-muted) 70%, transparent);
+    --vt-lane: color-mix(in oklab, var(--zui-color-foreground) 3%, var(--zui-color-background));
+    --vt-lane-sound: color-mix(in oklab, var(--zui-color-foreground) 5%, var(--zui-color-background));
+    --vt-hatch: color-mix(in oklab, var(--zui-color-foreground) 9%, transparent);
+    --vt-playhead: var(--zui-color-destructive);
+    --vt-snap: var(--zui-color-warning);
+    /* Clip colours are content, as an editor's clip colour labels are: the same hue in every
+       theme, mixed into the theme's background for the body. */
+    --vt-video: #4c79d8;
+    --vt-sound: #2f9e6e;
+    --vt-title: #8e5bd6;
+    /* The small print of a dense editor, a step or two under the theme's smallest size. */
+    --vt-small: calc(var(--zui-type-size-xs) - 2px);
+    --vt-tiny: calc(var(--zui-type-size-xs) - 3px);
+    --vt-video-h: 56px;
+    --vt-audio-h: 46px;
+    --vt-ruler-h: 28px;
+    --vt-head-w: 188px;
+    position: relative;
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Single-line labels ellipsize rather than wrap or push their neighbours. */
+.vt-bar__project,
+.vt-bar__meta,
+.vt-pane-head__meta,
+.vt-bin-row__name,
+.vt-bin-tile__name,
+.vt-panel__name,
+.vt-panel__meta,
+.vt-prop__label,
+.vt-prop__value,
+.vt-head__name,
+.vt-head__count,
+.vt-clip__name,
+.vt-ghost__name,
+.vt-ghost__hint,
+.vt-tl-bar__hint,
+.vt-status__selection {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Live figures: timecode everywhere, in the mono face with tabular figures. */
+.vt-timecode,
+.vt-marks__tc,
+.vt-tl__corner-tc,
+.vt-ruler__label,
+.vt-bin-row__length,
+.vt-bin-tile__badge,
+.vt-panel__meta,
+.vt-panel__cached,
+.vt-trim,
+.vt-status__length,
+.vt-status__cached,
+.vt-viewer__shuttle,
+.vt-clip__speed {
+    font-family: var(--zui-type-family-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.vt-tip {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+/* Things that come and go keep their place: hidden, never removed. */
+.vt-swap__item,
+.vt-ruler__range,
+.vt-lane-marks,
+.vt-drop,
+.vt-razor,
+.vt-trim,
+.vt-snap {
+    visibility: hidden;
+}
+
+.vt-swap__item[data-shown="true"],
+.vt-ruler__range[data-shown="true"],
+.vt-lane-marks[data-shown="true"],
+.vt-drop[data-shown="true"],
+.vt-razor[data-shown="true"],
+.vt-trim[data-shown="true"],
+.vt-snap[data-shown="true"] {
+    visibility: visible;
+}
+
+/* Two faces in one cell; only the one in use shows, so the cell keeps the size of the larger. */
+.vt-swap {
+    align-items: center;
+    justify-items: center;
+}
+
+/* Boxes that centre one thing: an icon, a letter, a picture. */
+.vt-swap__item,
+.vt-bar__logo,
+.vt-panel__icon,
+.vt-thumb,
+.vt-viewer__screen,
+.vt-field__scrub {
+}
+
+/* ---- Bars ---------------------------------------------------------------------------------- */
+
+/* Every bar is at least its own height and grows with a theme whose controls are taller; a
+   bar's height never depends on what it says. */
+.vt-bar,
+.vt-pane-head,
+.vt-marks,
+.vt-transport,
+.vt-tl-bar,
+.vt-status {
+    flex: none;
+    align-items: center;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    white-space: nowrap;
+}
+
+.vt-bar > .zui-tooltip-trigger,
+.vt-bar > .zui-button,
+.vt-marks > *,
+.vt-transport > *,
+.vt-tl-bar > *,
+.vt-status > * {
+    flex: none;
+}
+
+.vt-bar,
+.vt-marks,
+.vt-transport,
+.vt-tl-bar,
+.vt-status {
+    background-color: var(--vt-bar);
+}
+
+.vt-bar__divider,
+.vt-tl-bar__divider,
+.vt-status__divider {
+    width: 1px;
+    height: 20px;
+    margin: 0 var(--zui-space-xs);
+    background-color: var(--zui-color-border);
+}
+
+.vt-bar {
+    gap: 2px;
+    min-height: 46px;
+    padding-left: var(--zui-space-md);
+    padding-right: var(--zui-space-sm);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.vt-bar__brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.vt-bar__logo,
+.vt-panel__icon {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--zui-radius-md);
+}
+
+/* The app's mark is content: a clapperboard on a film-red tile, the same in every theme. */
+.vt-bar__logo {
+    background-image: linear-gradient(135deg, #e5484d, #f76b15 55%, #ffb224);
+    color: #ffffff;
+}
+
+.vt-bar__titles {
+    min-width: 0;
+    gap: 1px;
+}
+
+.vt-bar__project {
+    font-weight: var(--zui-type-weight-semibold);
+    line-height: 1.2;
+}
+
+.vt-bar__meta {
+    font-size: var(--zui-type-size-xs);
+    line-height: 1.2;
+    color: var(--zui-color-muted-foreground);
+}
+
+.vt-bar__export.vt-bar__export {
+    gap: var(--zui-space-xs);
+    margin-left: var(--zui-space-xs);
+}
+
+/* ---- The three panes ----------------------------------------------------------------------- */
+
+/* The bin, the viewer and the inspector lay their parts into one grid, so the three headings
+   share a row and stay level even when one holds a taller control. */
+.vt__top {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1fr) 268px;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.vt-bin,
+.vt-viewer,
+.vt-inspector {
+    display: contents;
+}
+
+.vt-bin > *,
+.vt-viewer > *,
+.vt-inspector > * {
+    min-width: 0;
+    min-height: 0;
+    background-color: var(--vt-pane);
+}
+
+.vt-bin > * {
+    grid-column: 1;
+    border-right: 1px solid var(--zui-color-border);
+}
+
+.vt-viewer > * {
+    grid-column: 2;
+}
+
+.vt-inspector > * {
+    grid-column: 3;
+    border-left: 1px solid var(--zui-color-border);
+}
+
+.vt-pane-head {
+    grid-row: 1;
+    gap: var(--zui-space-sm);
+    min-height: 34px;
+    padding-left: var(--zui-space-sm);
+    padding-right: var(--zui-space-xs);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.vt-bin__views-stack,
+.vt-inspector__panes {
+    grid-row: 2 / 5;
+}
+
+.vt-pane-head__title {
+    flex: none;
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.vt-pane-head__meta {
+    flex: 0 1 auto;
+    min-width: 2ch;
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.vt-bin__views,
+.vt-bin__head > .vt-pane-head__meta {
+    flex: none;
+}
+
+/* Alternative views share one cell and cross-fade: the bin's list and grid, and the
+   inspector's clip and project settings. The view fading out is still visible for a moment,
+   so it lets presses through to the one fading in. */
+.vt-bin__views-stack,
+.vt-inspector__panes {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+}
+
+.vt-bin__list,
+.vt-bin__grid,
+.vt-inspector__pane {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        visibility var(--zui-motion-duration-normal);
+}
+
+.vt-bin__list[data-shown="true"],
+.vt-bin__grid[data-shown="true"],
+.vt-inspector__pane[data-shown="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ---- Media bin ----------------------------------------------------------------------------- */
+
+/* Each view keeps its gutter, so neither's width depends on how long it is. */
+.vt-bin__list,
+.vt-bin__grid {
+    overflow-y: scroll;
+    padding: var(--zui-space-xs);
+}
+
+/* The settings are as long in every state; a theme with large controls may scroll them. */
+.vt-inspector__pane {
+    overflow-y: auto;
+}
+
+.vt-bin__list {
+    gap: 1px;
+}
+
+.vt-bin__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-content: start;
+    gap: var(--zui-space-xs);
+}
+
+.vt-bin-row,
+.vt-bin-tile {
+    display: flex;
+    border-radius: var(--zui-radius-md);
+    cursor: grab;
+    transition: background-color var(--zui-motion-duration-fast), opacity var(--zui-motion-duration-fast);
+}
+
+.vt-bin-row:hover,
+.vt-bin-tile:hover {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 7%, transparent);
+}
+
+.vt-bin-row:focus-visible,
+.vt-bin-tile:focus-visible,
+.vt-lanes:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.vt-bin-row[data-dragging="true"],
+.vt-bin-tile[data-dragging="true"] {
+    opacity: 0.5;
+}
+
+.vt-bin-row {
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 42px;
+    padding: 0 var(--zui-space-xs);
+}
+
+.vt-bin-row__thumb.vt-thumb {
+    flex: none;
+    width: 52px;
+    height: 29px;
+}
+
+.vt-bin-row__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.vt-bin-row__name,
+.vt-bin-tile__name {
+    font-size: var(--zui-type-size-xs);
+    line-height: 1.2;
+}
+
+.vt-bin-row__meta {
+    align-items: center;
+    gap: 4px;
+    color: var(--zui-color-muted-foreground);
+}
+
+.vt-bin-row__meta .zui-icon.zui-icon {
+    width: 11px;
+    height: 11px;
+}
+
+.vt-bin-row__length {
+    font-size: var(--vt-small);
+    line-height: 1.2;
+}
+
+.vt-bin-tile {
+    flex-direction: column;
+    gap: 3px;
+    padding: 4px;
+}
+
+.vt-bin-tile__poster {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.vt-bin-tile__thumb.vt-thumb {
+    width: 100%;
+    height: 100%;
+}
+
+/* The length over the poster is part of the picture: light on a dark plate in every theme. */
+.vt-bin-tile__badge {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    align-items: center;
+    gap: 3px;
+    padding: 0 4px;
+    border-radius: var(--zui-radius-sm);
+    background-color: rgb(0 0 0 / 0.62);
+    color: #ffffff;
+    font-size: var(--vt-tiny);
+    line-height: 15px;
+}
+
+.vt-bin-tile__badge .zui-icon.zui-icon {
+    width: 9px;
+    height: 9px;
+}
+
+/* ---- Poster frames ------------------------------------------------------------------------- */
+
+/* The posters are content: drawn in each source's own colours. */
+.vt-thumb {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--zui-radius-sm);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18);
+    color: rgb(255 255 255 / 0.9);
+}
+
+.vt-thumb .zui-icon.zui-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.vt-thumb__sun,
+.vt-thumb__base,
+.vt-thumb__square {
+    position: absolute;
+}
+
+.vt-thumb__sun {
+    left: 28%;
+    top: 20%;
+    width: 18%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: #fff4d6;
+    box-shadow: 0 0 6px rgb(255 236 190 / 0.8);
+}
+
+.vt-thumb__base {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 25%;
+    background-image: linear-gradient(90deg, #00214c 0%, #00214c 18%, #ffffff 18%, #ffffff 36%,
+        #32006a 36%, #32006a 54%, #121212 54%, #121212 100%);
+}
+
+.vt-thumb__square {
+    right: 12%;
+    top: 16%;
+    width: 20%;
+    aspect-ratio: 1;
+    background-color: rgb(0 0 0 / 0.32);
+    transform: rotate(18deg);
+}
+
+/* ---- Viewer -------------------------------------------------------------------------------- */
+
+.vt-viewer__shuttle {
+    flex: none;
+    min-width: 9ch;
+    text-align: right;
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.vt-viewer__shuttle[data-playing="true"] {
+    color: var(--zui-color-primary);
+}
+
+.vt-viewer__proxy {
+    flex: none;
+    min-width: 10ch;
+    padding: 1px 6px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--vt-field);
+    font-size: var(--vt-small);
+    text-align: center;
+    color: var(--zui-color-muted-foreground);
+}
+
+/* The screen is black in every theme, as a monitor is. */
+.vt-viewer > .vt-viewer__screen {
+    grid-row: 2;
+    position: relative;
+    overflow: hidden;
+    padding: var(--zui-space-sm);
+    background-color: #08080a;
+}
+
+.vt-viewer__frame {
+    flex: none;
+    display: flex;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07);
+    background-color: #000000;
+}
+
+.vt-viewer__picture {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+}
+
+.vt-viewer__gap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    margin-top: -9px;
+    text-align: center;
+    font-size: var(--zui-type-size-xs);
+    color: rgb(255 255 255 / 0.45);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-normal);
+}
+
+.vt-viewer__gap[data-shown="true"] {
+    opacity: 1;
+}
+
+/* ---- Marks and transport ------------------------------------------------------------------- */
+
+.vt-viewer > .vt-marks {
+    grid-row: 3;
+    gap: var(--zui-space-xs);
+    min-height: 36px;
+    padding-left: var(--zui-space-xs);
+    padding-right: var(--zui-space-xs);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: var(--vt-bar);
+}
+
+.vt-marks__tc {
+    min-width: 11ch;
+    font-size: var(--zui-type-size-xs);
+}
+
+.vt-marks > .vt-marks__length {
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.vt-viewer > .vt-transport {
+    grid-row: 4;
+    gap: 1px;
+    min-height: 48px;
+    padding-left: var(--zui-space-xs);
+    padding-right: var(--zui-space-sm);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: var(--vt-bar);
+}
+
+.vt-transport__play.vt-transport__play {
+    margin: 0 4px;
+}
+
+.vt-transport__play[data-playing="true"].vt-transport__play {
+    color: var(--zui-color-primary);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 16%, transparent);
+}
+
+.vt-timecode {
+    margin-left: auto;
+    min-width: 11ch;
+    padding: 3px 8px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--vt-well);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.15);
+    font-size: 18px;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-align: right;
+}
+
+/* ---- Inspector ----------------------------------------------------------------------------- */
+
+.vt-panel {
+    gap: 10px;
+    padding: var(--zui-space-sm) var(--zui-space-md);
+}
+
+.vt-panel__head {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-height: 38px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.vt-panel__icon {
+    background-color: var(--vt-field);
+    color: var(--zui-color-muted-foreground);
+}
+
+.vt-panel__titles {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.vt-panel__name {
+    font-weight: var(--zui-type-weight-semibold);
+    line-height: 1.2;
+}
+
+.vt-panel__meta {
+    font-size: var(--vt-small);
+    line-height: 1.2;
+    color: var(--zui-color-muted-foreground);
+}
+
+.vt-panel__reset.vt-panel__reset,
+.vt-panel__clear.vt-panel__clear {
+    flex: none;
+    gap: 4px;
+}
+
+.vt-section {
+    gap: 4px;
+}
+
+.vt-section__title,
+.vt-tl__corner-label,
+.vt-marks__label {
+    font-size: var(--vt-small);
+    color: var(--zui-color-muted-foreground);
+}
+
+.vt-section__title {
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.vt-prop {
+    align-items: center;
+    gap: 6px;
+    min-height: 26px;
+}
+
+.vt-prop__label {
+    flex: none;
+    width: 60px;
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.vt-prop__value {
+    flex: 1 1 auto;
+    text-align: right;
+    font-size: var(--zui-type-size-xs);
+}
+
+.vt-prop__value.vt-panel__cached {
+    font-size: var(--vt-small);
+}
+
+.vt-choice {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* ---- Scrubbable fields --------------------------------------------------------------------- */
+
+.vt-field {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 26px;
+    align-items: center;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--vt-field);
+    box-shadow: inset 0 0 0 1px transparent;
+    transition: box-shadow var(--zui-motion-duration-fast), opacity var(--zui-motion-duration-fast);
+}
+
+.vt-field:hover {
+    box-shadow: inset 0 0 0 1px var(--zui-color-border);
+}
+
+.vt-field[data-off="true"] {
+    opacity: 0.45;
+}
+
+.vt-field__scrub {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 100%;
+    padding: 0 2px 0 4px;
+    font-size: var(--vt-small);
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-muted-foreground);
+    cursor: ew-resize;
+}
+
+.vt-field__scrub[data-scrubbing="true"],
+.vt-field__scrub:hover {
+    color: var(--zui-color-foreground);
+}
+
+.vt-field[data-off="true"] .vt-field__scrub {
+    cursor: default;
+}
+
+.vt-field__input.vt-field__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    height: 100%;
+    min-height: 0;
+    padding: 0 2px 0 0;
+    border: none;
+    box-shadow: none;
+    background-color: transparent;
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.vt-field__unit {
+    flex: none;
+    padding-right: 6px;
+    font-size: var(--vt-small);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* ---- Timeline ------------------------------------------------------------------------------ */
+
+.vt-tl {
+    flex: none;
+    background-color: var(--vt-pane);
+}
+
+.vt-tl-bar {
+    gap: 2px;
+    min-height: 40px;
+    padding-left: var(--zui-space-sm);
+    padding-right: var(--zui-space-sm);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.vt-tl-bar__tools {
+    margin-right: var(--zui-space-xs);
+}
+
+/* What a press does with the tool in hand; it takes the room left. */
+.vt-tl-bar > .vt-tl-bar__hint {
+    flex: 1 1 auto;
+    padding: 0 var(--zui-space-sm);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.vt-tl-bar__zoom.vt-tl-bar__zoom {
+    width: 110px;
+    margin: 0 var(--zui-space-xs);
+}
+
+.vt-tl__body {
+    flex: none;
+}
+
+.vt-tl__heads,
+.vt-tl__foot-corner {
+    flex: none;
+    width: var(--vt-head-w);
+    border-right: 1px solid var(--zui-color-border);
+    background-color: var(--vt-bar);
+}
+
+.vt-tl__corner {
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-xs);
+    height: var(--vt-ruler-h);
+    padding: 0 var(--zui-space-sm);
+    border-bottom: 1px solid var(--zui-color-border);
+    box-sizing: border-box;
+}
+
+/* The corner's length is the ruler's sample: the labels keep its width apart. */
+.vt-tl__corner-tc,
+.vt-ruler__label {
+    font-size: var(--vt-small);
+    white-space: nowrap;
+}
+
+/* Each track's row height, and where the things placed on it sit in the lanes. */
+.vt [data-track] {
+    --vt-row-h: var(--vt-video-h);
+    --vt-row-top: 0px;
+}
+
+.vt [data-track="V1"] {
+    --vt-row-top: var(--vt-video-h);
+}
+
+.vt [data-track="A1"] {
+    --vt-row-h: var(--vt-audio-h);
+    --vt-row-top: calc(var(--vt-video-h) * 2);
+}
+
+.vt [data-track="A2"] {
+    --vt-row-h: var(--vt-audio-h);
+    --vt-row-top: calc(var(--vt-video-h) * 2 + var(--vt-audio-h));
+}
+
+/* A header and a lane are exactly as tall as the track, border included. */
+.vt-head,
+.vt-lane {
+    flex: none;
+    box-sizing: border-box;
+    height: var(--vt-row-h);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.vt-head[data-locked="true"],
+.vt-lane[data-locked="true"] {
+    background-image: repeating-linear-gradient(135deg, transparent 0px, transparent 6px,
+        var(--vt-hatch) 6px, var(--vt-hatch) 7px);
+}
+
+.vt-head {
+    --vt-code: var(--vt-video);
+    align-items: center;
+    gap: 6px;
+    padding: 0 4px 0 var(--zui-space-sm);
+}
+
+.vt-head[data-kind="audio"] {
+    --vt-code: var(--vt-sound);
+}
+
+.vt-head__code {
+    flex: none;
+    min-width: 26px;
+    padding: 2px 0;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--vt-code) 24%, transparent);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--vt-small);
+    font-weight: var(--zui-type-weight-semibold);
+    text-align: center;
+}
+
+.vt-head__titles {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 1px;
+}
+
+.vt-head__name {
+    font-size: var(--zui-type-size-xs);
+    line-height: 1.2;
+}
+
+.vt-head__count {
+    font-size: var(--vt-small);
+    line-height: 1.2;
+    color: var(--zui-color-muted-foreground);
+}
+
+.vt-head__switches {
+    flex: none;
+    align-items: center;
+    gap: 1px;
+}
+
+.vt-head__switches .vt-switch.vt-switch {
+    width: 22px;
+    min-width: 22px;
+    height: 22px;
+    padding: 0;
+    font-size: var(--vt-small);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.vt-switch .zui-icon.zui-icon {
+    width: 13px;
+    height: 13px;
+}
+
+.vt-head__switches .vt-switch--mute.vt-switch:checked {
+    color: var(--zui-color-warning-foreground);
+    background-color: var(--zui-color-warning);
+}
+
+.vt-head__switches .vt-switch--solo.vt-switch:checked {
+    color: var(--zui-color-primary-foreground);
+    background-color: var(--zui-color-primary);
+}
+
+.vt-tl__stage {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* ---- Ruler --------------------------------------------------------------------------------- */
+
+.vt-ruler {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    height: var(--vt-ruler-h);
+    overflow: hidden;
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--vt-bar);
+    color: var(--zui-color-muted-foreground);
+    cursor: col-resize;
+}
+
+.vt-ruler__ticks,
+.vt-ruler__label,
+.vt-ruler__range,
+.vt-ruler__cached {
+    position: absolute;
+    left: 0;
+}
+
+.vt-ruler__ticks {
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.vt-ruler__label {
+    top: 3px;
+    line-height: 12px;
+}
+
+.vt-ruler__range {
+    top: 0;
+    bottom: 0;
+    background-color: color-mix(in oklab, var(--zui-color-primary) 16%, transparent);
+    box-shadow: inset 1px 0 0 var(--zui-color-primary), inset -1px 0 0 var(--zui-color-primary);
+}
+
+.vt-ruler__cached {
+    bottom: 0;
+    height: 3px;
+    background-color: var(--zui-color-success);
+}
+
+/* ---- Lanes and clips ----------------------------------------------------------------------- */
+
+.vt-lanes {
+    position: relative;
+    flex: none;
+    height: calc(var(--vt-video-h) * 2 + var(--vt-audio-h) * 2);
+    overflow: hidden;
+}
+
+.vt-lanes[data-cursor="move"] {
+    cursor: grab;
+}
+
+.vt-lanes[data-cursor="trim"] {
+    cursor: ew-resize;
+}
+
+.vt-lanes[data-cursor="razor"] {
+    cursor: crosshair;
+}
+
+.vt-lanes__rows,
+.vt-lanes__world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.vt-lanes__rows {
+    right: 0;
+}
+
+.vt-lanes__world {
+    width: 1px;
+}
+
+.vt-lane {
+    background-color: var(--vt-lane);
+}
+
+.vt-lane[data-track="A1"],
+.vt-lane[data-track="A2"] {
+    background-color: var(--vt-lane-sound);
+}
+
+/* Everything placed on a track takes the track's top, and all but the readout its height. */
+.vt-clip,
+.vt-drop,
+.vt-razor,
+.vt-trim {
+    position: absolute;
+    left: 0;
+    top: var(--vt-row-top);
+}
+
+.vt-clip,
+.vt-drop,
+.vt-razor {
+    height: calc(var(--vt-row-h) - 1px);
+}
+
+.vt-clip {
+    --vt-clip: var(--vt-video);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--vt-clip) 42%, var(--zui-color-background));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--vt-clip) 70%, var(--zui-color-background));
+    transition: opacity var(--zui-motion-duration-fast);
+}
+
+.vt-clip[data-kind="audio"] {
+    --vt-clip: var(--vt-sound);
+}
+
+.vt-clip[data-kind="title"] {
+    --vt-clip: var(--vt-title);
+}
+
+/* Selection is an outline drawn inside the clip, over its label and pictures. */
+.vt-clip[data-selected="true"] {
+    outline: 2px solid var(--zui-color-foreground);
+    outline-offset: -2px;
+}
+
+.vt-clip[data-active="true"] {
+    z-index: 2;
+    opacity: 0.92;
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.35);
+}
+
+.vt-clip[data-off="true"] {
+    opacity: 0.38;
+}
+
+.vt-clip__label {
+    flex: none;
+    align-items: center;
+    gap: 4px;
+    height: 17px;
+    padding: 0 6px;
+    background-color: color-mix(in oklab, var(--vt-clip) 78%, var(--zui-color-background));
+    color: #ffffff;
+    font-size: var(--vt-small);
+    line-height: 17px;
+    white-space: nowrap;
+}
+
+.vt-clip__link {
+    display: none;
+    flex: none;
+}
+
+.vt-clip__link[data-shown="true"] {
+    display: flex;
+}
+
+.vt-clip__link .zui-icon.zui-icon {
+    width: 10px;
+    height: 10px;
+}
+
+.vt-clip__name {
+    flex: 0 1 auto;
+}
+
+.vt-clip__speed {
+    flex: none;
+    margin-left: auto;
+    opacity: 0.8;
+}
+
+.vt-clip__thumbs,
+.vt-clip__wave {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+}
+
+.vt-clip__wave {
+    color: color-mix(in oklab, var(--vt-sound) 55%, var(--zui-color-foreground));
+}
+
+/* The trim handle under the pointer, or being dragged, lights up. */
+.vt-clip__edge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background-color: transparent;
+    transition: background-color var(--zui-motion-duration-fast);
+}
+
+.vt-clip__edge--head {
+    left: 0;
+}
+
+.vt-clip__edge--tail {
+    right: 0;
+}
+
+.vt-clip__edge[data-hot="true"] {
+    background-color: rgb(255 255 255 / 0.4);
+}
+
+.vt-lane-marks {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background-color: color-mix(in oklab, var(--zui-color-primary) 7%, transparent);
+}
+
+.vt-drop {
+    --vt-drop: var(--zui-color-primary);
+    z-index: 3;
+    box-sizing: border-box;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--vt-drop) 20%, transparent);
+    box-shadow: inset 0 0 0 2px var(--vt-drop);
+}
+
+.vt-drop[data-insert="true"] {
+    --vt-drop: var(--vt-snap);
+}
+
+.vt-razor {
+    z-index: 3;
+    width: 2px;
+    margin-left: -1px;
+    background-color: var(--vt-playhead);
+}
+
+/* The trim readout floats at the top of the track, beside the edge being dragged. */
+.vt-trim {
+    z-index: 4;
+    align-items: center;
+    gap: 6px;
+    height: 18px;
+    margin-top: 19px;
+    padding: 0 6px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--zui-color-foreground);
+    color: var(--zui-color-background);
+    box-shadow: var(--zui-shadow-md);
+    font-size: var(--vt-small);
+    white-space: nowrap;
+}
+
+.vt-trim__delta {
+    opacity: 0.7;
+}
+
+/* ---- Playhead and snap line ---------------------------------------------------------------- */
+
+/* Both lie over the ruler and the clips, which take presses through them. */
+.vt-snap,
+.vt-playhead,
+.vt-playhead__head,
+.vt-playhead__line {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.vt-snap,
+.vt-playhead {
+    bottom: 0;
+    width: 1px;
+    pointer-events: none;
+}
+
+.vt-snap {
+    z-index: 4;
+    margin-left: -0.5px;
+    background-color: var(--vt-snap);
+}
+
+.vt-playhead {
+    z-index: 5;
+}
+
+.vt-playhead__head {
+    left: -6px;
+    width: 13px;
+    height: 13px;
+    border-radius: 2px 2px 7px 7px;
+    background-color: var(--vt-playhead);
+}
+
+.vt-playhead__line {
+    top: 10px;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--vt-playhead);
+}
+
+/* ---- Scroll bar ---------------------------------------------------------------------------- */
+
+.vt-tl__foot {
+    flex: none;
+    height: 14px;
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.vt-scrollbar {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    background-color: var(--vt-well);
+}
+
+.vt-scrollbar__thumb {
+    position: absolute;
+    left: 0;
+    top: 3px;
+    bottom: 3px;
+    border-radius: 999px;
+    background-color: color-mix(in oklab, var(--zui-color-muted-foreground) 45%, transparent);
+    transition: background-color var(--zui-motion-duration-fast);
+}
+
+.vt-scrollbar:hover .vt-scrollbar__thumb,
+.vt-scrollbar__thumb[data-dragging="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-muted-foreground) 75%, transparent);
+}
+
+/* ---- Drag ghost ---------------------------------------------------------------------------- */
+
+/* It follows the pointer, so it lets the pointer through to what it is over. */
+.vt-ghost {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 20;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    max-width: 280px;
+    padding: 6px 10px 6px 6px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-popover);
+    color: var(--zui-color-popover-foreground);
+    box-shadow: var(--zui-shadow-lg);
+    pointer-events: none;
+}
+
+.vt-ghost__thumb.vt-thumb {
+    flex: none;
+    width: 48px;
+    height: 27px;
+}
+
+.vt-ghost__text {
+    min-width: 0;
+    gap: 1px;
+}
+
+.vt-ghost__name {
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.vt-ghost__hint {
+    font-size: var(--vt-small);
+    color: var(--zui-color-muted-foreground);
+}
+
+.vt-ghost[data-landing="true"] .vt-ghost__hint {
+    color: var(--zui-color-primary);
+}
+
+/* ---- Status line --------------------------------------------------------------------------- */
+
+.vt-status {
+    gap: var(--zui-space-sm);
+    min-height: 26px;
+    padding-left: var(--zui-space-md);
+    padding-right: var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.vt-status > .vt-status__divider {
+    height: 12px;
+    margin: 0;
+}
+
+.vt-status__length {
+    min-width: 11ch;
+}
+
+.vt-status__length,
+.vt-status__selection,
+.vt-status__cached {
+    color: var(--zui-color-foreground);
+}
+
+.vt-status > .vt-status__selection {
+    flex: 1 1 auto;
+}
+
+.vt-status__proxy {
+    min-width: 10ch;
+}
+
+.vt-status__meter {
+    width: 56px;
+    height: 5px;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: var(--vt-field);
+}
+
+.vt-status__fill {
+    width: 100%;
+    height: 100%;
+    background-color: var(--zui-color-success);
+    transform-origin: 0 50%;
+}
+
+.vt-status__cached {
+    min-width: 4ch;
+    text-align: right;
+}

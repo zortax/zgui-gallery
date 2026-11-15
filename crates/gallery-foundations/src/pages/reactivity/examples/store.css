@@ -1,0 +1,38 @@
+.mixer {
+    width: 480px;
+    gap: var(--zui-space-md);
+}
+
+.mixer__channel {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.mixer__name {
+    width: 64px;
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.mixer__track {
+    flex: 1 1 auto;
+    height: 8px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted);
+    overflow: hidden;
+}
+
+.mixer__fill {
+    height: 100%;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-primary);
+    transition: width var(--zui-motion-duration-normal) var(--zui-motion-ease-out);
+}
+
+.mixer__renders {
+    width: 96px;
+    text-align: right;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

@@ -1,0 +1,65 @@
+.toggles {
+    width: 360px;
+    gap: var(--zui-space-lg);
+}
+
+.task {
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    transition: border-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        background-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.task__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.task__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.task__meta {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.task__pin,
+.task__flame {
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-out),
+        transform var(--zui-motion-duration-normal) var(--zui-motion-ease-out);
+}
+
+.task.pinned .task__pin {
+    opacity: 1;
+    transform: scale(1);
+    color: var(--zui-color-info);
+}
+
+.task.urgent {
+    border-color: var(--zui-color-destructive);
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 7%, var(--zui-color-card));
+}
+
+.task.urgent .task__flame {
+    opacity: 1;
+    transform: scale(1);
+    color: var(--zui-color-destructive);
+}
+
+.task.done {
+    opacity: 0.6;
+}
+
+.task.done .task__title {
+    text-decoration-line: line-through;
+}

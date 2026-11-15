@@ -1,0 +1,19 @@
+.table-sorting {
+    width: 100%;
+}
+
+/* The header label is a button that cycles the column's sort. */
+.table-sorting__sort.table-sorting__sort {
+    margin-left: calc(var(--zui-space-sm) * -1);
+    padding: 0 var(--zui-space-sm);
+    gap: var(--zui-space-xs);
+}
+
+.table-sorting__icon {
+    color: var(--zui-color-muted-foreground);
+}
+
+.table-sorting__head[data-sort="ascending"] .table-sorting__icon,
+.table-sorting__head[data-sort="descending"] .table-sorting__icon {
+    color: var(--zui-color-foreground);
+}

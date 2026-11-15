@@ -1,0 +1,28 @@
+.subtree {
+    gap: var(--zui-space-lg);
+}
+
+.subtree__panel {
+    width: 240px;
+    align-items: flex-start;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.subtree__panel--danger {
+    border-color: color-mix(in oklab, var(--zui-color-destructive) 50%, var(--zui-color-border));
+}
+
+.subtree__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.subtree__switch {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+}

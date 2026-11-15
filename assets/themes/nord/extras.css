@@ -1,0 +1,22 @@
+/* Nord: calm and frosty. Hairlines carry a hint of frost, fields are tinted ice, and floating
+ * surfaces are frosted glass that lets the page show through. */
+
+/* Every selector ends in :not(.gallery-isolate *), so these rules stay out of the theme
+ * previews, which draw other themes inside this one. */
+
+.zui-card.zui-card:not(.gallery-isolate *) {
+    box-shadow: inset 0 1px 0 oklch(1 0 0 / 5%), var(--zui-shadow-sm);
+}
+:where(field).zui-field:not(.gallery-isolate *),
+:where(editor).zui-field:not(.gallery-isolate *),
+.zui-select.zui-select:not(.gallery-isolate *) {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 5%, transparent);
+}
+.zui-surface.zui-surface:not(.gallery-isolate *) {
+    --zui-surface-fill: color-mix(in oklab, var(--zui-color-popover) 94%, transparent);
+    backdrop-filter: blur(14px);
+}
+.zui-tabs__trigger.zui-tabs__trigger[data-state="active"]:not(.gallery-isolate *) {
+    box-shadow: inset 0 -2px 0 var(--zui-color-primary);
+}
+.zui-badge.zui-badge:not(.gallery-isolate *) { border-radius: var(--zui-radius-sm); letter-spacing: 0.01em; }

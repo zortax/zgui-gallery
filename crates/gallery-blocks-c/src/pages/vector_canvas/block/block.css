@@ -1,0 +1,1188 @@
+/* The window. It fills the example's fixed frame and never scrolls itself. Figures are tabular
+   throughout, so a changing number keeps its width. */
+.vc {
+    --vc-pane: color-mix(in oklab, var(--zui-color-muted) 25%, var(--zui-color-background));
+    --vc-bar: color-mix(in oklab, var(--zui-color-muted) 45%, var(--zui-color-background));
+    --vc-canvas: color-mix(in oklab, var(--zui-color-muted) 70%, var(--zui-color-background));
+    --vc-field: color-mix(in oklab, var(--zui-color-muted) 70%, transparent);
+    /* The canvas chrome sits on the document's own colours, which are content and the same in
+       every theme, so the selection blue and the guide magenta are fixed too, as in every
+       design tool. */
+    --vc-select: #0d99ff;
+    --vc-guide: #f53dc2;
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.vc__body {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Single-line labels ellipsize rather than wrap or push their neighbours. */
+.vc-toolbar__file,
+.vc-toolbar__page,
+.vc-pane-head__meta,
+.vc-layer__name,
+.vc-inspector__title,
+.vc-inspector__meta,
+.vc-frame-label__name,
+.vc-status__count,
+.vc-status__hint,
+.vc-setting__label {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Secondary text. */
+.vc-toolbar__page,
+.vc-pane-head__meta,
+.vc-inspector__meta,
+.vc-section__title,
+.vc-stat__label,
+.vc-status,
+.vc-field__scrub,
+.vc-swatches__title {
+    color: var(--zui-color-muted-foreground);
+}
+
+/* ---- Toolbar ----------------------------------------------------------------------------- */
+
+.vc-toolbar {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    height: 46px;
+    padding: 0 var(--zui-space-sm) 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--vc-bar);
+}
+
+.vc-toolbar__brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 190px;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    margin-right: var(--zui-space-xs);
+}
+
+.vc-toolbar__logo {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--zui-radius-md);
+    background-image: linear-gradient(135deg, #1f3b2d, #2f6b4f 55%, #8fc7a8);
+    color: #ffffff;
+}
+
+.vc-toolbar__titles {
+    min-width: 0;
+    gap: 1px;
+}
+
+.vc-toolbar__file {
+    font-weight: var(--zui-type-weight-semibold);
+    line-height: 1.2;
+}
+
+.vc-toolbar__page {
+    font-size: var(--zui-type-size-xs);
+    line-height: 1.2;
+}
+
+.vc-toolbar__divider {
+    flex: none;
+    width: 1px;
+    height: 20px;
+    margin: 0 var(--zui-space-xs);
+    background-color: var(--zui-color-border);
+}
+
+.vc-tools.vc-tools {
+    flex: none;
+}
+
+.vc-tools__item.vc-tools__item {
+    padding: 0;
+    width: 30px;
+    min-width: 30px;
+}
+
+.vc-tools__item.vc-tools__item[data-state="on"] {
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.vc-zoom.vc-zoom {
+    gap: 2px;
+    padding: 0 var(--zui-space-xs) 0 var(--zui-space-sm);
+}
+
+/* Wide enough for "1600%", so the menu's trigger never changes width. */
+.vc-zoom__value {
+    min-width: 5ch;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-tip {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+/* ---- Pane headings ----------------------------------------------------------------------- */
+
+.vc-pane-head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: 46px;
+    padding: 0 var(--zui-space-xs) 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.vc-pane-head__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.vc-pane-head__title,
+.vc-section__title {
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.vc-pane-head__title {
+    color: var(--zui-color-foreground);
+}
+
+.vc-pane-head__meta {
+    font-size: var(--zui-type-size-xs);
+}
+
+/* ---- Layers ------------------------------------------------------------------------------ */
+
+/* Sized in the pane's own type, so names keep their room in a theme with large text. */
+.vc-layers {
+    flex: none;
+    width: max(196px, 14em);
+    min-height: 0;
+    border-right: 1px solid var(--zui-color-border);
+    background-color: var(--vc-pane);
+}
+
+/* The gutter is always there, so the rows keep their width as folding changes the list's
+   length. */
+.vc-layers__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: scroll;
+    padding: var(--zui-space-xs) 2px var(--zui-space-sm) var(--zui-space-xs);
+}
+
+.vc-layers__rows {
+    position: relative;
+    flex: none;
+}
+
+.vc-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+    padding: 0 2px 0 calc(4px + var(--vc-indent, 0px));
+    border-radius: var(--zui-radius-sm);
+    /* The toggles floating over the name take the row's own colour. */
+    --vc-row: var(--vc-pane);
+    background-color: var(--vc-row);
+    color: var(--zui-color-foreground);
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        background-color var(--zui-motion-duration-fast);
+}
+
+.vc-layer:hover {
+    --vc-row: color-mix(in oklab, var(--zui-color-accent) 70%, var(--vc-pane));
+}
+
+.vc-layer[data-within="true"] {
+    --vc-row: color-mix(in oklab, var(--vc-select) 8%, var(--vc-pane));
+}
+
+.vc-layer[data-selected="true"] {
+    --vc-row: color-mix(in oklab, var(--vc-select) 24%, var(--vc-pane));
+}
+
+.vc-layer:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.vc-layer[data-kind="frame"] .vc-layer__name {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.vc-layer__twisty {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.vc-layer__twisty .zui-icon.zui-icon,
+.vc-layer__toggle .zui-icon.zui-icon {
+    width: 12px;
+    height: 12px;
+}
+
+.vc-layer__twisty > * {
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.vc-layer__twisty[data-open="true"] > * {
+    transform: rotate(90deg);
+}
+
+.vc-layer__twisty:hover {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-foreground);
+}
+
+.vc-layer__icon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    color: var(--zui-color-muted-foreground);
+}
+
+.vc-layer__icon .zui-icon.zui-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.vc-layer[data-kind="frame"] .vc-layer__icon,
+.vc-layer[data-selected="true"] .vc-layer__icon {
+    color: var(--zui-color-foreground);
+}
+
+.vc-layer__name {
+    flex: 1 1 auto;
+    padding-left: 2px;
+}
+
+.vc-layer[data-hidden="true"] .vc-layer__name,
+.vc-layer[data-hidden="true"] .vc-layer__icon {
+    opacity: 0.45;
+}
+
+.vc-layer[data-renaming="true"] .vc-layer__name {
+    opacity: 0;
+}
+
+/* The toggles float at the end of the row in its own colour, and only show on hover or while
+   they are on. */
+.vc-layer__actions {
+    position: absolute;
+    top: 3px;
+    right: 2px;
+    bottom: 3px;
+    align-items: center;
+    padding-left: 4px;
+    border-radius: var(--zui-radius-sm);
+    /* The row over the pane over the window, as the row itself is painted, so the box hides
+       the name under it even where the panes are translucent. */
+    background-color: var(--zui-color-background);
+    background-image: linear-gradient(var(--vc-row), var(--vc-row)),
+        linear-gradient(var(--vc-pane), var(--vc-pane));
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast);
+}
+
+.vc-layer:hover .vc-layer__actions,
+.vc-layer[data-hidden="true"] .vc-layer__actions,
+.vc-layer[data-locked="true"] .vc-layer__actions {
+    opacity: 1;
+}
+
+.vc-layer__toggle {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+    opacity: 0;
+}
+
+.vc-layer:hover .vc-layer__toggle,
+.vc-layer__toggle[data-on="true"] {
+    opacity: 1;
+}
+
+.vc-layer__toggle:hover {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-foreground);
+}
+
+.vc-layer__glyph {
+    display: flex;
+    visibility: hidden;
+}
+
+.vc-layer__glyph[data-shown="true"] {
+    visibility: visible;
+}
+
+/* The rename field lies over the name, at the row's own height. */
+.vc-layer__rename.vc-layer__rename {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: calc(42px + var(--vc-indent, 0px));
+    right: 4px;
+    width: auto;
+    height: 24px;
+    min-height: 0;
+    padding: 0 var(--zui-space-xs);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* ---- Viewport and rulers ----------------------------------------------------------------- */
+
+.vc-viewport {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 0px 1fr;
+    grid-template-rows: 0px 1fr;
+    background-color: var(--vc-canvas);
+}
+
+.vc-viewport[data-rulers="true"] {
+    grid-template-columns: 20px 1fr;
+    grid-template-rows: 20px 1fr;
+}
+
+.vc-ruler-corner {
+    grid-column: 1;
+    grid-row: 1;
+    overflow: hidden;
+    border-right: 1px solid var(--zui-color-border);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--vc-bar);
+}
+
+.vc-ruler {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--vc-bar);
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: 9px;
+}
+
+.vc-ruler[data-axis="x"] {
+    grid-column: 2;
+    grid-row: 1;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.vc-ruler[data-axis="y"] {
+    grid-column: 1;
+    grid-row: 2;
+    border-right: 1px solid var(--zui-color-border);
+}
+
+.vc-ruler__ticks {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.vc-ruler__labels {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.vc-ruler__label {
+    position: absolute;
+    left: 0;
+    top: 1px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.vc-ruler[data-axis="y"] .vc-ruler__label {
+    top: 0;
+    left: 2px;
+    transform-origin: 0 0;
+}
+
+.vc-ruler__band {
+    position: absolute;
+    display: none;
+    background-color: color-mix(in oklab, var(--vc-select) 22%, transparent);
+}
+
+.vc-ruler__band[data-shown="true"] {
+    display: block;
+}
+
+.vc-ruler[data-axis="x"] .vc-ruler__band {
+    top: 0;
+    bottom: 0;
+}
+
+.vc-ruler[data-axis="y"] .vc-ruler__band {
+    left: 0;
+    right: 0;
+}
+
+.vc-ruler__hair {
+    position: absolute;
+    left: 0;
+    top: 0;
+    visibility: hidden;
+    background-color: var(--vc-select);
+}
+
+.vc-ruler__hair[data-shown="true"] {
+    visibility: visible;
+}
+
+.vc-ruler[data-axis="x"] .vc-ruler__hair {
+    bottom: 0;
+    width: 1px;
+}
+
+.vc-ruler[data-axis="y"] .vc-ruler__hair {
+    right: 0;
+    height: 1px;
+}
+
+/* ---- Stage and world --------------------------------------------------------------------- */
+
+.vc-stage {
+    grid-column: 2;
+    grid-row: 2;
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--vc-canvas);
+    cursor: default;
+}
+
+.vc-stage:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.vc-stage[data-cursor="grab"] { cursor: grab; }
+.vc-stage[data-cursor="grabbing"] { cursor: grabbing; }
+.vc-stage[data-cursor="crosshair"] { cursor: crosshair; }
+.vc-stage[data-cursor="text"] { cursor: text; }
+
+/* The page in world units, drawn through the camera's `translate() scale()`. */
+.vc-world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    transform-origin: 0 0;
+}
+
+.vc-shape {
+    position: absolute;
+    box-sizing: border-box;
+}
+
+.vc-shape[data-kind="ellipse"] {
+    border-radius: 50%;
+}
+
+/* A frame clips what it holds, as in Figma. */
+.vc-shape[data-kind="frame"] {
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(15, 20, 25, 0.12), 0 8px 24px rgba(15, 20, 25, 0.08);
+}
+
+.vc-shape__contents {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+.vc-shape[data-kind="group"] {
+    pointer-events: none;
+}
+
+.vc-shape__text {
+    white-space: pre-wrap;
+}
+
+.vc-shape[data-editing="true"] .vc-shape__text {
+    opacity: 0;
+}
+
+.vc-shape__path {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* An image placeholder: the picture's mark in the middle of its fill. */
+.vc-shape__glyph {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(20, 22, 26, 0.38);
+}
+
+.vc-shape__glyph .zui-icon.zui-icon {
+    width: 100%;
+    height: 100%;
+    --gallery-icon-stroke: 1.5px;
+}
+
+/* The text field lies exactly over the text, in the layer's own type. */
+.vc-text-edit.vc-text-edit {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    text-align: inherit;
+    outline: 1px solid var(--vc-select);
+    outline-offset: 2px;
+}
+
+/* ---- Overlay ----------------------------------------------------------------------------- */
+
+.vc-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.vc-frame-label {
+    position: absolute;
+    transform: translateY(-100%);
+    padding-bottom: 4px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    pointer-events: auto;
+}
+
+.vc-frame-label:hover,
+.vc-frame-label[data-selected="true"] {
+    color: var(--vc-select);
+}
+
+.vc-hover {
+    position: absolute;
+    display: none;
+    box-shadow: 0 0 0 1.5px var(--vc-select);
+}
+
+.vc-hover[data-shown="true"] {
+    display: block;
+}
+
+.vc-picked {
+    position: absolute;
+    box-shadow: 0 0 0 1px var(--vc-select);
+}
+
+.vc-selection {
+    position: absolute;
+    display: none;
+    box-shadow: 0 0 0 1px var(--vc-select);
+}
+
+.vc-selection[data-shown="true"] {
+    display: block;
+}
+
+.vc-handle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    box-sizing: border-box;
+    border: 1px solid var(--vc-select);
+    border-radius: 1px;
+    background-color: #ffffff;
+    pointer-events: auto;
+}
+
+.vc-selection[data-quiet="true"] .vc-handle,
+.vc-selection[data-quiet="true"] .vc-rotate {
+    visibility: hidden;
+}
+
+.vc-handle[data-side="nw"] { left: 0; top: 0; cursor: nwse-resize; }
+.vc-handle[data-side="n"] { left: 50%; top: 0; cursor: ns-resize; }
+.vc-handle[data-side="ne"] { left: 100%; top: 0; cursor: nesw-resize; }
+.vc-handle[data-side="e"] { left: 100%; top: 50%; cursor: ew-resize; }
+.vc-handle[data-side="se"] { left: 100%; top: 100%; cursor: nwse-resize; }
+.vc-handle[data-side="s"] { left: 50%; top: 100%; cursor: ns-resize; }
+.vc-handle[data-side="sw"] { left: 0; top: 100%; cursor: nesw-resize; }
+.vc-handle[data-side="w"] { left: 0; top: 50%; cursor: ew-resize; }
+
+/* The rotation knob on a stalk above the top edge. */
+.vc-rotate {
+    position: absolute;
+    left: 50%;
+    top: -26px;
+    width: 0;
+    height: 26px;
+}
+
+.vc-rotate__stalk {
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 4px;
+    width: 1px;
+    background-color: var(--vc-select);
+}
+
+.vc-rotate__knob {
+    position: absolute;
+    left: -5px;
+    top: 0;
+    width: 10px;
+    height: 10px;
+    box-sizing: border-box;
+    border: 1px solid var(--vc-select);
+    border-radius: 50%;
+    background-color: #ffffff;
+    cursor: grab;
+    pointer-events: auto;
+}
+
+.vc-size-pill {
+    position: absolute;
+    display: none;
+    transform: translateX(-50%);
+    padding: 1px 6px;
+    border-radius: 4px;
+    background-color: var(--vc-select);
+    color: #ffffff;
+    font-size: 10px;
+    line-height: 1.5;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-size-pill[data-shown="true"] {
+    display: block;
+}
+
+.vc-guides {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.vc-guide {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    background-color: var(--vc-guide);
+}
+
+.vc-guide__length {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0 4px;
+    border-radius: 3px;
+    background-color: var(--vc-guide);
+    color: #ffffff;
+    font-size: 10px;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.vc-marquee {
+    position: absolute;
+    display: none;
+    box-sizing: border-box;
+    border: 1px solid var(--vc-select);
+    background-color: rgba(13, 153, 255, 0.08);
+}
+
+.vc-marquee[data-shown="true"] {
+    display: block;
+}
+
+.vc-pen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.vc-pen__line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    --zgui-fill: none;
+    --zgui-stroke: var(--vc-select);
+    --zgui-stroke-width: 1.5px;
+}
+
+.vc-pen__point {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    box-sizing: border-box;
+    border: 1px solid var(--vc-select);
+    background-color: #ffffff;
+}
+
+.vc-pen__point[data-first="true"] {
+    border-radius: 50%;
+    background-color: var(--vc-select);
+}
+
+/* ---- Inspector --------------------------------------------------------------------------- */
+
+.vc-inspector {
+    flex: none;
+    width: max(240px, 17em);
+    min-height: 0;
+    border-left: 1px solid var(--zui-color-border);
+    background-color: var(--vc-pane);
+}
+
+.vc-inspector__head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 46px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.vc-inspector__icon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--vc-field);
+}
+
+.vc-inspector__title {
+    flex: 1 1 auto;
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.vc-inspector__meta {
+    flex: 0 1 auto;
+    max-width: 45%;
+    font-size: var(--zui-type-size-xs);
+}
+
+/* The content never changes height and fits even the large theme, so this only scrolls in a
+   theme with taller fields than it was laid out for. */
+.vc-inspector__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* The page panel and the design panel share one cell; the active one fades in over the other.
+   A panel fading out stops taking the pointer at once. */
+.vc-inspector__pane {
+    min-width: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        visibility var(--zui-motion-duration-normal);
+}
+
+.vc-inspector__pane[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.vc-panel {
+    min-width: 0;
+}
+
+.vc-section {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-md) var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.vc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--zui-space-xs) var(--zui-space-sm);
+    align-items: center;
+}
+
+/* A scrubbable number: the label on the left drags the value. */
+.vc-field {
+    min-width: 0;
+    height: 30px;
+    align-items: center;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--vc-field);
+    box-shadow: inset 0 0 0 1px transparent;
+    transition: box-shadow var(--zui-motion-duration-fast);
+}
+
+.vc-field:hover {
+    box-shadow: inset 0 0 0 1px var(--zui-color-border);
+}
+
+.vc-field[data-off="true"] {
+    opacity: 0.5;
+}
+
+.vc-field__scrub {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 100%;
+    font-size: var(--zui-type-size-xs);
+    cursor: ew-resize;
+}
+
+.vc-field__scrub .zui-icon.zui-icon {
+    width: 13px;
+    height: 13px;
+}
+
+.vc-field__scrub[data-scrubbing="true"],
+.vc-field__scrub:hover {
+    color: var(--zui-color-foreground);
+}
+
+.vc-field__input.vc-field__input,
+.vc-paint__hex.vc-paint__hex {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    height: 100%;
+    min-height: 0;
+    padding: 0 var(--zui-space-sm) 0 0;
+    border: none;
+    box-shadow: none;
+    background-color: transparent;
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-paint {
+    min-width: 0;
+    height: 30px;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    padding-left: 3px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--vc-field);
+}
+
+.vc-paint[data-off="true"] {
+    opacity: 0.5;
+}
+
+.vc-paint__hex.vc-paint__hex {
+    padding-left: var(--zui-space-xs);
+    font-family: var(--zui-type-family-mono);
+}
+
+.vc-paint__swatch.vc-paint__swatch {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    padding: 0;
+}
+
+.vc-paint__chip {
+    width: 18px;
+    height: 18px;
+    box-sizing: border-box;
+    border-radius: var(--zui-radius-sm);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-foreground) 18%, transparent);
+}
+
+.vc-paint__chip[data-state="none"] {
+    background-image: linear-gradient(135deg, transparent 44%, #e5484d 44%, #e5484d 56%, transparent 56%);
+}
+
+.vc-paint__chip[data-state="mixed"] {
+    background-image: conic-gradient(#e5484d, #f59e0b, #8fc7a8, #2f6feb, #a78bfa, #e5484d);
+}
+
+.vc-paint__toggle.vc-paint__toggle {
+    flex: none;
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+}
+
+.vc-paint__glyph {
+    display: flex;
+    visibility: hidden;
+}
+
+.vc-paint__glyph[data-shown="true"] {
+    visibility: visible;
+}
+
+.vc-toggles {
+    justify-content: flex-end;
+    gap: var(--zui-space-xs);
+}
+
+.vc-text__family.vc-text__family,
+.vc-text__weight.vc-text__weight {
+    width: 100%;
+    min-width: 0;
+}
+
+.vc-text__align.vc-text__align {
+    width: 100%;
+}
+
+.vc-text__align.vc-text__align > * {
+    flex: 1 1 0;
+}
+
+/* The swatch popover. */
+.vc-swatches__panel {
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-popover-foreground);
+}
+
+.vc-swatches__title {
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.vc-swatches__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 22px);
+    gap: 6px;
+}
+
+.vc-swatch {
+    width: 22px;
+    height: 22px;
+    box-sizing: border-box;
+    border-radius: var(--zui-radius-sm);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-foreground) 18%, transparent);
+    transition: transform var(--zui-motion-duration-fast);
+}
+
+.vc-swatch:hover {
+    transform: scale(1.12);
+}
+
+.vc-swatch:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 2px;
+}
+
+.vc-swatch[data-none="true"] {
+    background-color: #ffffff;
+    background-image: linear-gradient(135deg, transparent 44%, #e5484d 44%, #e5484d 56%, transparent 56%);
+}
+
+/* The page panel. */
+.vc-page-colours {
+    gap: var(--zui-space-sm);
+}
+
+.vc-page-colour {
+    width: 26px;
+    height: 26px;
+    box-sizing: border-box;
+    border-radius: var(--zui-radius-md);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-foreground) 18%, transparent);
+}
+
+.vc-page-colour[data-default="true"] {
+    background-color: var(--vc-canvas);
+}
+
+.vc-page-colour[data-selected="true"] {
+    outline: 2px solid var(--vc-select);
+    outline-offset: 2px;
+}
+
+.vc-page-colour:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 2px;
+}
+
+.vc-setting {
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-sm);
+    min-height: 26px;
+}
+
+.vc-stat {
+    align-items: center;
+    justify-content: space-between;
+    min-height: 20px;
+}
+
+.vc-stat__value {
+    min-width: 9ch;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-doc-colours {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--zui-space-xs);
+}
+
+.vc-doc-colour {
+    height: 26px;
+    box-sizing: border-box;
+    border-radius: var(--zui-radius-sm);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-foreground) 18%, transparent);
+    transition: transform var(--zui-motion-duration-fast);
+}
+
+.vc-doc-colour:hover {
+    transform: scale(1.08);
+}
+
+.vc-doc-colour[data-empty="true"] {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-foreground) 8%, transparent);
+    pointer-events: none;
+}
+
+/* ---- Status line ------------------------------------------------------------------------- */
+
+.vc-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 26px;
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: var(--vc-bar);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.vc-status__divider {
+    flex: none;
+    width: 1px;
+    height: 12px;
+    background-color: var(--zui-color-border);
+}
+
+.vc-status__tool {
+    min-width: 9ch;
+    color: var(--zui-color-foreground);
+}
+
+.vc-status__coord {
+    min-width: 6ch;
+    text-align: right;
+    color: var(--zui-color-foreground);
+}
+
+.vc-status__size {
+    min-width: 12ch;
+    color: var(--zui-color-foreground);
+}
+
+.vc-status__count {
+    flex: none;
+    width: 17ch;
+}
+
+.vc-status__hint {
+    flex: 1 1 auto;
+}
+
+.vc-status__zoom {
+    min-width: 5ch;
+    text-align: right;
+    color: var(--zui-color-foreground);
+}

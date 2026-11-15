@@ -1,0 +1,163 @@
+/* Nord, Snow Storm.
+
+   Arctic Ice Studio's north-bluish palette. Calm 180ms motion, 6px corners, frosted
+   hairlines and popovers you can almost see through. */
+
+/* --- shape: corners, density, type, depth and motion -------------------------- */
+
+--zui-radius-base: 6px;
+--zui-space-base: 4px;
+--zui-type-family-sans: "Inter", Geist, ui-sans-serif, sans-serif;
+--zui-type-family-mono: "JetBrains Mono", "Geist Mono", monospace;
+--zui-shadow-xs: 0 1px 1px oklch(0.2 0.02 250 / 6%);
+--zui-shadow-sm: 0 1px 3px oklch(0.2 0.02 250 / 8%);
+--zui-shadow-md: 0 10px 28px -12px oklch(0.2 0.03 250 / 22%);
+--zui-shadow-lg: 0 18px 40px -16px oklch(0.2 0.03 250 / 26%);
+--zui-shadow-xl: 0 24px 56px -18px oklch(0.2 0.03 250 / 30%);
+--zui-motion-duration-fast: 120ms;
+--zui-motion-duration-normal: 180ms;
+--zui-motion-duration-slow: 220ms;
+--zui-motion-duration-slower: 300ms;
+--zui-motion-duration-slowest: 450ms;
+--zui-motion-ease-standard: cubic-bezier(0.4, 0.14, 0.3, 1);
+--zui-motion-ease-out: cubic-bezier(0.2, 0.6, 0.35, 1);
+--zui-surface-enter-scale: 0.98;
+--zui-surface-enter-duration: 180ms;
+--zui-surface-enter-ease: cubic-bezier(0.2, 0.6, 0.35, 1);
+--zui-scrim-blur: 6px;
+
+/* --- colour ------------------------------------------------------------------ */
+
+/* Surfaces. */
+--zui-color-background: #eceff4;
+--zui-color-foreground: #2e3440;
+--zui-color-card: #f8f9fb;
+--zui-color-card-foreground: #2e3440;
+--zui-color-popover: #f8f9fb;
+--zui-color-popover-foreground: #2e3440;
+
+/* Actions. */
+--zui-color-primary: #5e81ac;
+--zui-color-primary-foreground: #ffffff;
+--zui-color-secondary: #e5e9f0;
+--zui-color-secondary-foreground: #2e3440;
+
+/* Quiet planes and highlights. */
+--zui-color-muted: #e5e9f0;
+--zui-color-muted-foreground: #4c566a;
+--zui-color-accent: #d8dee9;
+--zui-color-accent-foreground: #2e3440;
+
+/* Tones. */
+--zui-color-destructive: #bf616a;
+--zui-color-destructive-foreground: #ffffff;
+--zui-color-success: #a3be8c;
+--zui-color-success-foreground: #2e3440;
+--zui-color-warning: #ebcb8b;
+--zui-color-warning-foreground: #2e3440;
+--zui-color-info: #81a1c1;
+--zui-color-info-foreground: #2e3440;
+
+/* Lines, focus and the scrim. */
+--zui-color-border: oklch(0.55 0.06 235 / 20%);
+--zui-color-input: oklch(0.55 0.06 235 / 32%);
+--zui-color-ring: #5e81ac;
+--zui-color-scrim: oklch(0.3 0.03 250 / 25%);
+
+/* Chart series. */
+--zui-color-chart-1: #5e81ac;
+--zui-color-chart-2: #a3be8c;
+--zui-color-chart-3: #81a1c1;
+--zui-color-chart-4: #88c0d0;
+--zui-color-chart-5: #b48ead;
+
+/* The sidebar. */
+--zui-color-sidebar: #e5e9f0;
+--zui-color-sidebar-foreground: #2e3440;
+--zui-color-sidebar-primary: #5e81ac;
+--zui-color-sidebar-primary-foreground: #ffffff;
+--zui-color-sidebar-accent: #d8dee9;
+--zui-color-sidebar-accent-foreground: #2e3440;
+--zui-color-sidebar-border: oklch(0.55 0.06 235 / 16%);
+--zui-color-sidebar-ring: #5e81ac;
+
+/* Tooltips. */
+--zui-color-tooltip: #2e3440;
+--zui-color-tooltip-foreground: #eceff4;
+--zui-color-tooltip-border: #2e3440;
+
+/* --- the gallery chrome ------------------------------------------------------- */
+
+--gallery-window-radius: 8px;
+--gallery-heading-weight: 600;
+--gallery-heading-tracking: -0.01em;
+--gallery-code-bg: #e5e9f0;
+--gallery-code-border: oklch(0.55 0.06 235 / 18%);
+--gallery-titlebar: #e5e9f0;
+
+/* --- code: editor, syntax and terminal ---------------------------------------- */
+
+/* The editor surface. */
+--editor-bg: oklch(0.951 0.007 260.7);
+--editor-fg: oklch(0.324 0.023 264.2);
+--editor-gutter-fg: oklch(0.719 0.028 259.0);
+--editor-gutter-current-fg: oklch(0.452 0.035 264.1);
+--editor-current-line: oklch(0.933 0.010 261.8);
+--editor-selection: oklch(0.899 0.016 262.7);
+--editor-selection-inactive: oklch(0.899 0.016 262.7);
+--editor-cursor: oklch(0.324 0.023 264.2);
+--editor-cursor-text: oklch(0.951 0.007 260.7);
+--editor-error: oklch(0.500 0.121 15.3);
+--editor-scrollbar-thumb: oklch(0 0 0 / 14%);
+--editor-gutter-bg: oklch(0.921 0.007 260.7);
+--editor-scrollbar-track: transparent;
+
+/* Syntax, by tree-sitter capture name. */
+--syntax-comment: oklch(0.508 0.043 268.4);
+--syntax-property: oklch(0.594 0.077 254.0);
+--syntax-string-special-key: oklch(0.594 0.077 254.0);
+--syntax-string: oklch(0.520 0.075 131.1);
+--syntax-escape: oklch(0.550 0.096 38.2);
+--syntax-number: oklch(0.550 0.096 38.2);
+--syntax-boolean: oklch(0.500 0.062 332.7);
+--syntax-constant-builtin: oklch(0.452 0.035 264.1);
+--syntax-label: oklch(0.600 0.089 84.1);
+--syntax-attribute: oklch(0.600 0.089 84.1);
+--syntax-type: oklch(0.560 0.048 194.5);
+--syntax-punctuation: oklch(0.416 0.032 264.1);
+--syntax-punctuation-special: oklch(0.550 0.096 38.2);
+--syntax-keyword: oklch(0.600 0.089 84.1);
+--syntax-function: oklch(0.594 0.077 254.0);
+--syntax-variable: oklch(0.594 0.077 254.0);
+--syntax-constant: oklch(0.452 0.035 264.1);
+--syntax-operator: oklch(0.550 0.096 38.2);
+--syntax-function-macro: oklch(0.560 0.048 194.5);
+--syntax-type-builtin: oklch(0.560 0.048 194.5);
+--syntax-constructor: oklch(0.560 0.048 194.5);
+--syntax-variable-builtin: oklch(0.550 0.096 38.2);
+
+/* The terminal. */
+--terminal-background: oklch(0.951 0.007 260.7);
+--terminal-foreground: oklch(0.324 0.023 264.2);
+--terminal-cursor: oklch(0.324 0.023 264.2);
+--terminal-cursor-text: oklch(0.951 0.007 260.7);
+--terminal-selection: oklch(0.899 0.016 262.7);
+--terminal-selection-text: oklch(0.324 0.023 264.2);
+--terminal-match: oklch(0.899 0.016 262.7);
+--terminal-match-current: oklch(0.600 0.089 84.1);
+--terminal-black: oklch(0.416 0.032 264.1);
+--terminal-red: oklch(0.500 0.121 15.3);
+--terminal-green: oklch(0.520 0.075 131.1);
+--terminal-yellow: oklch(0.600 0.089 84.1);
+--terminal-blue: oklch(0.594 0.077 254.0);
+--terminal-magenta: oklch(0.500 0.062 332.7);
+--terminal-cyan: oklch(0.560 0.048 194.5);
+--terminal-white: oklch(0.899 0.016 262.7);
+--terminal-bright-black: oklch(0.452 0.035 264.1);
+--terminal-bright-red: oklch(0.606 0.121 15.3);
+--terminal-bright-green: oklch(0.618 0.075 131.1);
+--terminal-bright-yellow: oklch(0.855 0.089 84.1);
+--terminal-bright-blue: oklch(0.697 0.059 248.7);
+--terminal-bright-magenta: oklch(0.692 0.062 332.7);
+--terminal-bright-cyan: oklch(0.775 0.062 217.5);
+--terminal-bright-white: oklch(0.951 0.007 260.7);

@@ -1,0 +1,172 @@
+.workflow {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    color: var(--zui-color-foreground);
+}
+
+.workflow__flow {
+    flex: 1;
+    min-width: 0;
+}
+
+.workflow__palette {
+    flex: none;
+    gap: var(--zui-space-sm);
+    min-width: 200px;
+    padding: var(--zui-space-md);
+    border-right: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-background);
+}
+
+.workflow__heading {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.workflow__hint {
+    margin-bottom: var(--zui-space-xs);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.palette-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-xs) var(--zui-space-sm);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-card);
+    font-size: var(--zui-type-size-sm);
+    white-space: nowrap;
+    cursor: grab;
+}
+
+.palette-item:hover {
+    border-color: var(--zui-color-ring);
+}
+
+.palette-item[data-dragging] {
+    box-shadow: var(--zui-shadow-lg);
+    cursor: grabbing;
+}
+
+/* A step: the category picks one token for the mark. */
+.step {
+    position: relative;
+    box-sizing: border-box;
+    width: 220px;
+    min-height: 84px;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border: 1px solid var(--zf-node-border);
+    border-radius: var(--zf-node-radius);
+    background-color: var(--zf-node-bg);
+    color: var(--zf-node-fg);
+    box-shadow: var(--zf-node-shadow);
+}
+
+.zf-node[data-selected] .step {
+    border-color: var(--zf-node-border-selected);
+    box-shadow: 0 0 0 2px var(--zf-node-ring-selected);
+}
+
+.step__header {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.step__titles {
+    min-width: 0;
+    gap: 1px;
+}
+
+.step__kind {
+    font-size: calc(var(--zui-type-size-xs) - 2px);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--zf-muted);
+}
+
+.step__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.step__detail {
+    font-family: var(--zui-type-family-mono);
+    font-size: calc(var(--zui-type-size-xs) - 1px);
+    color: var(--zf-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.step__mark {
+    --category: var(--zui-color-info);
+    display: flex;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--zui-radius-md);
+    color: var(--category);
+    background-color: color-mix(in oklab, var(--category) 16%, transparent);
+}
+
+[data-category="trigger"] .step__mark,
+.step__mark[data-category="trigger"] {
+    --category: var(--zui-color-warning);
+}
+
+[data-category="logic"] .step__mark,
+.step__mark[data-category="logic"] {
+    --category: var(--zui-color-primary);
+}
+
+[data-category="time"] .step__mark,
+.step__mark[data-category="time"] {
+    --category: var(--zui-color-muted-foreground);
+}
+
+.step .zf-handle.step__port--yes {
+    left: 30%;
+}
+
+.step .zf-handle.step__port--no {
+    left: 70%;
+}
+
+/* A condition keeps room along its bottom edge for the labels of its two outputs. */
+.step[data-category="logic"] {
+    padding-bottom: calc(var(--zui-space-sm) + var(--zui-type-leading-xs));
+}
+
+.step__branches {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--zui-space-xs);
+}
+
+.step__branch {
+    position: absolute;
+    bottom: 0;
+    font-size: calc(var(--zui-type-size-xs) - 2px);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.step__branch--yes {
+    left: 30%;
+    transform: translateX(-50%);
+    color: var(--zui-color-success);
+}
+
+.step__branch--no {
+    left: 70%;
+    transform: translateX(-50%);
+    color: var(--zui-color-destructive);
+}

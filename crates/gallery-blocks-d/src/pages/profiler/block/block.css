@@ -1,0 +1,1076 @@
+.prof {
+    /* Each stage of a frame takes one colour of the theme's chart palette. The flame chart's
+       canvases, the swatches, the flame graph and the share bars all read these. */
+    --prof-frame: color-mix(in oklab, var(--zui-color-muted-foreground) 34%, var(--zui-color-muted));
+    --prof-react: var(--zui-color-chart-1);
+    --prof-layout: var(--zui-color-chart-2);
+    --prof-paint: var(--zui-color-chart-3);
+    --prof-present: var(--zui-color-chart-4);
+    --prof-text: var(--zui-color-chart-5);
+    --prof-decode: var(--zui-color-destructive);
+    --prof-gc: var(--zui-color-warning);
+    /* Spans are drawn softened toward the background, so their labels read in either scheme. */
+    --prof-fill: 70%;
+    /* The type inside spans and lanes, capped so a name always fits its 18px lane. */
+    --prof-small: min(var(--zui-type-size-xs), 12px);
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+.prof [data-stage="frame"] { --stage: var(--prof-frame); }
+.prof [data-stage="react"] { --stage: var(--prof-react); }
+.prof [data-stage="layout"] { --stage: var(--prof-layout); }
+.prof [data-stage="paint"] { --stage: var(--prof-paint); }
+.prof [data-stage="present"] { --stage: var(--prof-present); }
+.prof [data-stage="text"] { --stage: var(--prof-text); }
+.prof [data-stage="decode"] { --stage: var(--prof-decode); }
+.prof [data-stage="gc"] { --stage: var(--prof-gc); }
+
+.prof-swatch,
+.prof-readout__swatch {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background-color: var(--stage, transparent);
+}
+
+/* ---- Toolbar ---------------------------------------------------------------------------- */
+
+.prof-toolbar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 48px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.prof-brand {
+    flex: 0 1 300px;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 120px;
+}
+
+.prof-brand__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-chart-1) 18%, transparent);
+    color: color-mix(in oklab, var(--zui-color-chart-1) 80%, var(--zui-color-foreground));
+}
+
+.prof-brand__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 1px;
+}
+
+.prof-brand__name {
+    font-weight: var(--zui-type-weight-semibold);
+    white-space: nowrap;
+}
+
+.prof-brand__file {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.prof-toolbar__rule.prof-toolbar__rule {
+    height: 26px;
+    margin: 0 var(--zui-space-xs);
+}
+
+.prof-tip {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+/* Room for the placeholder and the widest count, in the theme's own type. */
+.prof-find.prof-find {
+    flex: 0 1 340px;
+    min-width: calc(22ch + 72px);
+}
+
+/* Wide enough for "6,412 spans", the most the capture can match. */
+.prof-find__summary {
+    width: 11ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.prof-clear.prof-clear {
+    flex: none;
+}
+
+/* ---- Frame strip ------------------------------------------------------------------------ */
+
+.prof-strip {
+    flex: none;
+    gap: 4px;
+    padding: 6px var(--zui-space-md) 8px;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.prof-strip__head {
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 20px;
+    font-size: var(--zui-type-size-xs);
+}
+
+.prof-strip__title {
+    font-weight: var(--zui-type-weight-semibold);
+    white-space: nowrap;
+}
+
+.prof-legend {
+    align-items: center;
+    gap: 6px;
+    color: var(--zui-color-muted-foreground);
+    white-space: nowrap;
+}
+
+.prof-legend__swatch {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-left: 6px;
+    border-radius: 2px;
+}
+
+.prof-legend__swatch[data-kind="fast"] { background-color: var(--zui-color-success); }
+.prof-legend__swatch[data-kind="late"] { background-color: var(--zui-color-warning); }
+.prof-legend__swatch[data-kind="slow"] { background-color: var(--zui-color-destructive); }
+
+/* As wide as "Frames 199–299 · 101 frames · 812.4 ms", so a drag never moves the text. */
+.prof-strip__picked {
+    min-width: 40ch;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.prof-plot {
+    position: relative;
+    height: 64px;
+    overflow: hidden;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 45%, transparent);
+}
+
+/* A canvas is a replaced element: placed absolutely it keeps its intrinsic size unless it is
+   given one, exactly as in a browser. */
+.prof-plot__layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.prof-bars--fast { color: color-mix(in oklab, var(--zui-color-success) 78%, var(--zui-color-background)); }
+.prof-bars--late { color: color-mix(in oklab, var(--zui-color-warning) 82%, var(--zui-color-background)); }
+.prof-bars--slow { color: var(--zui-color-destructive); }
+.prof-budget { color: color-mix(in oklab, var(--zui-color-muted-foreground) 70%, transparent); }
+
+.prof-plot__budget {
+    position: absolute;
+    right: 6px;
+    display: block;
+    padding: 0 4px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-background) 70%, transparent);
+    color: var(--zui-color-muted-foreground);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    line-height: 14px;
+    white-space: nowrap;
+    transform: translateY(-100%);
+}
+
+/* The strip's ceiling is two 60 Hz frames, so the 60 Hz line is halfway and 120 Hz three
+   quarters down (see strip_bars.rs). */
+.prof-plot__budget--60 { top: 50%; }
+.prof-plot__budget--120 { top: 75%; }
+
+.prof-plot__window {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    min-width: 2px;
+    box-sizing: border-box;
+    border-radius: 2px;
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 7%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-foreground) 45%, transparent);
+}
+
+.prof-plot__pick {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    min-width: 2px;
+    background-color: color-mix(in oklab, var(--zui-color-primary) 20%, transparent);
+    box-shadow: inset 0 0 0 1px var(--zui-color-primary);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.prof-plot__pick[data-on="true"] { opacity: 1; }
+
+.prof-plot__tip {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    align-items: center;
+    gap: 6px;
+    padding: 1px 8px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--zui-color-popover);
+    box-shadow: var(--zui-shadow-sm);
+    color: var(--zui-color-popover-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.prof-plot__tip[data-on="true"] { opacity: 1; }
+.prof-plot__tip-frame { font-weight: var(--zui-type-weight-semibold); }
+.prof-plot__tip-cause { color: var(--zui-color-muted-foreground); }
+
+/* ---- Timeline --------------------------------------------------------------------------- */
+
+.prof-timeline {
+    flex: none;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.prof-timeline__head {
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 28px;
+    padding: 0 var(--zui-space-md);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.prof-timeline__title { font-weight: var(--zui-type-weight-semibold); }
+
+.prof-timeline__range,
+.prof-timeline__span,
+.prof-timeline__zoom {
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Sized for "2512.468 – 2512.472 ms", "412.3 ms" and "×9999.9". */
+.prof-timeline__range { min-width: 24ch; }
+.prof-timeline__span { min-width: 9ch; }
+.prof-timeline__zoom { min-width: 8ch; }
+
+/* The hints give way at the right edge when the pane is narrow. */
+.prof-timeline__hints {
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+}
+
+.prof-timeline__hints .zui-kbd.zui-kbd { margin-left: 6px; }
+
+.prof-ruler {
+    position: relative;
+    height: 22px;
+    border-top: 1px solid var(--zui-color-border);
+    border-bottom: 1px solid var(--zui-color-border);
+    overflow: hidden;
+}
+
+.prof-ruler__ticks {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: color-mix(in oklab, var(--zui-color-muted-foreground) 55%, transparent);
+}
+
+.prof-ruler__labels,
+.prof-band__labels {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+}
+
+.prof-ruler__label {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    display: block;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--prof-small);
+    font-variant-numeric: tabular-nums;
+    line-height: 14px;
+    white-space: nowrap;
+}
+
+.prof-band {
+    position: relative;
+    height: 18px;
+    border-bottom: 1px solid var(--zui-color-border);
+    overflow: hidden;
+}
+
+.prof-band__even,
+.prof-band__slow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.prof-band__even { color: color-mix(in oklab, var(--zui-color-muted) 80%, transparent); }
+.prof-band__slow { color: color-mix(in oklab, var(--zui-color-destructive) 24%, transparent); }
+
+.prof-band__label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    height: 18px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--prof-small);
+    font-variant-numeric: tabular-nums;
+    line-height: 18px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.prof-band__label[data-slow="true"] { color: var(--zui-color-destructive); }
+
+/* ---- Tracks ----------------------------------------------------------------------------- */
+
+.prof-tracks {
+    position: relative;
+    overflow: hidden;
+    outline: none;
+}
+
+.prof-tracks:focus-visible {
+    box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--zui-color-ring) 70%, transparent);
+}
+
+.prof-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.prof-tracks__rows {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+}
+
+.prof-track {
+    flex: none;
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.prof-track__head {
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    padding: 0 var(--zui-space-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 55%, transparent);
+    font-size: var(--prof-small);
+    white-space: nowrap;
+}
+
+.prof-track__icon {
+    display: flex;
+    color: var(--zui-color-muted-foreground);
+}
+
+.prof-track__name { font-weight: var(--zui-type-weight-semibold); }
+.prof-track__detail { color: var(--zui-color-muted-foreground); }
+
+.prof-track__count {
+    margin-left: auto;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.prof-track__lanes { flex: 1 1 auto; }
+
+.prof-grid { color: color-mix(in oklab, var(--zui-color-border) 45%, transparent); }
+
+.prof-grid__wash {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    background-color: color-mix(in oklab, var(--zui-color-primary) 7%, transparent);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.prof-grid__wash[data-on="true"] { opacity: 1; }
+
+/* Each stage's canvas fills with its own colour. */
+.prof-stage-frame { color: color-mix(in oklab, var(--prof-frame) var(--prof-fill), var(--zui-color-background)); }
+.prof-stage-react { color: color-mix(in oklab, var(--prof-react) var(--prof-fill), var(--zui-color-background)); }
+.prof-stage-layout { color: color-mix(in oklab, var(--prof-layout) var(--prof-fill), var(--zui-color-background)); }
+.prof-stage-paint { color: color-mix(in oklab, var(--prof-paint) var(--prof-fill), var(--zui-color-background)); }
+.prof-stage-present { color: color-mix(in oklab, var(--prof-present) var(--prof-fill), var(--zui-color-background)); }
+.prof-stage-text { color: color-mix(in oklab, var(--prof-text) var(--prof-fill), var(--zui-color-background)); }
+.prof-stage-decode { color: color-mix(in oklab, var(--prof-decode) var(--prof-fill), var(--zui-color-background)); }
+.prof-stage-gc { color: color-mix(in oklab, var(--prof-gc) var(--prof-fill), var(--zui-color-background)); }
+
+.prof-focus { color: var(--zui-color-foreground); }
+
+.prof-labels { overflow: hidden; }
+
+.prof-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    align-items: center;
+    gap: 6px;
+    height: 18px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    overflow: hidden;
+    color: var(--zui-color-foreground);
+    font-size: var(--prof-small);
+    line-height: 18px;
+    white-space: nowrap;
+}
+
+.prof-label[data-dim="true"] { opacity: 0.3; }
+
+.prof-label__name {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* The time gives way first: its shrink factor is a hundred times the name's. */
+.prof-label__time {
+    flex: 0 100 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: color-mix(in oklab, var(--zui-color-foreground) 62%, transparent);
+    font-variant-numeric: tabular-nums;
+    text-overflow: ellipsis;
+}
+
+.prof-mark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    border-radius: 2px;
+    opacity: 0;
+}
+
+.prof-mark[data-on="true"] { opacity: 1; }
+
+.prof-mark--hover {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 10%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-foreground) 75%, transparent);
+}
+
+.prof-mark--selected {
+    box-shadow:
+        inset 0 0 0 2px var(--zui-color-ring),
+        0 0 0 1px var(--zui-color-background);
+}
+
+/* The readout fades rather than vanishing, and lets the pointer through to the tracks while it
+   does. */
+.prof-readout {
+    position: absolute;
+    top: 0;
+    left: 0;
+    gap: 3px;
+    padding: 9px 12px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-popover);
+    box-shadow: var(--zui-shadow-md);
+    color: var(--zui-color-popover-foreground);
+    font-size: var(--zui-type-size-xs);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.prof-readout[data-on="true"] { opacity: 1; }
+
+.prof-readout__title {
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    height: 20px;
+}
+
+.prof-readout__name {
+    min-width: 0;
+    overflow: hidden;
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.prof-readout__line {
+    display: block;
+    flex: none;
+    height: 18px;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+    line-height: 18px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.prof-readout__times { color: var(--zui-color-popover-foreground); }
+.prof-readout__source { font-family: var(--zui-type-family-mono); }
+
+/* ---- Bottom panel ----------------------------------------------------------------------- */
+
+.prof-bottom.prof-bottom {
+    flex: 1 1 auto;
+    gap: 0;
+    min-height: 0;
+}
+
+.prof-bottom__head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    min-height: 36px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.prof-bottom__tabs.prof-bottom__tabs { align-self: stretch; height: auto; }
+
+.prof-bottom__scope {
+    align-items: center;
+    gap: 6px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+/* As wide as "Frames 199–299". */
+.prof-bottom__scope-text {
+    min-width: 15ch;
+    font-variant-numeric: tabular-nums;
+}
+
+.prof-bottom__views {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+}
+
+.prof-view.prof-view {
+    grid-area: 1 / 1;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        visibility var(--zui-motion-duration-normal);
+}
+
+/* A panel fading out is still visible for a moment; it lets clicks through to the one
+   fading in. */
+.prof-view.prof-view[data-state="inactive"] {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(6px);
+}
+
+/* Statistics. */
+.prof-stats {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+.prof-stats__grid {
+    display: grid;
+    /* Number columns are sized in characters, so a theme with larger type widens them. */
+    grid-template-columns:
+        minmax(0, 1fr) calc(6ch + 20px) calc(9ch + 20px) calc(9ch + 20px)
+        calc(8ch + 20px) calc(8ch + 20px) calc(15ch + 20px);
+    align-items: center;
+}
+
+/* The header keeps a scrollbar gutter like the body's, so the columns line up. */
+.prof-stats__head {
+    flex: none;
+    height: 28px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    border-bottom: 1px solid var(--zui-color-border);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.prof-shead {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    height: 100%;
+    padding: 0 10px;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+.prof-shead--name { justify-content: flex-start; padding-left: var(--zui-space-md); }
+control.prof-shead:hover { color: var(--zui-color-foreground); }
+.prof-shead[data-sorted] { color: var(--zui-color-foreground); }
+
+.prof-shead:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.prof-shead__arrow {
+    flex: none;
+}
+
+.prof-shead__dir {
+    display: flex;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.prof-shead[data-sorted="up"] .prof-shead__dir--up,
+.prof-shead[data-sorted="down"] .prof-shead__dir--down { opacity: 1; }
+
+.prof-stats__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.prof-stats__rows { position: relative; }
+
+.prof-srow {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 26px;
+    font-size: var(--zui-type-size-xs);
+    transition:
+        transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-out),
+        opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.prof-srow:hover { background-color: color-mix(in oklab, var(--zui-color-muted) 60%, transparent); }
+.prof-srow[data-focus="true"] { background-color: var(--zui-color-accent); color: var(--zui-color-accent-foreground); }
+.prof-srow[data-idle="true"] { opacity: 0.45; }
+.prof-srow[data-dim="true"] { opacity: 0.35; }
+
+.prof-scell {
+    min-width: 0;
+    padding: 0 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.prof-scell--name {
+    align-items: center;
+    gap: 8px;
+    padding-left: var(--zui-space-md);
+}
+
+.prof-scell__name { flex: none; }
+
+.prof-scell__source {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: 11px;
+    text-overflow: ellipsis;
+}
+
+.prof-scell--num {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.prof-scell--self { font-weight: var(--zui-type-weight-semibold); }
+
+.prof-scell--share {
+    align-items: center;
+    gap: 8px;
+}
+
+.prof-share {
+    flex: 1 1 auto;
+    height: 6px;
+    overflow: hidden;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 90%, transparent);
+}
+
+.prof-share__fill {
+    height: 100%;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--stage);
+    transition: width var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.prof-share__text {
+    flex: none;
+    min-width: 6ch;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* Flame graph. */
+.prof-flame {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+.prof-flame__bar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 40px;
+    padding: 0 var(--zui-space-md);
+}
+
+.prof-flame__hint {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.prof-flame__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0 var(--zui-space-md) var(--zui-space-sm);
+    overflow: hidden;
+}
+
+.prof-flame__nodes { position: relative; }
+
+.prof-fnode {
+    position: absolute;
+    left: 0;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 3px;
+    background-color: color-mix(in oklab, var(--stage) var(--prof-fill), var(--zui-color-background));
+    box-shadow: inset -1px 0 0 var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-size: var(--prof-small);
+    white-space: nowrap;
+    transition:
+        left var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        width var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.prof-fnode:hover {
+    background-color: color-mix(in oklab, var(--stage) 88%, var(--zui-color-background));
+}
+
+.prof-fnode[data-focus="true"] {
+    box-shadow: inset 0 0 0 2px var(--zui-color-foreground);
+}
+
+.prof-fnode[data-dim="true"] { opacity: 0.3; }
+.prof-fnode[data-narrow="true"] > * { visibility: hidden; }
+
+.prof-fnode__name {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.prof-fnode__time {
+    flex: 0 100 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: color-mix(in oklab, var(--zui-color-foreground) 62%, transparent);
+    font-variant-numeric: tabular-nums;
+    text-overflow: ellipsis;
+}
+
+/* Span details. */
+.prof-details {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+.prof-details__facts-cell {
+    flex: 1 1 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-width: 0;
+}
+
+/* The facts keep their rows in every theme; where the type is large they scroll rather than
+   spill out of the pane. */
+.prof-details__facts {
+    gap: var(--zui-space-sm);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    overflow-y: auto;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.prof-details__facts[data-empty="true"] { opacity: 0; }
+
+.prof-details__title {
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+}
+
+.prof-details__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: var(--zui-type-weight-semibold);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.prof-details__zoom.prof-details__zoom { flex: none; }
+
+.prof-facts {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: var(--zui-space-md);
+    row-gap: 4px;
+    font-size: var(--zui-type-size-xs);
+}
+
+.prof-facts__key { color: var(--zui-color-muted-foreground); white-space: nowrap; }
+
+.prof-facts__value {
+    min-width: 0;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.prof-facts__value--mono { font-family: var(--zui-type-family-mono); font-size: 11px; }
+
+.prof-details__empty {
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-sm);
+    padding: 0 var(--zui-space-lg);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        visibility var(--zui-motion-duration-normal);
+}
+
+.prof-details__empty[data-on="true"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+.prof-family {
+    flex: 1 1 0;
+    gap: var(--zui-space-md);
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border-left: 1px solid var(--zui-color-border);
+}
+
+.prof-family__list {
+    flex: 1 1 0;
+    gap: 2px;
+    min-width: 0;
+}
+
+.prof-family__head {
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    height: 24px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.prof-family__more { font-weight: var(--zui-type-weight-normal); font-variant-numeric: tabular-nums; }
+
+.prof-family__row {
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: var(--zui-radius-sm);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.prof-family__row[data-filled="true"]:hover { background-color: color-mix(in oklab, var(--zui-color-muted) 60%, transparent); }
+.prof-family__row[data-current="true"] { background-color: var(--zui-color-accent); color: var(--zui-color-accent-foreground); }
+
+.prof-family__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.prof-family__time {
+    flex: none;
+    min-width: 8ch;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.prof-family__share {
+    flex: none;
+    min-width: 6ch;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* ---- Status bar ------------------------------------------------------------------------- */
+
+.prof-status {
+    flex: none;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
+    column-gap: var(--zui-space-md);
+    height: 26px;
+    padding: 0 var(--zui-space-md);
+    overflow: hidden;
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 40%, transparent);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+/* Every item is as tall as the bar's line, so a second line starts below it, out of sight. */
+.prof-status > * {
+    flex: none;
+    height: 26px;
+    line-height: 26px;
+}
+
+.prof-status__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-success);
+}
+
+.prof-status__state { margin-right: var(--zui-space-xs); }
+
+.prof-status__item {
+    align-items: baseline;
+    gap: 5px;
+}
+
+.prof-status__label { color: var(--zui-color-muted-foreground); }
+.prof-status__value { font-variant-numeric: tabular-nums; }
+
+/* The host takes what room is left and ellipsizes; with less than a few words of room it is the
+   first item to go. */
+.prof-status__host {
+    flex: 1 1 0;
+    min-width: 16ch;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    text-align: right;
+    text-overflow: ellipsis;
+}

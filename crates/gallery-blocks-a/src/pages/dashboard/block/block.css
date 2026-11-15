@@ -1,0 +1,213 @@
+/* The analytics dashboard. Every value is a token, so it follows the active theme. */
+
+/* Paging or filtering the orders changes the content's length; `scroll` keeps the gutter either
+   way, so the page never changes width. */
+.dash {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: scroll;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+}
+
+.dash__content {
+    gap: var(--zui-space-lg);
+    padding: var(--zui-space-xl);
+}
+
+.dash__header {
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--zui-space-md);
+}
+
+.dash__titles {
+    gap: var(--zui-space-xs);
+}
+
+.dash__title {
+    font-size: var(--zui-type-size-2xl);
+    line-height: var(--zui-type-leading-2xl);
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.dash__lead {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.dash__controls {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.dash-range.dash-range {
+    justify-content: flex-start;
+    font-weight: var(--zui-type-weight-normal);
+}
+
+/* As wide as the longest range, "Sep 16 – Oct 15, 2026", whatever is showing. */
+.dash-range__label {
+    width: 20ch;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+}
+
+.dash-range__popover.dash-range__popover {
+    width: auto;
+    padding: var(--zui-space-sm);
+}
+
+.dash__kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--zui-space-lg);
+}
+
+.dash__middle {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+    gap: var(--zui-space-lg);
+}
+
+/* KPI cards. */
+
+.dash-kpi.dash-kpi {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-lg);
+}
+
+.dash-kpi__top {
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dash-kpi__label {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+    color: var(--zui-color-muted-foreground);
+}
+
+.dash-kpi__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-muted);
+    color: var(--zui-color-foreground);
+}
+
+.dash-kpi__value {
+    font-variant-numeric: tabular-nums;
+    font-size: var(--zui-type-size-3xl);
+    line-height: var(--zui-type-leading-3xl);
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.dash-kpi__foot {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--zui-space-xs) var(--zui-space-sm);
+}
+
+.dash-kpi__trend[data-trend="good"] {
+    color: var(--zui-color-success);
+    border-color: color-mix(in oklab, var(--zui-color-success) 40%, var(--zui-color-border));
+    background-color: color-mix(in oklab, var(--zui-color-success) 10%, transparent);
+}
+
+.dash-kpi__trend[data-trend="bad"] {
+    color: var(--zui-color-destructive);
+    border-color: color-mix(in oklab, var(--zui-color-destructive) 40%, var(--zui-color-border));
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 10%, transparent);
+}
+
+/* "+20.1%" and "+8.2%" take the same room, so the text beside the badge never moves. */
+.dash-kpi__change {
+    min-width: 6.5ch;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.dash-kpi__compare {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Chart. */
+
+.dash-chart__frame {
+    display: flex;
+    min-width: 0;
+    min-height: 280px;
+}
+
+/* A chart drawn again at a new size or in a new style fades in rather than popping. */
+.dash-chart__frame .zui-chart {
+    animation: dash-chart-in var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+@keyframes dash-chart-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Recent orders. Every body row has one height and the table keeps room for a full page, so
+   the last page, a narrow search or no match at all leaves the pager where it was. */
+.dash-orders {
+    --dash-order-row: calc(var(--zui-type-leading-sm) + 2 * var(--zui-space-sm) + 1px);
+}
+
+.dash-orders .zui-data-table__grid.zui-data-table__grid {
+    min-height: calc(40px + 5 * var(--dash-order-row) + 2px);
+    align-content: start;
+}
+
+.dash-orders .zui-table__body .zui-table__cell.zui-table__cell {
+    height: var(--dash-order-row);
+}
+
+.dash-orders .zui-data-table__count.zui-data-table__count,
+.dash-orders .zui-data-table__page.zui-data-table__page {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Team activity. */
+
+.dash-activity__list {
+    gap: var(--zui-space-lg);
+}
+
+.dash-activity__row {
+    align-items: flex-start;
+    gap: var(--zui-space-md);
+}
+
+.dash-activity__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.dash-activity__name,
+.dash-activity__detail {
+    font-weight: var(--zui-type-weight-medium);
+    color: var(--zui-color-foreground);
+}
+
+.dash-activity__when {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

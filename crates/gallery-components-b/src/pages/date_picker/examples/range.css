@@ -1,0 +1,27 @@
+.stay {
+    width: 520px;
+}
+
+.stay__fields {
+    display: flex;
+    flex-direction: row;
+    gap: var(--zui-space-sm);
+}
+
+.stay__dates.stay__dates {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.stay__dates.stay__dates .zui-date-picker__trigger {
+    width: 100%;
+}
+
+.stay__footer {
+    justify-content: space-between;
+}
+
+.stay__total {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}

@@ -1,0 +1,48 @@
+/* Rosé Pine: quiet elegance. Titles are set in Newsreader, tabs are an underline in rose, and
+ * every surface fades in slowly without zooming. */
+
+/* Every selector ends in :not(.gallery-isolate *), so these rules stay out of the theme
+ * previews, which draw other themes inside this one. */
+
+.zui-card__title.zui-card__title:not(.gallery-isolate *),
+.zui-dialog__title.zui-dialog__title:not(.gallery-isolate *),
+.zui-alert__title.zui-alert__title:not(.gallery-isolate *) {
+    font-family: var(--gallery-font-heading);
+    font-size: var(--zui-type-size-lg);
+    font-weight: 500;
+    line-height: var(--zui-type-leading-lg);
+    letter-spacing: -0.01em;
+}
+.zui-card.zui-card:not(.gallery-isolate *) { box-shadow: var(--zui-shadow-sm); }
+.zui-button.zui-button:not(.gallery-isolate *) { letter-spacing: 0.01em; }
+
+.zui-tabs__list.zui-tabs__list[data-variant="default"]:not(.gallery-isolate *) {
+    gap: var(--zui-space-md);
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+.zui-tabs__trigger.zui-tabs__trigger:not(.gallery-isolate *),
+.zui-tabs__trigger.zui-tabs__trigger[data-state="active"]:not(.gallery-isolate *) {
+    padding-inline: 2px;
+    border-color: transparent;
+    background-color: transparent;
+    box-shadow: none;
+}
+.zui-tabs__trigger.zui-tabs__trigger:not(.gallery-isolate *)::after {
+    bottom: -4px;
+    background-color: var(--zui-color-primary);
+}
+.zui-tabs__trigger.zui-tabs__trigger[data-state="active"]:not(.gallery-isolate *)::after { opacity: 1; }
+
+.zui-surface.zui-surface:not(.gallery-isolate *) {
+    --zui-surface-enter-x: 0px;
+    --zui-surface-enter-y: 0px;
+}
+.zui-button.zui-button[data-variant="link"]:not(.gallery-isolate *) {
+    color: color-mix(in oklab, var(--zui-color-primary) 70%, var(--zui-color-foreground));
+}
+
+/* Links and the open code toggle are set in --gallery-link, which this theme keeps readable where
+ * its primary is a fill colour too pale for text. */

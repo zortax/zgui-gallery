@@ -1,0 +1,39 @@
+.editor-viewer {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    color: var(--zui-color-foreground);
+}
+
+.editor-viewer__header {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-xs) var(--zui-space-sm) var(--zui-space-xs) var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-muted-foreground);
+}
+
+.editor-viewer__path {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-foreground);
+}
+
+.editor-viewer__editor {
+    flex: 1;
+    min-height: 0;
+    padding-top: var(--zui-space-sm);
+    background-color: var(--gallery-code-bg);
+    color: var(--gallery-code-fg);
+    font-family: var(--gallery-font-code);
+    font-size: var(--gallery-code-size);
+    line-height: 1.55;
+    /* No caret until the text is focused: a viewer is read, not typed in. */
+    --editor-cursor: transparent;
+    --editor-cursor-text: var(--gallery-code-fg);
+}
+
+.editor-viewer__editor:focus-within {
+    --editor-cursor: var(--zui-color-muted-foreground);
+}

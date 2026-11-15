@@ -1,0 +1,5 @@
+.spin-fields {
+    width: 100%;
+    max-width: 360px;
+    gap: var(--zui-space-lg);
+}

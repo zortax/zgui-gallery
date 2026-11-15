@@ -1,0 +1,56 @@
+.presence {
+    align-items: center;
+    gap: var(--zui-space-lg);
+}
+
+.presence__slot {
+    width: 420px;
+    height: 76px;
+}
+
+/* Enter: a keyframe animation, because a new element has no style to transition from.
+ * Exit: a transition to the closed state, which Presence waits for before unmounting. */
+.notice {
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-md) var(--zui-space-md) var(--zui-space-md) var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-popover);
+    color: var(--zui-color-popover-foreground);
+    box-shadow: var(--zui-shadow-lg);
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+    animation: notice-in var(--zui-motion-duration-slower) var(--zui-motion-ease-out);
+    transition: opacity var(--zui-motion-duration-slow) var(--zui-motion-ease-in),
+        transform var(--zui-motion-duration-slow) var(--zui-motion-ease-in);
+}
+
+.notice[data-state="closed"] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+}
+
+.notice__icon {
+    color: var(--zui-color-warning);
+}
+
+.notice__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.notice__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.notice__body {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+@keyframes notice-in {
+    from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0px) scale(1); }
+}

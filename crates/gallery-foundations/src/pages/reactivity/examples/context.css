@@ -1,0 +1,39 @@
+.context {
+    align-items: center;
+    gap: var(--zui-space-lg);
+}
+
+.context__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--zui-radius-full);
+}
+
+.context__panels {
+    gap: var(--zui-space-md);
+}
+
+.context__panel {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.context__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.context__leaves {
+    gap: var(--zui-space-sm);
+}
+
+.context__leaf {
+    width: 56px;
+    height: 40px;
+    border-radius: var(--zui-radius-md);
+    transition: background-color var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}

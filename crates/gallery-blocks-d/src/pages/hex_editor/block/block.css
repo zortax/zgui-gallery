@@ -1,0 +1,670 @@
+.hexed {
+    /* The grid's type: the theme's smallest size, capped so sixteen columns always fit. */
+    --hexed-mono-size: min(var(--zui-type-size-xs), 13px);
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* Each family of chunk has a band colour from the theme's chart palette. */
+.hexed [data-band="signature"] { --band: var(--zui-color-chart-1); }
+.hexed [data-band="header"] { --band: var(--zui-color-chart-2); }
+.hexed [data-band="ancillary"] { --band: var(--zui-color-chart-4); }
+.hexed [data-band="data"] { --band: var(--zui-color-chart-3); }
+.hexed [data-band="end"] { --band: var(--zui-color-chart-5); }
+
+/* ---- Toolbar ---------------------------------------------------------------------------- */
+
+.hexed-toolbar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 56px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.hexed-file {
+    flex: 0 1 200px;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 120px;
+}
+
+.hexed-file__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-chart-3) 18%, transparent);
+    color: color-mix(in oklab, var(--zui-color-chart-3) 80%, var(--zui-color-foreground));
+}
+
+.hexed-file__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 1px;
+}
+
+.hexed-file__title {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    min-width: 0;
+}
+
+.hexed-file__name {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.hexed-file__dirty {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-warning);
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+        opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-out),
+        transform var(--zui-motion-duration-fast) var(--zui-motion-ease-out);
+}
+
+.hexed-file__dirty[data-on="true"] {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.hexed-file__path {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.hexed-toolbar__rule.hexed-toolbar__rule {
+    height: 28px;
+    margin: 0 var(--zui-space-xs);
+}
+
+.hexed-tip {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+/* The field gives way only down to what its placeholder and match count need; below that the
+   file name ellipsizes instead. */
+.hexed-find.hexed-find {
+    flex: 0 1 280px;
+    min-width: 264px;
+}
+
+/* Wide enough for "4,323 / 4,323", the most a file of this size can show. */
+.hexed-find__summary {
+    width: 11ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.hexed-switch {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+/* ---- Body ------------------------------------------------------------------------------- */
+
+.hexed__body {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.hexed-pane-head {
+    flex: none;
+    white-space: nowrap;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 40px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.hexed-pane-head__title {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: var(--zui-type-tracking-wide);
+    text-transform: uppercase;
+}
+
+.hexed-pane-head__meta {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- Structure tree --------------------------------------------------------------------- */
+
+.hexed-tree {
+    flex: 0 1 244px;
+    min-width: 200px;
+    min-height: 0;
+    border-right: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+}
+
+/* The list's length changes as chunks unfold, so the gutter is reserved all the time. */
+.hexed-tree__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.hexed-tree__list {
+    padding: var(--zui-space-xs);
+}
+
+.hexed-node {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    min-width: 0;
+    height: 26px;
+    border-radius: var(--zui-radius-sm);
+}
+
+.hexed-node:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 60%, transparent);
+}
+
+.hexed-node--chunk[data-within="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 50%, transparent);
+}
+
+.hexed-node--field {
+    gap: var(--zui-space-sm);
+    padding-right: var(--zui-space-sm);
+    cursor: pointer;
+}
+
+.hexed-node--field[data-depth="0"] {
+    padding-left: 26px;
+}
+
+.hexed-node--field[data-depth="1"] {
+    padding-left: 44px;
+}
+
+.hexed-node--field[data-here="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 16%, transparent);
+    color: var(--zui-color-foreground);
+}
+
+.hexed-node--field[data-here="true"] .hexed-node__swatch {
+    background-color: var(--band);
+}
+
+.hexed-node--field:focus-visible,
+.hexed-node__label:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: -2px;
+}
+
+.hexed-node__toggle.hexed-node__toggle {
+    flex: none;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    color: var(--zui-color-muted-foreground);
+}
+
+.hexed-node__toggle .lucide {
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.hexed-node__toggle[data-state="open"] .lucide {
+    transform: rotate(90deg);
+}
+
+.hexed-node__label {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+    align-self: stretch;
+    padding-right: var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    cursor: pointer;
+}
+
+.hexed-node__swatch {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background-color: var(--band);
+}
+
+.hexed-node--field .hexed-node__swatch {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--band) 60%, transparent);
+}
+
+/* The name keeps its width and the value gives way, so a narrow tree still says what each
+   field is. */
+.hexed-node__name {
+    flex: 1 0 auto;
+    white-space: nowrap;
+}
+
+.hexed-node__name--chunk {
+    flex: none;
+    font-family: var(--zui-type-family-mono);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.hexed-node__value {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.hexed-node--chunk .hexed-node__value {
+    flex: 1 1 auto;
+}
+
+.hexed-node--field[data-here="true"] .hexed-node__value {
+    color: inherit;
+}
+
+/* ---- Grid ------------------------------------------------------------------------------- */
+
+.hexed-grid {
+    flex: 1 1 auto;
+    /* Wide enough for every column: offset, sixteen bytes, the text and the scrollbar. */
+    min-width: calc(79ch + 2 * var(--zui-space-lg) + 16px);
+    min-height: 0;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--hexed-mono-size);
+    font-variant-numeric: tabular-nums;
+    outline: none;
+}
+
+.hexed-grid:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.hexed-head,
+.hexed-row {
+    flex: none;
+    align-items: center;
+    padding: 0 var(--zui-space-lg);
+    white-space: nowrap;
+}
+
+.hexed-head {
+    height: 40px;
+    border-bottom: 1px solid var(--zui-color-border);
+    color: var(--zui-color-muted-foreground);
+}
+
+.hexed-head__offset,
+.hexed-row__offset {
+    flex: none;
+    width: 9ch;
+}
+
+.hexed-head__label {
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-xs);
+}
+
+.hexed-head__hex,
+.hexed-row__hex {
+    flex: none;
+    margin-left: 2ch;
+}
+
+.hexed-head__col {
+    width: 3ch;
+    border-radius: var(--zui-radius-sm);
+    text-align: center;
+}
+
+.hexed-head__col[data-current="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 16%, transparent);
+    color: var(--zui-color-foreground);
+}
+
+.hexed-head__col[data-split="true"],
+.hexed-byte[data-split="true"] {
+    margin-right: 1ch;
+}
+
+.hexed-head__text,
+.hexed-row__text {
+    flex: none;
+    margin-left: 1.5ch;
+    padding-left: 1.5ch;
+    border-left: 1px solid var(--zui-color-border);
+}
+
+/* Both stretch, so the rule between the columns runs unbroken from the header down. */
+.hexed-head__text,
+.hexed-row__text {
+    display: flex;
+    align-self: stretch;
+    align-items: center;
+}
+
+.hexed-grid__rows {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+/* As tall as the slot `VirtualList` gives every row, so the current-row tint and the column
+   rule fill it without gaps. */
+.hexed-row {
+    height: 100%;
+}
+
+.hexed-row__offset {
+    color: var(--zui-color-muted-foreground);
+}
+
+.hexed-row[data-current="true"] .hexed-row__offset {
+    color: var(--zui-color-foreground);
+}
+
+.hexed-row[data-current="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-muted) 45%, transparent);
+}
+
+/* A cell's own background comes from a variable, so the band can be switched off in one rule
+   while the selection, caret, modified and found states still win by being declared later. */
+.hexed-byte,
+.hexed-char {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    height: 19px;
+    background-color: var(--cell-bg, transparent);
+    cursor: text;
+}
+
+.hexed-byte {
+    width: 3ch;
+}
+
+.hexed-char {
+    width: 1ch;
+}
+
+.hexed-byte[data-band] { --cell-bg: color-mix(in oklab, var(--band) 12%, transparent); }
+.hexed-byte[data-part="length"] { --cell-bg: color-mix(in oklab, var(--band) 20%, transparent); }
+.hexed-byte[data-part="type"],
+.hexed-byte[data-part="magic"] { --cell-bg: color-mix(in oklab, var(--band) 30%, transparent); }
+.hexed-byte[data-part="crc"] { --cell-bg: color-mix(in oklab, var(--band) 6%, transparent); }
+.hexed-char[data-band] { --cell-bg: color-mix(in oklab, var(--band) 9%, transparent); }
+
+.hexed[data-bands="off"] .hexed-byte,
+.hexed[data-bands="off"] .hexed-char {
+    --cell-bg: transparent;
+}
+
+.hexed-char[data-dot="true"] {
+    color: var(--zui-color-muted-foreground);
+}
+
+.hexed-byte[data-modified="true"],
+.hexed-char[data-modified="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 22%, transparent);
+    box-shadow: inset 0 -2px 0 var(--zui-color-destructive);
+    color: color-mix(in oklab, var(--zui-color-destructive) 75%, var(--zui-color-foreground));
+}
+
+.hexed-byte[data-found="true"],
+.hexed-char[data-found="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-warning) 38%, transparent);
+}
+
+.hexed-byte[data-selected],
+.hexed-char[data-selected] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 30%, transparent);
+}
+
+.hexed-byte[data-selected="start"],
+.hexed-byte[data-selected="one"],
+.hexed-char[data-selected="start"],
+.hexed-char[data-selected="one"] {
+    border-top-left-radius: var(--zui-radius-sm);
+    border-bottom-left-radius: var(--zui-radius-sm);
+}
+
+.hexed-byte[data-selected="end"],
+.hexed-byte[data-selected="one"],
+.hexed-char[data-selected="end"],
+.hexed-char[data-selected="one"] {
+    border-top-right-radius: var(--zui-radius-sm);
+    border-bottom-right-radius: var(--zui-radius-sm);
+}
+
+/* The caret: a solid ring on the column that types, a faint one on the other. */
+.hexed-byte[data-caret="active"],
+.hexed-char[data-caret="active"] {
+    border-radius: var(--zui-radius-sm);
+    box-shadow: inset 0 0 0 1.5px var(--zui-color-primary);
+}
+
+.hexed-byte[data-caret="ghost"],
+.hexed-char[data-caret="ghost"] {
+    border-radius: var(--zui-radius-sm);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-primary) 45%, transparent);
+}
+
+.hexed-nibble[data-typing="true"] {
+    border-radius: 2px;
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+/* ---- Inspector ------------------------------------------------------------------------ */
+
+.hexed__main {
+    flex: 1 0 auto;
+    min-height: 0;
+}
+
+.hexed-inspector {
+    flex: none;
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+}
+
+.hexed-inspector__at,
+.hexed-inspector__crc {
+    flex: none;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--hexed-mono-size);
+    font-variant-numeric: tabular-nums;
+}
+
+.hexed-inspector__crc {
+    min-width: 10ch;
+}
+
+/* Three columns of four readings, filled top to bottom: bytes, words, wide values. The last is
+   wider, for twenty-digit integers. */
+.hexed-inspector__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr);
+    grid-template-rows: repeat(4, 26px);
+    grid-auto-flow: column;
+    column-gap: 1px;
+    padding: var(--zui-space-xs) 0;
+}
+
+.hexed-reading {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+    padding: 0 var(--zui-space-md);
+}
+
+.hexed-reading:nth-child(n + 5) {
+    border-left: 1px solid var(--zui-color-border);
+}
+
+.hexed-reading:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 60%, transparent);
+}
+
+.hexed-reading__label {
+    flex: none;
+    width: 7ch;
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--hexed-mono-size);
+}
+
+.hexed-reading__value {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--hexed-mono-size);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.hexed-reading[data-missing="true"] .hexed-reading__value {
+    color: var(--zui-color-muted-foreground);
+}
+
+/* ---- Status bar ------------------------------------------------------------------------- */
+
+.hexed-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 30px;
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 40%, var(--zui-color-background));
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.hexed-status__item {
+    flex: none;
+    min-width: 0;
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.hexed-status__value {
+    color: var(--zui-color-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.hexed-status__value--offset {
+    min-width: 19ch;
+    font-family: var(--zui-type-family-mono);
+}
+
+.hexed-status__value--selection {
+    min-width: 11ch;
+}
+
+.hexed-status__value--place {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hexed-status__value--modified {
+    min-width: 16ch;
+    text-align: right;
+}
+
+.hexed-status__slot {
+    flex: none;
+    padding: 2px var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 7%, transparent);
+    color: var(--zui-color-foreground);
+    text-align: center;
+}
+
+.hexed-status__word {
+    opacity: 0;
+}
+
+.hexed-status__word[data-on="true"] {
+    opacity: 1;
+}
+
+
+/* ---- Go-to dialog ----------------------------------------------------------------------- */
+
+.hexed-goto-form {
+    gap: var(--zui-space-sm);
+}
+
+.hexed-goto-form__input.hexed-goto-form__input {
+    font-family: var(--zui-type-family-mono);
+}
+
+/* Always there, so the dialog never grows when a message appears. */
+.hexed-goto-form__hint {
+    display: block;
+    height: 18px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.hexed-goto-form__hint[data-invalid="true"] {
+    color: var(--zui-color-destructive);
+}

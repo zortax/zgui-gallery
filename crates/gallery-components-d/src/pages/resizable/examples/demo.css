@@ -1,0 +1,17 @@
+.resizable-demo {
+    width: 100%;
+    max-width: 448px;
+    height: 200px;
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+}
+
+.resizable-demo__pane {
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    padding: var(--zui-space-xl);
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-foreground);
+}

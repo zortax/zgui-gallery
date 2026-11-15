@@ -1,0 +1,8 @@
+.accordion-multiple {
+    width: 100%;
+    max-width: 480px;
+}
+
+.accordion-multiple__body {
+    color: var(--zui-color-muted-foreground);
+}

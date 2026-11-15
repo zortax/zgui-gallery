@@ -1,0 +1,43 @@
+.holes {
+    align-items: center;
+    gap: var(--zui-space-lg);
+}
+
+.holes__grid {
+    gap: var(--zui-space-md);
+}
+
+.holes__cell {
+    width: 240px;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    transition: border-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        background-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.holes__cell.even {
+    border-color: var(--zui-color-primary);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 8%, var(--zui-color-card));
+}
+
+.holes__code {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.holes__value {
+    font-size: var(--zui-type-size-3xl);
+    line-height: var(--zui-type-leading-3xl);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.holes__note {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    color: var(--zui-color-muted-foreground);
+}

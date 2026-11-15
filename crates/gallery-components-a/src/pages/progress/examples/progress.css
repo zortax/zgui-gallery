@@ -1,0 +1,22 @@
+.progress-wide.progress-wide {
+    width: 60%;
+}
+
+.progress-stack {
+    width: 100%;
+    max-width: 420px;
+    gap: var(--zui-space-xl);
+}
+
+.progress-field {
+    gap: var(--zui-space-sm);
+}
+
+.progress-field__head {
+    justify-content: space-between;
+    font-size: var(--zui-type-size-sm);
+}
+
+.progress-field__value {
+    color: var(--zui-color-muted-foreground);
+}

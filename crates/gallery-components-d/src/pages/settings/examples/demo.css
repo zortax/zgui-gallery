@@ -1,0 +1,17 @@
+/* A window-sized frame for the settings, sized from the type and spacing scales so a denser
+   or larger theme gets a frame to match. */
+.settings-demo.settings-demo {
+    height: calc(var(--zui-type-leading-sm) * 18 + var(--zui-space-base) * 40);
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-background);
+}
+
+.settings-demo__select.settings-demo__select {
+    width: 180px;
+}
+
+.settings-demo__slider.settings-demo__slider {
+    width: 180px;
+}

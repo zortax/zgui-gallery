@@ -1,0 +1,24 @@
+.dropdown-row {
+    width: 100%;
+    max-width: 420px;
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+}
+
+.dropdown-row__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.dropdown-row__amount {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.dropdown-row__email {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

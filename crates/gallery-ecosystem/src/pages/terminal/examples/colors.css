@@ -1,0 +1,60 @@
+.term-colors {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+}
+
+.term-colors__bar {
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-background);
+}
+
+.term-colors__frame {
+    flex: 1;
+    min-height: 0;
+    background-color: var(--terminal-background);
+}
+
+/* The terminal's `color` is the text; every other colour is a custom property. */
+.term-colors__terminal {
+    width: 100%;
+    height: 100%;
+    color: var(--terminal-foreground);
+}
+
+.term-colors__frame[data-palette="tinted"] {
+    --terminal-background:
+        color-mix(in oklab, var(--zui-color-primary) 12%, var(--zui-color-background));
+    --terminal-cursor: var(--zui-color-primary);
+    --terminal-selection: color-mix(in oklab, var(--zui-color-primary) 35%, transparent);
+    --terminal-blue: var(--zui-color-primary);
+    --terminal-bright-blue: color-mix(in oklab, var(--zui-color-primary) 70%, white);
+}
+
+.term-colors__frame[data-palette="mono"] {
+    --terminal-background: var(--zui-color-background);
+    --terminal-red: var(--zui-color-foreground);
+    --terminal-green: color-mix(in oklab, var(--zui-color-foreground) 85%, transparent);
+    --terminal-yellow: color-mix(in oklab, var(--zui-color-foreground) 75%, transparent);
+    --terminal-blue: color-mix(in oklab, var(--zui-color-foreground) 65%, transparent);
+    --terminal-magenta: color-mix(in oklab, var(--zui-color-foreground) 55%, transparent);
+    --terminal-cyan: color-mix(in oklab, var(--zui-color-foreground) 45%, transparent);
+    --terminal-bright-red: var(--zui-color-foreground);
+    --terminal-bright-green: var(--zui-color-foreground);
+    --terminal-bright-yellow: var(--zui-color-foreground);
+    --terminal-bright-blue: var(--zui-color-foreground);
+    --terminal-bright-magenta: var(--zui-color-foreground);
+    --terminal-bright-cyan: var(--zui-color-foreground);
+}
+
+.term-colors__frame[data-palette="paper"] {
+    --terminal-background: var(--zui-color-foreground);
+    --terminal-foreground: var(--zui-color-background);
+    --terminal-cursor: var(--zui-color-background);
+    --terminal-cursor-text: var(--zui-color-foreground);
+    --terminal-black: var(--zui-color-background);
+    --terminal-white:
+        color-mix(in oklab, var(--zui-color-background) 70%, var(--zui-color-foreground));
+    --terminal-bright-white: var(--zui-color-background);
+}

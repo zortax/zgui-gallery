@@ -1,0 +1,39 @@
+.ratio-frame {
+    width: 100%;
+    max-width: 480px;
+}
+
+/* The box sets the shape; the picture fills it and is cropped, never stretched. */
+.ratio-image {
+    object-fit: cover;
+    border-radius: var(--zui-radius-lg);
+}
+
+.ratio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--zui-space-lg);
+    width: 100%;
+}
+
+.ratio-case {
+    gap: var(--zui-space-sm);
+}
+
+.ratio-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--zui-radius-md);
+    border: 1px dashed var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 60%, transparent);
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-sm);
+}
+
+.ratio-caption {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

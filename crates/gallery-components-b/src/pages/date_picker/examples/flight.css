@@ -1,0 +1,41 @@
+.flight {
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-xl);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-xl);
+}
+
+.flight__route {
+    align-items: center;
+    gap: var(--zui-space-md);
+    color: var(--zui-color-muted-foreground);
+}
+
+.flight__city {
+    color: var(--zui-color-foreground);
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.flight__dates {
+    gap: var(--zui-space-md);
+}
+
+.flight__field {
+    gap: var(--zui-space-xs);
+}
+
+.flight__label {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.flight__notice {
+    min-height: 20px;
+    color: var(--zui-color-destructive);
+    font-size: var(--zui-type-size-sm);
+}
+
+.flight .zui-date-picker__trigger.zui-date-picker__trigger {
+    width: 17em;
+}

@@ -1,0 +1,25 @@
+.plan-trigger.plan-trigger {
+    width: 220px;
+}
+
+.plan-list.plan-list {
+    width: 280px;
+}
+
+.plan-option {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.plan-option__text {
+    gap: 2px;
+}
+
+.plan-option__name {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.plan-option__detail {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}

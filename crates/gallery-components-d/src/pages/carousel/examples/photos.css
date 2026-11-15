@@ -1,0 +1,37 @@
+.carousel-photos {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 var(--zui-space-3xl);
+}
+
+.carousel-photos__item.carousel-photos__item {
+    flex-basis: 50%;
+}
+
+.carousel-photos__figure {
+    gap: var(--zui-space-sm);
+}
+
+/* The gradients are content: stand-ins for photographs. */
+.carousel-photos__image {
+    height: 180px;
+    border-radius: var(--zui-radius-lg);
+    align-items: flex-end;
+    padding: var(--zui-space-md);
+}
+
+.carousel-photos__tag.carousel-photos__tag {
+    background-color: oklch(1 0 0 / 85%);
+    color: oklch(0.2 0 0);
+}
+
+.carousel-photos__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+    color: var(--zui-color-foreground);
+}
+
+.carousel-photos__meta {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

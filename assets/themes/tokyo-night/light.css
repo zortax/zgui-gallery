@@ -1,0 +1,160 @@
+/* Tokyo Night Day.
+
+   folke's city lights: Day for light, Night for dark. Focus glows instead of rings,
+   neon underlines on tabs and a faint violet haze over the page. */
+
+/* --- shape: corners, density, type, depth and motion -------------------------- */
+
+--zui-radius-base: 8px;
+--zui-space-base: 4px;
+--zui-type-family-sans: Geist, "Inter", ui-sans-serif, sans-serif;
+--zui-type-family-mono: "JetBrains Mono", "Geist Mono", monospace;
+--zui-shadow-xs: 0 1px 2px oklch(0.1 0.04 270 / 8%);
+--zui-shadow-sm: 0 2px 6px -1px oklch(0.1 0.04 270 / 10%);
+--zui-shadow-md: 0 12px 32px -10px oklch(0.1 0.05 270 / 22%);
+--zui-shadow-lg: 0 20px 48px -14px oklch(0.1 0.05 270 / 26%);
+--zui-shadow-xl: 0 28px 64px -18px oklch(0.1 0.05 270 / 30%);
+--zui-motion-duration-fast: 100ms;
+--zui-motion-duration-normal: 160ms;
+--zui-motion-duration-slow: 220ms;
+--zui-motion-duration-slower: 300ms;
+--zui-motion-duration-slowest: 450ms;
+--zui-motion-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+--zui-motion-ease-out: cubic-bezier(0.2, 0.9, 0.25, 1);
+--zui-surface-enter-scale: 0.97;
+--zui-surface-enter-duration: 160ms;
+--zui-surface-enter-ease: cubic-bezier(0.2, 0.9, 0.25, 1);
+--zui-scrim-blur: 4px;
+
+/* --- colour ------------------------------------------------------------------ */
+
+/* Surfaces. */
+--zui-color-background: #e1e2e7;
+--zui-color-foreground: #3760bf;
+--zui-color-card: #e9e9ed;
+--zui-color-card-foreground: #3760bf;
+--zui-color-popover: #ececf0;
+--zui-color-popover-foreground: #3760bf;
+
+/* Actions. */
+--zui-color-primary: #2e6fd8;
+--zui-color-primary-foreground: #ffffff;
+--zui-color-secondary: #d0d5e3;
+--zui-color-secondary-foreground: #3760bf;
+
+/* Quiet planes and highlights. */
+--zui-color-muted: #d6d8e3;
+--zui-color-muted-foreground: #5a6aa8;
+--zui-color-accent: #c4c8da;
+--zui-color-accent-foreground: #3760bf;
+
+/* Tones. */
+--zui-color-destructive: #f52a65;
+--zui-color-destructive-foreground: #ffffff;
+--zui-color-success: #587539;
+--zui-color-success-foreground: #ffffff;
+--zui-color-warning: #8c6c3e;
+--zui-color-warning-foreground: #ffffff;
+--zui-color-info: #007197;
+--zui-color-info-foreground: #ffffff;
+
+/* Lines, focus and the scrim. */
+--zui-color-border: #c4c8da;
+--zui-color-input: #a8aecb;
+--zui-color-ring: #9854f1;
+--zui-color-scrim: oklch(0.35 0.05 270 / 25%);
+
+/* Chart series. */
+--zui-color-chart-1: #2e7de9;
+--zui-color-chart-2: #9854f1;
+--zui-color-chart-3: #007197;
+--zui-color-chart-4: #587539;
+--zui-color-chart-5: #b15c00;
+
+/* The sidebar. */
+--zui-color-sidebar: #d0d5e3;
+--zui-color-sidebar-foreground: #3760bf;
+--zui-color-sidebar-primary: #2e6fd8;
+--zui-color-sidebar-primary-foreground: #ffffff;
+--zui-color-sidebar-accent: #c4c8da;
+--zui-color-sidebar-accent-foreground: #3760bf;
+--zui-color-sidebar-border: #c4c8da;
+--zui-color-sidebar-ring: #9854f1;
+
+/* Tooltips. */
+--zui-color-tooltip: #3760bf;
+--zui-color-tooltip-foreground: #e1e2e7;
+--zui-color-tooltip-border: #3760bf;
+
+/* --- the gallery chrome ------------------------------------------------------- */
+
+--gallery-window-radius: 10px;
+--gallery-heading-weight: 650;
+--gallery-heading-tracking: -0.02em;
+--gallery-backdrop-image: linear-gradient(200deg, oklch(0.8 0.09 285 / 45%) 0%, transparent 40%);
+--gallery-code-bg: #e9e9ed;
+--gallery-titlebar: #d0d5e3;
+--gallery-preview-bg: #e1e2e7;
+
+/* --- code: editor, syntax and terminal ---------------------------------------- */
+
+/* The editor surface. */
+--editor-bg: oklch(0.929 0.007 277.2);
+--editor-fg: oklch(0.442 0.156 264.1);
+--editor-gutter-fg: oklch(0.608 0.044 277.8);
+--editor-gutter-current-fg: oklch(0.433 0.024 272.8);
+--editor-current-line: oklch(0.910 0.007 277.2);
+--editor-selection: oklch(0.814 0.049 272.4);
+--editor-selection-inactive: oklch(0.866 0.030 274.5);
+--editor-cursor: oklch(0.512 0.156 264.1);
+--editor-cursor-text: oklch(0.929 0.007 277.2);
+--editor-error: oklch(0.614 0.233 11.6);
+--editor-scrollbar-thumb: oklch(0 0 0 / 14%);
+--editor-gutter-bg: oklch(0.920 0.007 277.2);
+--editor-scrollbar-track: transparent;
+
+/* Syntax, by tree-sitter capture name. */
+--syntax-comment: oklch(0.601 0.037 276.0);
+--syntax-property: oklch(0.580 0.180 257.5);
+--syntax-string-special-key: oklch(0.580 0.180 257.5);
+--syntax-string: oklch(0.525 0.093 130.3);
+--syntax-escape: oklch(0.565 0.138 56.1);
+--syntax-number: oklch(0.565 0.138 56.1);
+--syntax-boolean: oklch(0.594 0.225 299.5);
+--syntax-constant-builtin: oklch(0.594 0.225 299.5);
+--syntax-label: oklch(0.553 0.075 75.2);
+--syntax-attribute: oklch(0.553 0.075 75.2);
+--syntax-type: oklch(0.514 0.103 230.5);
+--syntax-punctuation: oklch(0.491 0.037 276.0);
+--syntax-punctuation-special: oklch(0.594 0.225 299.5);
+--syntax-keyword: oklch(0.553 0.075 75.2);
+--syntax-function: oklch(0.580 0.180 257.5);
+--syntax-variable: oklch(0.580 0.180 257.5);
+--syntax-constant: oklch(0.594 0.225 299.5);
+--syntax-operator: oklch(0.594 0.225 299.5);
+
+/* The terminal. */
+--terminal-background: oklch(0.913 0.007 277.2);
+--terminal-foreground: oklch(0.442 0.156 264.1);
+--terminal-cursor: oklch(0.512 0.156 264.1);
+--terminal-cursor-text: oklch(0.913 0.007 277.2);
+--terminal-selection: oklch(0.814 0.049 272.4);
+--terminal-selection-text: oklch(0.432 0.156 264.1);
+--terminal-match: oklch(0.862 0.007 277.2);
+--terminal-match-current: oklch(0.553 0.075 75.2);
+--terminal-black: oklch(0.3 0.01 260); /* the palette's own is oklch(0.774 0.006 274.9), unreadable as black */
+--terminal-red: oklch(0.629 0.233 11.6);
+--terminal-green: oklch(0.525 0.093 130.3);
+--terminal-yellow: oklch(0.553 0.075 75.2);
+--terminal-blue: oklch(0.600 0.180 257.5);
+--terminal-magenta: oklch(0.604 0.225 299.5);
+--terminal-cyan: oklch(0.514 0.103 230.5);
+--terminal-white: oklch(0.565 0.098 271.3);
+--terminal-bright-black: oklch(0.5 0.01 260); /* the palette's own is oklch(0.732 0.045 278.0), unreadable as bright-black */
+--terminal-bright-red: oklch(0.634 0.233 11.6);
+--terminal-bright-green: oklch(0.525 0.093 130.3);
+--terminal-bright-yellow: oklch(0.553 0.075 75.2);
+--terminal-bright-blue: oklch(0.600 0.180 257.5);
+--terminal-bright-magenta: oklch(0.604 0.225 299.5);
+--terminal-bright-cyan: oklch(0.514 0.103 230.5);
+--terminal-bright-white: oklch(0.512 0.156 264.1);

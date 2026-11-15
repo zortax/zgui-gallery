@@ -1,0 +1,317 @@
+/* The window chrome: frame, title bar, navigation, page host and the table of contents. */
+
+/* ---- Frame ---------------------------------------------------------------------------------- */
+
+.frame {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--gallery-window-radius);
+    background-color: var(--zui-color-background);
+    background-image: var(--gallery-backdrop-image, none);
+    color: var(--zui-color-foreground);
+    overflow: hidden;
+    --grab: 6px;
+}
+
+.frame[data-flush="true"] {
+    border-radius: 0;
+    border-width: 0;
+}
+
+.frame__edges {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+}
+
+.frame__edge { position: absolute; pointer-events: auto; }
+.frame__edge--n { top: 0; left: var(--grab); right: var(--grab); height: var(--grab); }
+.frame__edge--s { bottom: 0; left: var(--grab); right: var(--grab); height: var(--grab); }
+.frame__edge--w { left: 0; top: var(--grab); bottom: var(--grab); width: var(--grab); }
+.frame__edge--e { right: 0; top: var(--grab); bottom: var(--grab); width: var(--grab); }
+.frame__edge--nw { top: 0; left: 0; width: var(--grab); height: var(--grab); }
+.frame__edge--ne { top: 0; right: 0; width: var(--grab); height: var(--grab); }
+.frame__edge--sw { bottom: 0; left: 0; width: var(--grab); height: var(--grab); }
+.frame__edge--se { bottom: 0; right: 0; width: var(--grab); height: var(--grab); }
+
+/* ---- Title bar ------------------------------------------------------------------------------ */
+
+.titlebar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 48px;
+    padding: 0 var(--zui-space-sm) 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--gallery-titlebar);
+    backdrop-filter: blur(var(--gallery-surface-blur));
+}
+
+.titlebar__group {
+    align-items: center;
+    gap: 2px;
+}
+
+.titlebar__fill {
+    flex: 1 1 0;
+    min-width: var(--zui-space-md);
+}
+
+.titlebar__brand {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding-left: var(--zui-space-xs);
+}
+
+.brand-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.brand-mark__glyph {
+    font-family: var(--gallery-font-heading);
+    font-size: 16px;
+    line-height: 16px;
+    font-weight: 800;
+}
+
+.brand-name {
+    font-family: var(--gallery-font-heading);
+    font-size: var(--zui-type-size-md);
+    font-weight: 700;
+    letter-spacing: var(--gallery-heading-tracking);
+}
+
+.brand-sub {
+    font-size: var(--zui-type-size-md);
+    color: var(--zui-color-muted-foreground);
+}
+
+.titlebar__search {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    width: 380px;
+    min-width: 160px;
+    flex: 0 1 380px;
+    height: 32px;
+    padding: 0 var(--zui-space-xs) 0 var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 50%, transparent);
+    color: var(--zui-color-muted-foreground);
+    cursor: pointer;
+    transition: border-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.titlebar__search:hover {
+    border-color: var(--zui-color-ring);
+    background-color: var(--zui-color-muted);
+}
+
+.titlebar__search-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.titlebar .titlebar__divider.titlebar__divider {
+    align-self: center;
+    height: 20px;
+    margin: 0 var(--zui-space-xs);
+}
+
+.titlebar__theme {
+    max-width: 200px;
+}
+
+/* ---- Window buttons ------------------------------------------------------------------------- */
+
+.wincontrols {
+    align-items: center;
+    gap: 2px;
+}
+
+.wincontrol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 28px;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.wincontrol:hover {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-foreground);
+}
+
+.wincontrol--close:hover {
+    background-color: var(--zui-color-destructive);
+    color: #ffffff;
+}
+
+/* ---- Theme picker --------------------------------------------------------------------------- */
+
+/* The grid scrolls between the header and the footer, and reaches both side edges of the panel so
+ * its scrollbar sits on the panel's edge rather than inside the padding. */
+.theme-picker.theme-picker {
+    width: 560px;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-lg) 0;
+}
+
+.theme-picker__head {
+    padding: 0 var(--zui-space-lg);
+}
+
+.theme-picker__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--zui-space-sm);
+    max-height: 420px;
+    padding: 0 var(--zui-space-lg);
+    overflow-y: auto;
+}
+
+.theme-picker__foot {
+    gap: var(--zui-space-sm);
+    justify-content: flex-end;
+    padding: 0 var(--zui-space-lg);
+}
+
+.nav__filter.nav__filter {
+    width: 100%;
+}
+
+.theme-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-xs);
+    border: 1px solid transparent;
+    border-radius: var(--zui-radius-lg);
+    cursor: pointer;
+    transition: border-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.theme-card:hover {
+    background-color: var(--zui-color-accent);
+}
+
+.theme-card[data-chosen="true"] {
+    border-color: var(--zui-color-primary);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 10%, transparent);
+}
+
+.theme-card__name {
+    padding: 0 2px;
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+/* ---- Shell ---------------------------------------------------------------------------------- */
+
+.shell.shell {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    --zui-sidebar-width: 248px;
+}
+
+.shell__inset.shell__inset {
+    flex-direction: row;
+    min-width: 0;
+    min-height: 0;
+    background-color: transparent;
+}
+
+.nav__footer {
+    padding: var(--zui-space-xs) var(--zui-space-sm);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.nav__group {
+    padding: var(--zui-space-md) var(--zui-space-sm) var(--zui-space-base);
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+    opacity: 0.8;
+}
+
+.nav__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---- Page host ------------------------------------------------------------------------------ */
+
+.page-host {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.page-host__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+
+.shell__toc {
+    display: none;
+    flex: none;
+    width: 220px;
+    overflow-y: auto;
+    border-left: 1px solid var(--zui-color-border);
+}
+
+@media (min-width: 1360px) {
+    .shell__toc {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+/* A page without sections has nothing to list; the content takes the room instead. */
+.shell__toc[data-empty="true"] {
+    display: none;
+}
+
+/* ---- Command palette ------------------------------------------------------------------------ */
+
+.palette__title {
+    flex: 1 1 auto;
+}
+
+.palette__hint {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

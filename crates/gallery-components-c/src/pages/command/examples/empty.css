@@ -1,0 +1,17 @@
+.command-empty {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.command-empty__title {
+    margin-top: var(--zui-space-xs);
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+    color: var(--zui-color-foreground);
+}
+
+.command-empty__body {
+    margin-bottom: var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+}

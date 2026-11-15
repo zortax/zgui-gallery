@@ -1,0 +1,180 @@
+/* Tokyo Night.
+
+   folke's city lights: Day for light, Night for dark. Focus glows instead of rings,
+   neon underlines on tabs and a faint violet haze over the page. */
+
+/* --- shape: corners, density, type, depth and motion -------------------------- */
+
+--zui-radius-base: 8px;
+--zui-space-base: 4px;
+--zui-type-family-sans: Geist, "Inter", ui-sans-serif, sans-serif;
+--zui-type-family-mono: "JetBrains Mono", "Geist Mono", monospace;
+--zui-shadow-xs: 0 1px 2px oklch(0.1 0.04 270 / 35%);
+--zui-shadow-sm: 0 2px 6px -1px oklch(0.1 0.04 270 / 45%);
+--zui-shadow-md: 0 12px 32px -10px oklch(0.1 0.05 270 / 70%);
+--zui-shadow-lg: 0 20px 48px -14px oklch(0.1 0.05 270 / 75%);
+--zui-shadow-xl: 0 28px 64px -18px oklch(0.1 0.05 270 / 80%);
+--zui-motion-duration-fast: 100ms;
+--zui-motion-duration-normal: 160ms;
+--zui-motion-duration-slow: 220ms;
+--zui-motion-duration-slower: 300ms;
+--zui-motion-duration-slowest: 450ms;
+--zui-motion-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+--zui-motion-ease-out: cubic-bezier(0.2, 0.9, 0.25, 1);
+--zui-surface-enter-scale: 0.97;
+--zui-surface-enter-duration: 160ms;
+--zui-surface-enter-ease: cubic-bezier(0.2, 0.9, 0.25, 1);
+--zui-scrim-blur: 4px;
+
+/* --- colour ------------------------------------------------------------------ */
+
+/* Surfaces. */
+--zui-color-background: #1a1b26;
+--zui-color-foreground: #c0caf5;
+--zui-color-card: #1f2335;
+--zui-color-card-foreground: #c0caf5;
+--zui-color-popover: #16161e;
+--zui-color-popover-foreground: #c0caf5;
+
+/* Actions. */
+--zui-color-primary: #7aa2f7;
+--zui-color-primary-foreground: #16161e;
+--zui-color-secondary: #292e42;
+--zui-color-secondary-foreground: #c0caf5;
+
+/* Quiet planes and highlights. */
+--zui-color-muted: #24283b;
+--zui-color-muted-foreground: #7f88b5;
+--zui-color-accent: #292e42;
+--zui-color-accent-foreground: #c0caf5;
+
+/* Tones. */
+--zui-color-destructive: #f7768e;
+--zui-color-destructive-foreground: #16161e;
+--zui-color-success: #9ece6a;
+--zui-color-success-foreground: #16161e;
+--zui-color-warning: #e0af68;
+--zui-color-warning-foreground: #16161e;
+--zui-color-info: #7dcfff;
+--zui-color-info-foreground: #16161e;
+
+/* Lines, focus and the scrim. */
+--zui-color-border: #292e42;
+--zui-color-input: #3b4261;
+--zui-color-ring: #bb9af7;
+--zui-color-scrim: oklch(0.1 0.03 275 / 60%);
+
+/* Chart series. */
+--zui-color-chart-1: #7aa2f7;
+--zui-color-chart-2: #bb9af7;
+--zui-color-chart-3: #7dcfff;
+--zui-color-chart-4: #9ece6a;
+--zui-color-chart-5: #ff9e64;
+
+/* The sidebar. */
+--zui-color-sidebar: #16161e;
+--zui-color-sidebar-foreground: #a9b1d6;
+--zui-color-sidebar-primary: #7aa2f7;
+--zui-color-sidebar-primary-foreground: #16161e;
+--zui-color-sidebar-accent: #292e42;
+--zui-color-sidebar-accent-foreground: #c0caf5;
+--zui-color-sidebar-border: #1f2335;
+--zui-color-sidebar-ring: #bb9af7;
+
+/* Tooltips. */
+--zui-color-tooltip: #24283b;
+--zui-color-tooltip-foreground: #c0caf5;
+--zui-color-tooltip-border: #3b4261;
+
+/* --- the gallery chrome ------------------------------------------------------- */
+
+--gallery-window-radius: 10px;
+--gallery-heading-weight: 650;
+--gallery-heading-tracking: -0.02em;
+--gallery-backdrop-image: linear-gradient(200deg, oklch(0.42 0.13 285 / 34%) 0%, transparent 38%), linear-gradient(20deg, oklch(0.45 0.1 230 / 16%) 0%, transparent 38%);
+--gallery-code-bg: #16161e;
+--gallery-titlebar: #16161e;
+--gallery-preview-bg: #1a1b26;
+
+/* --- code: editor, syntax and terminal ---------------------------------------- */
+
+/* The editor surface. */
+--editor-bg: #1a1b26;
+--editor-fg: #c0caf5;
+--editor-selection: #283457;
+--editor-cursor: #c0caf5;
+--editor-cursor-text: #1a1b26;
+--editor-current-line: #292e42;
+--editor-gutter-bg: #1a1b26;
+--editor-gutter-fg: #3b4261;
+--editor-gutter-current-fg: #a9b1d6;
+--editor-scrollbar-thumb: oklch(1 0 0 / 10%);
+--editor-scrollbar-track: transparent;
+--editor-search: #283457;
+--editor-search-current: #e0af68;
+--editor-search-current-text: #1a1b26;
+--editor-indent-guide: #283457;
+
+/* Syntax, by tree-sitter capture name. */
+--syntax-attribute: #f7768e;
+--syntax-comment: oklch(0.511 0.068 274.4);
+--syntax-comment-doc: #3b4261;
+--syntax-constant: #ff9e64;
+--syntax-constant-builtin: #ff9e64;
+--syntax-constructor: #e0af68;
+--syntax-embedded: #c0caf5;
+--syntax-escape: #ff9e64;
+--syntax-function: #7aa2f7;
+--syntax-function-builtin: #7aa2f7;
+--syntax-function-macro: #f7768e;
+--syntax-function-method: #7aa2f7;
+--syntax-keyword: #bb9af7;
+--syntax-label: #bb9af7;
+--syntax-module: #7dcfff;
+--syntax-number: #ff9e64;
+--syntax-operator: #7dcfff;
+--syntax-property: #a9b1d6;
+--syntax-punctuation: #a9b1d6;
+--syntax-punctuation-bracket: #a9b1d6;
+--syntax-punctuation-delimiter: #565f89;
+--syntax-punctuation-special: #ff9e64;
+--syntax-string: #9ece6a;
+--syntax-string-special: #ff9e64;
+--syntax-tag: #f7768e;
+--syntax-type: #e0af68;
+--syntax-type-builtin: #e0af68;
+--syntax-variable: #c0caf5;
+--syntax-variable-builtin: #f7768e;
+--syntax-variable-parameter: #ff9e64;
+
+/* The terminal. */
+--terminal-background: #1a1b26;
+--terminal-foreground: #c0caf5;
+--terminal-cursor: #c0caf5;
+--terminal-cursor-text: #1a1b26;
+--terminal-selection: #283457;
+--terminal-match: #283457;
+--terminal-match-current: #e0af68;
+--terminal-black: #15161e;
+--terminal-red: #f7768e;
+--terminal-green: #9ece6a;
+--terminal-yellow: #e0af68;
+--terminal-blue: #7aa2f7;
+--terminal-magenta: #bb9af7;
+--terminal-cyan: #7dcfff;
+--terminal-white: #a9b1d6;
+--terminal-bright-black: #414868;
+--terminal-bright-red: #ff899d;
+--terminal-bright-green: #9fe044;
+--terminal-bright-yellow: #faba4a;
+--terminal-bright-blue: #8db0ff;
+--terminal-bright-magenta: #c7a9ff;
+--terminal-bright-cyan: #a4daff;
+--terminal-bright-white: #c0caf5;
+
+/* Named by the light set too, so a system-scheme window does not carry them into the dark. */
+--editor-selection-inactive: color-mix(in oklab, var(--zui-color-muted-foreground) 22%, transparent);
+--editor-error: #f7768e;
+--syntax-string-special-key: #a9b1d6;
+--syntax-boolean: #ff9e64;
+--terminal-selection-text: #c0caf5;

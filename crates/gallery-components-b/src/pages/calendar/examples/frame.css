@@ -1,0 +1,4 @@
+.calendar-frame.calendar-frame {
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+}

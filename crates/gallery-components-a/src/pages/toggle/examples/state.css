@@ -1,0 +1,23 @@
+.toggle-states {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    align-items: center;
+    justify-items: start;
+    gap: var(--zui-space-lg);
+}
+
+/* The toggles share the first column, so they are all as wide as the widest. */
+.toggle-states__toggle.toggle-states__toggle {
+    justify-self: stretch;
+    justify-content: flex-start;
+}
+
+.toggle-states__lock {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.toggle-states__note {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}

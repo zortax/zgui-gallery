@@ -1,0 +1,36 @@
+.sep-styles {
+    width: 100%;
+    max-width: 420px;
+    gap: var(--zui-space-xl);
+}
+
+.sep-styles__case {
+    gap: var(--zui-space-md);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.sep-fade.sep-fade {
+    background-color: transparent;
+    background-image: linear-gradient(
+        to right,
+        transparent,
+        var(--zui-color-muted-foreground) 30%,
+        var(--zui-color-muted-foreground) 70%,
+        transparent
+    );
+}
+
+.sep-strong.sep-strong {
+    height: 2px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-primary);
+}
+
+.sep-short.sep-short {
+    width: 48px;
+    height: 3px;
+    align-self: center;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted-foreground);
+}

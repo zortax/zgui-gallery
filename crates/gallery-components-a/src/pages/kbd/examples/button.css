@@ -1,0 +1,12 @@
+/* A command palette trigger: a wide quiet button with its shortcut at the far end. */
+.palette-trigger.palette-trigger {
+    width: 280px;
+    justify-content: flex-start;
+    padding-right: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-weight: var(--zui-type-weight-normal);
+}
+
+.palette-trigger__hint {
+    color: var(--zui-color-muted-foreground);
+}

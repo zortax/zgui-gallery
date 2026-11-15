@@ -1,0 +1,26 @@
+.labels {
+    width: 320px;
+    gap: var(--zui-space-xl);
+}
+
+.labels__field {
+    gap: var(--zui-space-sm);
+}
+
+.labels__hint,
+.labels__error {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+}
+
+.labels__hint {
+    color: var(--zui-color-muted-foreground);
+}
+
+.labels__error {
+    color: var(--zui-color-destructive);
+}
+
+.labels__toolbar {
+    gap: var(--zui-space-sm);
+}

@@ -1,0 +1,173 @@
+/* Oldworld, dark.
+
+   zdt's own palette: a near-neutral charcoal or a warm paper ground, eight desaturated
+   pastels, 6px corners and a 3px spacing step. Planes are told apart by tone, not lines. */
+
+/* --- shape: corners, density, type, depth and motion -------------------------- */
+
+--zui-radius-base: 6px;
+--zui-space-base: 3px;
+--zui-type-family-sans: Geist, "Inter", ui-sans-serif, sans-serif;
+--zui-type-family-mono: "JetBrains Mono", "Geist Mono", monospace;
+--zui-shadow-2xs: none;
+--zui-shadow-xs: none;
+--zui-shadow-sm: 0 1px 2px oklch(0 0 0 / 30%);
+--zui-shadow-md: 0 6px 20px -6px oklch(0 0 0 / 55%);
+--zui-shadow-lg: 0 12px 32px -10px oklch(0 0 0 / 60%);
+--zui-shadow-xl: 0 20px 48px -12px oklch(0 0 0 / 65%);
+--zui-motion-duration-fast: 70ms;
+--zui-motion-duration-normal: 110ms;
+--zui-motion-duration-slow: 150ms;
+--zui-motion-duration-slower: 200ms;
+--zui-motion-duration-slowest: 280ms;
+--zui-motion-ease-standard: cubic-bezier(0.3, 0, 0.2, 1);
+--zui-motion-ease-out: cubic-bezier(0.1, 0.7, 0.2, 1);
+--zui-surface-enter-scale: 0.97;
+--zui-surface-enter-duration: 110ms;
+--zui-surface-enter-ease: cubic-bezier(0.1, 0.7, 0.2, 1);
+--zui-scrim-blur: 0px;
+
+/* --- colour ------------------------------------------------------------------ */
+
+/* Surfaces. */
+--zui-color-background: #161617;
+--zui-color-foreground: #c9c7cd;
+--zui-color-card: #1b1b1d;
+--zui-color-card-foreground: #c9c7cd;
+--zui-color-popover: #1d1d1f;
+--zui-color-popover-foreground: #c9c7cd;
+
+/* Actions. */
+--zui-color-primary: #92a2d5;
+--zui-color-primary-foreground: #161617;
+--zui-color-secondary: #2a2a2c;
+--zui-color-secondary-foreground: #c9c7cd;
+
+/* Quiet planes and highlights. */
+--zui-color-muted: #1f1f21;
+--zui-color-muted-foreground: #8b8693;
+--zui-color-accent: #262629;
+--zui-color-accent-foreground: #e2e0e6;
+
+/* Tones. */
+--zui-color-destructive: #ea83a5;
+--zui-color-destructive-foreground: #161617;
+--zui-color-success: #90b99f;
+--zui-color-success-foreground: #161617;
+--zui-color-warning: #e6b99d;
+--zui-color-warning-foreground: #161617;
+--zui-color-info: #85b5ba;
+--zui-color-info-foreground: #161617;
+
+/* Lines, focus and the scrim. */
+--zui-color-border: oklch(1 0 0 / 8%);
+--zui-color-input: oklch(1 0 0 / 13%);
+--zui-color-ring: #92a2d5;
+--zui-color-scrim: oklch(0 0 0 / 55%);
+
+/* Chart series. */
+--zui-color-chart-1: #92a2d5;
+--zui-color-chart-2: #90b99f;
+--zui-color-chart-3: #e6b99d;
+--zui-color-chart-4: #e29eca;
+--zui-color-chart-5: #85b5ba;
+
+/* The sidebar. */
+--zui-color-sidebar: #121213;
+--zui-color-sidebar-foreground: #b4b1ba;
+--zui-color-sidebar-primary: #92a2d5;
+--zui-color-sidebar-primary-foreground: #161617;
+--zui-color-sidebar-accent: #1f1f21;
+--zui-color-sidebar-accent-foreground: #e2e0e6;
+--zui-color-sidebar-border: oklch(1 0 0 / 6%);
+--zui-color-sidebar-ring: #92a2d5;
+
+/* Tooltips. */
+--zui-color-tooltip: #2a2a2c;
+--zui-color-tooltip-foreground: #e2e0e6;
+--zui-color-tooltip-border: oklch(1 0 0 / 10%);
+
+/* --- the gallery chrome ------------------------------------------------------- */
+
+--gallery-window-radius: 8px;
+--gallery-heading-weight: 600;
+--gallery-heading-tracking: -0.015em;
+--gallery-code-bg: #121213;
+--gallery-code-size: 12.5px;
+--gallery-titlebar: #121213;
+
+/* --- code: editor, syntax and terminal ---------------------------------------- */
+
+/* The editor surface. */
+--editor-bg: #161617;
+--editor-fg: #c9c7cd;
+--editor-selection: #3b3b3e;
+--editor-cursor: #c9c7cd;
+--editor-cursor-text: #27272a;
+--editor-current-line: #1b1b1c;
+--editor-gutter-bg: #161617;
+--editor-gutter-fg: #444448;
+--editor-gutter-current-fg: #b4b1ba;
+--editor-scrollbar-thumb: oklch(1 0 0 / 10%);
+--editor-scrollbar-track: transparent;
+--editor-search: #27272a;
+--editor-search-current: #e6b99d;
+--editor-search-current-text: #27272a;
+--editor-indent-guide: #232326;
+
+/* Syntax, by tree-sitter capture name. */
+--syntax-attribute: #ea83a5;
+--syntax-comment: #8b8693;
+--syntax-comment-doc: #6c6874;
+--syntax-constant: #ea83a5;
+--syntax-constant-builtin: #e6b99d;
+--syntax-constructor: #e6b99d;
+--syntax-embedded: #c9c7cd;
+--syntax-escape: #e6b99d;
+--syntax-function: #92a2d5;
+--syntax-function-builtin: #92a2d5;
+--syntax-function-macro: #ea83a5;
+--syntax-function-method: #92a2d5;
+--syntax-keyword: #aca1cf;
+--syntax-label: #aca1cf;
+--syntax-module: #85b5ba;
+--syntax-number: #e29eca;
+--syntax-operator: #e6b99d;
+--syntax-property: #b4b1ba;
+--syntax-punctuation: #9f9ca6;
+--syntax-punctuation-bracket: #9f9ca6;
+--syntax-punctuation-delimiter: #8b8693;
+--syntax-punctuation-special: #e6b99d;
+--syntax-string: #90b99f;
+--syntax-string-special: #e6b99d;
+--syntax-tag: #ea83a5;
+--syntax-type: #e6b99d;
+--syntax-type-builtin: #e6b99d;
+--syntax-variable: #c9c7cd;
+--syntax-variable-builtin: #f5a191;
+--syntax-variable-parameter: #f5a191;
+
+/* The terminal. */
+--terminal-background: #161617;
+--terminal-foreground: #c9c7cd;
+--terminal-cursor: #c9c7cd;
+--terminal-cursor-text: #27272a;
+--terminal-selection: #3b3b3e;
+--terminal-match: #27272a;
+--terminal-match-current: #e6b99d;
+--terminal-black: #27272a;
+--terminal-red: #ea83a5;
+--terminal-green: #90b99f;
+--terminal-yellow: #e6b99d;
+--terminal-blue: #92a2d5;
+--terminal-magenta: #e29eca;
+--terminal-cyan: #85b5ba;
+--terminal-white: #c9c7cd;
+--terminal-bright-black: #444448;
+--terminal-bright-red: #ea83a5;
+--terminal-bright-green: #90b99f;
+--terminal-bright-yellow: #f5a191;
+--terminal-bright-blue: #92a2d5;
+--terminal-bright-magenta: #e29eca;
+--terminal-bright-cyan: #85b5ba;
+--terminal-bright-white: #ffffff;

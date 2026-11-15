@@ -1,0 +1,51 @@
+.virtual-demo {
+    width: 100%;
+    gap: var(--zui-space-sm);
+}
+
+.virtual-demo__list.virtual-demo__list {
+    height: 360px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+.virtual-demo__row {
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 100%;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid color-mix(in oklab, var(--zui-color-border) 60%, transparent);
+    color: var(--zui-color-card-foreground);
+    white-space: nowrap;
+}
+
+.virtual-demo__index {
+    width: 56px;
+    text-align: right;
+    color: var(--zui-color-muted-foreground);
+}
+
+.virtual-demo__time {
+    color: var(--zui-color-muted-foreground);
+}
+
+.virtual-demo__level {
+    width: 48px;
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.virtual-demo__level[data-level="WARN"] {
+    color: var(--zui-color-warning);
+}
+
+.virtual-demo__level[data-level="ERROR"] {
+    color: var(--zui-color-destructive);
+}
+
+.virtual-demo__note {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

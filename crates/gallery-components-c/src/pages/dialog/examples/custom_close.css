@@ -1,0 +1,14 @@
+.dialog-share {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.dialog-share__link {
+    flex: 1;
+    min-width: 0;
+}
+
+/* One answer, read from the left. */
+.dialog-share__footer.dialog-share__footer {
+    justify-content: flex-start;
+}

@@ -1,0 +1,39 @@
+.virtual-jump {
+    width: 100%;
+    max-width: 520px;
+    gap: var(--zui-space-md);
+}
+
+.virtual-jump__bar {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.virtual-jump__input.virtual-jump__input {
+    width: 160px;
+}
+
+.virtual-jump__list.virtual-jump__list {
+    height: 280px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+}
+
+.virtual-jump__row {
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    font-size: var(--zui-type-size-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--zui-color-foreground);
+}
+
+.virtual-jump__row[data-target="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 18%, transparent);
+}
+
+.virtual-jump__balance {
+    color: var(--zui-color-muted-foreground);
+}

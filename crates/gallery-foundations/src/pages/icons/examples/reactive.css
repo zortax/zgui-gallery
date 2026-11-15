@@ -1,0 +1,46 @@
+.reactive-icons {
+    align-items: flex-start;
+    gap: var(--zui-space-3xl);
+}
+
+.disclosure {
+    width: 240px;
+    gap: var(--zui-space-xs);
+}
+
+.disclosure__trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-xs) var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    font-weight: var(--zui-type-weight-medium);
+    color: var(--zui-color-foreground);
+    cursor: pointer;
+}
+
+.disclosure__trigger:hover {
+    background-color: var(--zui-color-accent);
+}
+
+.disclosure__body {
+    padding: 0 var(--zui-space-sm) 0 calc(var(--zui-space-sm) * 2 + 16px);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.reactive-icons__custom {
+    align-items: center;
+    gap: var(--zui-space-lg);
+    color: var(--zui-color-foreground);
+}
+
+.spin {
+    transform: rotate(0deg);
+    animation: spin 900ms var(--zui-motion-ease-linear) infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

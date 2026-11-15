@@ -1,0 +1,30 @@
+.showcase {
+    width: 420px;
+}
+
+.showcase__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zui-space-lg);
+}
+
+.showcase__field {
+    gap: var(--zui-space-sm);
+}
+
+.showcase__label {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.showcase__value {
+    font-variant-numeric: tabular-nums;
+    color: var(--zui-color-muted-foreground);
+}
+
+.showcase__footer {
+    justify-content: flex-end;
+    gap: var(--zui-space-sm);
+}

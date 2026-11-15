@@ -1,0 +1,23 @@
+.viewport {
+    width: 420px;
+    gap: var(--zui-space-md);
+}
+
+.viewport__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.viewport__controls {
+    align-items: center;
+    gap: var(--zui-space-lg);
+}
+
+.viewport__number.viewport__number {
+    width: 104px;
+    flex: none;
+}
+
+.viewport__presets {
+    gap: var(--zui-space-xs);
+}

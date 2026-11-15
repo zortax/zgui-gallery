@@ -1,0 +1,20 @@
+.chart-line.chart-line {
+    width: 100%;
+    max-width: 640px;
+}
+
+.chart-line__total {
+    align-items: flex-end;
+}
+
+.chart-line__figure {
+    font-size: var(--zui-type-size-2xl);
+    line-height: var(--zui-type-leading-2xl);
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-card-foreground);
+}
+
+.chart-line__change {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-success);
+}

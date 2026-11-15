@@ -1,0 +1,36 @@
+.sk-list {
+    width: 100%;
+    max-width: 460px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+}
+
+.sk-list__row {
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.sk-list__row:last-child {
+    border-bottom-width: 0;
+}
+
+.sk-list__avatar.sk-list__avatar {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: var(--zui-radius-full);
+}
+
+.sk-list__text {
+    flex: 1 1 auto;
+    gap: var(--zui-space-xs);
+}
+
+.sk-list__pill.sk-list__pill {
+    width: 64px;
+    height: 22px;
+    border-radius: var(--zui-radius-full);
+}

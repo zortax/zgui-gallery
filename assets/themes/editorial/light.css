@@ -1,0 +1,190 @@
+/* Editorial Paper, morning edition.
+
+   A broadsheet on warm paper. Newsreader for every word, larger type and a roomier
+   5px step, 2px corners, hairline rules instead of shadows, and quiet fades. */
+
+/* --- shape: corners, density, type, depth and motion -------------------------- */
+
+--zui-radius-base: 2px;
+--zui-space-base: 5px;
+--zui-type-family-sans: "Newsreader", Georgia, serif;
+--zui-type-family-mono: "Geist Mono", "JetBrains Mono", monospace;
+--zui-type-size-xs: 13px;
+--zui-type-size-sm: 16px;
+--zui-type-size-md: 18px;
+--zui-type-size-lg: 21px;
+--zui-type-size-xl: 24px;
+--zui-type-size-2xl: 30px;
+--zui-type-size-3xl: 38px;
+--zui-type-leading-xs: 18px;
+--zui-type-leading-sm: 23px;
+--zui-type-leading-md: 28px;
+--zui-type-leading-lg: 30px;
+--zui-type-leading-xl: 32px;
+--zui-type-leading-2xl: 38px;
+--zui-type-leading-3xl: 46px;
+--zui-shadow-2xs: none;
+--zui-shadow-xs: none;
+--zui-shadow-sm: none;
+--zui-shadow-md: 0 1px 0 oklch(0 0 0 / 6%), 0 12px 28px -18px oklch(0.25 0.03 60 / 35%);
+--zui-shadow-lg: 0 1px 0 oklch(0 0 0 / 6%), 0 18px 40px -20px oklch(0.25 0.03 60 / 40%);
+--zui-shadow-xl: 0 1px 0 oklch(0 0 0 / 6%), 0 24px 56px -24px oklch(0.25 0.03 60 / 45%);
+--zui-motion-duration-fast: 120ms;
+--zui-motion-duration-normal: 180ms;
+--zui-motion-duration-slow: 240ms;
+--zui-motion-duration-slower: 320ms;
+--zui-motion-duration-slowest: 450ms;
+--zui-motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+--zui-motion-ease-out: cubic-bezier(0.25, 0.8, 0.25, 1);
+--zui-surface-enter-scale: 1;
+--zui-surface-enter-duration: 240ms;
+--zui-surface-enter-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+--zui-scrim-blur: 0px;
+
+/* --- colour ------------------------------------------------------------------ */
+
+/* Surfaces. */
+--zui-color-background: #f7f3ea;
+--zui-color-foreground: #1f1c17;
+--zui-color-card: #fbf8f1;
+--zui-color-card-foreground: #1f1c17;
+--zui-color-popover: #fdfbf6;
+--zui-color-popover-foreground: #1f1c17;
+
+/* Actions. */
+--zui-color-primary: #1f1c17;
+--zui-color-primary-foreground: #f7f3ea;
+--zui-color-secondary: #ece5d6;
+--zui-color-secondary-foreground: #1f1c17;
+
+/* Quiet planes and highlights. */
+--zui-color-muted: #efe9dc;
+--zui-color-muted-foreground: #655c4f;
+--zui-color-accent: #ebe3d2;
+--zui-color-accent-foreground: #1f1c17;
+
+/* Tones. */
+--zui-color-destructive: #b3261e;
+--zui-color-destructive-foreground: #f7f3ea;
+--zui-color-success: #2f6b3a;
+--zui-color-success-foreground: #f7f3ea;
+--zui-color-warning: #9a620f;
+--zui-color-warning-foreground: #f7f3ea;
+--zui-color-info: #2b4f7a;
+--zui-color-info-foreground: #f7f3ea;
+
+/* Lines, focus and the scrim. */
+--zui-color-border: #d9d0bd;
+--zui-color-input: #c4b89e;
+--zui-color-ring: #8f2d1f;
+--zui-color-scrim: oklch(0.25 0.02 70 / 30%);
+
+/* Chart series. */
+--zui-color-chart-1: #8f2d1f;
+--zui-color-chart-2: #2b4f7a;
+--zui-color-chart-3: #b07a1c;
+--zui-color-chart-4: #2f6b3a;
+--zui-color-chart-5: #5e4b8b;
+
+/* The sidebar. */
+--zui-color-sidebar: #f1ebde;
+--zui-color-sidebar-foreground: #1f1c17;
+--zui-color-sidebar-primary: #8f2d1f;
+--zui-color-sidebar-primary-foreground: #f7f3ea;
+--zui-color-sidebar-accent: #e8e0cf;
+--zui-color-sidebar-accent-foreground: #1f1c17;
+--zui-color-sidebar-border: #ddd4c1;
+--zui-color-sidebar-ring: #8f2d1f;
+
+/* Tooltips. */
+--zui-color-tooltip: #1f1c17;
+--zui-color-tooltip-foreground: #f7f3ea;
+--zui-color-tooltip-border: #1f1c17;
+
+/* --- the gallery chrome ------------------------------------------------------- */
+
+--gallery-window-radius: 4px;
+--gallery-font-heading: "Newsreader", Georgia, serif;
+--gallery-heading-weight: 600;
+--gallery-heading-tracking: -0.02em;
+--gallery-icon-stroke: 1.5px;
+--gallery-code-bg: #f0eadc;
+--gallery-code-size: 13px;
+--gallery-titlebar: #f1ebde;
+--gallery-preview-bg: #fbf8f1;
+
+/* --- code: editor, syntax and terminal ---------------------------------------- */
+
+/* The editor surface. */
+--editor-bg: #fffcf0;
+--editor-fg: #100f0f;
+--editor-selection: #cecdc3;
+--editor-cursor: #100f0f;
+--editor-cursor-text: #fffcf0;
+--editor-current-line: #e6e4d9;
+--editor-gutter-bg: #fffcf0;
+--editor-gutter-fg: #b7b5ac;
+--editor-gutter-current-fg: #575653;
+--editor-scrollbar-thumb: oklch(0 0 0 / 14%);
+--editor-scrollbar-track: transparent;
+--editor-search: #dad8ce;
+--editor-search-current: #ad8301;
+--editor-search-current-text: #fffcf0;
+--editor-indent-guide: #dad8ce;
+
+/* Syntax, by tree-sitter capture name. */
+--syntax-attribute: #af3029;
+--syntax-comment: #6f6e69;
+--syntax-comment-doc: #b7b5ac;
+--syntax-constant: #bc5215;
+--syntax-constant-builtin: #bc5215;
+--syntax-constructor: oklch(0.618 0.129 85.8);
+--syntax-embedded: #100f0f;
+--syntax-escape: #bc5215;
+--syntax-function: #205ea6;
+--syntax-function-builtin: #205ea6;
+--syntax-function-macro: #af3029;
+--syntax-function-method: #205ea6;
+--syntax-keyword: #a02f6f;
+--syntax-label: #a02f6f;
+--syntax-module: #24837b;
+--syntax-number: #bc5215;
+--syntax-operator: #24837b;
+--syntax-property: #575653;
+--syntax-punctuation: #575653;
+--syntax-punctuation-bracket: #575653;
+--syntax-punctuation-delimiter: #6f6e69;
+--syntax-punctuation-special: #bc5215;
+--syntax-string: #66800b;
+--syntax-string-special: #bc5215;
+--syntax-tag: #af3029;
+--syntax-type: oklch(0.618 0.129 85.8);
+--syntax-type-builtin: oklch(0.618 0.129 85.8);
+--syntax-variable: #100f0f;
+--syntax-variable-builtin: #af3029;
+--syntax-variable-parameter: #bc5215;
+
+/* The terminal. */
+--terminal-background: #fffcf0;
+--terminal-foreground: #100f0f;
+--terminal-cursor: #100f0f;
+--terminal-cursor-text: #fffcf0;
+--terminal-selection: #cecdc3;
+--terminal-match: #dad8ce;
+--terminal-match-current: #ad8301;
+--terminal-black: oklch(0.3 0.01 260); /* the palette's own is #dad8ce, unreadable as black */
+--terminal-red: #af3029;
+--terminal-green: #66800b;
+--terminal-yellow: #ad8301;
+--terminal-blue: #205ea6;
+--terminal-magenta: #a02f6f;
+--terminal-cyan: #24837b;
+--terminal-white: #100f0f;
+--terminal-bright-black: #6f6e69;
+--terminal-bright-red: #af3029;
+--terminal-bright-green: #66800b;
+--terminal-bright-yellow: #bc5215;
+--terminal-bright-blue: #205ea6;
+--terminal-bright-magenta: #a02f6f;
+--terminal-bright-cyan: #24837b;
+--terminal-bright-white: #100f0f;

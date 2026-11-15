@@ -1,0 +1,19 @@
+.sk-profile {
+    align-items: center;
+    gap: var(--zui-space-lg);
+}
+
+.sk-lines {
+    gap: var(--zui-space-sm);
+}
+
+.sk-circle.sk-circle {
+    flex: none;
+    border-radius: var(--zui-radius-full);
+}
+
+.sk-card {
+    width: 100%;
+    max-width: 320px;
+    gap: var(--zui-space-md);
+}

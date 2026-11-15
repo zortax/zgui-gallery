@@ -1,0 +1,36 @@
+.reader {
+    width: 820px;
+    align-items: flex-start;
+    gap: var(--zui-space-2xl);
+}
+
+.reader__controls {
+    width: 220px;
+    flex: none;
+    gap: var(--zui-space-lg);
+}
+
+.reader__setting {
+    gap: var(--zui-space-sm);
+}
+
+.reader__head {
+    justify-content: space-between;
+    font-size: var(--zui-type-size-sm);
+}
+
+.reader__value {
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+.reader__page {
+    flex: none;
+    padding: var(--zui-space-xl);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    font-family: Newsreader, serif;
+}

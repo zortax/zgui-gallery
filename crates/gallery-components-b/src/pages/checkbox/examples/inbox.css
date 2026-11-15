@@ -1,0 +1,58 @@
+.inbox {
+    width: 560px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    overflow: hidden;
+}
+
+.inbox__bar {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-height: 44px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 50%, transparent);
+}
+
+.inbox__count {
+    flex: 1;
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.inbox__row {
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    font-size: var(--zui-type-size-sm);
+}
+
+.inbox__row:last-child {
+    border-bottom-width: 0;
+}
+
+.inbox__row[data-selected="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 70%, transparent);
+}
+
+.inbox__from {
+    flex: none;
+    width: 8em;
+    overflow: hidden;
+    white-space: nowrap;
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.inbox__subject {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    white-space: nowrap;
+}
+
+.inbox__when {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}

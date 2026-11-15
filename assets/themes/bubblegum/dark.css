@@ -1,0 +1,182 @@
+/* Bubblegum, dark.
+
+   Sweet and squishy. Nunito, pill-shaped controls, chunky buttons with a 3D bottom
+   edge, pastel candy colours and surfaces that bounce in from 85%. */
+
+/* --- shape: corners, density, type, depth and motion -------------------------- */
+
+--zui-radius-base: 16px;
+--zui-space-base: 4px;
+--zui-type-family-sans: "Nunito", "Inter", ui-rounded, sans-serif;
+--zui-type-family-mono: "Geist Mono", "JetBrains Mono", monospace;
+--zui-type-weight-medium: 600;
+--zui-type-weight-semibold: 700;
+--zui-shadow-xs: 0 2px 0 0 oklch(0.6 0.14 345 / 45%);
+--zui-shadow-sm: 0 4px 0 0 oklch(0.6 0.14 345 / 40%);
+--zui-shadow-md: 0 10px 28px -10px oklch(0.55 0.18 345 / 60%);
+--zui-shadow-lg: 0 18px 40px -14px oklch(0.55 0.18 345 / 65%);
+--zui-shadow-xl: 0 26px 56px -18px oklch(0.55 0.18 345 / 70%);
+--zui-motion-duration-fast: 140ms;
+--zui-motion-duration-normal: 220ms;
+--zui-motion-duration-slow: 300ms;
+--zui-motion-duration-slower: 400ms;
+--zui-motion-duration-slowest: 600ms;
+--zui-motion-ease-standard: cubic-bezier(0.34, 1.56, 0.64, 1);
+--zui-motion-ease-out: cubic-bezier(0.34, 1.56, 0.64, 1);
+--zui-surface-enter-scale: 0.85;
+--zui-surface-enter-duration: 360ms;
+--zui-surface-enter-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+--zui-surface-exit-scale: 0.9;
+--zui-surface-exit-duration: 140ms;
+--zui-surface-border: 2px solid var(--zui-color-border);
+--zui-scrim-blur: 6px;
+
+/* --- colour ------------------------------------------------------------------ */
+
+/* Surfaces. */
+--zui-color-background: #24142a;
+--zui-color-foreground: #ffe8f6;
+--zui-color-card: #2f1a37;
+--zui-color-card-foreground: #ffe8f6;
+--zui-color-popover: #331c3c;
+--zui-color-popover-foreground: #ffe8f6;
+
+/* Actions. */
+--zui-color-primary: #ff7ab8;
+--zui-color-primary-foreground: #2a0a1f;
+--zui-color-secondary: #23415a;
+--zui-color-secondary-foreground: #d4f3ff;
+
+/* Quiet planes and highlights. */
+--zui-color-muted: #2c1834;
+--zui-color-muted-foreground: #cc9fc1;
+--zui-color-accent: #3d2247;
+--zui-color-accent-foreground: #ffe8f6;
+
+/* Tones. */
+--zui-color-destructive: #ff5c7a;
+--zui-color-destructive-foreground: #2a0510;
+--zui-color-success: #4ade9d;
+--zui-color-success-foreground: #06291a;
+--zui-color-warning: #ffd166;
+--zui-color-warning-foreground: #3a2600;
+--zui-color-info: #7cc4ff;
+--zui-color-info-foreground: #06223d;
+
+/* Lines, focus and the scrim. */
+--zui-color-border: #4a2b53;
+--zui-color-input: #5e3769;
+--zui-color-ring: #c4a0ff;
+--zui-color-scrim: oklch(0.12 0.05 330 / 55%);
+
+/* Chart series. */
+--zui-color-chart-1: #ff7ab8;
+--zui-color-chart-2: #7cc4ff;
+--zui-color-chart-3: #ffd166;
+--zui-color-chart-4: #4ade9d;
+--zui-color-chart-5: #c4a0ff;
+
+/* The sidebar. */
+--zui-color-sidebar: #1e1023;
+--zui-color-sidebar-foreground: #ffe8f6;
+--zui-color-sidebar-primary: #ff7ab8;
+--zui-color-sidebar-primary-foreground: #2a0a1f;
+--zui-color-sidebar-accent: #36203f;
+--zui-color-sidebar-accent-foreground: #ffe8f6;
+--zui-color-sidebar-border: #3a2142;
+--zui-color-sidebar-ring: #c4a0ff;
+
+/* Tooltips. */
+--zui-color-tooltip: #ffe8f6;
+--zui-color-tooltip-foreground: #24142a;
+--zui-color-tooltip-border: #ffe8f6;
+
+/* --- the gallery chrome ------------------------------------------------------- */
+
+--gallery-window-radius: 22px;
+--gallery-link: var(--zui-color-primary);
+--gallery-font-heading: "Nunito", sans-serif;
+--gallery-heading-weight: 700;
+--gallery-heading-tracking: -0.015em;
+--gallery-icon-stroke: 2.25px;
+--gallery-code-bg: #1e1023;
+--gallery-code-border: #4a2b53;
+--gallery-titlebar: #1e1023;
+--gallery-preview-bg: #2a1730;
+--bubble-press: oklch(0.45 0.15 345 / 60%);
+
+/* --- code: editor, syntax and terminal ---------------------------------------- */
+
+/* The editor surface. */
+--editor-bg: #24142a;
+--editor-fg: #ffe8f6;
+--editor-selection: #55305f;
+--editor-cursor: #ff7ab8;
+--editor-cursor-text: #24142a;
+--editor-current-line: #2c1834;
+--editor-gutter-bg: #24142a;
+--editor-gutter-fg: #6a4a66;
+--editor-gutter-current-fg: #e0b8d4;
+--editor-scrollbar-thumb: oklch(1 0 0 / 10%);
+--editor-scrollbar-track: transparent;
+
+/* Syntax, by tree-sitter capture name. */
+--syntax-attribute: #ff7a9c;
+--syntax-comment: #a87a9e;
+--syntax-comment-doc: #6a4a66;
+--syntax-constant: #ffa36b;
+--syntax-constant-builtin: #ffa36b;
+--syntax-constructor: #ffd166;
+--syntax-embedded: #ffe8f6;
+--syntax-escape: #ffa36b;
+--syntax-function: #7cc4ff;
+--syntax-function-builtin: #7cc4ff;
+--syntax-function-macro: #ff7a9c;
+--syntax-function-method: #7cc4ff;
+--syntax-keyword: #ff8fd8;
+--syntax-label: #ff8fd8;
+--syntax-module: #6ee2f0;
+--syntax-number: #ffa36b;
+--syntax-operator: #6ee2f0;
+--syntax-property: #e0b8d4;
+--syntax-punctuation: #e0b8d4;
+--syntax-punctuation-bracket: #e0b8d4;
+--syntax-punctuation-delimiter: #a87a9e;
+--syntax-punctuation-special: #ffa36b;
+--syntax-string: #5ee6a8;
+--syntax-string-special: #ffa36b;
+--syntax-tag: #ff7a9c;
+--syntax-type: #ffd166;
+--syntax-type-builtin: #ffd166;
+--syntax-variable: #ffe8f6;
+--syntax-variable-builtin: #ff7a9c;
+--syntax-variable-parameter: #ffa36b;
+
+/* The terminal. */
+--terminal-background: #24142a;
+--terminal-foreground: #ffe8f6;
+--terminal-cursor: #ff7ab8;
+--terminal-cursor-text: #24142a;
+--terminal-selection: #55305f;
+--terminal-match: #3d2247;
+--terminal-match-current: #ffd166;
+--terminal-black: #3d2247;
+--terminal-red: #ff7a9c;
+--terminal-green: #5ee6a8;
+--terminal-yellow: #ffd166;
+--terminal-blue: #7cc4ff;
+--terminal-magenta: #ff8fd8;
+--terminal-cyan: #6ee2f0;
+--terminal-white: #ffe8f6;
+--terminal-bright-black: #a87a9e;
+--terminal-bright-red: #ff7a9c;
+--terminal-bright-green: #5ee6a8;
+--terminal-bright-yellow: #ffa36b;
+--terminal-bright-blue: #7cc4ff;
+--terminal-bright-magenta: #ff8fd8;
+--terminal-bright-cyan: #6ee2f0;
+--terminal-bright-white: #ffe8f6;
+
+/* Named by the light set too, so a system-scheme window does not carry them into the dark. */
+--zui-color-control-switch-off: color-mix(in oklab, var(--zui-color-input) 80%, transparent);
+--syntax-boolean: #ffa36b;

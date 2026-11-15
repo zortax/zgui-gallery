@@ -1,0 +1,11 @@
+.settings-items.settings-items {
+    height: calc(var(--zui-type-leading-sm) * 15 + var(--zui-space-base) * 40);
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-background);
+}
+
+.settings-items__field.settings-items__field {
+    width: 200px;
+}

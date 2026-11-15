@@ -1,0 +1,26 @@
+.scroll-demo.scroll-demo {
+    width: 192px;
+    height: 288px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+}
+
+.scroll-demo__list {
+    padding: var(--zui-space-lg);
+}
+
+.scroll-demo__heading {
+    margin-bottom: var(--zui-space-lg);
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+    color: var(--zui-color-foreground);
+}
+
+.scroll-demo__tag {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-foreground);
+}
+
+.scroll-demo__rule.scroll-demo__rule {
+    margin: var(--zui-space-sm) 0;
+}

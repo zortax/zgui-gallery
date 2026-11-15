@@ -1,0 +1,22 @@
+[package]
+name = "gallery-foundations"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Getting-started and foundations pages of the zgui gallery"
+
+[lints]
+workspace = true
+
+[dependencies]
+zgui.workspace = true
+zgui-ui.workspace = true
+zgui-ui-tokens.workspace = true
+zgui-ui-icons.workspace = true
+zgui-ui-primitives.workspace = true
+gallery-kit.workspace = true
+
+[dev-dependencies]
+gallery-shell.workspace = true
+gallery-shots.workspace = true

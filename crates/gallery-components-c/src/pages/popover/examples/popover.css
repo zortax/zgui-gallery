@@ -1,0 +1,4 @@
+/* The panel is a column with no gap of its own; space its parts. */
+.popover-stack.popover-stack {
+    gap: var(--zui-space-md);
+}

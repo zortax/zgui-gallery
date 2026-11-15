@@ -1,0 +1,549 @@
+/* The card stands at a fixed place and size: nothing re-centres it as its content changes. */
+.onboarding {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    align-items: center;
+    padding: var(--zui-space-lg) var(--zui-space-2xl);
+    background-color: var(--zui-color-background);
+    background-image: radial-gradient(
+        circle at 15% 0%,
+        color-mix(in oklab, var(--zui-color-primary) 10%, transparent),
+        transparent 55%
+    );
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* The card and the finish in one cell, as large as the frame lets them be. */
+.onboarding__stage {
+    flex: 1 1 0;
+    width: 100%;
+    max-width: 640px;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.onboarding__card {
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-xl);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    box-shadow: var(--zui-shadow-lg);
+}
+
+/* What is going away fades and then turns hidden, so nothing in it can be tabbed to. */
+.onboarding__card,
+.onboarding-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(0.97);
+    transition: opacity var(--zui-motion-duration-slow) var(--zui-motion-ease-standard),
+                transform var(--zui-motion-duration-slow) var(--zui-motion-ease-out),
+                visibility 0s linear var(--zui-motion-duration-slow);
+}
+
+.onboarding__card[data-active="true"],
+.onboarding-done[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1);
+    transition: opacity var(--zui-motion-duration-slower) var(--zui-motion-ease-standard),
+                transform var(--zui-motion-duration-slower) var(--zui-motion-ease-out),
+                visibility 0s;
+}
+
+/* The stepper. */
+.onboarding-stepper {
+    flex: none;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-lg) var(--zui-space-xl);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.onboarding-stepper__steps {
+    gap: var(--zui-space-sm);
+}
+
+/* Each step takes its own width and an equal share of what is left, so the lines between the
+   steps come out the same length whatever the titles are. */
+.onboarding-marker {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+    border-radius: var(--zui-radius-md);
+}
+
+.onboarding-marker:last-child {
+    flex: none;
+}
+
+.onboarding-marker:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 2px;
+}
+
+.onboarding-marker[data-state="done"] {
+    cursor: pointer;
+}
+
+.onboarding-marker__dot {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    transition: background-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                border-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.onboarding-marker[data-state="current"] .onboarding-marker__dot {
+    border: 2px solid var(--zui-color-primary);
+    color: var(--zui-color-foreground);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--zui-color-primary) 18%, transparent);
+}
+
+.onboarding-marker[data-state="done"] .onboarding-marker__dot {
+    border-color: var(--zui-color-primary);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.onboarding-marker__title {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.onboarding-marker[data-state="current"] .onboarding-marker__title,
+.onboarding-marker[data-state="done"] .onboarding-marker__title {
+    color: var(--zui-color-foreground);
+}
+
+.onboarding-marker__line {
+    flex: 1 1 auto;
+    min-width: var(--zui-space-md);
+    height: 2px;
+    border-radius: 1px;
+    background-color: var(--zui-color-border);
+}
+
+.onboarding-marker[data-state="done"] .onboarding-marker__line {
+    background-color: var(--zui-color-primary);
+}
+
+.onboarding-marker:last-child .onboarding-marker__line {
+    display: none;
+}
+
+.onboarding-stepper__progress {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.onboarding-stepper__count {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+/* The forms of all four steps in one cell. The open one shows; the steps before it wait a
+   little to the left and the ones after it a little to the right, so moving on slides in. A
+   form on its way out is still visible while it fades, so it stops taking the pointer at once. */
+.onboarding__steps {
+    flex: 1 1 0;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+}
+
+/* A theme with large type may need more room than the card has: then the form scrolls. Its
+   length never changes, so whether it does is settled by the theme, not by what is typed. */
+.onboarding-form {
+    min-width: 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    gap: var(--zui-space-lg);
+    padding: var(--zui-space-lg) var(--zui-space-xl);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(12px);
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility 0s linear var(--zui-motion-duration-normal);
+}
+
+.onboarding-form[data-place="before"] {
+    transform: translateX(-12px);
+}
+
+.onboarding-form[data-place="current"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+    transition: opacity var(--zui-motion-duration-slower) var(--zui-motion-ease-out),
+                transform var(--zui-motion-duration-slower) var(--zui-motion-ease-out),
+                visibility 0s;
+}
+
+.onboarding-form__head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.onboarding-form__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--zui-radius-lg);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 14%, transparent);
+    color: color-mix(in oklab, var(--zui-color-primary) 70%, var(--zui-color-foreground));
+}
+
+.onboarding-form__heading {
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.onboarding-form__lead {
+    color: var(--zui-color-muted-foreground);
+}
+
+.onboarding-fields.onboarding-fields {
+    gap: var(--zui-space-lg);
+}
+
+/* A field's error: a line that is always there, close under its control, and only fades in. */
+.onboarding-problem {
+    margin-top: calc(var(--zui-space-xs) - var(--zui-space-md));
+    overflow: hidden;
+    height: var(--zui-type-leading-xs);
+    color: var(--zui-color-destructive);
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility 0s linear var(--zui-motion-duration-normal);
+}
+
+.onboarding-problem[data-shown="true"] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility 0s;
+}
+
+/* The password meter: four bars coloured by how strong the password is. */
+.onboarding-meter {
+    align-items: center;
+    gap: var(--zui-space-md);
+    --meter: var(--zui-color-muted-foreground);
+}
+
+.onboarding-meter[data-score="1"] { --meter: var(--zui-color-destructive); }
+.onboarding-meter[data-score="2"] { --meter: var(--zui-color-warning); }
+.onboarding-meter[data-score="3"] { --meter: var(--zui-color-info); }
+.onboarding-meter[data-score="4"] { --meter: var(--zui-color-success); }
+
+.onboarding-meter__bars {
+    flex: 1 1 auto;
+    gap: 4px;
+}
+
+.onboarding-meter__bar {
+    flex: 1 1 0;
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--zui-color-muted);
+    transition: background-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.onboarding-meter__bar[data-on="true"] {
+    background-color: var(--meter);
+}
+
+/* The four words in one cell, right-aligned; only the current one shows. */
+.onboarding-meter__words {
+    flex: none;
+    justify-items: end;
+}
+
+.onboarding-meter__word {
+    color: var(--meter);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    line-height: var(--zui-type-leading-xs);
+    visibility: hidden;
+}
+
+.onboarding-meter__word[data-on="true"] {
+    visibility: visible;
+}
+
+/* The workspace address. */
+.onboarding-address.onboarding-address {
+    background-color: var(--zui-color-muted);
+}
+
+/* The address follows the name as it is typed; a long one ellipsizes inside the field. */
+.onboarding-address__slug {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 var(--zui-space-md) 0 2px;
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.onboarding-sizes.onboarding-sizes {
+    width: 100%;
+}
+
+.onboarding-size.onboarding-size,
+.onboarding-theme.onboarding-theme {
+    flex: 1 1 0;
+    gap: var(--zui-space-sm);
+}
+
+.onboarding-themes.onboarding-themes {
+    width: 100%;
+}
+
+/* Invites: the rows scroll in a region that keeps its scrollbar and takes what the step leaves,
+   so the button and the link under it never move. */
+.onboarding-invites {
+    flex: 1 1 0;
+    min-height: 0;
+    gap: var(--zui-space-md);
+    --onboarding-invite-row: calc(var(--zui-type-leading-sm) + var(--zui-space-base) * 6);
+}
+
+.onboarding-invites__scroll {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+/* As tall as its rows, which are placed by `translateY` in slots of one height: a row taken
+   out of the middle lets the ones under it slide up. */
+.onboarding-invites__rows {
+    position: relative;
+    flex: none;
+    height: calc(var(--rows) * var(--onboarding-invite-row));
+    transition: height var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+.onboarding-invite-slot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: var(--zui-space-sm);
+    display: flex;
+    align-items: center;
+    height: var(--onboarding-invite-row);
+    transform: translateY(calc(var(--place) * var(--onboarding-invite-row)));
+    transition: transform var(--zui-motion-duration-slow) var(--zui-motion-ease-standard);
+}
+
+.onboarding-invite {
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    animation: onboarding-step-in var(--zui-motion-duration-slow) var(--zui-motion-ease-out);
+}
+
+@keyframes onboarding-step-in {
+    from {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.onboarding-invite__email.onboarding-invite__email {
+    flex: 1 1 auto;
+}
+
+.onboarding-invite__role.onboarding-invite__role {
+    width: 120px;
+}
+
+.onboarding-invites__add.onboarding-invites__add {
+    flex: none;
+    align-self: flex-start;
+}
+
+.onboarding-link.onboarding-link {
+    flex: none;
+}
+
+/* The footer. Skip is always there and only shows on the team step; the next button's two
+   labels share one cell, so it is as wide as "Finish setup" on every step. */
+.onboarding-footer {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-md) var(--zui-space-xl);
+    border-top: 1px solid var(--zui-color-border);
+    border-bottom-left-radius: var(--zui-radius-xl);
+    border-bottom-right-radius: var(--zui-radius-xl);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 40%, transparent);
+}
+
+.onboarding-footer__skip.onboarding-footer__skip {
+    visibility: hidden;
+}
+
+.onboarding-footer__skip.onboarding-footer__skip[data-shown="true"] {
+    visibility: visible;
+}
+
+.onboarding-footer__label {
+    justify-items: center;
+}
+
+.onboarding-footer__finish,
+.onboarding-footer__next[data-last="true"] .onboarding-footer__continue {
+    visibility: hidden;
+}
+
+.onboarding-footer__next[data-last="true"] .onboarding-footer__finish {
+    visibility: visible;
+}
+
+/* The finish fills the card's cell, its content in the middle. */
+.onboarding-done {
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-md);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--zui-space-3xl) var(--zui-space-2xl);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-xl);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    box-shadow: var(--zui-shadow-lg);
+    text-align: center;
+}
+
+.onboarding-done__badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-success) 16%, transparent);
+    color: var(--zui-color-success);
+    --zui-icon-lg: 30px;
+}
+
+.onboarding-done__title {
+    font-size: var(--zui-type-size-2xl);
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.onboarding-done__lead {
+    color: var(--zui-color-muted-foreground);
+}
+
+.onboarding-done__facts {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--zui-space-sm);
+    margin: var(--zui-space-sm) 0;
+}
+
+.onboarding-done__actions {
+    gap: var(--zui-space-sm);
+    margin-top: var(--zui-space-sm);
+}
+
+/* Confetti: each piece falls once from above the card, spinning, and fades out. */
+.confetti {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 100%;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.confetti__piece {
+    position: absolute;
+    top: -16px;
+    width: 7px;
+    height: 13px;
+    border-radius: 2px;
+    background-color: var(--zui-color-chart-1);
+    opacity: 0;
+    animation-name: confetti-fall;
+    animation-timing-function: cubic-bezier(0.25, 0.6, 0.5, 1);
+    animation-fill-mode: both;
+    animation-iteration-count: 1;
+}
+
+.confetti__piece[data-shape="round"] {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--zui-radius-full);
+}
+
+.confetti__piece[data-tone="2"] { background-color: var(--zui-color-chart-2); }
+.confetti__piece[data-tone="3"] { background-color: var(--zui-color-chart-3); }
+.confetti__piece[data-tone="4"] { background-color: var(--zui-color-chart-4); }
+.confetti__piece[data-tone="5"] { background-color: var(--zui-color-chart-5); }
+
+@keyframes confetti-fall {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(var(--spin));
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(420px) rotate(calc(var(--spin) + 540deg));
+    }
+}

@@ -1,0 +1,55 @@
+/* Tokyo Night: city lights. Focus is a soft violet glow instead of a ring, tabs sit on a rule
+ * with a neon underline, and the main action glows faintly. */
+
+/* Every selector ends in :not(.gallery-isolate *), so these rules stay out of the theme
+ * previews, which draw other themes inside this one. */
+
+.zui-button.zui-button:focus-visible:not(.gallery-isolate *) {
+    border-color: var(--zui-color-ring);
+    --zui-button-ring: 0 0 0 1px var(--zui-color-ring), 0 0 16px 2px color-mix(in oklab, var(--zui-color-ring) 55%, transparent);
+}
+.zui-button.zui-button[data-variant="default"]:not(.gallery-isolate *) {
+    --zui-button-lift: 0 0 18px -6px color-mix(in oklab, var(--zui-color-primary) 80%, transparent);
+}
+.zui-button.zui-button[data-variant="default"]:hover:not(.gallery-isolate *) {
+    --zui-button-lift: 0 0 22px -4px color-mix(in oklab, var(--zui-color-primary) 90%, transparent);
+}
+:where(field).zui-field:focus-visible:not(.gallery-isolate *),
+:where(editor).zui-field:focus-visible:not(.gallery-isolate *),
+.zui-select.zui-select:focus-visible:not(.gallery-isolate *),
+.zui-checkbox.zui-checkbox:focus-visible:not(.gallery-isolate *),
+.zui-switch.zui-switch:focus-visible:not(.gallery-isolate *),
+.zui-toggle.zui-toggle:focus-visible:not(.gallery-isolate *) {
+    border-color: var(--zui-color-ring);
+    box-shadow: 0 0 0 1px var(--zui-color-ring), 0 0 16px 2px color-mix(in oklab, var(--zui-color-ring) 50%, transparent);
+}
+
+.zui-tabs__list.zui-tabs__list[data-variant="default"]:not(.gallery-isolate *) {
+    gap: var(--zui-space-sm);
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+.zui-tabs__trigger.zui-tabs__trigger:not(.gallery-isolate *),
+.zui-tabs__trigger.zui-tabs__trigger[data-state="active"]:not(.gallery-isolate *) {
+    border-color: transparent;
+    background-color: transparent;
+    box-shadow: none;
+}
+.zui-tabs__trigger.zui-tabs__trigger[data-state="active"]:not(.gallery-isolate *) { color: var(--zui-color-primary); }
+.zui-tabs__trigger.zui-tabs__trigger:not(.gallery-isolate *)::after {
+    bottom: -1px;
+    height: 2px;
+    background-image: linear-gradient(90deg, var(--zui-color-primary), var(--zui-color-ring));
+    box-shadow: 0 0 10px 1px color-mix(in oklab, var(--zui-color-primary) 70%, transparent);
+}
+.zui-tabs__trigger.zui-tabs__trigger[data-state="active"]:not(.gallery-isolate *)::after { opacity: 1; }
+
+.zui-switch.zui-switch:checked:not(.gallery-isolate *) {
+    box-shadow: 0 0 12px -2px color-mix(in oklab, var(--zui-color-primary) 70%, transparent);
+}
+.zui-progress.zui-progress > .zui-progress__fill:not(.gallery-isolate *) {
+    background-image: linear-gradient(90deg, var(--zui-color-primary), var(--zui-color-ring));
+}
+.zui-surface.zui-surface:not(.gallery-isolate *) { --zui-surface-border: 1px solid var(--zui-color-input); }

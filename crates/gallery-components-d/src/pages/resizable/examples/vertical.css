@@ -1,0 +1,16 @@
+.resizable-vertical {
+    width: 100%;
+    max-width: 448px;
+    height: 220px;
+    overflow: hidden;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+}
+
+.resizable-vertical__pane {
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-foreground);
+}

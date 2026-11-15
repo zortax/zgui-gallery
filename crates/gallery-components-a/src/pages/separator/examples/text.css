@@ -1,0 +1,32 @@
+.sign-in {
+    width: 100%;
+    max-width: 340px;
+    gap: var(--zui-space-lg);
+}
+
+.sign-in__wide.sign-in__wide {
+    flex: 1 1 0;
+    width: 100%;
+}
+
+.sign-in__providers {
+    gap: var(--zui-space-sm);
+}
+
+.divider {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+/* Two rules share whatever the words leave. */
+.divider__rule.divider__rule {
+    flex: 1 1 0;
+    width: auto;
+}
+
+.divider__text {
+    font-size: var(--zui-type-size-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--zui-color-muted-foreground);
+}

@@ -1,0 +1,9 @@
+.team-card.team-card {
+    width: 100%;
+    max-width: 460px;
+}
+
+.team-card .member.member {
+    padding-left: 0;
+    padding-right: 0;
+}

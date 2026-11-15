@@ -1,0 +1,19 @@
+.composer {
+    width: 440px;
+    gap: var(--zui-space-sm);
+}
+
+.composer__bubble {
+    align-self: flex-end;
+    max-width: 80%;
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.composer__count {
+    margin-left: auto;
+    font-size: var(--zui-type-size-xs);
+}

@@ -1,0 +1,9 @@
+.basic-card.basic-card {
+    width: 100%;
+    max-width: 360px;
+}
+
+.basic-card__body {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+}

@@ -1,0 +1,14 @@
+.tabs-icons {
+    width: 100%;
+    max-width: 560px;
+}
+
+.tabs-icons__panel {
+    min-height: 120px;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}

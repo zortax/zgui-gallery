@@ -1,0 +1,9 @@
+.table-selection {
+    width: 100%;
+    gap: var(--zui-space-md);
+}
+
+.table-selection__status {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}

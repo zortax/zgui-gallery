@@ -1,0 +1,10 @@
+.switch-demo {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.switch-demo__state {
+    margin-left: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

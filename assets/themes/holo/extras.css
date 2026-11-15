@@ -1,0 +1,27 @@
+/* Holo: compact and flat. Planes are told apart by tone, and only what floats carries a line and
+ * a shadow. Every control is one step shorter than the stock one. */
+
+/* Every selector ends in :not(.gallery-isolate *), so these rules stay out of the theme
+ * previews, which draw other themes inside this one. */
+
+.zui-button.zui-button[data-size="md"]:not(.gallery-isolate *) { height: 30px; padding: 0 var(--zui-space-lg); }
+.zui-button.zui-button[data-size="sm"]:not(.gallery-isolate *) { height: 26px; }
+.zui-button.zui-button[data-size="lg"]:not(.gallery-isolate *) { height: 34px; }
+.zui-button.zui-button[data-size="xs"]:not(.gallery-isolate *) { height: 22px; }
+.zui-button.zui-button[data-size="icon"]:not(.gallery-isolate *) { width: 30px; height: 30px; }
+.zui-button.zui-button[data-size="icon-sm"]:not(.gallery-isolate *) { width: 26px; height: 26px; }
+.zui-button.zui-button[data-size="icon-lg"]:not(.gallery-isolate *) { width: 34px; height: 34px; }
+.zui-button.zui-button[data-size="icon-xs"]:not(.gallery-isolate *) { width: 22px; height: 22px; }
+:where(field).zui-field:not(.gallery-isolate *) { height: 30px; padding: 4px 10px; }
+.zui-select.zui-select:not(.gallery-isolate *) { height: 30px; padding: 6px 10px; }
+.zui-native-select.zui-native-select:not(.gallery-isolate *) { height: 30px; padding-top: 6px; padding-bottom: 6px; padding-left: 10px; }
+.zui-select.zui-select[data-size="sm"]:not(.gallery-isolate *) { height: 26px; }
+.zui-toggle.zui-toggle:not(.gallery-isolate *) { height: 30px; min-width: 30px; }
+.zui-toggle.zui-toggle[data-size="sm"]:not(.gallery-isolate *) { height: 26px; min-width: 26px; }
+.zui-select__item.zui-select__item:not(.gallery-isolate *) { padding-block: 4px; }
+.zui-calendar.zui-calendar:not(.gallery-isolate *) { --zui-calendar-cell: 30px; }
+
+.zui-card.zui-card:not(.gallery-isolate *) { box-shadow: none; }
+.zui-switch.zui-switch:not(.gallery-isolate *) { box-shadow: none; }
+.zui-tabs__list.zui-tabs__list[data-variant="default"] .zui-tabs__trigger[data-state="active"]:not(.gallery-isolate *) { box-shadow: none; }
+.zui-surface.zui-surface:not(.gallery-isolate *) { --zui-surface-enter-scale: 0.98; }

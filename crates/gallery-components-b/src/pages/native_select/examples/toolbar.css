@@ -1,0 +1,18 @@
+.pager {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+}
+
+.pager__text {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.pager__range {
+    min-width: 96px;
+    margin: 0 var(--zui-space-sm);
+    text-align: center;
+}

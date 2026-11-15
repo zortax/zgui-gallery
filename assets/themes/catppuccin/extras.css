@@ -1,0 +1,39 @@
+/* Catppuccin: soft and friendly. Focus is a wide pastel halo rather than a ring, badges are
+ * tinted rather than filled, and the active tab takes the mauve. */
+
+/* Every selector ends in :not(.gallery-isolate *), so these rules stay out of the theme
+ * previews, which draw other themes inside this one. */
+
+.zui-button.zui-button:not(.gallery-isolate *) { font-weight: 600; }
+.zui-button.zui-button:focus-visible:not(.gallery-isolate *) {
+    border-color: var(--zui-color-ring);
+    --zui-button-ring: 0 0 0 4px color-mix(in oklab, var(--zui-color-ring) 35%, transparent);
+}
+:where(field).zui-field:focus-visible:not(.gallery-isolate *),
+:where(editor).zui-field:focus-visible:not(.gallery-isolate *),
+.zui-select.zui-select:focus-visible:not(.gallery-isolate *),
+.zui-checkbox.zui-checkbox:focus-visible:not(.gallery-isolate *),
+.zui-switch.zui-switch:focus-visible:not(.gallery-isolate *) {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--zui-color-ring) 35%, transparent);
+}
+
+.zui-badge.zui-badge[data-variant="default"]:not(.gallery-isolate *) {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 20%, transparent);
+    color: var(--zui-color-primary);
+}
+.zui-badge.zui-badge[data-variant="success"]:not(.gallery-isolate *) {
+    background-color: color-mix(in oklab, var(--zui-color-success) 20%, transparent);
+    color: var(--zui-color-success);
+}
+.zui-badge.zui-badge[data-variant="warning"]:not(.gallery-isolate *) {
+    background-color: color-mix(in oklab, var(--zui-color-warning) 22%, transparent);
+    color: color-mix(in oklab, var(--zui-color-warning) 75%, var(--zui-color-foreground));
+}
+.zui-badge.zui-badge[data-variant="destructive"]:not(.gallery-isolate *) {
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 20%, transparent);
+    color: var(--zui-color-destructive);
+}
+
+.zui-tabs__trigger.zui-tabs__trigger[data-state="active"]:not(.gallery-isolate *) { color: var(--zui-color-primary); }
+.zui-switch.zui-switch > .zui-switch__thumb:not(.gallery-isolate *) { box-shadow: 0 1px 3px oklch(0 0 0 / 25%); }
+.zui-progress.zui-progress:not(.gallery-isolate *) { background-color: var(--zui-color-muted); }

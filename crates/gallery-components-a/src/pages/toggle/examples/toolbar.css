@@ -1,0 +1,64 @@
+.md-editor {
+    width: 100%;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    overflow: hidden;
+}
+
+.md-editor__bar {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-xs) var(--zui-space-sm) var(--zui-space-xs) var(--zui-space-lg);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.md-editor__file {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-sm);
+}
+
+.md-editor__body {
+    min-height: 140px;
+}
+
+.md-editor__source {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-lg);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-sm);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.md-editor__source[data-wrap="true"] {
+    white-space: normal;
+}
+
+.md-editor__minimap {
+    width: 48px;
+    margin: var(--zui-space-md) var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    background-image: linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--zui-color-muted-foreground) 30%, transparent),
+        color-mix(in oklab, var(--zui-color-muted-foreground) 8%, transparent)
+    );
+}
+
+.md-editor__preview {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-lg);
+    border-left: 1px solid var(--zui-color-border);
+    font-size: var(--zui-type-size-sm);
+}
+
+.md-editor__h1 {
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-semibold);
+}

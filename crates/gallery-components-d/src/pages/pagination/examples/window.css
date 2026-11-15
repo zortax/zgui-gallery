@@ -1,0 +1,18 @@
+.pagination-window {
+    width: 100%;
+    align-items: center;
+    gap: var(--zui-space-lg);
+}
+
+.pagination-window__controls {
+    align-items: center;
+    gap: var(--zui-space-md);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.pagination-window__slots {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

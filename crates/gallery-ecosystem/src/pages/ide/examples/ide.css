@@ -1,0 +1,432 @@
+/* Everything is a token, so the block follows every theme and scheme. */
+
+.ide {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.ide-titlebar {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-height: calc(var(--zui-type-leading-sm) + 24px);
+    padding: 0 var(--zui-space-sm) 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-sidebar);
+    color: var(--zui-color-sidebar-foreground);
+}
+
+.ide-titlebar__project {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.ide-titlebar__hint {
+    margin-right: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.ide-body {
+    flex: 1;
+    min-height: 0;
+}
+
+.ide-rail {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    width: 48px;
+    padding: var(--zui-space-sm) 0;
+    border-right: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-sidebar);
+}
+
+.ide-rail__button.ide-rail__button {
+    color: var(--zui-color-muted-foreground);
+}
+
+.ide-rail__button.ide-rail__button[data-active="true"] {
+    color: var(--zui-color-sidebar-accent-foreground);
+    background-color: var(--zui-color-sidebar-accent);
+}
+
+.ide-panes {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* The explorer. */
+
+.ide-tree {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    background-color: var(--zui-color-sidebar);
+    color: var(--zui-color-sidebar-foreground);
+}
+
+.ide-tree__header {
+    align-items: center;
+    min-height: calc(var(--zui-type-leading-xs) + 16px);
+    padding: 0 var(--zui-space-sm) 0 var(--zui-space-md);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ide-tree__scroll {
+    flex: 1;
+    min-height: 0;
+}
+
+/* The gutter stays reserved, so opening a folder that makes the tree overflow narrows nothing. */
+.ide-tree__scroll .zui-scroll-area__viewport.zui-scroll-area__viewport {
+    overflow-y: scroll;
+}
+
+.ide-tree__list {
+    padding: 0 var(--zui-space-xs) var(--zui-space-sm);
+}
+
+.ide-tree__row.ide-tree__row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    height: calc(var(--zui-type-leading-sm) + 6px);
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-right: var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-sidebar-foreground);
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-normal);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.ide-tree__row.ide-tree__row:hover {
+    background-color: var(--zui-color-sidebar-accent);
+}
+
+.ide-tree__root.ide-tree__root {
+    padding-left: 4px;
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.ide-tree__chevron {
+    color: var(--zui-color-muted-foreground);
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.ide-tree__row[data-state="open"] > .ide-tree__chevron {
+    transform: rotate(90deg);
+}
+
+.ide-tree__folder {
+    color: var(--zui-color-muted-foreground);
+}
+
+.ide-tree__file[data-active="true"] {
+    background-color: var(--zui-color-sidebar-accent);
+    color: var(--zui-color-sidebar-accent-foreground);
+}
+
+.ide-tree__name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ide-dot.ide-tree__dot {
+    flex: none;
+    opacity: 0;
+}
+
+.ide-dot.ide-tree__dot[data-dirty="true"] {
+    opacity: 0.7;
+}
+
+/* File icons take a token per language. */
+
+.ide-file-icon {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+[data-kind="rs"] > .ide-file-icon {
+    color: color-mix(in oklch, var(--zui-color-warning) 70%, var(--zui-color-destructive));
+}
+
+[data-kind="toml"] > .ide-file-icon,
+[data-kind="yaml"] > .ide-file-icon {
+    color: var(--zui-color-info);
+}
+
+[data-kind="md"] > .ide-file-icon {
+    color: var(--gallery-link, var(--zui-color-primary));
+}
+
+[data-kind="json"] > .ide-file-icon {
+    color: var(--zui-color-warning);
+}
+
+[data-kind="css"] > .ide-file-icon,
+[data-kind="sh"] > .ide-file-icon {
+    color: var(--zui-color-success);
+}
+
+.ide-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: var(--zui-color-foreground);
+    opacity: 0.7;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+/* The editor pane. */
+
+.ide-editor-pane {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+}
+
+.ide-tabs {
+    flex: none;
+    height: calc(var(--zui-type-leading-sm) + 16px);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-sidebar);
+    overflow: hidden;
+}
+
+.ide-tab {
+    align-items: center;
+    gap: 6px;
+    padding: 0 var(--zui-space-xs) 0 var(--zui-space-md);
+    border-right: 1px solid var(--zui-color-border);
+    color: var(--zui-color-muted-foreground);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.ide-tab:hover {
+    color: var(--zui-color-foreground);
+}
+
+.ide-tab[data-active="true"] {
+    background-color: var(--gallery-code-bg);
+    color: var(--zui-color-foreground);
+    box-shadow: inset 0 2px 0 var(--zui-color-primary);
+}
+
+/* The dirty dot and the close button share one cell; only one of them shows. */
+.ide-tab__end {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+}
+
+.ide-tab__end > * {
+    grid-area: 1 / 1;
+}
+
+/* The dot is decoration, and its opacity lifts it over the button: presses go through to the
+   button. */
+.ide-tab__end > .ide-dot {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ide-tab__end[data-dirty="true"] > .ide-dot {
+    opacity: 0.7;
+}
+
+.ide-tab__close.ide-tab__close {
+    width: 22px;
+    height: 22px;
+    opacity: 0;
+}
+
+.ide-tab[data-active="true"] .ide-tab__close.ide-tab__close,
+.ide-tab:hover .ide-tab__close.ide-tab__close {
+    opacity: 1;
+}
+
+.ide-tab__end[data-dirty="true"] > .ide-tab__close.ide-tab__close {
+    opacity: 0;
+}
+
+.ide-tab:hover .ide-tab__end[data-dirty="true"] > .ide-tab__close.ide-tab__close {
+    opacity: 1;
+}
+
+.ide-tab:hover .ide-tab__end[data-dirty="true"] > .ide-dot {
+    opacity: 0;
+}
+
+.ide-crumbs {
+    flex: none;
+    align-items: center;
+    height: calc(var(--zui-type-leading-xs) + 10px);
+    padding: 0 var(--zui-space-md);
+    background-color: var(--gallery-code-bg);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.ide-editor-host {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    background-color: var(--gallery-code-bg);
+}
+
+.ide-editor {
+    flex: 1;
+    min-height: 0;
+    background-color: var(--gallery-code-bg);
+    color: var(--gallery-code-fg);
+    font-family: var(--gallery-font-code);
+    font-size: var(--gallery-code-size);
+    line-height: 1.55;
+    tab-size: 4;
+    --editor-current-line: color-mix(in oklab, var(--zui-color-foreground) 5%, transparent);
+    /* Markdown captures, which the shared palette leaves to the text colour. */
+    --syntax-text-title: var(--syntax-keyword);
+    --syntax-text-literal: var(--syntax-string);
+    --syntax-text-uri: var(--syntax-function);
+    --syntax-text-reference: var(--syntax-function);
+    --syntax-punctuation-special: var(--syntax-keyword);
+}
+
+.ide-empty {
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* The bottom panel. */
+
+.ide-panel.ide-panel {
+    flex: 1;
+    min-height: 0;
+    gap: 0;
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.ide-panel__bar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    min-height: calc(var(--zui-type-leading-sm) + 16px);
+    padding: 0 var(--zui-space-sm);
+}
+
+.ide-panel__count {
+    margin-left: var(--zui-space-xs);
+}
+
+.ide-panel__content.ide-panel__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+}
+
+.ide-terminal {
+    flex: 1;
+    min-height: 0;
+    background-color: var(--terminal-background);
+}
+
+.ide-terminal__view {
+    width: 100%;
+    height: 100%;
+    color: var(--terminal-foreground);
+}
+
+.ide-problems {
+    padding: var(--zui-space-xs);
+}
+
+.ide-problem {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-xs) var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    cursor: pointer;
+}
+
+.ide-problem:hover {
+    background-color: var(--zui-color-accent);
+}
+
+.ide-problem__icon {
+    color: var(--zui-color-warning);
+}
+
+.ide-problem__where {
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* The status bar. */
+
+.ide-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: calc(var(--zui-type-leading-xs) + 10px);
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-sidebar);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.ide-status__item {
+    align-items: center;
+    gap: 4px;
+}
+
+.ide-status__branch {
+    color: var(--zui-color-sidebar-primary);
+}
+
+/* Words that change share one cell (as wide as the widest) and numbers have fixed-width digits
+   in a slot of their own, so nothing in the bar moves while the caret or the file changes. */
+.ide-status__slot {
+    display: grid;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.ide-status__slot > * {
+    grid-area: 1 / 1;
+    visibility: hidden;
+}
+
+.ide-status__slot > [data-shown="true"] {
+    visibility: visible;
+}
+
+.ide-status__number {
+    min-width: 3ch;
+    font-variant-numeric: tabular-nums;
+}

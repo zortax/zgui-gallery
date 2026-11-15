@@ -1,0 +1,19 @@
+.sk-article {
+    width: 100%;
+    max-width: 520px;
+    gap: var(--zui-space-lg);
+}
+
+.sk-article__byline {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.sk-article__dot.sk-article__dot {
+    border-radius: var(--zui-radius-full);
+}
+
+/* Line height of the text it stands for: 12px of ink, 10px between lines. */
+.sk-article__body {
+    gap: 10px;
+}

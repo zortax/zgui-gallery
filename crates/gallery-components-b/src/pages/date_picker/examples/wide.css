@@ -1,0 +1,10 @@
+.dp-wide.dp-wide .zui-date-picker__trigger {
+    width: 20em;
+}
+
+.dp-row {
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--zui-space-md);
+}

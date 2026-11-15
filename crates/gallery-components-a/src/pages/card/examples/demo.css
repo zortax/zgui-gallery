@@ -1,0 +1,20 @@
+.project-card.project-card {
+    width: 100%;
+    max-width: 380px;
+}
+
+.project-card__fields {
+    gap: var(--zui-space-xl);
+}
+
+.project-card__field {
+    gap: var(--zui-space-sm);
+}
+
+.full-width.full-width {
+    width: 100%;
+}
+
+.project-card__footer.project-card__footer {
+    justify-content: space-between;
+}

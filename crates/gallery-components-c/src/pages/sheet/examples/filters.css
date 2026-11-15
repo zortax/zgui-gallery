@@ -1,0 +1,10 @@
+/* Doubled so it outranks the sheet's own width, whichever sheet installs last. */
+.sheet-wide.sheet-wide {
+    max-width: 520px;
+}
+
+.sheet-filters__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--zui-space-md);
+}

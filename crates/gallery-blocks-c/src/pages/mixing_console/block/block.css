@@ -1,0 +1,1214 @@
+/* The window. It fills the example's fixed frame and never scrolls itself; only the track
+   strips scroll, sideways. Figures are tabular throughout, so a changing number keeps its
+   width. */
+.mx {
+    --mx-edge: color-mix(in oklab, var(--zui-color-foreground) 13%, transparent);
+    --mx-bar: color-mix(in oklab, var(--zui-color-muted) 45%, var(--zui-color-background));
+    --mx-desk: color-mix(in oklab, var(--zui-color-muted) 22%, var(--zui-color-background));
+    --mx-floor: color-mix(in oklab, var(--zui-color-foreground) 5%, var(--zui-color-background));
+    /* Recessed wells: meters, the counter, readouts. Opaque, because a meter's cover is drawn
+       in it. */
+    --mx-well: color-mix(in oklab, var(--zui-color-foreground) 9%, var(--zui-color-background));
+    --mx-meter-low: var(--zui-color-success);
+    --mx-meter-mid: var(--zui-color-warning);
+    --mx-meter-high: var(--zui-color-destructive);
+    --mx-knob-track: color-mix(in oklab, var(--zui-color-foreground) 16%, transparent);
+    --mx-small: calc(var(--zui-type-size-xs) * 0.9);
+    --mx-tiny: calc(var(--zui-type-size-xs) * 0.78);
+    /* The fader's cap is this tall; the fader, the scale and the meter are all inset by half
+       of it, so their travel lines up. */
+    --mx-cap: 28px;
+    --mx-inset: 14px;
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.mx__desk {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Live figures. */
+.mx-counter__value,
+.mx-tempo__value,
+.mx-cpu__value,
+.mx-readout,
+.mx-knob__value,
+.mx-head__number,
+.mx-stats__value,
+.mx-rack__count,
+.mx-rack-row__number,
+.mx-rack__empty-number {
+    font-family: var(--zui-type-family-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Single-line labels ellipsize rather than wrap or push their neighbours. */
+.mx-transport__session,
+.mx-head__name,
+.mx-slot__name,
+.mx-status__session,
+.mx-status__format,
+.mx-status__selection,
+.mx-rack__title,
+.mx-rack-row__name,
+.mx-rack-row__kind {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ---- Transport --------------------------------------------------------------------------- */
+
+.mx-transport {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: 52px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--mx-bar);
+    white-space: nowrap;
+}
+
+.mx-transport > * {
+    flex: none;
+}
+
+.mx-transport > .mx-transport__spacer {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.mx-transport__brand.mx-transport__brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.mx-transport__logo {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--zui-radius-md);
+    background-image: linear-gradient(135deg, #3e63dd, #8e4ec6 60%, #d6409f);
+    color: #ffffff;
+}
+
+.mx-transport__titles {
+    min-width: 0;
+}
+
+.mx-transport__title {
+    font-weight: var(--zui-type-weight-semibold);
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.mx-transport__session {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.mx-transport__divider {
+    width: 1px;
+    height: 24px;
+    background-color: var(--zui-color-border);
+}
+
+.mx-transport__buttons {
+    align-items: center;
+    gap: 2px;
+}
+
+.mx-transport__play[data-on="true"].mx-transport__play {
+    color: var(--zui-color-success);
+    background-color: color-mix(in oklab, var(--zui-color-success) 16%, transparent);
+}
+
+.mx-transport__record[data-on="true"].mx-transport__record {
+    color: var(--zui-color-destructive);
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 16%, transparent);
+    animation: mx-blink 1s steps(1) infinite;
+}
+
+.mx-transport__loop[data-on="true"].mx-transport__loop {
+    color: var(--zui-color-primary);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 14%, transparent);
+}
+
+/* Play and stop in one cell: the cell is as wide as the wider icon, and only one shows. */
+.mx-swap {
+    align-items: center;
+    justify-items: center;
+}
+
+.mx-swap > * {
+    display: flex;
+}
+
+.mx-swap__stop,
+.mx-transport__play[data-on="true"] .mx-swap__play {
+    visibility: hidden;
+}
+
+.mx-transport__play[data-on="true"] .mx-swap__stop {
+    visibility: visible;
+}
+
+.mx-counter {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 38px;
+    margin: 0 var(--zui-space-xs);
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--mx-well);
+    box-shadow: inset 0 1px 2px color-mix(in oklab, #000000 18%, transparent);
+}
+
+.mx-counter__cell {
+    justify-content: center;
+}
+
+.mx-counter__value {
+    font-size: var(--zui-type-size-md, 15px);
+    line-height: 1.15;
+    color: var(--zui-color-foreground);
+}
+
+.mx-counter__bars {
+    min-width: 9ch;
+}
+
+.mx-counter__time {
+    min-width: 11ch;
+}
+
+.mx-counter__unit,
+.mx-tempo__bpm,
+.mx-tempo__signature,
+.mx-cpu__label {
+    font-size: var(--mx-tiny);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--zui-color-muted-foreground);
+}
+
+.mx-counter__divider {
+    width: 1px;
+    height: 22px;
+    background-color: var(--mx-edge);
+}
+
+.mx-tempo {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: 38px;
+    padding: 0 var(--zui-space-sm) 0 var(--zui-space-xs);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--mx-well);
+}
+
+/* Six figures and the padding: boxes are sized border-box. */
+.mx-tempo__value {
+    min-width: calc(6ch + 8px);
+    padding: 2px 4px;
+    border-radius: var(--zui-radius-sm);
+    font-size: var(--zui-type-size-md, 15px);
+    text-align: right;
+}
+
+.mx-tempo__value:hover,
+.mx-tempo__value[data-scrubbing="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 8%, transparent);
+}
+
+.mx-tempo__value:focus-visible,
+.mx-fader:focus-visible,
+.mx-knob__control:focus-visible,
+.mx-toggle:focus-visible,
+.mx-head:focus-visible,
+.mx-clip:focus-visible,
+.mx-readout--peak:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 1px;
+}
+
+.mx-tempo__units {
+    justify-content: center;
+    line-height: 1.3;
+}
+
+.mx-cpu {
+    gap: 3px;
+    margin-right: var(--zui-space-xs);
+}
+
+.mx-cpu__figures {
+    align-items: baseline;
+    gap: var(--zui-space-xs);
+}
+
+.mx-cpu__value {
+    min-width: 4ch;
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+}
+
+.mx-cpu[data-high="true"] .mx-cpu__value {
+    color: var(--zui-color-warning);
+}
+
+.mx-cpu__track {
+    height: 3px;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: var(--mx-well);
+}
+
+.mx-cpu__fill {
+    height: 100%;
+    transform-origin: left center;
+    background-color: var(--zui-color-success);
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.mx-cpu[data-high="true"] .mx-cpu__fill {
+    background-color: var(--zui-color-warning);
+}
+
+/* ---- Strips ------------------------------------------------------------------------------ */
+
+/* The one scroll region. `overflow-x: scroll` keeps the bar's room whether or not the strips
+   overflow, so their height is the same either way. */
+.mx-strips {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    background-color: var(--mx-floor);
+}
+
+.mx-strips__row {
+    width: max-content;
+    height: 100%;
+}
+
+.mx-strip,
+.mx-master {
+    flex: none;
+    height: 100%;
+    background-color: var(--mx-desk);
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+/* Strips are as wide as seven and a third small characters, so a theme with larger type gets
+   wider strips (and scrolls sooner) rather than clipped names. */
+.mx-strip {
+    width: calc(var(--zui-type-size-xs) * 7.33);
+    border-right: 1px solid var(--mx-edge);
+}
+
+.mx-master {
+    width: calc(var(--zui-type-size-xs) * 14);
+    border-left: 1px solid var(--zui-color-border);
+    box-shadow: -6px 0 12px -10px color-mix(in oklab, #000000 50%, transparent);
+}
+
+.mx-strip[data-selected="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 9%, var(--mx-desk));
+}
+
+/* Soloing another strip dims this one; only opacity changes. */
+.mx-strip > * {
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.mx-strip[data-dimmed="true"] > * {
+    opacity: 0.42;
+}
+
+.mx-strip__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 6px;
+    padding: 6px 6px 8px;
+}
+
+/* The name under the track colour. */
+.mx-head {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    height: 30px;
+}
+
+.mx-head__color {
+    flex: none;
+    height: 4px;
+}
+
+.mx-head__line {
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    padding: 0 6px;
+    border-bottom: 1px solid var(--mx-edge);
+}
+
+.mx-strip[data-selected="true"] .mx-head__line {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 14%, transparent);
+}
+
+.mx-head:hover .mx-head__line {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 6%, transparent);
+}
+
+.mx-head:disabled .mx-head__line {
+    background-color: transparent;
+}
+
+.mx-head__number {
+    flex: none;
+    font-size: var(--mx-tiny);
+    color: var(--zui-color-muted-foreground);
+}
+
+.mx-head__name {
+    flex: 1 1 auto;
+    font-size: var(--mx-small);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+/* The input select, shrunk to the strip. */
+.mx-route.mx-route {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    height: 24px;
+    min-height: 24px;
+    padding: 0 4px 0 6px;
+    gap: 2px;
+    font-size: var(--mx-small);
+}
+
+/* The insert slots, which are the rack's trigger. */
+.mx-inserts.mx-inserts {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 1px;
+    width: 100%;
+    height: 74px;
+    min-height: 74px;
+    padding: 3px;
+    border: 1px solid var(--mx-edge);
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--mx-well);
+    font-weight: var(--zui-type-weight-normal);
+}
+
+.mx-inserts.mx-inserts:hover {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 13%, var(--zui-color-background));
+}
+
+.mx-slot {
+    flex: none;
+    align-items: center;
+    gap: 5px;
+    height: 16px;
+    min-width: 0;
+    padding: 0 4px;
+    border-radius: 3px;
+    font-size: var(--mx-small);
+    color: var(--zui-color-foreground);
+}
+
+.mx-slot[data-state="on"],
+.mx-slot[data-state="bypassed"] {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 7%, transparent);
+}
+
+.mx-slot[data-state="empty"] {
+    color: var(--zui-color-muted-foreground);
+    opacity: 0.6;
+}
+
+.mx-slot[data-state="bypassed"] .mx-slot__name {
+    opacity: 0.5;
+}
+
+.mx-slot__light {
+    flex: none;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--mx-edge);
+}
+
+.mx-slot[data-state="on"] .mx-slot__light {
+    background-color: var(--zui-color-success);
+}
+
+.mx-slot__name {
+    flex: 1 1 auto;
+    text-align: left;
+}
+
+/* Knobs. */
+.mx-sends {
+    flex: none;
+    justify-content: space-around;
+    height: 58px;
+}
+
+.mx-knob {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+}
+
+.mx-knob[data-disabled="true"] {
+    opacity: 0.35;
+}
+
+.mx-knob--pan {
+    height: 54px;
+}
+
+.mx-knob__caption {
+    font-size: var(--mx-tiny);
+    line-height: 1;
+    color: var(--zui-color-muted-foreground);
+}
+
+.mx-knob__control {
+    border-radius: 50%;
+}
+
+.mx-knob__face {
+    width: 28px;
+    height: 28px;
+}
+
+.mx-knob--pan .mx-knob__face {
+    width: 34px;
+    height: 34px;
+}
+
+.mx-knob__travel,
+.mx-knob__arc {
+    width: 100%;
+    height: 100%;
+}
+
+.mx-knob__travel {
+    color: var(--mx-knob-track);
+}
+
+.mx-knob__arc {
+    color: var(--zui-color-primary);
+}
+
+.mx-knob__cap {
+    margin: 5px;
+    border: 1px solid var(--mx-edge);
+    border-radius: 50%;
+    background-image: linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--zui-color-foreground) 16%, var(--zui-color-background)),
+        color-mix(in oklab, var(--zui-color-foreground) 6%, var(--zui-color-background))
+    );
+    box-shadow: 0 1px 2px color-mix(in oklab, #000000 30%, transparent);
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.mx-knob__control:hover .mx-knob__cap,
+.mx-knob__control[data-turning="true"] .mx-knob__cap {
+    transform: scale(1.08);
+}
+
+.mx-knob[data-disabled="true"] .mx-knob__control:hover .mx-knob__cap {
+    transform: none;
+}
+
+.mx-knob__dial {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.mx-knob__tick {
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    width: 2px;
+    height: 36%;
+    margin-left: -1px;
+    border-radius: 1px;
+    background-color: var(--zui-color-foreground);
+}
+
+/* The readout spans the knob's column, so its slot is as wide as the column whatever it reads. */
+.mx-knob__value {
+    align-self: stretch;
+    min-width: 5ch;
+    height: 12px;
+    font-size: var(--mx-tiny);
+    line-height: 12px;
+    text-align: center;
+    color: var(--zui-color-muted-foreground);
+}
+
+/* ---- Fader, scale and meter -------------------------------------------------------------- */
+
+.mx-section {
+    flex: 1 1 auto;
+    min-height: 0;
+    justify-content: center;
+    gap: 2px;
+}
+
+.mx-fader {
+    flex: none;
+    position: relative;
+    width: 30px;
+    height: 100%;
+    padding: var(--mx-inset) 0;
+    overflow: hidden;
+    border-radius: var(--zui-radius-sm);
+}
+
+.mx-fader__travel {
+    position: relative;
+    height: 100%;
+}
+
+.mx-fader__groove {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background-color: var(--mx-well);
+    box-shadow: inset 0 1px 2px color-mix(in oklab, #000000 35%, transparent);
+}
+
+/* As tall as the travel and moved by `transform`; the cap rides on its top edge. */
+.mx-fader__carriage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.mx-fader__cap {
+    position: absolute;
+    top: calc(var(--mx-cap) / -2);
+    left: 3px;
+    right: 3px;
+    height: var(--mx-cap);
+    border: 1px solid color-mix(in oklab, var(--zui-color-foreground) 22%, transparent);
+    border-radius: 4px;
+    background-image: linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--zui-color-foreground) 30%, var(--zui-color-background)) 0%,
+        color-mix(in oklab, var(--zui-color-foreground) 14%, var(--zui-color-background)) 48%,
+        color-mix(in oklab, var(--zui-color-foreground) 8%, var(--zui-color-background)) 52%,
+        color-mix(in oklab, var(--zui-color-foreground) 18%, var(--zui-color-background)) 100%
+    );
+    box-shadow: 0 2px 4px color-mix(in oklab, #000000 35%, transparent);
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.mx-fader:hover .mx-fader__cap {
+    transform: scaleX(1.06);
+}
+
+.mx-fader__line {
+    position: absolute;
+    top: 50%;
+    left: 3px;
+    right: 3px;
+    height: 2px;
+    margin-top: -1px;
+    border-radius: 1px;
+    background-color: var(--zui-color-foreground);
+}
+
+.mx-fader[data-moving="true"] .mx-fader__line {
+    background-color: var(--zui-color-primary);
+}
+
+.mx-fader[data-moving="true"] .mx-fader__cap {
+    border-color: var(--zui-color-primary);
+}
+
+.mx-scale {
+    flex: none;
+    width: 19px;
+    height: 100%;
+    padding: var(--mx-inset) 0;
+}
+
+.mx-scale__inner {
+    position: relative;
+    height: 100%;
+}
+
+.mx-scale__mark {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mx-scale__label {
+    font-size: calc(var(--zui-type-size-xs) * 0.68);
+    line-height: 1;
+    color: var(--zui-color-muted-foreground);
+}
+
+.mx-scale__mark[data-unity="true"] .mx-scale__label {
+    color: var(--zui-color-foreground);
+}
+
+.mx-meter {
+    flex: none;
+    position: relative;
+    width: 15px;
+    height: 100%;
+    padding: var(--mx-inset) 0;
+}
+
+.mx-meter--master {
+    width: 30px;
+}
+
+.mx-meter__bars {
+    height: 100%;
+    gap: 2px;
+}
+
+/* A meter side: a fixed track. Only transforms change while the meters run. */
+.mx-bar {
+    flex: 1 1 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 1px;
+    background-color: var(--mx-well);
+}
+
+.mx-bar__lit,
+.mx-bar__cover,
+.mx-bar__hold {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* The colours sit at their levels on the fader law: green to −18, amber to −6, red above
+   0 dBFS. */
+.mx-bar__lit {
+    background-image: linear-gradient(
+        0deg,
+        var(--mx-meter-low) 0%,
+        var(--mx-meter-low) 52%,
+        var(--mx-meter-mid) 72%,
+        var(--mx-meter-mid) 83%,
+        var(--mx-meter-high) 86%,
+        var(--mx-meter-high) 100%
+    );
+}
+
+/* A pixel wider than the track on each side, so no sliver of the gradient shows at its
+   anti-aliased edges; the track clips it. */
+.mx-bar__cover {
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    transform-origin: center top;
+    background-color: var(--mx-well);
+}
+
+.mx-bar__hold {
+    border-top: 2px solid color-mix(in oklab, var(--zui-color-foreground) 75%, transparent);
+}
+
+.mx-bar__hold[data-over="true"] {
+    border-top-color: var(--mx-meter-high);
+}
+
+/* The clip light sits in the meter's top inset, above 0 dB's red. */
+.mx-clip {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    right: 0;
+    height: 7px;
+    border-radius: 2px;
+    background-color: var(--mx-well);
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.mx-clip[data-on="true"] {
+    background-color: var(--mx-meter-high);
+    box-shadow: 0 0 6px color-mix(in oklab, var(--mx-meter-high) 60%, transparent);
+}
+
+/* The limiter's gain reduction hangs from the top of its own track. */
+.mx-gr {
+    flex: none;
+    height: 100%;
+    gap: 2px;
+    margin-left: 2px;
+}
+
+.mx-gr__track,
+.mx-gr__scale {
+    position: relative;
+    margin: var(--mx-inset) 0;
+}
+
+.mx-gr__track {
+    width: 7px;
+    overflow: hidden;
+    border-radius: 1px;
+    background-color: var(--mx-well);
+}
+
+.mx-gr__fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform-origin: center top;
+    background-color: var(--zui-color-warning);
+}
+
+.mx-gr__scale {
+    width: 12px;
+}
+
+.mx-gr__mark {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0;
+    display: flex;
+    align-items: center;
+}
+
+.mx-gr__label {
+    font-size: calc(var(--zui-type-size-xs) * 0.68);
+    line-height: 1;
+    color: var(--zui-color-muted-foreground);
+}
+
+/* ---- Readouts and buttons ---------------------------------------------------------------- */
+
+.mx-readouts {
+    flex: none;
+    gap: 3px;
+    height: 18px;
+}
+
+.mx-readout {
+    flex: 1 1 0;
+    min-width: 5ch;
+    height: 18px;
+    overflow: hidden;
+    border-radius: 3px;
+    background-color: var(--mx-well);
+    font-size: var(--mx-small);
+    line-height: 18px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.mx-readout--peak {
+    color: var(--zui-color-muted-foreground);
+}
+
+.mx-readout--peak[data-over="true"] {
+    color: var(--zui-color-destructive-foreground);
+    background-color: var(--mx-meter-high);
+}
+
+.mx-buttons {
+    flex: none;
+    gap: 3px;
+    height: 22px;
+}
+
+.mx-toggle {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 22px;
+    border: 1px solid var(--mx-edge);
+    border-radius: 3px;
+    background-color: var(--mx-well);
+    font-size: var(--mx-small);
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-muted-foreground);
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.mx-toggle:hover {
+    color: var(--zui-color-foreground);
+}
+
+.mx-toggle:disabled {
+    opacity: 0.35;
+}
+
+.mx-toggle[data-on="true"] {
+    border-color: transparent;
+}
+
+.mx-toggle[data-kind="mute"][data-on="true"] {
+    background-color: var(--zui-color-warning);
+    color: var(--zui-color-warning-foreground);
+}
+
+.mx-toggle[data-kind="solo"][data-on="true"] {
+    background-color: var(--zui-color-success);
+    color: var(--zui-color-success-foreground);
+}
+
+.mx-toggle[data-kind="arm"][data-on="true"] {
+    background-color: var(--zui-color-destructive);
+    color: var(--zui-color-destructive-foreground);
+}
+
+.mx-toggle[data-kind="master"][data-on="true"] {
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+/* An armed track blinks while the transport records. */
+.mx-toggle[data-blink="true"] {
+    animation: mx-blink 1s steps(1) infinite;
+}
+
+@keyframes mx-blink {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.45;
+    }
+}
+
+/* ---- Master ------------------------------------------------------------------------------ */
+
+.mx-stats {
+    flex: none;
+    justify-content: center;
+    gap: 3px;
+    height: 118px;
+    padding: 6px 8px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--mx-well);
+}
+
+.mx-stats__row {
+    align-items: baseline;
+    gap: 4px;
+    font-size: var(--mx-small);
+}
+
+.mx-stats__label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--zui-color-muted-foreground);
+}
+
+.mx-stats__value {
+    min-width: 5ch;
+    text-align: right;
+}
+
+.mx-stats__value--gr {
+    color: var(--zui-color-warning);
+}
+
+.mx-stats__unit {
+    min-width: 4ch;
+    font-size: var(--mx-tiny);
+    color: var(--zui-color-muted-foreground);
+}
+
+.mx-stats__state {
+    margin-top: 4px;
+    font-size: var(--mx-tiny);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.mx-stats__on {
+    color: var(--zui-color-success);
+    visibility: hidden;
+}
+
+.mx-stats__off {
+    color: var(--zui-color-muted-foreground);
+}
+
+.mx-stats__state[data-limiting="true"] .mx-stats__on {
+    visibility: visible;
+}
+
+.mx-stats__state[data-limiting="true"] .mx-stats__off {
+    visibility: hidden;
+}
+
+/* ---- Status line ------------------------------------------------------------------------- */
+
+.mx-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 28px;
+    padding: 0 var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: var(--mx-bar);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+    white-space: nowrap;
+}
+
+.mx-status__session {
+    flex: none;
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.mx-status__format {
+    flex: 0 1 auto;
+}
+
+.mx-status__divider {
+    flex: none;
+    width: 1px;
+    height: 14px;
+    background-color: var(--zui-color-border);
+}
+
+.mx-status__selection {
+    flex: 1 1 auto;
+}
+
+.mx-status__light {
+    flex: none;
+    align-items: center;
+    gap: 5px;
+}
+
+.mx-status__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--mx-well);
+    box-shadow: inset 0 0 0 1px var(--mx-edge);
+}
+
+.mx-status__light[data-on="true"] {
+    color: var(--zui-color-foreground);
+}
+
+.mx-status__light[data-kind="solo"][data-on="true"] .mx-status__dot {
+    background-color: var(--zui-color-success);
+}
+
+.mx-status__light[data-kind="clip"][data-on="true"] .mx-status__dot {
+    background-color: var(--zui-color-destructive);
+}
+
+/* ---- Effects rack (in its popover) ------------------------------------------------------- */
+
+.mx-rack.mx-rack {
+    width: 300px;
+    padding: var(--zui-space-md);
+}
+
+.mx-rack__panel {
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-popover-foreground);
+    font-size: var(--zui-type-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.mx-rack__head {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.mx-rack__swatch {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+.mx-rack__heading {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.mx-rack__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.mx-rack__hint,
+.mx-rack__count,
+.mx-rack__label {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.mx-rack__count {
+    flex: none;
+    min-width: 6ch;
+    text-align: right;
+}
+
+/* Four fixed slots. Rows are placed over them with `translateY` and slide between them. */
+.mx-rack__chain {
+    position: relative;
+    height: 176px;
+}
+
+.mx-rack__empty,
+.mx-rack-row {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    align-items: center;
+    border-radius: var(--zui-radius-md);
+}
+
+.mx-rack__empty {
+    gap: var(--zui-space-sm);
+    padding: 0 10px;
+    border: 1px dashed var(--mx-edge);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.mx-rack__empty[data-filled="true"] {
+    opacity: 0;
+}
+
+.mx-rack__empty-number,
+.mx-rack-row__number {
+    flex: none;
+    min-width: 1ch;
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.mx-rack-row {
+    gap: 4px;
+    padding: 0 4px 0 10px;
+    border: 1px solid var(--mx-edge);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 70%, var(--zui-color-popover));
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+    animation: mx-rack-in var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+@keyframes mx-rack-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.mx-rack-row__power.mx-rack-row__power {
+    color: var(--zui-color-success);
+}
+
+.mx-rack-row[data-bypassed="true"] .mx-rack-row__power {
+    color: var(--zui-color-muted-foreground);
+}
+
+.mx-rack-row__icon {
+    flex: none;
+    display: flex;
+    color: var(--zui-color-muted-foreground);
+}
+
+.mx-rack-row__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: 2px;
+    line-height: 1.25;
+}
+
+.mx-rack-row__name {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.mx-rack-row__kind {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.mx-rack-row[data-bypassed="true"] .mx-rack-row__name,
+.mx-rack-row[data-bypassed="true"] .mx-rack-row__icon {
+    opacity: 0.5;
+}
+
+.mx-picker {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+}
+
+.mx-picker__plugin.mx-picker__plugin {
+    justify-content: flex-start;
+}
+
+.mx-route__list.mx-route__list {
+    min-width: 120px;
+}

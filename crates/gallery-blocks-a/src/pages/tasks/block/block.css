@@ -1,0 +1,213 @@
+/* The task table. Every value is a token, so it follows the active theme. */
+
+.tasks {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: var(--zui-space-lg);
+    padding: var(--zui-space-xl);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+}
+
+.tasks__header {
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tasks__titles {
+    gap: var(--zui-space-xs);
+}
+
+.tasks__title {
+    font-size: var(--zui-type-size-2xl);
+    line-height: var(--zui-type-leading-2xl);
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.tasks__lead {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* The table's region. Ten rows or fifty, a filter that leaves three or none: `scroll` keeps the
+   gutter in every case, so the columns never change width. */
+.tasks__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: scroll;
+}
+
+/* Toolbar. */
+
+.tasks-toolbar {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.tasks-toolbar__search.tasks-toolbar__search {
+    width: 240px;
+    height: 32px;
+}
+
+.facet.facet {
+    border-style: dashed;
+}
+
+/* The count of chosen values, always in place; empty, it is only an outline of itself. */
+.facet__badge.facet__badge {
+    justify-content: center;
+    min-width: 2.5ch;
+    padding: 0 var(--zui-space-xs);
+    font-weight: var(--zui-type-weight-normal);
+    font-variant-numeric: tabular-nums;
+    border-radius: var(--zui-radius-sm);
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.facet__badge.facet__badge[data-empty="true"] {
+    opacity: 0;
+}
+
+.facet__popover.facet__popover {
+    width: 220px;
+    padding: 0;
+}
+
+.facet__check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--zui-color-primary);
+    border-radius: var(--zui-radius-sm);
+    color: transparent;
+}
+
+.facet__check[data-checked="true"] {
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.facet__icon {
+    color: var(--zui-color-muted-foreground);
+}
+
+.facet__label {
+    flex: 1 1 auto;
+}
+
+.facet__count {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.facet__clear.facet__clear {
+    justify-content: center;
+}
+
+/* Table. */
+
+.tasks-table.tasks-table {
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+}
+
+.tasks-sort.tasks-sort {
+    margin-left: calc(0px - var(--zui-space-md));
+    height: 28px;
+    font-weight: var(--zui-type-weight-medium);
+    color: var(--zui-color-muted-foreground);
+}
+
+.tasks-sort.tasks-sort[data-sorted="true"] {
+    color: var(--zui-color-foreground);
+}
+
+.tasks-table__code {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.tasks-table__title {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+}
+
+.tasks-table__label.tasks-table__label {
+    flex: none;
+}
+
+.tasks-table__text {
+    min-width: 0;
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tasks-table__facet {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.tasks-table__facet-icon {
+    color: var(--zui-color-muted-foreground);
+}
+
+.tasks-table__empty {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 96px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.tasks-actions.tasks-actions {
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Pager. */
+
+.tasks-pager {
+    align-items: center;
+    gap: var(--zui-space-xl);
+    font-size: var(--zui-type-size-sm);
+}
+
+.tasks-pager__selected {
+    flex: 1 1 auto;
+    font-variant-numeric: tabular-nums;
+    color: var(--zui-color-muted-foreground);
+}
+
+.tasks-pager__size {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+/* "10", "20" and "50" in tabular figures take the same width, so the trigger keeps its size. */
+.tasks-pager__size .zui-select.zui-select {
+    font-variant-numeric: tabular-nums;
+}
+
+/* As wide as "Page 10 of 10", so paging never moves the page-size select. */
+.tasks-pager__page {
+    min-width: 13ch;
+    text-align: center;
+    font-weight: var(--zui-type-weight-medium);
+    font-variant-numeric: tabular-nums;
+}
+
+.tasks-pager__steps {
+    gap: var(--zui-space-sm);
+}

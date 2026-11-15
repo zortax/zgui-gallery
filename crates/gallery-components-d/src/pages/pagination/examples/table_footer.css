@@ -1,0 +1,35 @@
+.pagination-footer {
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-lg);
+    flex-wrap: wrap;
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-foreground);
+}
+
+.pagination-footer__selected {
+    color: var(--zui-color-muted-foreground);
+}
+
+.pagination-footer__group {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.pagination-footer__page {
+    min-width: 96px;
+    text-align: center;
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.pagination-footer__controls {
+    align-items: center;
+    gap: var(--zui-space-xl);
+    flex-wrap: wrap;
+}
+
+/* A pager is centred and full width by default; here it sits in the row. */
+.pagination-footer__pager.pagination-footer__pager {
+    width: auto;
+}

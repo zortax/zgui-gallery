@@ -1,0 +1,1307 @@
+/* The block fills its frame and never scrolls itself; a dialog's own window is the same sheet
+   with the dialog filling it. Both read these tokens. */
+.sd,
+.sd-os-window {
+    --sd-ease: var(--zui-motion-ease-standard);
+    --sd-fade: var(--zui-motion-duration-normal);
+    --sd-window-radius: calc(var(--zui-radius-lg) + 2px);
+    --sd-chrome: color-mix(in oklab, var(--zui-color-muted) 55%, var(--zui-color-background));
+    --sd-sidebar: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+    --sd-selected: color-mix(in oklab, var(--zui-color-primary) 16%, transparent);
+    --sd-hover: color-mix(in oklab, var(--zui-color-foreground) 6%, transparent);
+    /* The primary colour as ink: pulled toward the text colour, so a pale primary still reads. */
+    --sd-accent-ink: color-mix(in oklab, var(--zui-color-primary) 65%, var(--zui-color-foreground));
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+.sd {
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-image: linear-gradient(160deg,
+        color-mix(in oklab, var(--zui-color-primary) 14%, var(--zui-color-muted)) 0%,
+        var(--zui-color-muted) 55%,
+        color-mix(in oklab, var(--zui-color-chart-2, var(--zui-color-primary)) 16%, var(--zui-color-muted)) 100%);
+}
+
+.sd__app,
+.sd-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* Live numbers: tabular figures, so a changing digit never changes a width. */
+.sd-row__size,
+.sd-row__modified,
+.sd-preview__value,
+.sd-copy__count,
+.sd-copy__rate,
+.sd-copy__left,
+.sd-copy__name,
+.sd-conflict__fact,
+.sd-print__copies-value,
+.sd-print__scale-value,
+.sd-print__sheet,
+.sd-print__summary,
+.sd-print__sending,
+.sd-about__version,
+.sd-text__number,
+.sd-editor__fact {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Single-line labels ellipsize rather than wrap. */
+.sd-docs__name,
+.sd-docs__folder,
+.sd-editor__message,
+.sd-head__name,
+.sd-place__name,
+.sd-place__detail,
+.sd-row__label,
+.sd-row__size,
+.sd-row__modified,
+.sd-preview__name,
+.sd-preview__kind,
+.sd-preview__value,
+.sd-foot__line,
+.sd-print__status-text,
+.sd-print__hint,
+.sd-print__sheet,
+.sd-print__summary,
+.sd-copy__title,
+.sd-copy__left,
+.sd-copy__name,
+.sd-copy__route-place,
+.sd-conflict__title,
+.sd-alert__doc-name,
+.sd-alert__doc-meta,
+.sd-about__url {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Secondary text: small and muted. */
+.sd-docs__heading,
+.sd-places__heading,
+.sd-editor__folder,
+.sd-editor__status,
+.sd-place__detail,
+.sd-list-head__cell,
+.sd-preview__kind,
+.sd-preview__label,
+.sd-print__status,
+.sd-print__summary,
+.sd-copy__line,
+.sd-copy__route-label,
+.sd-conflict__body,
+.sd-conflict__which,
+.sd-conflict__when,
+.sd-alert__doc-meta,
+.sd-about__url,
+.sd-about__copyright {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Alternatives stacked in one cell, as large as the largest: only the one shown is visible.
+   One on its way out is still drawn while it fades, so for that moment it lets presses through
+   to the one arriving. */
+.sd-stack {
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+}
+
+.sd-stack > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    transition: opacity var(--sd-fade) var(--sd-ease), visibility 0s;
+}
+
+.sd-stack > [data-shown="false"],
+.sd-stack > [data-state="inactive"] {
+    opacity: 0;
+    visibility: hidden;
+    animation: sd-leaving var(--sd-fade) linear;
+    transition: opacity var(--sd-fade) var(--sd-ease), visibility 0s linear var(--sd-fade);
+}
+
+@keyframes sd-leaving { from { pointer-events: none; } to { pointer-events: none; } }
+@keyframes sd-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sd-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* ---------------------------------------------------------------- the editor behind */
+
+.sd-editor {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    bottom: 86px;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--sd-window-radius);
+    background-color: var(--zui-color-background);
+    box-shadow: var(--zui-shadow-lg);
+}
+
+.sd-editor__bar,
+.sd-editor__status {
+    flex: none;
+    align-items: center;
+    box-sizing: border-box;
+    background-color: var(--sd-chrome);
+}
+
+.sd-editor__bar {
+    gap: 4px;
+    height: 46px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.sd-editor__tool {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    color: var(--zui-color-muted-foreground);
+}
+
+.sd-editor__title { flex: 1 1 0; min-width: 0; align-items: center; }
+.sd-editor__name { align-items: center; gap: 6px; font-weight: var(--zui-type-weight-semibold); }
+
+/* The unsaved dot always takes its room, so saving never moves the name. */
+.sd-editor__dirty,
+.sd-docs__dirty {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-primary);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-normal) var(--sd-ease);
+}
+
+.sd-editor__dirty[data-on="true"],
+.sd-docs__dirty[data-on="true"] { opacity: 1; }
+
+.sd-editor__body { flex: 1 1 0; min-height: 0; }
+
+.sd-docs {
+    flex: none;
+    width: 220px;
+    gap: 2px;
+    padding: 10px 8px;
+    box-sizing: border-box;
+    border-right: 1px solid var(--zui-color-border);
+    background-color: var(--sd-sidebar);
+}
+
+.sd-docs__heading,
+.sd-places__heading {
+    padding: 4px 8px 6px;
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.sd-docs__item {
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: var(--zui-radius-md);
+    color: var(--zui-color-muted-foreground);
+}
+
+.sd-docs__item[data-current="true"] { background-color: var(--sd-selected); color: var(--zui-color-foreground); }
+.sd-docs__text { flex: 1 1 0; min-width: 0; }
+.sd-docs__name { color: var(--zui-color-foreground); }
+.sd-docs__folder { font-size: var(--zui-type-size-xs); }
+
+.sd-text {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    padding: 22px 28px;
+    box-sizing: border-box;
+    font-family: var(--zui-type-family-mono);
+}
+
+.sd-text__line { gap: 18px; min-height: 22px; align-items: baseline; }
+
+.sd-text__number {
+    flex: none;
+    min-width: 2ch;
+    text-align: right;
+    color: color-mix(in oklab, var(--zui-color-muted-foreground) 60%, transparent);
+}
+
+/* Long lines run on past the edge, as in an editor scrolled to the left. */
+.sd-text__content { min-width: 0; white-space: nowrap; overflow: hidden; }
+
+.sd-text__line[data-kind="title"] .sd-text__content {
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-bold);
+}
+
+.sd-text__line[data-kind="heading"] .sd-text__content {
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--sd-accent-ink);
+}
+
+.sd-text__line[data-kind="body"] .sd-text__content {
+    color: color-mix(in oklab, var(--zui-color-foreground) 85%, transparent);
+}
+
+.sd-text__caret {
+    flex: none;
+    align-self: center;
+    width: 2px;
+    height: 1.2em;
+    margin-left: -16px;
+    background-color: var(--zui-color-primary);
+}
+
+.sd-editor__status {
+    gap: 18px;
+    height: 30px;
+    padding: 0 14px;
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.sd-editor__message { flex: 1 1 0; color: var(--zui-color-foreground); }
+
+/* ---------------------------------------------------------------- the launcher strip */
+
+/* The strip is centred by its row, which spans the bottom of the block. */
+.sd-dock {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    justify-content: center;
+}
+
+.sd-strip {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    height: 58px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    border: 1px solid var(--zui-color-border);
+    border-radius: calc(var(--zui-radius-lg) + 6px);
+    background-color: color-mix(in oklab, var(--zui-color-popover) 92%, transparent);
+    box-shadow: var(--zui-shadow-lg);
+    color: var(--zui-color-popover-foreground);
+    white-space: nowrap;
+}
+
+/* Dock-like buttons: the icon over a short label. */
+.sd-strip__button.sd-strip__button {
+    flex-direction: column;
+    gap: 3px;
+    height: 48px;
+    min-width: 62px;
+    padding: 0 8px;
+    font-size: var(--zui-type-size-xs);
+    --zui-icon-md: 18px;
+}
+
+/* A dialog up in its own window fills its button in; the page has no scrim to say so. */
+.sd-strip__button.sd-strip__button[data-up="true"] { background-color: var(--sd-selected); }
+
+.sd-strip__rule {
+    flex: none;
+    width: 1px;
+    height: 24px;
+    margin: 0 8px;
+    background-color: var(--zui-color-border);
+}
+
+.sd-strip__window {
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px 0 2px;
+    color: var(--zui-color-muted-foreground);
+    --zui-icon-md: 16px;
+}
+
+.sd-strip__label { color: var(--zui-color-foreground); }
+
+/* ---------------------------------------------------------------- dialogs: layer and card */
+
+/* The layer comes and goes with the keyframes every surface uses, read from the same
+   tokens, so a theme that changes how surfaces move changes these too. */
+.sd-layer {
+    z-index: 20;
+    display: flex;
+    background-color: var(--zui-color-scrim);
+    animation: sd-fade-in var(--zui-surface-enter-duration, var(--zui-motion-duration-normal)) ease both;
+}
+
+/* On its way out the layer is a picture: the pointer belongs to the editor again. */
+.sd-layer[data-state="closed"] {
+    pointer-events: none;
+    animation: sd-fade-out var(--zui-surface-exit-duration, var(--zui-motion-duration-normal)) ease both;
+}
+
+.sd-layer__scope {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    padding-bottom: 40px;
+}
+
+.sd-card {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--sd-window-radius);
+    background-color: var(--zui-color-background);
+    box-shadow: var(--zui-shadow-lg);
+    animation: sd-surface-in var(--zui-surface-enter-duration, var(--zui-motion-duration-normal))
+        var(--zui-surface-enter-ease, ease) both;
+}
+
+.sd-layer[data-state="closed"] .sd-card {
+    animation: sd-surface-out var(--zui-surface-exit-duration, var(--zui-motion-duration-normal))
+        var(--zui-surface-exit-ease, ease) both;
+}
+
+@keyframes sd-surface-in {
+    from {
+        opacity: var(--zui-surface-enter-opacity, 0);
+        transform: translate(var(--zui-surface-enter-x, 0px), var(--zui-surface-enter-y, 0px))
+            scale(var(--zui-surface-enter-scale, 0.95));
+    }
+    to { opacity: 1; transform: translate(0px, 0px) scale(1); }
+}
+
+@keyframes sd-surface-out {
+    from { opacity: 1; transform: translate(0px, 0px) scale(1); }
+    to {
+        opacity: var(--zui-surface-exit-opacity, 0);
+        transform: translate(var(--zui-surface-exit-x, 0px), var(--zui-surface-exit-y, 0px))
+            scale(var(--zui-surface-exit-scale, 0.95));
+    }
+}
+
+/* One size per dialog, whatever it shows. The copy and the alerts are as tall as their
+   content, which stays the same while they are up. */
+.sd-card[data-kind="chooser"] { width: 860px; height: 540px; }
+.sd-card[data-kind="print"] { width: 820px; height: 560px; }
+.sd-card[data-kind="copy"] { width: 520px; }
+.sd-card[data-kind="close"] { width: 400px; }
+.sd-card[data-kind="quit"] { width: 440px; }
+.sd-card[data-kind="about"] { width: 400px; height: 556px; }
+
+/* In its own window, the dialog is the window. */
+.sd-os-window.sd-card {
+    width: 100vw;
+    height: 100vh;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    animation: none;
+}
+
+.sd-chooser,
+.sd-print,
+.sd-copy,
+.sd-about {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* ---------------------------------------------------------------- header bar */
+
+.sd-head {
+    flex: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--sd-chrome);
+}
+
+.sd-head--plain { border-bottom-color: transparent; background-color: transparent; }
+.sd-head__start { justify-self: start; align-items: center; gap: 6px; }
+.sd-head__end { justify-self: end; align-items: center; gap: 6px; }
+
+.sd-head__title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    min-width: 120px;
+    padding: 0 12px;
+    cursor: default;
+}
+
+.sd-head__name { font-weight: var(--zui-type-weight-semibold); }
+
+/* ---------------------------------------------------------------- shared list parts */
+
+/* Pressable rows: a fill on hover and when chosen, a ring for the keyboard. */
+.sd-place,
+.sd-row,
+.sd-list-head__cell {
+    outline: none;
+    transition: background-color var(--zui-motion-duration-fast) var(--sd-ease);
+}
+
+.sd-place:hover,
+.sd-row:hover,
+.sd-list-head__cell:hover { background-color: var(--sd-hover); }
+
+.sd-place:focus-visible,
+.sd-list-head__cell:focus-visible { box-shadow: 0 0 0 2px var(--zui-color-ring); }
+
+.sd-place[data-here="true"],
+.sd-row[data-selected="true"] { background-color: var(--sd-selected); }
+
+/* Boxes framed inside a dialog, and their rows with a hairline between. */
+.sd-alert__list,
+.sd-about__links,
+.sd-conflict__file,
+.sd-license {
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    overflow: hidden;
+}
+
+.sd-alert__list,
+.sd-conflict__file,
+.sd-copy__route { background-color: var(--sd-sidebar); }
+
+.sd-alert__doc,
+.sd-about__link { box-shadow: inset 0 -1px 0 var(--zui-color-border); }
+
+/* ---------------------------------------------------------------- file chooser */
+
+.sd-toolbar {
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 46px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.sd-toolbar__type.sd-toolbar__type[data-on="true"] { background-color: var(--sd-selected); }
+
+/* The path bar and the location field share one cell, as tall as the taller of the two. */
+.sd-path {
+    --sd-fade: var(--zui-motion-duration-fast);
+    flex: 1 1 0;
+    align-items: center;
+}
+
+.sd-path__crumbs { align-items: center; overflow: hidden; }
+.sd-path__field { display: flex; }
+.sd-path__input.sd-path__input { flex: 1 1 auto; width: 100%; }
+
+.sd-crumb { flex: none; align-items: center; }
+
+.sd-crumb__sep {
+    display: flex;
+    color: color-mix(in oklab, var(--zui-color-muted-foreground) 70%, transparent);
+}
+
+.sd-crumb__button.sd-crumb__button {
+    gap: 6px;
+    padding: 0 8px;
+    color: var(--zui-color-muted-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.sd-crumb__button.sd-crumb__button[data-current="true"] { color: var(--zui-color-foreground); }
+
+.sd-chooser__body { flex: 1 1 0; min-height: 0; }
+
+/* The places keep their width; in a large theme they scroll inside it. */
+.sd-places {
+    flex: none;
+    width: 184px;
+    gap: 1px;
+    padding: 8px;
+    box-sizing: border-box;
+    border-right: 1px solid var(--zui-color-border);
+    background-color: var(--sd-sidebar);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.sd-place {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    min-height: 32px;
+    padding: 4px 8px;
+    box-sizing: border-box;
+    border-radius: var(--zui-radius-md);
+    color: var(--zui-color-muted-foreground);
+}
+
+.sd-place[data-here="true"] { color: var(--zui-color-foreground); }
+.sd-place__text { flex: 1 1 0; min-width: 0; gap: 3px; }
+.sd-place__name { color: var(--zui-color-foreground); }
+
+.sd-place__meter {
+    height: 4px;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 12%, transparent);
+    overflow: hidden;
+}
+
+.sd-place__fill {
+    width: 43%;
+    height: 100%;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-primary);
+}
+
+.sd-place__eject { display: flex; color: var(--zui-color-muted-foreground); }
+
+.sd-places__rule {
+    flex: none;
+    height: 1px;
+    margin: 8px 6px;
+    background-color: var(--zui-color-border);
+}
+
+/* The list is one tab stop; its ring is drawn inside, so it never covers the panes beside. */
+.sd-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-width: 0;
+    outline: none;
+}
+
+.sd-list:focus-visible { box-shadow: inset 0 0 0 2px var(--zui-color-ring); }
+
+.sd-list__scroll {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.sd-list-head,
+.sd-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 84px 92px;
+    align-items: center;
+    gap: 12px;
+}
+
+.sd-list-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 30px;
+    padding: 0 14px 0 18px;
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-background);
+}
+
+.sd-list-head__cell {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding: 0 4px;
+    margin: 0 -4px;
+    border-radius: var(--zui-radius-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.sd-list-head__cell:hover,
+.sd-list-head__cell[data-sorted="ascending"],
+.sd-list-head__cell[data-sorted="descending"] { color: var(--zui-color-foreground); }
+
+.sd-list-head__cell[data-column="size"],
+.sd-list-head__cell[data-column="modified"] { justify-content: flex-end; }
+
+.sd-list-head__arrows { flex: none; }
+
+.sd-list-head__arrow {
+    display: flex;
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--sd-ease);
+}
+
+.sd-list-head__arrow[data-on="true"] { opacity: 1; }
+
+.sd-list__rows {
+    position: relative;
+    flex: none;
+    margin: 4px 0;
+    transition: height 220ms var(--sd-ease);
+}
+
+.sd-row-slot {
+    display: flex;
+    position: absolute;
+    top: 0;
+    left: 6px;
+    right: 6px;
+    height: 32px;
+    transition: transform 260ms var(--sd-ease), opacity 180ms var(--sd-ease);
+}
+
+/* A row the filter hides fades where it is, and takes no presses while it is drawn. */
+.sd-row-slot[data-hidden="true"] {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sd-row {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 32px;
+    padding: 0 8px 0 12px;
+    box-sizing: border-box;
+    border-radius: var(--zui-radius-md);
+}
+
+.sd-list:focus-within .sd-row[data-selected="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 26%, transparent);
+}
+
+.sd-row__name { align-items: center; gap: 10px; min-width: 0; }
+
+.sd-row__size,
+.sd-row__modified {
+    text-align: right;
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Over the list, never in its flow: the empty state and the type-ahead search. */
+.sd-list__empty {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--zui-color-muted-foreground);
+    --zui-icon-md: 28px;
+    animation: sd-fade-in var(--zui-motion-duration-normal) var(--sd-ease) both;
+}
+
+.sd-list__find {
+    position: absolute;
+    right: 22px;
+    bottom: 12px;
+    align-items: center;
+    gap: 6px;
+    min-width: 120px;
+    height: 30px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-popover);
+    color: var(--zui-color-popover-foreground);
+    box-shadow: var(--zui-shadow-md);
+    white-space: nowrap;
+    --zui-icon-md: 14px;
+    animation: sd-pop-in 140ms var(--sd-ease) both;
+}
+
+@keyframes sd-pop-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0px); } }
+
+/* File icons on tiles in their type's colour. Content colours, the same in every theme. */
+.sd-ficon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--zui-radius-sm);
+    --zui-icon-sm: 14px;
+    --zui-icon-lg: 40px;
+    color: #ffffff;
+    background-color: #64748b;
+}
+
+.sd-ficon[data-tint="folder"] { background-color: #3b82f6; }
+.sd-ficon[data-tint="sheet"] { background-color: #16a34a; }
+.sd-ficon[data-tint="slides"] { background-color: #ea580c; }
+.sd-ficon[data-tint="pdf"] { background-color: #dc2626; }
+.sd-ficon[data-tint="image"] { background-color: #9333ea; }
+.sd-ficon[data-tint="media"] { background-color: #db2777; }
+.sd-ficon[data-tint="archive"] { background-color: #a16207; }
+.sd-ficon[data-tint="code"] { background-color: #0d9488; }
+
+.sd-preview {
+    flex: none;
+    width: 224px;
+    gap: 4px;
+    padding: 16px;
+    box-sizing: border-box;
+    border-left: 1px solid var(--zui-color-border);
+    background-color: var(--sd-sidebar);
+    overflow: hidden;
+}
+
+/* The thumbnail's frame is there before anything is selected, at its final size. */
+.sd-thumb {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+    margin-bottom: 12px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 5%, transparent);
+    overflow: hidden;
+}
+
+.sd-thumb .sd-ficon { width: 72px; height: 72px; border-radius: var(--zui-radius-lg); }
+
+.sd-photo {
+    position: relative;
+    overflow: hidden;
+    width: 176px;
+    height: 132px;
+    border-radius: var(--zui-radius-sm);
+    box-shadow: var(--zui-shadow-md);
+}
+
+.sd-photo[data-landscape="false"] { width: 99px; }
+
+.sd-photo__sun {
+    position: absolute;
+    top: 22%;
+    left: 58%;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    opacity: 0.92;
+}
+
+.sd-photo__ridge {
+    position: absolute;
+    left: -20%;
+    bottom: -55%;
+    width: 90%;
+    height: 90%;
+    transform: rotate(32deg);
+    opacity: 0.85;
+}
+
+.sd-photo__ridge--near { left: 35%; bottom: -70%; width: 110%; transform: rotate(-24deg); opacity: 1; }
+
+/* A page is paper whatever the theme. */
+.sd-page {
+    position: relative;
+    width: 98px;
+    height: 130px;
+    gap: 6px;
+    padding: 14px 12px;
+    box-sizing: border-box;
+    border-radius: 3px;
+    background-color: #fdfdfb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.sd-page__title { height: 7px; width: 70%; border-radius: 2px; background-color: #334155; }
+.sd-page__line { height: 3px; border-radius: 2px; background-color: #cbd5e1; }
+.sd-page__line[data-short="true"] { width: 60%; }
+.sd-page[data-tint="sheet"] .sd-page__line { background-color: #bbf7d0; }
+
+.sd-page__badge {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background-color: #475569;
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: var(--zui-type-weight-bold);
+}
+
+.sd-page[data-tint="pdf"] .sd-page__badge { background-color: #dc2626; }
+.sd-page[data-tint="sheet"] .sd-page__badge { background-color: #16a34a; }
+.sd-page[data-tint="slides"] .sd-page__badge { background-color: #ea580c; }
+
+.sd-preview__name { font-weight: var(--zui-type-weight-semibold); }
+.sd-preview__name[data-empty="true"] { color: var(--zui-color-muted-foreground); }
+.sd-preview__kind { margin-bottom: 12px; }
+
+.sd-preview__facts {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 8px;
+    font-size: var(--zui-type-size-xs);
+}
+
+.sd-preview__label { white-space: nowrap; }
+
+.sd-foot {
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    height: 52px;
+    padding: 0 12px 0 16px;
+    box-sizing: border-box;
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.sd-foot__name { flex: 1 1 0; min-width: 0; align-items: center; gap: 10px; }
+.sd-foot__label { flex: none; font-weight: var(--zui-type-weight-medium); }
+.sd-foot__input.sd-foot__input { flex: 1 1 auto; max-width: 360px; }
+
+.sd-foot__line {
+    flex: 1 1 0;
+    color: var(--zui-color-muted-foreground);
+    transition: color var(--zui-motion-duration-fast) var(--sd-ease);
+}
+
+.sd-foot__line[data-error="true"] { color: var(--zui-color-destructive); }
+.sd-foot__filter.sd-foot__filter { width: 150px; }
+
+/* ---------------------------------------------------------------- shared form parts */
+
+/* A form of labels and fields in two columns; every row is one control high. */
+.sd-form {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 10px;
+}
+
+.sd-form__label {
+    align-self: start;
+    padding-top: 7px;
+    font-weight: var(--zui-type-weight-medium);
+    color: var(--zui-color-muted-foreground);
+    white-space: nowrap;
+}
+
+.sd-form__field { min-width: 0; gap: 4px; }
+.sd-form__inline { align-items: center; gap: 12px; min-width: 0; }
+.sd-form__select.sd-form__select { width: 100%; }
+.sd-form__toggles.sd-form__toggles { justify-self: start; }
+.sd-form__toggle.sd-form__toggle { gap: 6px; padding: 0 10px; --zui-icon-md: 14px; }
+
+.sd-check,
+.sd-radio {
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.sd-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-success);
+}
+
+.sd-dot[data-tone="warn"] { background-color: var(--zui-color-warning); }
+.sd-dot[data-tone="off"] { background-color: var(--zui-color-muted-foreground); }
+
+/* Two labels in one slot, as wide as the wider; only the current one shows. */
+.sd-swap { --sd-fade: var(--zui-motion-duration-fast); }
+.sd-swap > * { align-items: center; justify-content: center; gap: 6px; }
+
+/* An icon on a tinted disc, at the head of a dialog's message. */
+.sd-print__badge,
+.sd-copy__badge,
+.sd-alert__badge {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 14%, transparent);
+    color: var(--sd-accent-ink);
+    --zui-icon-md: 26px;
+}
+
+.sd-copy__badge { width: 44px; height: 44px; --zui-icon-md: 20px; }
+.sd-alert__badge { width: 48px; height: 48px; margin-bottom: 6px; --zui-icon-md: 22px; }
+
+/* ---------------------------------------------------------------- print dialog */
+
+.sd-print__stack { flex: 1 1 0; }
+
+.sd-print__settings {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 14px;
+    padding: 16px 18px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.sd-print__status {
+    align-items: center;
+    gap: 6px;
+    height: 16px;
+    white-space: nowrap;
+}
+
+.sd-stepper { align-items: center; gap: 6px; }
+
+.sd-print__copies-value {
+    min-width: 3ch;
+    text-align: center;
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.sd-print__pages.sd-print__pages { gap: 16px; padding: 6px 0 4px; }
+.sd-print__range.sd-print__range { width: 100%; }
+
+/* The range's error has its line from the start; only its opacity changes. */
+.sd-print__hint {
+    display: block;
+    height: 16px;
+    font-size: var(--zui-type-size-xs);
+    line-height: 16px;
+    color: var(--zui-color-destructive);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--sd-ease);
+}
+
+.sd-print__hint[data-shown="true"] { opacity: 1; }
+
+.sd-print__scale.sd-print__scale { flex: 1 1 auto; min-width: 0; }
+.sd-print__scale-value { flex: none; min-width: 5ch; text-align: right; }
+
+.sd-print__preview {
+    flex: none;
+    width: 320px;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    box-sizing: border-box;
+    border-left: 1px solid var(--zui-color-border);
+    background-color: var(--sd-sidebar);
+}
+
+/* The preview area never changes size; the sheet inside it does, and transitions. */
+.sd-print__area {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 288px;
+    height: 320px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 5%, transparent);
+}
+
+.sd-print__paper {
+    display: flex;
+    flex: none;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.06);
+    transition: width 240ms var(--sd-ease), height 240ms var(--sd-ease), padding 240ms var(--sd-ease);
+}
+
+.sd-print__grid {
+    display: grid;
+    flex: 1 1 auto;
+    gap: 6px;
+    min-width: 0;
+    min-height: 0;
+}
+
+.sd-mini-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+}
+
+.sd-mini {
+    position: relative;
+    flex: none;
+    overflow: hidden;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08);
+    transition: width 240ms var(--sd-ease), height 240ms var(--sd-ease);
+}
+
+.sd-mini[data-kind="none"] { box-shadow: none; }
+.sd-mini[data-kind="none"] .sd-mini__content { opacity: 0; }
+
+/* The page's contents are laid out at full size and scaled from the top left. */
+.sd-mini__content {
+    width: 100%;
+    height: 100%;
+    gap: 4%;
+    padding: 6% 7%;
+    box-sizing: border-box;
+    transform-origin: 0 0;
+    transition: transform 240ms var(--sd-ease);
+}
+
+.sd-mini__title { flex: none; width: 62%; height: 4.5%; border-radius: 1px; background-color: #1e293b; }
+.sd-mini__line { flex: none; height: 1.6%; border-radius: 1px; background-color: #cbd5e1; }
+.sd-mini__line[data-short="true"] { width: 55%; }
+
+.sd-mini__chart {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    gap: 6%;
+    height: 22%;
+    padding: 0 8%;
+}
+
+.sd-mini__bar { flex: 1 1 0; height: 45%; border-radius: 1px 1px 0 0; background-color: #3b82f6; }
+.sd-mini__bar:nth-child(2) { height: 70%; background-color: #10b981; }
+.sd-mini__bar:nth-child(3) { height: 55%; background-color: #f59e0b; }
+.sd-mini__bar:nth-child(4) { height: 95%; background-color: #8b5cf6; }
+
+.sd-mini__picture {
+    flex: none;
+    height: 24%;
+    border-radius: 1px;
+    background-image: linear-gradient(160deg, #f7a072 0%, #2e4a62 100%);
+}
+
+.sd-mini[data-kind="first"] .sd-mini__picture,
+.sd-mini[data-kind="picture"] .sd-mini__chart,
+.sd-mini[data-kind="picture"] .sd-mini__title,
+.sd-mini[data-kind="text"] .sd-mini__chart,
+.sd-mini[data-kind="text"] .sd-mini__picture { display: none; }
+
+/* Grayscale: the same page in greys. */
+.sd-mini[data-gray="true"] .sd-mini__bar { background-color: #64748b; }
+.sd-mini[data-gray="true"] .sd-mini__bar:nth-child(2) { background-color: #94a3b8; }
+.sd-mini[data-gray="true"] .sd-mini__bar:nth-child(3) { background-color: #475569; }
+.sd-mini[data-gray="true"] .sd-mini__bar:nth-child(4) { background-color: #334155; }
+.sd-mini[data-gray="true"] .sd-mini__picture { background-image: linear-gradient(160deg, #cbd5e1 0%, #475569 100%); }
+
+.sd-mini__number {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 3%;
+    text-align: center;
+    font-size: 8px;
+    color: #64748b;
+}
+
+.sd-print__nav { align-items: center; gap: 4px; width: 100%; }
+.sd-print__sheet { flex: 1 1 0; text-align: center; }
+.sd-print__summary { width: 100%; text-align: center; }
+
+.sd-print__progress {
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 96px 24px;
+}
+
+.sd-print__job { font-size: var(--zui-type-size-lg); font-weight: var(--zui-type-weight-semibold); }
+.sd-print__sending { color: var(--zui-color-muted-foreground); white-space: nowrap; }
+.sd-print__bar.sd-print__bar { width: 100%; margin: 6px 0; }
+
+/* ---------------------------------------------------------------- copy progress */
+
+.sd-copy > .sd-stack { flex: 1 1 auto; }
+.sd-copy__panel { gap: 14px; padding: 18px 22px; box-sizing: border-box; }
+.sd-copy__status > * { flex: none; }
+.sd-copy__what { align-items: center; gap: 14px; min-width: 0; }
+.sd-copy__titles { flex: 1 1 0; min-width: 0; gap: 3px; }
+.sd-copy__title { font-weight: var(--zui-type-weight-semibold); }
+
+/* The status line: fixed slots, so the count, the rate and the time change in place. */
+.sd-copy__line { align-items: baseline; column-gap: 4px; white-space: nowrap; }
+.sd-copy__count { min-width: 5ch; text-align: right; color: var(--zui-color-foreground); }
+.sd-copy__rate { min-width: 9ch; }
+.sd-copy__left { flex: 1 1 0; }
+.sd-copy__dot { padding: 0 3px; }
+.sd-copy__status[data-paused="true"] .sd-copy__rate { color: var(--zui-color-warning); }
+.sd-copy__bar.sd-copy__bar { width: 100%; }
+
+.sd-copy__route {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 4px;
+    padding: 10px 12px;
+    border-radius: var(--zui-radius-md);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* The answers sit at the foot of their panel, whichever of the two is taller. */
+.sd-copy__actions,
+.sd-conflict__actions {
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.sd-conflict { gap: 8px; }
+.sd-conflict__title { font-weight: var(--zui-type-weight-semibold); }
+.sd-conflict__files { align-items: center; gap: 10px; margin-top: 6px; }
+.sd-conflict__file { flex: 1 1 0; min-width: 0; gap: 3px; padding: 10px 12px; }
+.sd-conflict__fact { align-items: center; gap: 6px; font-weight: var(--zui-type-weight-medium); --zui-icon-md: 14px; }
+.sd-conflict__arrow { display: flex; color: var(--zui-color-muted-foreground); }
+.sd-conflict__actions > .sd-check { margin-right: auto; font-size: var(--zui-type-size-xs); }
+
+/* ---------------------------------------------------------------- unsaved changes */
+
+.sd-alert { gap: 14px; padding: 24px 22px 20px; box-sizing: border-box; }
+.sd-alert__top { align-items: center; gap: 6px; text-align: center; }
+.sd-alert__title { font-size: var(--zui-type-size-lg); font-weight: var(--zui-type-weight-semibold); }
+.sd-alert__body { color: var(--zui-color-muted-foreground); }
+.sd-alert__doc { align-items: center; gap: 12px; padding: 9px 12px; }
+.sd-alert__doc-text { flex: 1 1 0; min-width: 0; gap: 2px; }
+.sd-alert__doc-name { font-weight: var(--zui-type-weight-medium); }
+
+.sd-alert__actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 4px;
+}
+
+/* ---------------------------------------------------------------- about */
+
+.sd-about__hero { flex: none; align-items: center; gap: 2px; padding: 0 24px 14px; }
+.sd-about__icon { position: relative; width: 76px; height: 76px; margin-bottom: 8px; }
+
+/* The app's icon is artwork: the same in every theme. */
+.sd-about__icon-sheet {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    border-radius: 20px;
+    background-image: linear-gradient(150deg, #3b4cca 0%, #6d28d9 55%, #db2777 100%);
+    box-shadow: 0 8px 20px rgba(76, 29, 149, 0.35);
+}
+
+.sd-about__icon-mark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    --zui-icon-md: 34px;
+}
+
+.sd-about__name { font-size: var(--zui-type-size-xl); font-weight: var(--zui-type-weight-bold); }
+.sd-about__maker { color: var(--zui-color-muted-foreground); }
+
+.sd-about__version {
+    margin-top: 6px;
+    padding: 2px 10px;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 14%, transparent);
+    color: var(--sd-accent-ink);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.sd-about__tabs.sd-about__tabs {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 0 20px 20px;
+    gap: 12px;
+}
+
+.sd-about__list.sd-about__list { align-self: center; }
+
+/* All three panels in one cell, as large as the largest; they cross-fade. */
+.sd-about__panels { flex: 1 1 0; }
+.sd-about__panel.sd-about__panel,
+.sd-about__panel.sd-about__panel[data-state="inactive"] { display: flex; }
+
+.sd-about__intro { flex: 1 1 auto; gap: 14px; }
+.sd-about__blurb { text-align: center; color: var(--zui-color-muted-foreground); }
+
+.sd-about__link {
+    align-items: center;
+    gap: 10px;
+    height: 38px;
+    padding: 0 12px;
+    --zui-icon-md: 15px;
+}
+
+.sd-about__url { flex: 1 1 0; text-align: right; }
+.sd-about__copyright { margin-top: auto; text-align: center; }
+
+/* The credits fit their panel in most themes; where they do not, they scroll inside it. */
+.sd-credits {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.sd-credits__group {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: 14px;
+}
+
+.sd-credits__role { color: var(--zui-color-muted-foreground); text-align: right; }
+.sd-credits__names { gap: 2px; }
+
+.sd-license {
+    flex: 1 1 0;
+    min-height: 0;
+    gap: 10px;
+    padding: 12px 14px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    font-size: var(--zui-type-size-xs);
+}
+
+.sd-license__name { font-weight: var(--zui-type-weight-semibold); }
+.sd-license__text { color: var(--zui-color-muted-foreground); }

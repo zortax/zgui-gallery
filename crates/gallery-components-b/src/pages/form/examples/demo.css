@@ -1,0 +1,18 @@
+.workspace-form {
+    width: 420px;
+}
+
+.workspace-form__terms {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.workspace-form__submit.workspace-form__submit {
+    width: 100%;
+}
+
+.workspace-form__done {
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

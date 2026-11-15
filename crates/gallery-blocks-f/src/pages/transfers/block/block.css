@@ -1,0 +1,1338 @@
+/* The block fills its frame and never scrolls itself. */
+.xfer {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* What each state, each direction and each piece looks like, in one place. The menu, the
+   popover and the dialogs are portalled out of the block, so they get the same names. */
+.xfer,
+.xfer-menu,
+.xfer-limits-pop,
+.xfer-add,
+.xfer-remove {
+    --xfer-down: var(--zui-color-chart-1);
+    --xfer-up: var(--zui-color-chart-2);
+    --xfer-done: var(--zui-color-success);
+    --xfer-warn: var(--zui-color-warning);
+    --xfer-bad: var(--zui-color-destructive);
+    --xfer-idle: color-mix(in oklab, var(--zui-color-muted-foreground) 70%, transparent);
+    --xfer-track: color-mix(in oklab, var(--zui-color-muted-foreground) 18%, transparent);
+    --xfer-ease: var(--zui-motion-ease-standard);
+}
+
+.xfer [data-state="downloading"] { --tone: var(--xfer-down); }
+.xfer [data-state="seeding"] { --tone: var(--xfer-done); }
+.xfer [data-state="completed"] { --tone: var(--xfer-done); }
+.xfer [data-state="checking"] { --tone: var(--xfer-warn); }
+.xfer [data-state="error"] { --tone: var(--xfer-bad); }
+.xfer [data-state="paused"],
+.xfer [data-state="queued"] { --tone: var(--xfer-idle); }
+
+/* Live numbers: tabular figures, so a changing digit never changes a width. */
+.xfer-num,
+.xfer-amount,
+.xfer-progress__percent,
+.xfer-cell__percent,
+.xfer-tab__count,
+.xfer-filter__count,
+.xfer-status__value,
+.xfer-status__cap,
+.xfer-limits__reading,
+.xfer-limit__value,
+.xfer-readout__value,
+.xfer-pieces-head__count,
+.xfer-graph__ceiling {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Stacked slots: every alternative is there, and only the one that applies shows. */
+.xfer-limits__icon > *,
+.xfer-th__arrow > *,
+.xfer-toggle__icons > *,
+.xfer-prio > * {
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--xfer-ease);
+}
+
+/* Notes and messages fade in over the place they keep. */
+.xfer-list__empty,
+.xfer-pieces__empty,
+.xfer-table__empty,
+.xfer-hint__layer {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--zui-motion-duration-normal) var(--xfer-ease),
+                visibility var(--zui-motion-duration-normal);
+}
+
+.xfer-list__empty[data-shown="true"],
+.xfer-pieces__empty[data-shown="true"],
+.xfer-table__empty[data-shown="true"],
+.xfer-hint__layer[data-shown="true"] { opacity: 1; visibility: visible; }
+
+.xfer-mono {
+    font-family: var(--zui-type-family-mono);
+    font-size: 0.95em;
+}
+
+/* ---- Header ----------------------------------------------------------------------------- */
+
+.xfer-head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 52px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 35%, var(--zui-color-background));
+}
+
+.xfer-head__logo {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+/* The title takes what room is left and gives it up first, so the live summary under it can
+   never push the toolbar. */
+.xfer-head__titles {
+    flex: 1 1 0;
+    min-width: 9ch;
+}
+
+.xfer-head__name {
+    overflow: hidden;
+    font-weight: var(--zui-type-weight-semibold);
+    line-height: var(--zui-type-leading-sm);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.xfer-head__summary {
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.xfer-tools {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+}
+
+.xfer-tools__sep.xfer-tools__sep {
+    height: 18px;
+    margin: 0 var(--zui-space-xs);
+}
+
+.xfer-tip {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.xfer-head__search.xfer-head__search {
+    flex: 0 1 180px;
+    min-width: 120px;
+}
+
+/* The limits button: the gauge and the turtle share one slot, and each limit has a slot as
+   wide as its longest reading. */
+.xfer-limits.xfer-limits {
+    flex: none;
+    gap: 4px;
+    padding-left: var(--zui-space-sm);
+    padding-right: var(--zui-space-sm);
+}
+
+.xfer-limits__normal { opacity: 1; }
+.xfer-limits__alt { color: var(--xfer-warn); }
+.xfer-limits[data-alt="true"] .xfer-limits__normal { opacity: 0; }
+.xfer-limits[data-alt="true"] .xfer-limits__alt { opacity: 1; }
+
+.xfer-limits__arrow { color: var(--zui-color-muted-foreground); }
+
+.xfer-limits__reading {
+    display: block;
+    min-width: 8.5ch;
+    font-size: var(--zui-type-size-xs);
+    text-align: left;
+}
+
+.xfer-head__add.xfer-head__add { flex: none; }
+
+/* The popover. */
+.xfer-limits-pop.xfer-limits-pop {
+    width: 320px;
+    gap: var(--zui-space-md);
+}
+
+.xfer-limits-pop__rows { gap: var(--zui-space-md); }
+
+.xfer-limit { gap: var(--zui-space-sm); }
+
+.xfer-limit__head {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    font-size: var(--zui-type-size-sm);
+}
+
+.xfer-limit[data-direction="down"] .xfer-limit__icon { color: var(--xfer-down); }
+.xfer-limit[data-direction="up"] .xfer-limit__icon { color: var(--xfer-up); }
+
+.xfer-limit__name {
+    flex: 1 1 auto;
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.xfer-limit__value {
+    display: block;
+    min-width: 9ch;
+    color: var(--zui-color-muted-foreground);
+    text-align: right;
+}
+
+.xfer-alt {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.xfer-alt__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--xfer-warn) 16%, transparent);
+    color: var(--xfer-warn);
+}
+
+.xfer-alt__text {
+    flex: 1 1 auto;
+    gap: 2px;
+    min-width: 0;
+}
+
+.xfer-alt__title.xfer-alt__title { font-size: var(--zui-type-size-sm); }
+
+.xfer-alt__detail {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* ---- Body: filters, list and details ---------------------------------------------------- */
+
+.xfer__body {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.xfer__split.xfer__split {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* ---- Filters ---------------------------------------------------------------------------- */
+
+/* Its width is fixed, so a scrollbar appearing with large type narrows only the items. */
+.xfer-side {
+    flex: none;
+    gap: 2px;
+    width: calc(70px + 12.5ch);
+    padding: var(--zui-space-sm);
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-right: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 30%, var(--zui-color-background));
+}
+
+.xfer-side__heading {
+    display: block;
+    padding: 8px var(--zui-space-sm) 4px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.xfer-side__group { gap: 1px; }
+
+.xfer-filter {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 26px;
+    padding: 0 var(--zui-space-sm);
+    border-radius: var(--zui-radius-md);
+    color: var(--zui-color-foreground);
+    font-size: var(--zui-type-size-sm);
+    transition: background-color var(--zui-motion-duration-fast) var(--xfer-ease);
+}
+
+.xfer-filter:hover { background-color: color-mix(in oklab, var(--zui-color-accent) 70%, transparent); }
+.xfer-filter:focus-visible { outline: 2px solid var(--zui-color-ring); outline-offset: -2px; }
+.xfer-filter[data-selected="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 15%, transparent);
+    color: var(--zui-color-foreground);
+}
+
+.xfer-filter__icon {
+    display: flex;
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.xfer-filter[data-selected="true"] .xfer-filter__icon { color: var(--gallery-link); }
+.xfer-filter[data-tone="downloading"] .xfer-filter__icon { color: var(--xfer-down); }
+.xfer-filter[data-tone="seeding"] .xfer-filter__icon,
+.xfer-filter[data-tone="completed"] .xfer-filter__icon { color: var(--xfer-done); }
+.xfer-filter[data-tone="errored"] .xfer-filter__icon { color: var(--xfer-bad); }
+
+.xfer-filter__label {
+    flex: 1 1 auto;
+    overflow: hidden;
+    min-width: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.xfer-filter__count {
+    flex: none;
+    min-width: 2.5ch;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+}
+
+.xfer-filter[data-empty="true"] .xfer-filter__count { opacity: 0.55; }
+
+/* ---- Transfer list ---------------------------------------------------------------------- */
+
+.xfer-list {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    font-size: var(--zui-type-size-xs);
+    outline: none;
+}
+
+.xfer-list:focus-visible { box-shadow: inset 0 0 0 2px var(--zui-color-ring); }
+
+/* What every column needs, gutter and paddings included; see `TransferList`. */
+.xfer-list__ruler {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(26px + 9 * 10px + 73ch + 18px);
+    height: 0;
+    pointer-events: none;
+}
+
+/* Always a gutter, so a filter that leaves a few rows does not widen the columns. */
+.xfer-list__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.xfer-list__menu-area { display: block; }
+
+/* Header and rows share one set of column widths, from rules that never read the text. */
+.xfer-thead,
+.xfer-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 var(--zui-space-xs);
+}
+
+.xfer-thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 32px;
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-background);
+}
+
+/* Widths in `ch` of the list's type, plus the fixed parts, so a theme with larger type widens
+   the numbers with it. Header and row cells get them from the same rules. */
+.xfer-col {
+    flex: none;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 0 5px;
+}
+
+.xfer-col[data-column="toggle"] { width: 26px; padding: 0; }
+.xfer-col[data-column="queue"] { width: calc(10px + 3ch); text-align: right; }
+.xfer-col[data-column="name"] { flex: 1 1 0; min-width: calc(10px + 13ch); }
+.xfer-col[data-column="size"] { width: calc(10px + 9.5ch); }
+.xfer-col[data-column="progress"] { width: calc(10px + 17ch); }
+.xfer-col[data-column="speed"] { width: calc(10px + 12ch); }
+.xfer-col[data-column="eta"] { width: calc(10px + 7ch); text-align: right; }
+.xfer-col[data-column="peers"] { width: calc(10px + 7ch); text-align: right; }
+.xfer-col[data-column="ratio"] { width: calc(10px + 4.5ch); text-align: right; }
+
+.xfer-list[data-compact="true"] .xfer-col[data-column="peers"],
+.xfer-list[data-compact="true"] .xfer-col[data-column="ratio"] { display: none; }
+
+.xfer-th {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 100%;
+    padding-top: 5px;
+    color: var(--zui-color-muted-foreground);
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+}
+
+.xfer-th:hover,
+.xfer-th[data-sort] { color: var(--zui-color-foreground); }
+.xfer-th:focus-visible { outline: 2px solid var(--zui-color-ring); outline-offset: -2px; }
+
+/* Numbers are right-aligned, so their headers are too. */
+.xfer-th[data-column="queue"],
+.xfer-th[data-column="size"],
+.xfer-th[data-column="speed"],
+.xfer-th[data-column="eta"],
+.xfer-th[data-column="peers"],
+.xfer-th[data-column="ratio"] { justify-content: flex-end; }
+
+.xfer-th__label {
+    overflow: hidden;
+    min-width: 0;
+    text-overflow: ellipsis;
+}
+
+/* The sort chevron sits centred along the header's top edge, so it takes no width from the
+   label and a narrow column fits its heading. */
+.xfer-th__arrow {
+    position: absolute;
+    top: 1px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--zui-color-muted-foreground);
+}
+
+.xfer-th__arrow .lucide { width: 10px; height: 10px; }
+.xfer-th[data-sort="ascending"] .xfer-th__up,
+.xfer-th[data-sort="descending"] .xfer-th__down { opacity: 1; }
+
+/* Rows sit at the top of the list and are moved into place by `translateY`. */
+.xfer-list__rows {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Opaque, so two rows that cross while sliding pass over each other cleanly. */
+.xfer-row-slot {
+    display: flex;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    background-color: var(--zui-color-background);
+    opacity: 1;
+    transition: transform 420ms var(--xfer-ease),
+                opacity 240ms var(--xfer-ease);
+}
+
+.xfer-row-slot[data-hidden="true"] {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.xfer-row {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 36px;
+    box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--zui-color-border) 55%, transparent);
+    transition: background-color var(--zui-motion-duration-fast) var(--xfer-ease);
+}
+
+.xfer-row:hover { background-color: color-mix(in oklab, var(--zui-color-accent) 55%, transparent); }
+.xfer-row[data-selected="true"] { background-color: color-mix(in oklab, var(--zui-color-primary) 15%, transparent); }
+.xfer-row[data-state="paused"],
+.xfer-row[data-state="queued"] { color: var(--zui-color-muted-foreground); }
+
+/* Pause, resume, retry and done share the toggle's one slot. */
+.xfer-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+    transition: background-color var(--zui-motion-duration-fast) var(--xfer-ease),
+                color var(--zui-motion-duration-fast) var(--xfer-ease);
+}
+
+.xfer-toggle:hover { background-color: var(--zui-color-accent); color: var(--zui-color-foreground); }
+.xfer-toggle[data-mode="done"] { color: var(--xfer-done); }
+.xfer-toggle[data-mode="done"]:hover { background-color: transparent; color: var(--xfer-done); }
+.xfer-toggle[data-mode="retry"] { color: var(--xfer-bad); }
+
+.xfer-toggle[data-mode="pause"] .xfer-toggle__pause,
+.xfer-toggle[data-mode="resume"] .xfer-toggle__resume,
+.xfer-toggle[data-mode="retry"] .xfer-toggle__retry,
+.xfer-toggle[data-mode="done"] .xfer-toggle__done { opacity: 1; }
+
+.xfer-num {
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    text-overflow: ellipsis;
+}
+
+.xfer-row[data-selected="true"] .xfer-num { color: var(--zui-color-foreground); }
+
+.xfer-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.xfer-kind {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--kind) 16%, transparent);
+    color: var(--kind);
+}
+
+.xfer-kind .lucide { width: 13px; height: 13px; }
+
+/* Content colours: each kind of transfer keeps its tint in every theme. */
+.xfer-kind[data-kind="iso"] { --kind: var(--zui-color-chart-1); }
+.xfer-kind[data-kind="dataset"] { --kind: var(--zui-color-chart-3); }
+.xfer-kind[data-kind="game"] { --kind: var(--zui-color-chart-5); }
+.xfer-kind[data-kind="podcast"] { --kind: var(--zui-color-chart-4); }
+.xfer-kind[data-kind="software"] { --kind: var(--zui-color-chart-2); }
+.xfer-kind[data-kind="video"] { --kind: var(--xfer-warn); }
+
+.xfer-name__text {
+    flex: 0 1 auto;
+    overflow: hidden;
+    min-width: 0;
+    color: var(--zui-color-foreground);
+    font-size: var(--zui-type-size-sm);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.xfer-row[data-state="paused"] .xfer-name__text,
+.xfer-row[data-state="queued"] .xfer-name__text { color: var(--zui-color-muted-foreground); }
+
+/* High and low priority share one slot after the name. */
+.xfer-prio { flex: none; }
+.xfer-prio__high { color: var(--xfer-warn); }
+.xfer-prio__low { color: var(--zui-color-muted-foreground); }
+.xfer-prio[data-priority="high"] .xfer-prio__high,
+.xfer-prio[data-priority="low"] .xfer-prio__low { opacity: 1; }
+
+/* An amount: the number right-aligned in its slot, the unit left-aligned in its own. */
+.xfer-amount {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.xfer-amount__number {
+    flex: none;
+    min-width: 5ch;
+    text-align: right;
+}
+
+.xfer-amount__unit {
+    flex: none;
+    min-width: 4.5ch;
+    color: var(--zui-color-muted-foreground);
+}
+
+.xfer-amount[data-column="size"] .xfer-amount__unit { min-width: 3ch; }
+
+/* Speed: download over upload, each with its arrow, numbers and units in slots. */
+.xfer-speed-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+}
+
+.xfer-rate {
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    line-height: 14px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.xfer-rate__arrow.xfer-rate__arrow { flex: none; width: 11px; height: 11px; }
+.xfer-rate[data-tone="down"] .xfer-rate__arrow { color: var(--xfer-down); }
+.xfer-rate[data-tone="up"] .xfer-rate__arrow { color: var(--xfer-up); }
+.xfer-rate[data-idle="true"] { color: var(--zui-color-muted-foreground); }
+.xfer-rate[data-idle="true"] .xfer-rate__arrow { opacity: 0.4; }
+.xfer-amount[data-column="size"] { color: var(--zui-color-foreground); }
+
+/* Progress: the state and percentage over a bar whose fill is scaled, never resized. */
+.xfer-progress {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+}
+
+.xfer-progress__text {
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    line-height: 14px;
+}
+
+.xfer-progress__state {
+    flex: 1 1 auto;
+    overflow: hidden;
+    min-width: 0;
+    color: color-mix(in oklab, var(--tone) 75%, var(--zui-color-foreground));
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.xfer-progress__percent {
+    flex: none;
+    min-width: 6ch;
+    text-align: right;
+}
+
+.xfer-bar {
+    flex: none;
+    overflow: hidden;
+    height: 4px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--xfer-track);
+}
+
+.xfer-bar__fill {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--tone, var(--xfer-down));
+    transform-origin: left center;
+    transition: transform 700ms var(--xfer-ease),
+                background-color var(--zui-motion-duration-normal) var(--xfer-ease);
+}
+
+/* Nothing matches: a note floats over the empty rows; the list keeps its frame. */
+.xfer-list__empty {
+    position: absolute;
+    top: 32px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: var(--zui-space-lg);
+    pointer-events: none;
+}
+
+.xfer-list__empty-title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.xfer-list__empty-hint { color: var(--zui-color-muted-foreground); }
+
+/* The divider between the list and the details. */
+.xfer__divider.xfer__divider { background-color: var(--zui-color-border); }
+
+/* ---- Context menu and dialogs ----------------------------------------------------------- */
+
+.xfer-menu.xfer-menu { min-width: 220px; }
+
+.xfer-remove__media.xfer-remove__media {
+    background-color: color-mix(in oklab, var(--xfer-bad) 14%, transparent);
+    color: var(--xfer-bad);
+}
+
+.xfer-remove__title.xfer-remove__title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.xfer-remove__option {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 60%, transparent);
+}
+
+.xfer-remove__check.xfer-remove__check { flex: none; }
+
+.xfer-remove__label.xfer-remove__label {
+    font-size: var(--zui-type-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Two labels in one slot: the button is as wide as the longer one, whichever shows. */
+.xfer-swap { justify-items: center; }
+.xfer-swap__item {
+    visibility: hidden;
+    white-space: nowrap;
+}
+.xfer-swap__item[data-shown="true"] { visibility: visible; }
+
+.xfer-add.xfer-add { width: 520px; }
+
+.xfer-add__form { gap: var(--zui-space-md); }
+
+.xfer-field { gap: 6px; min-width: 0; }
+
+.xfer-field__label.xfer-field__label { font-size: var(--zui-type-size-sm); }
+
+.xfer-add__input.xfer-add__input { font-family: var(--zui-type-family-mono); }
+
+.xfer-add__options {
+    align-items: flex-end;
+    gap: var(--zui-space-lg);
+}
+
+.xfer-add__category { flex: 1 1 auto; }
+
+.xfer-add__category-trigger.xfer-add__category-trigger { width: 100%; }
+
+.xfer-add__start {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 32px;
+}
+
+/* The message line is always there; its three layers share one cell and cross-fade. */
+.xfer-hint {
+    min-height: 20px;
+    font-size: var(--zui-type-size-xs);
+}
+
+.xfer-hint__layer {
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+    color: var(--zui-color-muted-foreground);
+}
+
+.xfer-hint__layer .lucide { flex: none; margin-top: 1px; }
+.xfer-hint__layer--ready { color: var(--xfer-done); }
+.xfer-hint__layer--error { color: var(--xfer-bad); }
+
+.xfer-hint__text {
+    overflow: hidden;
+    min-width: 0;
+    line-height: 16px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ---- Details ---------------------------------------------------------------------------- */
+
+.xfer-detail.xfer-detail {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    gap: 0;
+    border-top: 1px solid var(--zui-color-border);
+}
+
+/* The tab strip fills the head's height, so the chosen tab's rule lies on the head's own
+   bottom border whatever the theme's type size. */
+.xfer-detail__head {
+    flex: none;
+    align-items: stretch;
+    gap: var(--zui-space-md);
+    min-height: 38px;
+    padding: 0 var(--zui-space-md) 0 var(--zui-space-xs);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 25%, var(--zui-color-background));
+}
+
+.xfer-detail__tabs.xfer-detail__tabs {
+    flex: none;
+    height: auto;
+}
+
+.xfer-detail__tabs.xfer-detail__tabs .zui-tabs__trigger::after { bottom: 0; }
+
+/* Counts stay under a hundred, so two digits' width holds them all. */
+.xfer-tab__count {
+    width: calc(2ch + 10px);
+    padding: 0 5px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--xfer-track);
+    color: var(--zui-color-muted-foreground);
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+}
+
+.xfer-detail__name {
+    flex: 1 1 0;
+    align-self: center;
+    overflow: hidden;
+    min-width: 0;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* The four panels share one grid cell. Inactive ones stay laid out at the same size and only
+   fade, so switching moves nothing. */
+.xfer-detail__panes {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+}
+
+.xfer-pane.xfer-pane {
+    grid-area: 1 / 1;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity var(--zui-motion-duration-normal) var(--xfer-ease),
+                transform var(--zui-motion-duration-normal) var(--xfer-ease),
+                visibility var(--zui-motion-duration-normal);
+}
+
+.xfer-pane.xfer-pane[data-state="inactive"] {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(6px);
+}
+
+/* General. */
+.xfer-general {
+    flex: 1 1 auto;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    overflow: hidden;
+}
+
+.xfer-pieces-head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+    font-size: var(--zui-type-size-xs);
+}
+
+.xfer-pieces-head__title { font-weight: var(--zui-type-weight-medium); }
+
+.xfer-pieces-head__count {
+    flex: 0 1 auto;
+    overflow: hidden;
+    min-width: 0;
+    color: var(--zui-color-muted-foreground);
+    text-overflow: ellipsis;
+}
+
+.xfer-legend {
+    flex: none;
+    align-items: center;
+    gap: 5px;
+    color: var(--zui-color-muted-foreground);
+}
+
+.xfer-legend__swatch {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin-left: 6px;
+    border-radius: 2px;
+    background-color: var(--swatch);
+}
+
+/* The pieces' colours, shared by the map and its legend. */
+.xfer [data-tone="have"] { --swatch: var(--xfer-down); }
+.xfer [data-tone="partial"] { --swatch: var(--xfer-warn); }
+.xfer [data-tone="missing"] { --swatch: color-mix(in oklab, var(--zui-color-muted-foreground) 22%, transparent); }
+.xfer [data-tone="skipped"] { --swatch: color-mix(in oklab, var(--zui-color-muted-foreground) 8%, transparent); }
+
+/* The map's box is fixed before anything is drawn in it. */
+.xfer-pieces {
+    position: relative;
+    flex: none;
+    height: 76px;
+    padding: 6px;
+    border: 1px solid color-mix(in oklab, var(--zui-color-border) 80%, transparent);
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 35%, transparent);
+}
+
+.xfer-layer {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    bottom: 6px;
+    left: 6px;
+    color: var(--swatch);
+}
+
+.xfer-layer__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.xfer-pieces__empty {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.xfer-facts {
+    display: grid;
+    flex: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--zui-space-lg);
+    row-gap: 2px;
+}
+
+.xfer-fact {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+    height: 21px;
+    font-size: var(--zui-type-size-xs);
+    line-height: 21px;
+}
+
+/* Both names of a fact share one slot, as wide as the longer. */
+.xfer-fact__label {
+    flex: none;
+    width: 11ch;
+    color: var(--zui-color-muted-foreground);
+}
+
+.xfer-fact__name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    visibility: hidden;
+}
+
+.xfer-fact__name[data-shown="true"] { visibility: visible; }
+
+.xfer-fact__value {
+    flex: 1 1 auto;
+    overflow: hidden;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.xfer-fact__value[data-mono="true"] { font-family: var(--zui-type-family-mono); }
+.xfer-fact__value[data-tone="error"] { color: var(--xfer-bad); }
+
+/* Peers and files: small tables whose rows scroll under a fixed header. */
+.xfer-table {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    font-size: var(--zui-type-size-xs);
+}
+
+.xfer-table__head,
+.xfer-table__row,
+.xfer-file {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 var(--zui-space-sm);
+}
+
+.xfer-table__head {
+    flex: none;
+    height: 28px;
+    padding-right: calc(var(--zui-space-sm) + 10px);
+    border-bottom: 1px solid var(--zui-color-border);
+    color: var(--zui-color-muted-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+/* Always a gutter, so the columns line up with the header's whatever the row count. */
+.xfer-table__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.xfer-table__row {
+    height: 28px;
+    box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--zui-color-border) 45%, transparent);
+}
+
+.xfer-table__row:hover { background-color: color-mix(in oklab, var(--zui-color-accent) 45%, transparent); }
+
+.xfer-cell {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 0 6px;
+    white-space: nowrap;
+}
+
+.xfer-cell--end { justify-content: flex-end; text-align: right; }
+
+.xfer-cell__text {
+    overflow: hidden;
+    min-width: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.xfer-cell__percent {
+    flex: none;
+    min-width: 6ch;
+    color: var(--zui-color-muted-foreground);
+    text-align: right;
+}
+
+.xfer-bar--peer.xfer-bar--peer,
+.xfer-bar--file.xfer-bar--file { flex: 1 1 auto; --tone: var(--xfer-down); }
+
+.xfer-peers [data-column="peer"] { flex: 1 1 0; min-width: calc(30px + 14ch); }
+.xfer-peers [data-column="client"] { flex: 1 1 0; min-width: 10ch; }
+.xfer-peers [data-column="have"] { width: calc(24px + 14ch); }
+.xfer-peers [data-column="pdown"],
+.xfer-peers [data-column="pup"] { width: calc(16px + 10.5ch); }
+.xfer-peers [data-column="link"] { width: calc(12px + 13ch); }
+
+.xfer-table__empty {
+    position: absolute;
+    top: 28px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--zui-space-lg);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-muted-foreground);
+    text-align: center;
+    pointer-events: none;
+}
+
+/* While it fades out it is still drawn, so it lets presses through to the rows under it. */
+.xfer-table__empty[data-shown="true"] { pointer-events: auto; }
+
+/* Flags, drawn from their stripes: content colours. */
+.xfer-flag {
+    flex: none;
+    width: 18px;
+    height: 12px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--zui-color-foreground) 18%, transparent);
+    background-color: var(--zui-color-muted);
+}
+
+.xfer-flag[data-cc="de"] { background-image: linear-gradient(180deg, #000000 33.3%, #dd0000 33.3%, #dd0000 66.6%, #ffce00 66.6%); }
+.xfer-flag[data-cc="nl"] { background-image: linear-gradient(180deg, #ae1c28 33.3%, #ffffff 33.3%, #ffffff 66.6%, #21468b 66.6%); }
+.xfer-flag[data-cc="at"] { background-image: linear-gradient(180deg, #c8102e 33.3%, #ffffff 33.3%, #ffffff 66.6%, #c8102e 66.6%); }
+.xfer-flag[data-cc="hu"] { background-image: linear-gradient(180deg, #ce2939 33.3%, #ffffff 33.3%, #ffffff 66.6%, #477050 66.6%); }
+.xfer-flag[data-cc="ee"] { background-image: linear-gradient(180deg, #0072ce 33.3%, #000000 33.3%, #000000 66.6%, #ffffff 66.6%); }
+.xfer-flag[data-cc="lt"] { background-image: linear-gradient(180deg, #fdb913 33.3%, #006a44 33.3%, #006a44 66.6%, #c1272d 66.6%); }
+.xfer-flag[data-cc="fr"] { background-image: linear-gradient(90deg, #0055a4 33.3%, #ffffff 33.3%, #ffffff 66.6%, #ef4135 66.6%); }
+.xfer-flag[data-cc="it"] { background-image: linear-gradient(90deg, #009246 33.3%, #ffffff 33.3%, #ffffff 66.6%, #ce2b37 66.6%); }
+.xfer-flag[data-cc="be"] { background-image: linear-gradient(90deg, #000000 33.3%, #fdda24 33.3%, #fdda24 66.6%, #ef3340 66.6%); }
+.xfer-flag[data-cc="ie"] { background-image: linear-gradient(90deg, #169b62 33.3%, #ffffff 33.3%, #ffffff 66.6%, #ff883e 66.6%); }
+.xfer-flag[data-cc="ro"] { background-image: linear-gradient(90deg, #002b7f 33.3%, #fcd116 33.3%, #fcd116 66.6%, #ce1126 66.6%); }
+.xfer-flag[data-cc="pl"] { background-image: linear-gradient(180deg, #ffffff 50%, #dc143c 50%); }
+.xfer-flag[data-cc="ua"] { background-image: linear-gradient(180deg, #0057b7 50%, #ffd700 50%); }
+.xfer-flag[data-cc="jp"] { background-image: radial-gradient(circle, #bc002d 28%, #ffffff 30%); }
+
+/* Files: rows of one height placed by `translateY`, so folding slides them. */
+.xfer-files__rows {
+    position: relative;
+    overflow: hidden;
+}
+
+.xfer-file {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 34px;
+    background-color: var(--zui-color-background);
+    box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--zui-color-border) 45%, transparent);
+    transition: transform 320ms var(--xfer-ease),
+                opacity 220ms var(--xfer-ease);
+}
+
+.xfer-file[data-hidden="true"] { opacity: 0; pointer-events: none; }
+.xfer-file[data-skipped="true"] .xfer-file__name,
+.xfer-file[data-skipped="true"] [data-column="fsize"] { color: var(--zui-color-muted-foreground); }
+.xfer-file[data-skipped="true"] .xfer-bar__fill { --tone: var(--xfer-idle); }
+
+.xfer-files [data-column="file"] { flex: 1 1 0; min-width: 14ch; }
+.xfer-files [data-column="fsize"] { width: calc(12px + 11ch); }
+.xfer-files [data-column="fdone"] { width: calc(24px + 16ch); }
+.xfer-files [data-column="fprio"] { width: 128px; }
+
+.xfer-file__name {
+    gap: 4px;
+    padding-left: calc(6px + var(--depth, 0) * 18px);
+}
+
+.xfer-file__twisty {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+    visibility: hidden;
+}
+
+.xfer-file__twisty[data-folder="true"] { visibility: visible; }
+.xfer-file__twisty:hover { background-color: var(--zui-color-accent); color: var(--zui-color-foreground); }
+.xfer-file__twisty .lucide { transition: transform var(--zui-motion-duration-normal) var(--xfer-ease); }
+.xfer-file__twisty[data-folded="true"] .lucide { transform: rotate(-90deg); }
+
+.xfer-file__icon {
+    display: flex;
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.xfer-file__icon[data-folder="true"] { color: var(--xfer-warn); }
+
+.xfer-file__priority.xfer-file__priority { width: 100%; }
+
+/* Speed. */
+.xfer-speed {
+    flex: 1 1 auto;
+    gap: var(--zui-space-md);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--zui-space-sm) var(--zui-space-md) var(--zui-space-md);
+}
+
+.xfer-graph {
+    position: relative;
+    flex: 1 1 auto;
+    overflow: hidden;
+    min-width: 0;
+    border: 1px solid color-mix(in oklab, var(--zui-color-border) 80%, transparent);
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 35%, transparent);
+}
+
+.xfer-graph__grid,
+.xfer-graph__traces {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.xfer-graph__grid { justify-content: space-evenly; }
+
+.xfer-graph__line {
+    height: 1px;
+    background-color: color-mix(in oklab, var(--zui-color-border) 70%, transparent);
+}
+
+/* One sample wider than the graph, and slid left by one sample each second. */
+.xfer-trace {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: calc(100% * 60 / 59);
+    color: var(--tone);
+    animation: xfer-scroll-a 950ms linear forwards;
+}
+
+.xfer-trace[data-phase="b"] { animation-name: xfer-scroll-b; }
+.xfer-trace[data-tone="down"],
+.xfer-readout[data-tone="down"] { --tone: var(--xfer-down); }
+.xfer-trace[data-tone="up"],
+.xfer-readout[data-tone="up"] { --tone: var(--xfer-up); }
+
+.xfer-trace__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes xfer-scroll-a {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% / 60)); }
+}
+
+@keyframes xfer-scroll-b {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% / 60)); }
+}
+
+.xfer-graph__ceiling,
+.xfer-graph__span {
+    position: absolute;
+    padding: 0 4px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-card) 75%, transparent);
+    color: var(--zui-color-muted-foreground);
+    font-size: 10px;
+    line-height: 14px;
+    white-space: nowrap;
+}
+
+.xfer-graph__ceiling { top: 3px; left: 4px; }
+.xfer-graph__span { right: 4px; bottom: 3px; }
+
+.xfer-speed__legend {
+    flex: none;
+    gap: var(--zui-space-md);
+    width: calc(40px + 14ch);
+    padding-top: var(--zui-space-xs);
+}
+
+.xfer-readout { gap: 2px; }
+
+.xfer-readout__head {
+    align-items: center;
+    gap: 6px;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.xfer-readout__swatch {
+    width: 10px;
+    height: 3px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--tone);
+}
+
+.xfer-readout__value {
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-semibold);
+    line-height: var(--zui-type-leading-lg);
+}
+
+.xfer-readout__detail {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* ---- Status bar ------------------------------------------------------------------------- */
+
+.xfer-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 28px;
+    padding: 0 var(--zui-space-md);
+    overflow: hidden;
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 35%, var(--zui-color-background));
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.xfer-status__item {
+    flex: none;
+    align-items: center;
+    gap: 5px;
+}
+
+.xfer-status__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--xfer-done);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--xfer-done) 22%, transparent);
+}
+
+.xfer-status__value { color: var(--zui-color-foreground); }
+.xfer-status__dht { min-width: 9ch; }
+.xfer-status__free { min-width: 15ch; }
+.xfer-status__speed { min-width: 10.5ch; text-align: right; }
+.xfer-status__cap { min-width: 11ch; }
+
+.xfer-status__rate[data-tone="down"] .lucide { color: var(--xfer-down); }
+.xfer-status__rate[data-tone="up"] .lucide { color: var(--xfer-up); }
+
+.xfer-status__turtle {
+    display: flex;
+    color: var(--xfer-warn);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-normal) var(--xfer-ease);
+}
+
+.xfer-status__turtle[data-on="true"] { opacity: 1; }

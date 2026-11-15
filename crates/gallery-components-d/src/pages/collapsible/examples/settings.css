@@ -1,0 +1,36 @@
+.collapsible-settings.collapsible-settings {
+    width: 100%;
+    max-width: 420px;
+}
+
+.collapsible-settings__fields {
+    gap: var(--zui-space-lg);
+}
+
+.collapsible-settings__field {
+    gap: var(--zui-space-sm);
+}
+
+.collapsible-settings__advanced.collapsible-settings__advanced {
+    justify-content: flex-start;
+    color: var(--zui-color-muted-foreground);
+}
+
+.collapsible-settings__chevron {
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.collapsible-settings__advanced[data-state="open"] .collapsible-settings__chevron {
+    transform: rotate(90deg);
+}
+
+.collapsible-settings__more {
+    gap: var(--zui-space-lg);
+    padding-top: var(--zui-space-md);
+}
+
+.collapsible-settings__switch {
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-md);
+}

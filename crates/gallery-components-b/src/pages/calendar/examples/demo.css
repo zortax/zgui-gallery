@@ -1,0 +1,15 @@
+.calendar-demo {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.calendar-demo__grid.calendar-demo__grid {
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    box-shadow: var(--zui-shadow-sm);
+}
+
+.calendar-demo__chosen {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

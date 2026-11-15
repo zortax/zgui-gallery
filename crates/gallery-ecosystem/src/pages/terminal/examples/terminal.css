@@ -1,0 +1,87 @@
+.term-playground.term-playground {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    gap: 0;
+    color: var(--zui-color-foreground);
+}
+
+.term-toolbar {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-background);
+}
+
+.term-toolbar__control {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Wide enough for the longest value, so the slider does not move while it is dragged. */
+.term-toolbar__control > text {
+    flex: none;
+    min-width: 6.5em;
+    white-space: nowrap;
+}
+
+.term-toolbar__slider.term-toolbar__slider {
+    flex: none;
+    width: 112px;
+}
+
+.term-content.term-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+}
+
+/* The terminal fills a frame that has a size of its own. */
+.term-frame {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    background-color: var(--terminal-background);
+}
+
+.term {
+    width: 100%;
+    height: 100%;
+    color: var(--terminal-foreground);
+}
+
+.term-message {
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-xl);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+    text-align: center;
+}
+
+.term-message--over {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: row;
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-background) 92%, transparent);
+    backdrop-filter: blur(6px);
+}
+
+.term-message__title {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}

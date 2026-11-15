@@ -1,0 +1,20 @@
+[package]
+name = "gallery-shots"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Renders gallery pages offscreen to PNG files, for review without a window"
+
+[lints]
+workspace = true
+
+[dependencies]
+zgui.workspace = true
+zgui-ui-tokens.workspace = true
+gallery-kit.workspace = true
+gallery-shell.workspace = true
+zgui-platform-headless.workspace = true
+zgui-render-wgpu.workspace = true
+zgui-render-vector-vello.workspace = true
+png = "0.17"

@@ -1,0 +1,34 @@
+.booking {
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-xl);
+    background-color: var(--zui-color-background);
+}
+
+.booking__summary {
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: var(--zui-space-md) var(--zui-space-md) 0;
+    border-top: 1px solid var(--zui-color-border);
+    font-size: var(--zui-type-size-sm);
+}
+
+.booking__dates,
+.booking__price {
+    gap: 2px;
+}
+
+.booking__price {
+    align-items: flex-end;
+}
+
+.booking__label {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.booking__total {
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-semibold);
+}

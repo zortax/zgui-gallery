@@ -1,0 +1,52 @@
+.roving {
+    width: 360px;
+    align-items: center;
+    gap: var(--zui-space-lg);
+}
+
+.roving__bar {
+    display: flex;
+    flex-direction: row;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+}
+
+.roving__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 30px;
+    border-radius: var(--zui-radius-md);
+    color: var(--zui-color-muted-foreground);
+    cursor: pointer;
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.roving__button:hover {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-accent-foreground);
+}
+
+.roving__button:checked {
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.roving__button:focus-visible {
+    outline: 2px solid var(--zui-color-ring);
+    outline-offset: 1px;
+}
+
+.roving__sample {
+    align-self: stretch;
+    padding: var(--zui-space-md);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-muted);
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+}

@@ -1,0 +1,61 @@
+/* Synthwave: neon. The main action is a sunset gradient that glows, edges light up pink or
+ * cyan, headings burn, and fields flare cyan when focused. */
+
+/* Every selector ends in :not(.gallery-isolate *), so these rules stay out of the theme
+ * previews, which draw other themes inside this one. */
+
+.zui-button.zui-button:not(.gallery-isolate *) { font-weight: 700; letter-spacing: 0.03em; }
+.zui-button.zui-button[data-variant="default"]:not(.gallery-isolate *) {
+    background-image: linear-gradient(100deg, var(--zui-color-primary), var(--zui-color-chart-5));
+    --zui-button-lift: 0 0 18px -2px color-mix(in oklab, var(--zui-color-primary) 75%, transparent);
+}
+.zui-button.zui-button[data-variant="default"]:hover:not(.gallery-isolate *) {
+    --zui-button-lift: 0 0 26px 0 color-mix(in oklab, var(--zui-color-primary) 85%, transparent);
+}
+.zui-button.zui-button[data-variant="outline"]:not(.gallery-isolate *) { border-color: var(--zui-color-input); }
+.zui-button.zui-button[data-variant="outline"]:hover:not(.gallery-isolate *) {
+    border-color: var(--zui-color-info);
+    color: var(--zui-color-info);
+    --zui-button-lift: 0 0 14px -2px color-mix(in oklab, var(--zui-color-info) 70%, transparent);
+}
+.zui-button.zui-button[data-variant="destructive"]:not(.gallery-isolate *) {
+    --zui-button-lift: 0 0 16px -2px color-mix(in oklab, var(--zui-color-destructive) 75%, transparent);
+}
+.zui-button.zui-button:focus-visible:not(.gallery-isolate *) {
+    border-color: var(--zui-color-ring);
+    --zui-button-ring: 0 0 0 1px var(--zui-color-ring), 0 0 18px 2px color-mix(in oklab, var(--zui-color-ring) 60%, transparent);
+}
+
+.zui-card.zui-card:not(.gallery-isolate *) { box-shadow: var(--zui-shadow-sm); }
+.zui-card__title.zui-card__title:not(.gallery-isolate *) {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-shadow: var(--neon-pink);
+}
+:where(field).zui-field:focus-visible:not(.gallery-isolate *),
+:where(editor).zui-field:focus-visible:not(.gallery-isolate *),
+.zui-select.zui-select:focus-visible:not(.gallery-isolate *) {
+    border-color: var(--zui-color-ring);
+    box-shadow: 0 0 0 1px var(--zui-color-ring), 0 0 16px 1px color-mix(in oklab, var(--zui-color-ring) 55%, transparent);
+}
+.zui-switch.zui-switch:checked:not(.gallery-isolate *),
+.zui-progress.zui-progress > .zui-progress__fill:not(.gallery-isolate *),
+.zui-slider.zui-slider > .zui-slider__track > .zui-slider__range:not(.gallery-isolate *) {
+    background-image: linear-gradient(90deg, var(--zui-color-primary), var(--zui-color-chart-5));
+}
+.zui-switch.zui-switch:checked:not(.gallery-isolate *) {
+    box-shadow: 0 0 12px -1px color-mix(in oklab, var(--zui-color-primary) 75%, transparent);
+}
+.zui-tabs__trigger.zui-tabs__trigger[data-state="active"]:not(.gallery-isolate *) {
+    color: var(--zui-color-info);
+    text-shadow: var(--neon-cyan);
+}
+.zui-badge.zui-badge:not(.gallery-isolate *) { text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+.zui-badge.zui-badge[data-variant="default"]:not(.gallery-isolate *) { box-shadow: var(--neon-pink); }
+.zui-surface.zui-surface:not(.gallery-isolate *) { --zui-surface-border: 1px solid oklch(0.8 0.15 200 / 45%); }
+
+.doc-page__title.doc-page__title:not(.gallery-isolate *) {
+    text-shadow: 0 0 22px oklch(0.75 0.22 340 / 80%), 0 0 4px oklch(0.85 0.15 340 / 90%);
+}
+.doc-section__title.doc-section__title:not(.gallery-isolate *) { text-shadow: var(--neon-cyan); }
+.brand-name.brand-name:not(.gallery-isolate *) { text-shadow: var(--neon-pink); }

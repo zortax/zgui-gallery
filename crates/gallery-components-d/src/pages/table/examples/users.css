@@ -1,0 +1,34 @@
+.table-users {
+    width: 100%;
+}
+
+.table-users__person {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.table-users__name {
+    font-weight: var(--zui-type-weight-medium);
+    color: var(--zui-color-foreground);
+}
+
+.table-users__email {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.table-users__status {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.table-users__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted-foreground);
+}
+
+.table-users__dot[data-online="true"] {
+    background-color: var(--zui-color-success);
+}

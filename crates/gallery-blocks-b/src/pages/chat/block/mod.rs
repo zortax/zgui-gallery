@@ -1,0 +1,12 @@
+pub(crate) mod attachment;
+pub(crate) mod chat;
+pub(crate) mod composer;
+pub(crate) mod contact_avatar;
+pub(crate) mod conversation_list;
+pub(crate) mod conversation_row;
+pub(crate) mod data;
+pub(crate) mod message_list;
+pub(crate) mod message_row;
+pub(crate) mod thread;
+pub(crate) mod thread_header;
+pub(crate) mod typing_indicator;

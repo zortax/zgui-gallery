@@ -1,0 +1,22 @@
+.flow-layout {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    color: var(--zui-color-foreground);
+}
+
+.flow-layout__panel {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm);
+    border: 1px solid var(--zf-panel-border);
+    border-radius: var(--zf-panel-radius);
+    background-color: var(--zf-panel-bg);
+    box-shadow: var(--zf-panel-shadow);
+    color: var(--zui-color-popover-foreground);
+}
+
+.flow-layout__row {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    font-size: var(--zui-type-size-sm);
+}

@@ -1,0 +1,21 @@
+.disclosure {
+    width: 100%;
+    max-width: 320px;
+    gap: var(--zui-space-sm);
+}
+
+.disclosure__trigger.disclosure__trigger {
+    width: 100%;
+}
+
+.disclosure__body {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    font-size: var(--zui-type-size-sm);
+}
+
+.disclosure__line {
+    justify-content: space-between;
+}

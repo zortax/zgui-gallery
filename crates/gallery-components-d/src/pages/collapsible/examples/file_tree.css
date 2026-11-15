@@ -1,0 +1,49 @@
+.collapsible-tree {
+    width: 100%;
+    max-width: 320px;
+    padding: var(--zui-space-sm);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.collapsible-tree__folder.collapsible-tree__folder,
+.collapsible-tree__file {
+    justify-content: flex-start;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-xs) var(--zui-space-sm);
+    border-radius: var(--zui-radius-sm);
+    font-weight: var(--zui-type-weight-normal);
+    font-size: var(--zui-type-size-sm);
+}
+
+.collapsible-tree__folder.collapsible-tree__folder:hover,
+.collapsible-tree__file:hover {
+    background-color: var(--zui-color-accent);
+}
+
+.collapsible-tree__chevron {
+    color: var(--zui-color-muted-foreground);
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.collapsible-tree__folder[data-state="open"] .collapsible-tree__chevron {
+    transform: rotate(90deg);
+}
+
+.collapsible-tree__file {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    /* Where a folder's own icon starts: past the chevron and its gap. */
+    padding-left: calc(2 * var(--zui-space-sm) + var(--zui-icon-md, 16px));
+}
+
+.collapsible-tree__icon {
+    color: var(--zui-color-muted-foreground);
+}
+
+.collapsible-tree__children {
+    padding-left: var(--zui-space-lg);
+}

@@ -1,0 +1,148 @@
+/* The theme builder: a column of controls beside a live preview. */
+
+.builder {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--zui-space-xl);
+    min-width: 0;
+}
+
+.builder__controls {
+    flex: none;
+    /* Wide enough for the longest label and its readout at the theme's own text size. */
+    width: calc(var(--zui-type-size-sm) * 21.5);
+    gap: var(--zui-space-lg);
+    padding: var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-xl);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.builder__preview {
+    flex: 1 1 auto;
+    gap: var(--zui-space-lg);
+    min-width: 0;
+}
+
+.builder__tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--zui-space-lg);
+    align-items: start;
+}
+
+.builder__col {
+    gap: var(--zui-space-lg);
+    min-width: 0;
+}
+
+.builder__actions {
+    gap: var(--zui-space-sm);
+    padding-top: var(--zui-space-md);
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.builder__summary {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.builder__reset.builder__reset {
+    width: 100%;
+}
+
+/* One group of controls. */
+
+.builder-group {
+    gap: var(--zui-space-md);
+}
+
+.builder-group__title {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: var(--zui-type-tracking-wide);
+    text-transform: uppercase;
+    color: var(--zui-color-muted-foreground);
+}
+
+.builder-row {
+    gap: var(--zui-space-sm);
+}
+
+.builder-row__label {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-sm);
+}
+
+.builder-row__name {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    color: var(--zui-color-card-foreground);
+}
+
+.builder-row__value {
+    font-family: var(--gallery-font-code);
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.builder-dim {
+    gap: var(--zui-space-md);
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.builder-dim[data-off="true"] {
+    opacity: 0.45;
+}
+
+.builder-swatches {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+/* The live tokens, so the swatches show what the window is using right now. */
+.builder-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--zui-radius-md);
+    border: 1px solid var(--zui-color-border);
+    background-color: var(--zui-color-primary);
+}
+
+.builder-swatch--ring {
+    background-color: var(--zui-color-ring);
+}
+
+.builder-select.builder-select {
+    width: 100%;
+}
+
+.builder-select--font.builder-select--font {
+    width: calc(var(--zui-type-size-sm) * 12.5);
+}
+
+.builder-font {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zui-space-sm);
+}
+
+.builder-borders.builder-borders {
+    width: 100%;
+}
+
+.builder-borders > .zui-toggle-group__item {
+    flex: 1 1 0;
+}
+
+.builder-export {
+    min-width: 0;
+}

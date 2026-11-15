@@ -1,0 +1,53 @@
+/* Zinc, dark. */
+--zui-color-background: oklch(0.145 0 0);
+--zui-color-foreground: oklch(0.985 0 0);
+--zui-color-card: oklch(0.205 0 0);
+--zui-color-card-foreground: oklch(0.985 0 0);
+--zui-color-popover: oklch(0.205 0 0);
+--zui-color-popover-foreground: oklch(0.985 0 0);
+--zui-color-primary: oklch(0.922 0 0);
+--zui-color-primary-foreground: oklch(0.205 0 0);
+--zui-color-secondary: oklch(0.269 0 0);
+--zui-color-secondary-foreground: oklch(0.985 0 0);
+--zui-color-muted: oklch(0.269 0 0);
+--zui-color-muted-foreground: oklch(0.708 0 0);
+--zui-color-accent: oklch(0.269 0 0);
+--zui-color-accent-foreground: oklch(0.985 0 0);
+--zui-color-border: oklch(1 0 0 / 10%);
+--zui-color-input: oklch(1 0 0 / 15%);
+--zui-color-ring: oklch(0.556 0 0);
+--zui-color-chart-1: oklch(0.488 0.243 264.376);
+--zui-color-chart-2: oklch(0.696 0.17 162.48);
+--zui-color-chart-3: oklch(0.769 0.188 70.08);
+--zui-color-chart-4: oklch(0.627 0.265 303.9);
+--zui-color-chart-5: oklch(0.645 0.246 16.439);
+--zui-color-sidebar: oklch(0.205 0 0);
+--zui-color-sidebar-foreground: oklch(0.985 0 0);
+--zui-color-sidebar-accent: oklch(0.269 0 0);
+--zui-color-sidebar-border: oklch(1 0 0 / 10%);
+--zui-radius-base: 10px;
+--zui-space-base: 4px;
+--zui-type-family-sans: Geist, "Inter", ui-sans-serif, system-ui, sans-serif;
+--zui-type-family-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+
+--gallery-code-bg: oklch(0.18 0 0);
+--syntax-keyword: oklch(0.75 0.15 300);
+--syntax-function: oklch(0.78 0.12 250);
+--syntax-function-macro: oklch(0.8 0.11 200);
+--syntax-string: oklch(0.8 0.13 150);
+--syntax-number: oklch(0.8 0.13 60);
+--syntax-constant: oklch(0.8 0.13 60);
+--syntax-type: oklch(0.85 0.11 90);
+--syntax-type-builtin: oklch(0.85 0.11 90);
+--syntax-attribute: oklch(0.75 0.08 90);
+--syntax-comment: oklch(0.55 0 0);
+
+/* Named by the light set too, so a system-scheme window does not carry them into the dark. */
+--syntax-escape: oklch(0.8 0.13 60);
+--syntax-boolean: oklch(0.8 0.13 60);
+--syntax-constant-builtin: oklch(0.8 0.13 60);
+--syntax-constructor: oklch(0.85 0.11 90);
+--syntax-operator: color-mix(in oklab, var(--zui-color-foreground) 70%, transparent);
+--syntax-punctuation: color-mix(in oklab, var(--zui-color-foreground) 55%, transparent);
+--terminal-yellow: var(--zui-color-warning);
+--terminal-bright-green: color-mix(in oklab, var(--zui-color-success) 80%, white);

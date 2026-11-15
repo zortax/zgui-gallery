@@ -1,0 +1,33 @@
+.scroll-horizontal.scroll-horizontal {
+    width: 100%;
+    max-width: 600px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+}
+
+.scroll-horizontal__row {
+    width: max-content;
+    gap: var(--zui-space-lg);
+    padding: var(--zui-space-lg) var(--zui-space-lg) var(--zui-space-2xl);
+}
+
+.scroll-horizontal__figure {
+    gap: var(--zui-space-sm);
+}
+
+/* The colours are content: stand-ins for photographs. */
+.scroll-horizontal__art {
+    width: 150px;
+    height: 200px;
+    border-radius: var(--zui-radius-md);
+}
+
+.scroll-horizontal__caption {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.scroll-horizontal__artist {
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-foreground);
+}

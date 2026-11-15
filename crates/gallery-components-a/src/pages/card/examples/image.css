@@ -1,0 +1,30 @@
+/* The picture runs edge to edge, so the card drops its top padding and clips the corners. */
+.trip-card.trip-card {
+    width: 100%;
+    max-width: 340px;
+    padding-top: 0;
+    overflow: hidden;
+}
+
+.trip-card__image {
+    object-fit: cover;
+}
+
+.trip-card__facts {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.trip-card__muted {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.trip-card__price {
+    font-size: var(--zui-type-size-lg);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.trip-card__cta.trip-card__cta {
+    width: 100%;
+}

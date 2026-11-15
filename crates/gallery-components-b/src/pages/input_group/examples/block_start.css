@@ -1,0 +1,19 @@
+.commit__title {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.commit__count {
+    margin-left: auto;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+.commit__action.commit__action {
+    margin-left: auto;
+}
+
+.commit__code.commit__code {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}

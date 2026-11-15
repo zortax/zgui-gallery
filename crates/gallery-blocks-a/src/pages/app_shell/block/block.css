@@ -1,0 +1,544 @@
+/* The application frame. Every value is a token, so it follows the active theme. */
+
+.appshell {
+    flex: 1 1 auto;
+    min-height: 0;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+}
+
+/* Top bar. */
+
+.appshell__topbar {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-height: 56px;
+    flex: none;
+    padding: var(--zui-space-sm) var(--zui-space-lg);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.appshell__brand {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    margin-right: var(--zui-space-md);
+}
+
+.appshell__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-foreground);
+    color: var(--zui-color-background);
+}
+
+.appshell__wordmark {
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.appshell-search {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    flex: 0 1 220px;
+    min-width: 0;
+    padding: var(--zui-space-xs) var(--zui-space-md);
+    border: 1px solid var(--zui-color-input);
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 40%, var(--zui-color-background));
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+    cursor: pointer;
+    transition: border-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+        background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.appshell-search:hover {
+    background-color: var(--zui-color-accent);
+}
+
+.appshell-search:focus-visible {
+    border-color: var(--zui-color-ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--zui-color-ring) 50%, transparent);
+}
+
+.appshell-search__placeholder {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.appshell-bell.appshell-bell {
+    position: relative;
+}
+
+.appshell-bell__count.appshell-bell__count {
+    position: absolute;
+    top: 0;
+    right: -2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    justify-content: center;
+    border-radius: var(--zui-radius-full);
+    border: 2px solid var(--zui-color-background);
+    font-size: 10px;
+    line-height: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.appshell-account.appshell-account {
+    border-radius: var(--zui-radius-full);
+}
+
+/* Mega menu panels. */
+
+.appshell-mega__grid {
+    width: 540px;
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: var(--zui-space-sm);
+}
+
+.appshell-mega__two {
+    width: 500px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--zui-space-xs);
+}
+
+.appshell-mega__links {
+    gap: var(--zui-space-xs);
+}
+
+.appshell-mega--resources .appshell-mega__links {
+    width: 280px;
+}
+
+.appshell-mega__grid .appshell-mega__feature.appshell-mega__feature {
+    justify-content: flex-end;
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-lg);
+    border-radius: var(--zui-radius-md);
+    background-image: linear-gradient(160deg,
+        color-mix(in oklab, var(--zui-color-chart-1) 18%, var(--zui-color-muted)),
+        color-mix(in oklab, var(--zui-color-chart-4) 30%, var(--zui-color-muted)));
+}
+
+.appshell-mega__feature-icon {
+    margin-bottom: var(--zui-space-sm);
+    color: var(--zui-color-foreground);
+}
+
+.appshell-mega__feature-title {
+    font-size: var(--zui-type-size-md);
+    line-height: var(--zui-type-leading-md);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.appshell-mega__feature-text {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.appshell-mega__link-row {
+    align-items: flex-start;
+    gap: var(--zui-space-md);
+}
+
+.appshell-mega__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-background);
+}
+
+.appshell-mega__text {
+    gap: 2px;
+    min-width: 0;
+}
+
+.appshell-mega__title {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.appshell-mega__description {
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    color: var(--zui-color-muted-foreground);
+    white-space: normal;
+}
+
+/* Notifications popover. */
+
+.appshell-inbox.appshell-inbox {
+    width: 360px;
+    padding: 0;
+    gap: 0;
+}
+
+.appshell-inbox__header {
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--zui-space-md) var(--zui-space-lg);
+}
+
+.appshell-inbox__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.appshell-inbox__subtitle {
+    font-variant-numeric: tabular-nums;
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.appshell-inbox__list {
+    padding: var(--zui-space-xs);
+}
+
+.appshell-inbox__all.appshell-inbox__all {
+    margin: var(--zui-space-xs);
+}
+
+.appshell-note {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border-radius: var(--zui-radius-md);
+    cursor: pointer;
+}
+
+.appshell-note:hover {
+    background-color: var(--zui-color-accent);
+}
+
+.appshell-note__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.appshell-note__text {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.appshell-note__who,
+.appshell-note__target {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.appshell-note__when {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.appshell-note__dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 6px;
+    border-radius: var(--zui-radius-full);
+    background-color: transparent;
+}
+
+.appshell-note[data-unread="true"] .appshell-note__dot {
+    background-color: var(--zui-color-info);
+}
+
+/* Account menu. */
+
+.appshell-account__menu.appshell-account__menu {
+    min-width: 240px;
+}
+
+.appshell-account__who.appshell-account__who {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.appshell-account__name {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+    color: var(--zui-color-foreground);
+}
+
+.appshell-account__email {
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-normal);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Tab strip. */
+
+.appshell__tabs.appshell__tabs {
+    flex: none;
+    padding: 0 var(--zui-space-lg);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+/* Sidebar and page. */
+
+.appshell__body.appshell__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    position: relative;
+}
+
+.appshell-sidebar.appshell-sidebar {
+    border-right: 1px solid var(--zui-color-border);
+}
+
+.appshell-project-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin: 0 4px;
+    border-radius: var(--zui-radius-full);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--zui-color-sidebar-foreground) 20%, transparent);
+}
+
+.appshell-project-dot[data-tone="1"] { background-color: var(--zui-color-chart-1); }
+.appshell-project-dot[data-tone="2"] { background-color: var(--zui-color-chart-2); }
+.appshell-project-dot[data-tone="4"] { background-color: var(--zui-color-chart-4); }
+
+.appshell-usage {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-md);
+    border: 1px solid var(--zui-color-sidebar-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-background);
+}
+
+.appshell-usage__row {
+    justify-content: space-between;
+    font-size: var(--zui-type-size-xs);
+}
+
+.appshell-usage__label {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.appshell-usage__value {
+    color: var(--zui-color-muted-foreground);
+}
+
+.appshell__inset.appshell__inset {
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.appshell-page__bar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-height: 48px;
+    padding: var(--zui-space-xs) var(--zui-space-lg);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.appshell-page__rule.appshell-page__rule {
+    align-self: center;
+    height: 16px;
+    margin: 0 var(--zui-space-xs);
+}
+
+/* The sections differ in length; `scroll` keeps the scrollbar's gutter whether or not this one
+   overflows, so switching tabs never changes the page's width. */
+.appshell-page {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: scroll;
+}
+
+.appshell-page__content {
+    gap: var(--zui-space-xl);
+    padding: var(--zui-space-xl);
+}
+
+.appshell-page__heading {
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--zui-space-lg);
+}
+
+.appshell-page__titles {
+    gap: var(--zui-space-xs);
+    min-width: 0;
+}
+
+.appshell-page__title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--zui-type-size-xl);
+    line-height: var(--zui-type-leading-xl);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.appshell-page__lead {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.appshell-page__actions {
+    gap: var(--zui-space-sm);
+}
+
+.appshell-page__empty.appshell-page__empty {
+    min-height: 280px;
+}
+
+.appshell-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--zui-space-md);
+}
+
+.appshell-stat {
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.appshell-stat__top {
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--zui-space-sm);
+}
+
+.appshell-stat__label {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.appshell-stat__icon {
+    flex: none;
+    margin-top: calc((var(--zui-type-leading-sm) - var(--zui-icon-size)) / 2);
+    color: var(--zui-color-muted-foreground);
+}
+
+.appshell-stat__value {
+    font-size: var(--zui-type-size-2xl);
+    line-height: var(--zui-type-leading-2xl);
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.appshell-stat__delta {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.appshell-deploys {
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.appshell-deploys__header {
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.appshell-deploys__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.appshell-deploy {
+    align-items: center;
+    gap: var(--zui-space-lg);
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.appshell-deploy:last-child {
+    border-bottom: none;
+}
+
+.appshell-deploy__main {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.appshell-deploy__message {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.appshell-deploy__meta {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.appshell-deploy__id {
+    margin-left: var(--zui-space-sm);
+    font-family: var(--zui-type-family-mono);
+}
+
+.appshell-deploy[data-status="Ready"] .appshell-deploy__status {
+    color: var(--zui-color-success);
+}
+
+.appshell-deploy[data-status="Building"] .appshell-deploy__status {
+    color: var(--zui-color-warning);
+}
+
+.appshell-deploy[data-status="Failed"] .appshell-deploy__status {
+    color: var(--zui-color-destructive);
+}
+
+.appshell-deploy__when {
+    flex: none;
+    min-width: 64px;
+    white-space: nowrap;
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+    text-align: right;
+}
+
+/* Folded to icons, the sidebar has no room for the usage meter. */
+.appshell__body[data-state="collapsed"] .appshell-usage {
+    display: none;
+}

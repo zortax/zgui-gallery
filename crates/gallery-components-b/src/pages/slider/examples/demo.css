@@ -1,0 +1,51 @@
+.player {
+    width: 340px;
+    gap: var(--zui-space-lg);
+    padding: var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-xl);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.player__track {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.player__art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--zui-radius-lg);
+    background-image: linear-gradient(135deg, var(--zui-color-chart-1), var(--zui-color-chart-3));
+    color: var(--zui-color-primary-foreground);
+}
+
+.player__text {
+    gap: 2px;
+}
+
+.player__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.player__artist {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.player__volume {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.player__value {
+    width: 28px;
+    color: var(--zui-color-muted-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    text-align: right;
+}

@@ -1,0 +1,9 @@
+.textarea-demo {
+    width: 380px;
+    gap: var(--zui-space-sm);
+}
+
+.textarea-demo__hint {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}

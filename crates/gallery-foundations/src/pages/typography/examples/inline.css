@@ -1,0 +1,62 @@
+.inline {
+    max-width: 560px;
+    font-size: var(--zui-type-size-lg);
+    line-height: 30px;
+    color: var(--zui-color-foreground);
+}
+
+.inline--strong {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+/* A face without an italic is sheared forward; Newsreader ships a real one. */
+.inline--em {
+    font-family: "Newsreader", serif;
+    font-style: italic;
+}
+
+.inline--code {
+    padding: 1px 5px;
+    border-radius: var(--zui-radius-sm);
+    background-color: var(--zui-color-muted);
+    font-family: var(--zui-type-family-mono);
+    font-size: 0.85em;
+}
+
+.inline--mark {
+    padding: 0 3px;
+    border-radius: 3px;
+    background-color: color-mix(in oklab, var(--zui-color-warning) 35%, transparent);
+}
+
+.inline--underline {
+    text-decoration-line: underline;
+    text-decoration-color: var(--zui-color-info);
+    text-decoration-style: wavy;
+}
+
+.inline--strike {
+    text-decoration-line: line-through;
+    color: var(--zui-color-muted-foreground);
+}
+
+.inline--caps {
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: var(--zui-type-tracking-widest);
+}
+
+.inline--sup {
+    vertical-align: super;
+    font-size: 0.7em;
+    color: var(--zui-color-info);
+}
+
+.inline--tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+.inline--link {
+    color: var(--zui-color-info);
+    font-weight: var(--zui-type-weight-medium);
+}

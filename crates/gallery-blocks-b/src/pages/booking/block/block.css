@@ -1,0 +1,558 @@
+/* The block fills its frame: the hotel across the top, the steps scrolling on the left and the
+   summary standing on the right. */
+.booking {
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    gap: var(--zui-space-lg);
+    padding: var(--zui-space-xl) var(--zui-space-md) 0 var(--zui-space-xl);
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* The hotel. */
+.booking-hotel {
+    flex: none;
+    margin-right: calc(var(--zui-space-xl) - var(--zui-space-md));
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding-bottom: var(--zui-space-lg);
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.booking-hotel__art {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--zui-radius-lg);
+    background-image: linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--zui-color-info) 75%, var(--zui-color-background)),
+        color-mix(in oklab, var(--zui-color-chart-4) 70%, var(--zui-color-background))
+    );
+    color: var(--zui-color-info-foreground, white);
+}
+
+.booking-hotel__who {
+    gap: 2px;
+}
+
+.booking-hotel__name {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-xl);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.booking-hotel__meta {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+}
+
+.booking-hotel__dot {
+    width: 3px;
+    height: 3px;
+    margin: 0 var(--zui-space-xs);
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted-foreground);
+}
+
+.booking-hotel__star {
+    color: var(--zui-color-warning);
+}
+
+.booking-hotel__score {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.booking-hotel__trust {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-success) 12%, transparent);
+    color: color-mix(in oklab, var(--zui-color-success) 75%, var(--zui-color-foreground));
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+/* Below the hotel, everything scrolls in one region that keeps its scrollbar. The summary sits
+   beside the steps and sticks to the top as they scroll; when large type makes the two-month
+   calendar too wide for both, it goes under them. */
+.booking__body {
+    flex: 1 1 0;
+    min-height: 0;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--zui-space-2xl) var(--zui-space-xl);
+    padding: 0 var(--zui-space-md) var(--zui-space-2xl) 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.booking__form {
+    flex: 1 1 0;
+    gap: var(--zui-space-2xl);
+}
+
+/* A numbered step. */
+.booking-step {
+    gap: var(--zui-space-md);
+}
+
+.booking-step__head {
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.booking-step__number {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.booking-step__titles {
+    gap: 1px;
+}
+
+.booking-step__title {
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.booking-step__hint {
+    color: var(--zui-color-muted-foreground);
+}
+
+.booking-step__body {
+    padding-left: calc(26px + var(--zui-space-md));
+}
+
+/* The calendar. */
+.booking-calendar {
+    align-self: flex-start;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-md);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-xl);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+}
+
+.booking-calendar__foot {
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-sm) var(--zui-space-xs) 0;
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.booking-calendar__summary {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: var(--zui-type-weight-medium);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.booking-legend {
+    align-items: center;
+    gap: var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.booking-legend__swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    border: 1px dashed var(--zui-color-muted-foreground);
+    background-color: var(--zui-color-muted);
+}
+
+/* Arrival slots. */
+.booking-slots.booking-slots {
+    flex-wrap: wrap;
+}
+
+.booking-slot.booking-slot {
+    gap: var(--zui-space-xs);
+    padding: 0 var(--zui-space-md);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Guests. */
+.booking-guests {
+    max-width: 440px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+}
+
+.booking-counter {
+    align-items: center;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-md) var(--zui-space-lg);
+}
+
+.booking-counter + .booking-counter {
+    border-top: 1px solid var(--zui-color-border);
+}
+
+.booking-counter__label {
+    gap: 1px;
+}
+
+.booking-counter__name {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.booking-counter__note {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.booking-counter__step.booking-counter__step {
+    border-radius: var(--zui-radius-full);
+}
+
+.booking-counter__value {
+    width: 28px;
+    text-align: center;
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-semibold);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Rooms. */
+.booking-rooms.booking-rooms {
+    gap: var(--zui-space-sm);
+}
+
+.booking-room.booking-room {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    cursor: pointer;
+    transition: border-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.booking-room.booking-room:hover {
+    border-color: color-mix(in oklab, var(--zui-color-foreground) 25%, transparent);
+}
+
+.booking-room.booking-room[data-chosen="true"] {
+    border-color: var(--zui-color-primary);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 6%, var(--zui-color-card));
+    box-shadow: 0 0 0 1px var(--zui-color-primary);
+}
+
+.booking-room.booking-room[data-small="true"] {
+    border-color: color-mix(in oklab, var(--zui-color-warning) 60%, transparent);
+}
+
+.booking-room__top {
+    align-items: flex-start;
+    gap: var(--zui-space-md);
+}
+
+/* Centred on the first line of the name. */
+.booking-room__radio {
+    flex: none;
+    margin-top: calc((var(--zui-type-leading-sm) - 16px) / 2);
+}
+
+.booking-room__titles {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.booking-room__name {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+/* The blurb and the warning in one cell, one line each; only one shows. */
+.booking-room__line {
+    min-width: 0;
+}
+
+.booking-room__blurb,
+.booking-room__warning {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.booking-room__blurb {
+    color: var(--zui-color-muted-foreground);
+    font-weight: var(--zui-type-weight-normal);
+}
+
+.booking-room__warning,
+.booking-room[data-small="true"] .booking-room__blurb {
+    visibility: hidden;
+}
+
+.booking-room[data-small="true"] .booking-room__warning {
+    visibility: visible;
+}
+
+.booking-room__price {
+    flex: none;
+    align-items: flex-end;
+    gap: 1px;
+    white-space: nowrap;
+}
+
+.booking-room__amount {
+    font-variant-numeric: tabular-nums;
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.booking-room__per {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-normal);
+}
+
+.booking-room__facts {
+    flex-wrap: wrap;
+    gap: var(--zui-space-xs) var(--zui-space-lg);
+    margin-top: var(--zui-space-xs);
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-normal);
+}
+
+.booking-room__perk {
+    align-items: center;
+    gap: var(--zui-space-xs);
+}
+
+.booking-room__warning {
+    color: color-mix(in oklab, var(--zui-color-warning) 70%, var(--zui-color-foreground));
+    font-weight: var(--zui-type-weight-medium);
+}
+
+/* The summary. */
+.booking-summary.booking-summary {
+    position: sticky;
+    top: 0;
+    flex: none;
+    width: 280px;
+}
+
+.booking-summary.booking-summary .zui-card__description {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.booking-summary__content.booking-summary__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zui-space-lg);
+}
+
+.booking-summary__facts {
+    gap: var(--zui-space-sm);
+}
+
+.booking-summary__fact {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-width: 0;
+}
+
+.booking-summary__value {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.booking-summary__fact .lucide {
+    color: var(--zui-color-muted-foreground);
+}
+
+.booking-price {
+    gap: var(--zui-space-sm);
+}
+
+.booking-price__line {
+    justify-content: space-between;
+    gap: var(--zui-space-md);
+}
+
+.booking-price__label {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.booking-price__amount {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+}
+
+.booking-price__total {
+    font-variant-numeric: tabular-nums;
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.booking-summary__footer.booking-summary__footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--zui-space-sm);
+}
+
+.booking-summary__reserve.booking-summary__reserve {
+    width: 100%;
+}
+
+/* Two lines are kept for the note, whether it says one or two. */
+.booking-summary__note {
+    height: calc(var(--zui-type-leading-xs) * 2);
+    overflow: hidden;
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+    line-height: var(--zui-type-leading-xs);
+    text-align: center;
+    transition: color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.booking-summary__note[data-problem="true"] {
+    color: color-mix(in oklab, var(--zui-color-warning) 70%, var(--zui-color-foreground));
+}
+
+/* The dialog. */
+.booking-dialog__total {
+    align-items: baseline;
+    justify-content: space-between;
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-muted);
+    color: var(--zui-color-foreground);
+}
+
+.booking-dialog__amount {
+    font-variant-numeric: tabular-nums;
+    font-size: var(--zui-type-size-2xl);
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.booking-dialog__card {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* The question and the confirmation in one cell. The one going away fades and stops taking
+   the pointer at once; the confirmation grows in a little as it arrives. */
+.booking-dialog__views {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.booking-ask,
+.booking-done {
+    gap: var(--zui-space-lg);
+    transition: opacity var(--zui-motion-duration-slower) var(--zui-motion-ease-out),
+                transform var(--zui-motion-duration-slower) var(--zui-motion-ease-out),
+                visibility 0s;
+}
+
+.booking-done,
+.booking-dialog__views[data-confirmed="true"] .booking-ask {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility 0s linear var(--zui-motion-duration-normal);
+}
+
+/* The question is the shorter of the two: its buttons keep to the bottom of the cell. */
+.booking-ask > .zui-dialog__footer {
+    margin-top: auto;
+}
+
+.booking-done {
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-md);
+    transform: scale(0.96);
+}
+
+.booking-dialog__views[data-confirmed="true"] .booking-done {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1);
+    transition: opacity var(--zui-motion-duration-slower) var(--zui-motion-ease-out),
+                transform var(--zui-motion-duration-slower) var(--zui-motion-ease-out),
+                visibility 0s;
+}
+
+.booking-done__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--zui-color-success) 16%, transparent);
+    color: var(--zui-color-success);
+    --zui-icon-lg: 28px;
+}
+
+.booking-done__header.booking-done__header {
+    align-items: center;
+    text-align: center;
+}
+
+.booking-done__code {
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    border: 1px dashed var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    color: var(--zui-color-muted-foreground);
+}
+
+.booking-done__number {
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-mono);
+    font-weight: var(--zui-type-weight-semibold);
+}

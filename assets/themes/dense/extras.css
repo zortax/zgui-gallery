@@ -1,0 +1,32 @@
+/* Dense Pro: everything one notch smaller. Controls are 24 to 28px, padding is tight, tables
+ * pack their rows, and nothing moves. */
+
+/* Every selector ends in :not(.gallery-isolate *), so these rules stay out of the theme
+ * previews, which draw other themes inside this one. */
+
+.zui-button.zui-button[data-size="md"]:not(.gallery-isolate *) { height: 26px; padding: 0 10px; }
+.zui-button.zui-button[data-size="sm"]:not(.gallery-isolate *) { height: 22px; padding: 0 8px; }
+.zui-button.zui-button[data-size="lg"]:not(.gallery-isolate *) { height: 30px; padding: 0 14px; }
+.zui-button.zui-button[data-size="xs"]:not(.gallery-isolate *) { height: 20px; padding: 0 6px; }
+.zui-button.zui-button[data-size="icon"]:not(.gallery-isolate *) { width: 26px; height: 26px; }
+.zui-button.zui-button[data-size="icon-sm"]:not(.gallery-isolate *) { width: 22px; height: 22px; }
+.zui-button.zui-button[data-size="icon-lg"]:not(.gallery-isolate *) { width: 30px; height: 30px; }
+:where(field).zui-field:not(.gallery-isolate *) { height: 26px; padding: 2px 8px; }
+:where(editor).zui-field:not(.gallery-isolate *) { min-height: 52px; padding: 4px 8px; }
+.zui-select.zui-select:not(.gallery-isolate *) { height: 26px; padding: 4px 8px; }
+.zui-native-select.zui-native-select:not(.gallery-isolate *) { height: 26px; padding-top: 4px; padding-bottom: 4px; padding-left: 8px; }
+.zui-select__item.zui-select__item:not(.gallery-isolate *) { padding: 3px 24px 3px 6px; }
+.zui-menu__item.zui-menu__item:not(.gallery-isolate *) { padding-block: 3px; }
+.zui-toggle.zui-toggle:not(.gallery-isolate *) { height: 26px; min-width: 26px; }
+.zui-checkbox.zui-checkbox:not(.gallery-isolate *),
+.zui-radio-group__item.zui-radio-group__item:not(.gallery-isolate *) { width: 14px; height: 14px; }
+.zui-switch.zui-switch:not(.gallery-isolate *) { width: 26px; height: 15px; }
+.zui-switch.zui-switch > .zui-switch__thumb:not(.gallery-isolate *) { width: 13px; height: 13px; }
+.zui-switch.zui-switch:checked > .zui-switch__thumb:not(.gallery-isolate *) { transform: translateX(11px); }
+.zui-tabs__list.zui-tabs__list:not(.gallery-isolate *) { height: 26px; padding: 2px; }
+.zui-calendar.zui-calendar:not(.gallery-isolate *) { --zui-calendar-cell: 26px; }
+.zui-badge.zui-badge:not(.gallery-isolate *) { padding: 0 6px; border-radius: var(--zui-radius-sm); }
+.zui-card.zui-card:not(.gallery-isolate *) { box-shadow: none; }
+
+.doc-page__title.doc-page__title:not(.gallery-isolate *) { font-size: 26px; line-height: 32px; }
+.doc-page.doc-page:not(.gallery-isolate *) { gap: var(--zui-space-2xl); }

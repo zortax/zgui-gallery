@@ -1,0 +1,11 @@
+.select-demo {
+    gap: var(--zui-space-sm);
+}
+
+.select-demo__trigger.select-demo__trigger {
+    width: 200px;
+}
+
+.select-demo__list.select-demo__list {
+    min-width: 200px;
+}

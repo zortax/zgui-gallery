@@ -1,0 +1,32 @@
+.drawer-feed__frame {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 560px;
+    align-self: center;
+}
+
+.drawer-feed {
+    flex: 1;
+    min-height: 0;
+}
+
+.drawer-feed__list {
+    padding: 0 var(--zui-space-lg);
+}
+
+.drawer-feed__item {
+    gap: var(--zui-space-xs);
+    padding: var(--zui-space-md) 0;
+    border-bottom: 1px solid var(--zui-color-border);
+}
+
+.drawer-feed__title {
+    font-size: var(--zui-type-size-sm);
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.drawer-feed__when {
+    font-size: var(--zui-type-size-xs);
+    color: var(--zui-color-muted-foreground);
+}

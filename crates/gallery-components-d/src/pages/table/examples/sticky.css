@@ -1,0 +1,12 @@
+/* The table scrolls inside its own container; cap its height so the header can stick. */
+.table-sticky {
+    width: 100%;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    overflow: hidden;
+}
+
+.table-sticky .zui-table-container {
+    max-height: 280px;
+    overflow-y: auto;
+}

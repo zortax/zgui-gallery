@@ -1,0 +1,5 @@
+.alert-examples {
+    width: 100%;
+    max-width: 560px;
+    gap: var(--zui-space-lg);
+}

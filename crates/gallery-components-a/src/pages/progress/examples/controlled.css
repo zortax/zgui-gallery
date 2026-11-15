@@ -1,0 +1,17 @@
+.volume {
+    width: 100%;
+    max-width: 380px;
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.volume__row {
+    width: 100%;
+    align-items: center;
+    gap: var(--zui-space-md);
+}
+
+.volume__value {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}

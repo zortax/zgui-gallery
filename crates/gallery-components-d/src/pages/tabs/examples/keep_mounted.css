@@ -1,0 +1,20 @@
+.tabs-keep {
+    width: 100%;
+    max-width: 520px;
+}
+
+.tabs-keep__panel {
+    gap: var(--zui-space-sm);
+    padding-top: var(--zui-space-sm);
+}
+
+/* The same box as the textarea, so switching tabs does not move the page. */
+.tabs-keep__preview {
+    min-height: 64px;
+    padding: var(--zui-space-sm) var(--zui-space-md);
+    line-height: var(--zui-type-leading-sm);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-foreground);
+}

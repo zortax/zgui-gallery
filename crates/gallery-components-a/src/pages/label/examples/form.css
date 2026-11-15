@@ -1,0 +1,26 @@
+/* Labels in their own column, as wide as the longest, level with the first line of each control. */
+.profile-form {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--zui-space-lg);
+    row-gap: var(--zui-space-md);
+    width: 100%;
+    max-width: 480px;
+}
+
+.profile-form__label.profile-form__label {
+    justify-content: flex-end;
+}
+
+/* Beside a multi-line field the label sits on its first line: the field's border and padding. */
+.profile-form__label--top.profile-form__label--top {
+    align-self: start;
+    margin-top: calc(var(--zui-space-sm) + 1px);
+}
+
+.profile-form__actions {
+    justify-content: flex-end;
+    gap: var(--zui-space-sm);
+    margin-top: var(--zui-space-sm);
+}

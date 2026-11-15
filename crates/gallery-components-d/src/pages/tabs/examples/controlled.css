@@ -1,0 +1,14 @@
+.tabs-controlled {
+    width: 100%;
+    max-width: 480px;
+    gap: var(--zui-space-lg);
+}
+
+.tabs-controlled__panel {
+    gap: var(--zui-space-sm);
+    padding-top: var(--zui-space-sm);
+}
+
+.tabs-controlled__actions {
+    justify-content: space-between;
+}

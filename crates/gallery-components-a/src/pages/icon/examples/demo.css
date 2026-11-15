@@ -1,0 +1,24 @@
+.icon-demo {
+    align-items: center;
+    gap: var(--zui-space-2xl);
+}
+
+.icon-demo__row {
+    gap: var(--zui-space-2xl);
+}
+
+.icon-demo__line {
+    width: 320px;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    padding: var(--zui-space-md) var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.icon-demo__ok {
+    color: var(--zui-color-success);
+}

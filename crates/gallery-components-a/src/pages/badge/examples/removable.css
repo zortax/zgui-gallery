@@ -1,0 +1,28 @@
+.chip.chip {
+    padding-right: 3px;
+}
+
+.chip__remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--zui-radius-full);
+    color: var(--zui-color-muted-foreground);
+    cursor: pointer;
+}
+
+.chip__remove:hover {
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 12%, transparent);
+    color: var(--zui-color-foreground);
+}
+
+.chip__remove:focus-visible {
+    box-shadow: 0 0 0 2px var(--zui-color-ring);
+}
+
+.chip-empty {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}

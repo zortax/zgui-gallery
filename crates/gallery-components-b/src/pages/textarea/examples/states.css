@@ -1,0 +1,13 @@
+.textarea-field {
+    gap: var(--zui-space-sm);
+}
+
+.textarea-note {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.textarea-error {
+    color: var(--zui-color-destructive);
+    font-size: var(--zui-type-size-sm);
+}

@@ -1,0 +1,75 @@
+/* Brutalist: two-pixel ink borders, hard offset shadows that a press pushes into, and labels in
+ * capitals. Every rule doubles its class so it outranks the component's own scoped rule. */
+
+/* Every selector ends in :not(.gallery-isolate *), so these rules stay out of the theme
+ * previews, which draw other themes inside this one. */
+
+.zui-button.zui-button:not(.gallery-isolate *) {
+    border: 2px solid var(--gx-ink);
+    --zui-button-lift: var(--gx-hard);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition-property: transform, box-shadow, background-color, color;
+    transition-duration: 70ms;
+    transition-timing-function: linear;
+}
+.zui-button.zui-button:hover:not(.gallery-isolate *) { transform: translate(-1px, -1px); --zui-button-lift: 5px 5px 0 0 var(--gx-ink); }
+.zui-button.zui-button:active:not(.gallery-isolate *) { transform: translate(4px, 4px); --zui-button-lift: 0 0 0 0 var(--gx-ink); }
+.zui-button.zui-button[data-variant="ghost"]:not(.gallery-isolate *),
+.zui-button.zui-button[data-variant="link"]:not(.gallery-isolate *) {
+    border-color: transparent;
+    --zui-button-lift: 0 0 transparent;
+    text-transform: none;
+}
+.zui-button.zui-button[data-variant="ghost"]:hover:not(.gallery-isolate *),
+.zui-button.zui-button[data-variant="link"]:hover:not(.gallery-isolate *),
+.zui-button.zui-button[data-variant="ghost"]:active:not(.gallery-isolate *),
+.zui-button.zui-button[data-variant="link"]:active:not(.gallery-isolate *) { transform: none; }
+.zui-button.zui-button[data-variant="secondary"]:not(.gallery-isolate *) { background-color: var(--zui-color-secondary); }
+
+.zui-card.zui-card:not(.gallery-isolate *) {
+    border: 2px solid var(--gx-ink);
+    box-shadow: var(--gx-hard-lg);
+}
+
+:where(field).zui-field:not(.gallery-isolate *),
+:where(editor).zui-field:not(.gallery-isolate *),
+.zui-select.zui-select:not(.gallery-isolate *),
+.zui-native-select.zui-native-select:not(.gallery-isolate *),
+.zui-checkbox.zui-checkbox:not(.gallery-isolate *),
+.zui-switch.zui-switch:not(.gallery-isolate *),
+.zui-toggle.zui-toggle:not(.gallery-isolate *),
+.zui-badge.zui-badge:not(.gallery-isolate *) {
+    border-width: 2px;
+    border-color: var(--gx-ink);
+}
+.zui-badge.zui-badge:not(.gallery-isolate *) { font-weight: 700; text-transform: uppercase; }
+
+.zui-surface.zui-surface:not(.gallery-isolate *) {
+    --zui-surface-border: 2px solid var(--gx-ink);
+    --zui-surface-shadow: var(--gx-hard-lg);
+    --zui-surface-enter-scale: 1;
+    --zui-surface-enter-x: 6px;
+    --zui-surface-enter-y: 6px;
+    --zui-surface-enter-opacity: 1;
+}
+
+.zui-alert.zui-alert:not(.gallery-isolate *) { border: 2px solid var(--gx-ink); box-shadow: var(--gx-hard); }
+.zui-progress.zui-progress:not(.gallery-isolate *) { border: 2px solid var(--gx-ink); }
+
+.example__frame.example__frame:not(.gallery-isolate *) {
+    border: 2px solid var(--gx-ink);
+    box-shadow: var(--gx-hard-lg);
+}
+.code-block.code-block:not(.gallery-isolate *),
+.doc-table.doc-table:not(.gallery-isolate *),
+.doc-callout.doc-callout:not(.gallery-isolate *) { border: 2px solid var(--gx-ink); }
+.doc-section__title.doc-section__title:not(.gallery-isolate *) { border-bottom: 3px solid var(--gx-ink); }
+.zui-button.zui-button[data-variant="link"]:not(.gallery-isolate *) {
+    color: var(--zui-color-foreground);
+    text-decoration-line: underline;
+}
+
+/* Links and the open code toggle are set in --gallery-link, which this theme keeps readable where
+ * its primary is a fill colour too pale for text. */

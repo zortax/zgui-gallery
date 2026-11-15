@@ -1,0 +1,41 @@
+.trap {
+    width: 340px;
+    align-items: center;
+    gap: var(--zui-space-lg);
+}
+
+/* The scope's own box takes no part in layout. */
+.trap__scope {
+    display: contents;
+}
+
+.trap__panel {
+    align-self: stretch;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-lg);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    transition: border-color var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+        box-shadow var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.trap__panel.trapped {
+    border-color: var(--zui-color-ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--zui-color-ring) 30%, transparent);
+}
+
+.trap__head {
+    align-items: center;
+    justify-content: space-between;
+}
+
+.trap__title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.trap__actions {
+    justify-content: flex-end;
+    gap: var(--zui-space-sm);
+}

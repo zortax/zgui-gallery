@@ -1,0 +1,1570 @@
+/* The workspace fills its frame: a toolbar, the dock, a status bar. */
+.dockw {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+/* Faces that take turns in one cell: the cell is as wide as the widest, only one shows. */
+.dockw-swap {
+    display: grid;
+    align-items: center;
+}
+
+.dockw-swap > * {
+    grid-area: 1 / 1;
+}
+
+.dockw-swap__face.dockw-swap__face {
+    opacity: 0;
+    visibility: hidden;
+    white-space: nowrap;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                visibility var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dockw-swap__face.dockw-swap__face[data-on="true"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Single-line labels ellipsize rather than wrap or push their neighbours. */
+.dockw-tab__title,
+.dockw-bar__title,
+.dockw-tree__label,
+.dockw-tree__note,
+.dockw-props__name,
+.dockw-props__kind,
+.dockw-props__script,
+.dockw-log__text,
+.dockw-problem__text,
+.dockw-problem__place,
+.dockw-track__label,
+.dockw-stat__label {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Secondary text: small and muted. */
+.dockw-menu__note,
+.dockw-brand__engine,
+.dockw-bar__title,
+.dockw-tree__note,
+.dockw-props__kind,
+.dockw-props__title,
+.dockw-console__count,
+.dockw-problem__place,
+.dockw-scene__size,
+.dockw-play-state,
+.dockw-play-state__fps,
+.dockw-track__name,
+.dockw-stat__label,
+.dockw-stat__unit,
+.dockw-spark__head,
+.dockw-status {
+    color: var(--zui-color-muted-foreground);
+    font-size: var(--zui-type-size-xs);
+}
+
+.dockw-tip {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.dockw-menu.dockw-menu {
+    min-width: 220px;
+}
+
+.dockw-menu__note {
+    margin-left: auto;
+    padding-left: var(--zui-space-md);
+    opacity: 0;
+}
+
+.dockw-menu__note[data-on="true"] {
+    opacity: 1;
+}
+
+/* ---- Toolbar ---------------------------------------------------------------------------- */
+
+.dockw-toolbar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: 46px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    white-space: nowrap;
+}
+
+.dockw-brand {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    margin-right: var(--zui-space-xs);
+}
+
+.dockw-brand__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-chart-2) 20%, transparent);
+    color: color-mix(in oklab, var(--zui-color-chart-2) 80%, var(--zui-color-foreground));
+}
+
+.dockw-brand__text {
+    gap: 1px;
+}
+
+.dockw-brand__name {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.dockw-toolbar__rule.dockw-toolbar__rule {
+    height: 24px;
+    margin: 0 var(--zui-space-xs);
+}
+
+.dockw-layout-trigger__label {
+    color: var(--zui-color-muted-foreground);
+}
+
+.dockw-layout-trigger__name {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.dockw-run__face {
+    align-items: center;
+    gap: 6px;
+}
+
+/* ---- The dock --------------------------------------------------------------------------- */
+
+.dockw-dock {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    background-color: color-mix(in oklab, var(--zui-color-muted) 70%, var(--zui-color-background));
+}
+
+/* What every stack, body, divider and overlay is placed in. */
+.dockw-field {
+    position: absolute;
+    inset: 2px;
+}
+
+/* The panels' titles, laid out in the tabs' font for measuring and clipped out of sight. */
+.dockw-rulers {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.dockw-rulers > * {
+    position: absolute;
+    white-space: nowrap;
+}
+
+/* A stack's slot, or a panel's: the rectangle the layout gives it. Docked slots glide to new
+   rectangles; while a divider or a floating stack is moved by hand they follow it exactly. */
+.dockw-slot {
+    position: absolute;
+    box-sizing: border-box;
+    padding: 2px;
+}
+
+.dockw-slot,
+.dockw-splitter {
+    transition-property: left, top, width, height;
+    transition-duration: var(--zui-motion-duration-normal);
+    transition-timing-function: var(--zui-motion-ease-standard);
+}
+
+.dockw-field[data-gesture="true"] .dockw-slot,
+.dockw-field[data-gesture="true"] .dockw-splitter,
+.dockw-slot[data-floating="true"] {
+    transition: none;
+}
+
+.dockw-card {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    overflow: hidden;
+}
+
+.dockw-frame[data-focused="true"] .dockw-card {
+    border-color: color-mix(in oklab, var(--zui-color-ring) 55%, var(--zui-color-border));
+}
+
+.dockw-frame[data-floating="true"] .dockw-card {
+    box-shadow: var(--zui-shadow-lg);
+}
+
+.dockw-frame[data-maximized="true"] .dockw-card {
+    box-shadow: var(--zui-shadow-md);
+}
+
+/* A new stack fades in where it was made, and one that leaves fades out where it was. Fading
+   out, it is still on screen, so it lets presses through to whatever takes its place. */
+.dockw-frame {
+    animation: dockw-arrive var(--zui-motion-duration-normal) var(--zui-motion-ease-out);
+}
+
+.dockw-frame[data-state="closed"] {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+@keyframes dockw-arrive {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ---- Tab strip -------------------------------------------------------------------------- */
+
+.dockw-strip {
+    flex: none;
+    align-items: stretch;
+    height: 34px;
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 55%, var(--zui-color-card));
+}
+
+.dockw-strip__tabs {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.dockw-strip__actions {
+    flex: none;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    width: 58px;
+    padding-right: 4px;
+}
+
+.dockw-strip__actions .zui-button.zui-button {
+    width: 24px;
+    height: 24px;
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Each tab is placed along the strip by its index; a reorder slides it. */
+.dockw-tab {
+    position: absolute;
+    top: 0;
+    left: 4px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 34px;
+    padding: 0 4px 0 8px;
+    color: var(--zui-color-muted-foreground);
+    white-space: nowrap;
+    outline: none;
+    cursor: default;
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                width var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dockw-tab:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 60%, transparent);
+    color: var(--zui-color-foreground);
+}
+
+.dockw-tab[data-active="true"] {
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-foreground);
+    box-shadow: inset 1px 0 0 var(--zui-color-border), inset -1px 0 0 var(--zui-color-border);
+}
+
+/* The focused stack's showing tab is underlined. */
+.dockw-tab[data-focused="true"] {
+    box-shadow: inset 1px 0 0 var(--zui-color-border), inset -1px 0 0 var(--zui-color-border),
+                inset 0 -2px 0 var(--zui-color-primary);
+}
+
+.dockw-tab:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+/* Held along the strip: it follows the pointer over the others. */
+.dockw-tab[data-held="true"] {
+    z-index: 2;
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-foreground);
+    box-shadow: var(--zui-shadow-md), inset 0 0 0 1px var(--zui-color-border);
+    transition: none;
+}
+
+/* Out of the strip: the tab waits where it was, faded, while the ghost travels. */
+.dockw-tab[data-lifted="true"] {
+    opacity: 0.4;
+}
+
+.dockw-tab__icon {
+    flex: none;
+}
+
+.dockw-tab__title {
+    flex: 1 1 auto;
+}
+
+/* A tab squeezed to its icon shows nothing else. */
+.dockw-tab[data-narrow="true"] {
+    justify-content: center;
+    padding: 0;
+}
+
+.dockw-tab[data-narrow="true"] .dockw-tab__title,
+.dockw-tab[data-narrow="true"] .dockw-tab__end {
+    display: none;
+}
+
+/* The dot for unsaved changes and the close button share one cell. */
+.dockw-tab__end {
+    display: grid;
+    flex: none;
+    width: 18px;
+    height: 18px;
+}
+
+.dockw-tab__end > * {
+    grid-area: 1 / 1;
+}
+
+/* The dot is drawn over the button (its opacity makes it a layer of its own), so it lets the
+   button's presses through. */
+.dockw-tab__dot {
+    align-self: center;
+    justify-self: center;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-foreground);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dockw-tab[data-dirty="true"] .dockw-tab__dot {
+    opacity: 0.8;
+}
+
+.dockw-tab__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--zui-radius-sm);
+    color: var(--zui-color-muted-foreground);
+    opacity: 0;
+    outline: none;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dockw-tab[data-active="true"] .dockw-tab__close,
+.dockw-tab:hover .dockw-tab__close {
+    opacity: 1;
+}
+
+.dockw-tab[data-dirty="true"] .dockw-tab__close {
+    opacity: 0;
+}
+
+.dockw-tab[data-dirty="true"]:hover .dockw-tab__close {
+    opacity: 1;
+}
+
+.dockw-tab[data-dirty="true"]:hover .dockw-tab__dot {
+    opacity: 0;
+}
+
+.dockw-tab__close:hover {
+    background-color: var(--zui-color-accent);
+    color: var(--zui-color-foreground);
+}
+
+/* ---- Floating stacks -------------------------------------------------------------------- */
+
+.dockw-grip {
+    position: absolute;
+    z-index: 1;
+}
+
+.dockw-grip--move {
+    inset: 0;
+    cursor: move;
+}
+
+.dockw-grip--right {
+    top: 34px;
+    right: 0;
+    bottom: 10px;
+    width: 6px;
+    cursor: ew-resize;
+}
+
+.dockw-grip--bottom {
+    right: 10px;
+    bottom: 0;
+    left: 0;
+    height: 6px;
+    cursor: ns-resize;
+}
+
+.dockw-grip--corner {
+    right: 0;
+    bottom: 0;
+    width: 14px;
+    height: 14px;
+    cursor: nwse-resize;
+    background-image: linear-gradient(135deg, transparent 55%, var(--zui-color-border) 55%, var(--zui-color-border) 65%, transparent 65%, transparent 75%, var(--zui-color-border) 75%, var(--zui-color-border) 85%, transparent 85%);
+}
+
+/* ---- Panel bodies ----------------------------------------------------------------------- */
+
+/* The body's slot is the stack's, and the body sits under the strip. The slot is drawn over the
+   strip and lets its presses through; only the panel showing takes its own, so one fading out
+   under it does not take the presses meant for it. */
+.dockw-body {
+    pointer-events: none;
+}
+
+.dockw-body__inner {
+    position: absolute;
+    inset: 38px 3px 3px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0 0 var(--zui-radius-md) var(--zui-radius-md);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                visibility var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dockw-body[data-shown="true"] > .dockw-body__inner {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.dockw-pane {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+.dockw-bar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-xs);
+    height: 32px;
+    padding: 0 6px 0 var(--zui-space-md);
+    border-bottom: 1px solid color-mix(in oklab, var(--zui-color-border) 70%, transparent);
+    white-space: nowrap;
+}
+
+.dockw-bar__title {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.dockw-bar__tools {
+    flex: none;
+    align-items: center;
+    gap: 2px;
+}
+
+.dockw-bar__tools .zui-button.zui-button {
+    width: 26px;
+    height: 26px;
+    color: var(--zui-color-muted-foreground);
+}
+
+/* ---- Dividers --------------------------------------------------------------------------- */
+
+/* Nine pixels to the pointer, centred on the gap between two cards; the gap lights up. */
+.dockw-splitter {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+}
+
+.dockw-splitter[data-axis="row"] {
+    width: 9px;
+    margin-left: -4px;
+    cursor: ew-resize;
+}
+
+.dockw-splitter[data-axis="column"] {
+    height: 9px;
+    margin-top: -4px;
+    cursor: ns-resize;
+}
+
+.dockw-splitter__line {
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-primary);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dockw-splitter[data-axis="row"] > .dockw-splitter__line {
+    width: 2px;
+    height: 100%;
+}
+
+.dockw-splitter[data-axis="column"] > .dockw-splitter__line {
+    width: 100%;
+    height: 2px;
+}
+
+.dockw-splitter:hover > .dockw-splitter__line,
+.dockw-field[data-gesture="true"] .dockw-splitter:active > .dockw-splitter__line {
+    opacity: 0.7;
+}
+
+.dockw-splitter:focus-visible > .dockw-splitter__line {
+    opacity: 1;
+    background-color: var(--zui-color-ring);
+}
+
+/* ---- Drag feedback ---------------------------------------------------------------------- */
+
+.dockw-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                visibility var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dockw-overlay[data-on="true"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Where the panel would land. It glides between zones. */
+.dockw-preview {
+    position: absolute;
+    box-sizing: border-box;
+    border: 2px solid color-mix(in oklab, var(--zui-color-primary) 75%, transparent);
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-primary) 18%, transparent);
+    opacity: 0;
+    transition: left var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                top var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                width var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                height var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dockw-preview[data-on="true"] {
+    opacity: 1;
+}
+
+/* The five-zone compass, centred on the stack under the pointer. */
+.dockw-compass {
+    position: absolute;
+    width: 114px;
+    height: 114px;
+    opacity: 0;
+    transition: left var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                top var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dockw-compass[data-on="true"] {
+    opacity: 1;
+}
+
+.dockw-zone {
+    position: absolute;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-popover);
+    color: var(--zui-color-popover-foreground);
+    box-shadow: var(--zui-shadow-md);
+    transition: background-color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                color var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dockw-zone[data-state="hot"] {
+    border-color: var(--zui-color-primary);
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+    transform: scale(1.08);
+}
+
+.dockw-zone[data-state="off"] {
+    opacity: 0.35;
+}
+
+/* ---- The ghost -------------------------------------------------------------------------- */
+
+.dockw-ghost {
+    position: absolute;
+    z-index: 101;
+    gap: 4px;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.dockw-ghost[data-on="true"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dockw-ghost__tab {
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 12px 0 10px;
+    border: 1px solid var(--zui-color-ring);
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    box-shadow: var(--zui-shadow-lg);
+    white-space: nowrap;
+}
+
+.dockw-ghost__title {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.dockw-ghost__hint {
+    align-self: flex-start;
+    padding: 2px 8px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-foreground) 82%, transparent);
+    color: var(--zui-color-background);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+/* ---- Every panel closed ----------------------------------------------------------------- */
+
+.dockw-empty {
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--zui-space-sm);
+    color: var(--zui-color-muted-foreground);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.dockw-empty[data-on="true"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dockw-empty__icon {
+    margin-bottom: var(--zui-space-xs);
+    opacity: 0.6;
+}
+
+.dockw-empty__title {
+    color: var(--zui-color-foreground);
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.dockw-empty__hint {
+    margin-bottom: var(--zui-space-sm);
+}
+
+/* ---- Trees ------------------------------------------------------------------------------ */
+
+.dockw-tree {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: scroll;
+    outline: none;
+}
+
+.dockw-tree:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.dockw-tree__rows {
+    position: relative;
+    flex: none;
+    margin-top: 3px;
+}
+
+.dockw-tree__row {
+    position: absolute;
+    top: 0;
+    right: 4px;
+    left: 4px;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding-right: 8px;
+    border-radius: var(--zui-radius-sm);
+    white-space: nowrap;
+    transition: transform var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard),
+                visibility var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* A row folding away fades as it slides under its parent, and takes no presses meanwhile. */
+.dockw-tree__row:not([data-shown="true"]) {
+    pointer-events: none;
+}
+
+.dockw-tree__row[data-shown="true"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dockw-tree__row:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 55%, transparent);
+}
+
+.dockw-tree__row[data-selected="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 16%, transparent);
+    color: var(--zui-color-foreground);
+}
+
+.dockw-tree:focus-visible .dockw-tree__row[data-selected="true"] {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zui-color-primary) 60%, transparent);
+}
+
+.dockw-tree__row[data-muted="true"] {
+    color: var(--zui-color-muted-foreground);
+}
+
+.dockw-tree__row[data-muted="true"] .dockw-tree__label {
+    text-decoration: line-through;
+}
+
+.dockw-tree__chevron {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: var(--zui-color-muted-foreground);
+    visibility: hidden;
+    transition: transform var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dockw-tree__chevron[data-folder="true"] {
+    visibility: inherit;
+}
+
+.dockw-tree__chevron[data-open="true"] {
+    transform: rotate(90deg);
+}
+
+.dockw-tree__icon {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.dockw-tree__label {
+    flex: 0 1 auto;
+    min-width: 3ch;
+}
+
+.dockw-tree__note {
+    flex: 0 100 auto;
+    margin-left: auto;
+    padding-left: 6px;
+}
+
+/* ---- Properties ------------------------------------------------------------------------- */
+
+.dockw-props__head {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 48px;
+    padding: 0 var(--zui-space-md);
+    border-bottom: 1px solid color-mix(in oklab, var(--zui-color-border) 70%, transparent);
+}
+
+.dockw-props__badge {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--zui-radius-md);
+    background-color: color-mix(in oklab, var(--zui-color-chart-1) 18%, transparent);
+    color: color-mix(in oklab, var(--zui-color-chart-1) 80%, var(--zui-color-foreground));
+}
+
+.dockw-props__who {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 1px;
+}
+
+.dockw-props__name {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.dockw-props__kind {
+    font-variant-numeric: tabular-nums;
+}
+
+.dockw-props {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 4px var(--zui-space-md) var(--zui-space-md);
+}
+
+.dockw-props__section {
+    flex: none;
+    gap: 6px;
+    padding: 8px 0 10px;
+    border-bottom: 1px solid color-mix(in oklab, var(--zui-color-border) 60%, transparent);
+}
+
+.dockw-props__title {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.dockw-props__pair {
+    gap: 6px;
+}
+
+.dockw-props__pair > * {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.dockw-props__row {
+    align-items: center;
+    gap: var(--zui-space-sm);
+    min-height: 28px;
+}
+
+.dockw-props__label {
+    flex: none;
+    min-width: 58px;
+    color: var(--zui-color-muted-foreground);
+}
+
+.dockw-props__slider.dockw-props__slider {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.dockw-props__num {
+    flex: none;
+    min-width: 4ch;
+    margin-left: 6px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.dockw-props__script {
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+/* A number dragged across, as in Blender and Unity. */
+.dockw-scrub {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 8px;
+    border: 1px solid var(--zui-color-input);
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 45%, transparent);
+    outline: none;
+    cursor: ew-resize;
+}
+
+.dockw-scrub:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 70%, transparent);
+}
+
+.dockw-scrub:focus-visible {
+    box-shadow: 0 0 0 2px var(--zui-color-ring);
+}
+
+.dockw-scrub__label {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+}
+
+.dockw-scrub__value {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* ---- Console ---------------------------------------------------------------------------- */
+
+.dockw-console__count {
+    min-width: 10ch;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.dockw-console__follow.dockw-console__follow {
+    width: 26px;
+    min-width: 26px;
+    height: 26px;
+    padding: 0;
+}
+
+.dockw-console {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: scroll;
+    padding: 4px 0;
+    background-color: var(--gallery-code-bg);
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+}
+
+.dockw-log {
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    height: 20px;
+    padding: 0 var(--zui-space-md);
+    white-space: nowrap;
+}
+
+.dockw-log:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 45%, transparent);
+}
+
+.dockw-log__time {
+    flex: none;
+    color: var(--zui-color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.dockw-log__level {
+    flex: none;
+    width: 5ch;
+    color: var(--zui-color-muted-foreground);
+    text-transform: uppercase;
+}
+
+.dockw-log[data-level="error"] .dockw-log__level { color: var(--zui-color-destructive); }
+.dockw-log[data-level="warn"] .dockw-log__level { color: var(--zui-color-warning); }
+.dockw-log[data-level="info"] .dockw-log__level { color: var(--zui-color-chart-2); }
+
+.dockw-log[data-level="error"] {
+    background-color: color-mix(in oklab, var(--zui-color-destructive) 10%, transparent);
+}
+
+.dockw-log__source {
+    flex: none;
+    width: 8ch;
+    color: color-mix(in oklab, var(--zui-color-chart-4) 70%, var(--zui-color-foreground));
+}
+
+.dockw-log__text {
+    flex: 1 1 auto;
+}
+
+/* ---- Problems --------------------------------------------------------------------------- */
+
+.dockw-problems {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.dockw-problem {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: var(--zui-radius-sm);
+    white-space: nowrap;
+    outline: none;
+}
+
+.dockw-problem:hover {
+    background-color: color-mix(in oklab, var(--zui-color-accent) 55%, transparent);
+}
+
+.dockw-problem:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--zui-color-ring);
+}
+
+.dockw-problem__icon {
+    flex: none;
+}
+
+.dockw-problem[data-level="error"] .dockw-problem__icon { color: var(--zui-color-destructive); }
+.dockw-problem[data-level="warn"] .dockw-problem__icon { color: var(--zui-color-warning); }
+.dockw-problem[data-level="info"] .dockw-problem__icon { color: var(--zui-color-chart-2); }
+
+.dockw-problem__text {
+    flex: 1 1 auto;
+}
+
+.dockw-problem__place {
+    flex: 0 1 auto;
+    font-family: var(--zui-type-family-mono);
+}
+
+/* ---- Stage: the scene and the preview --------------------------------------------------- */
+
+.dockw-stage-host {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+    background-color: #0d111a;
+}
+
+.dockw-stage-host[data-editing="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-muted) 80%, var(--zui-color-background));
+}
+
+.dockw-stage {
+    position: absolute;
+    inset: 12px;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.dockw-stage[data-paused="true"] {
+    opacity: 0.55;
+}
+
+.dockw-stage__art {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* The words over the canvas, sized in hundredths of the stage's width. */
+.dockw-caption {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f2ede1;
+    font-family: "Space Grotesk", var(--zui-type-family-sans);
+    font-size: calc(var(--dockw-unit) * 2.2);
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.dockw-caption[data-node="8"] {
+    color: #fff4dc;
+    font-size: calc(var(--dockw-unit) * 6.4);
+    font-weight: 700;
+    letter-spacing: calc(var(--dockw-unit) * 0.4);
+}
+
+.dockw-caption[data-node="10"] {
+    color: #1d2b53;
+}
+
+.dockw-caption__text {
+    white-space: nowrap;
+}
+
+/* The selected node: an outline with eight handles, and its name above it. */
+.dockw-select {
+    position: absolute;
+    box-sizing: border-box;
+    border: 1.5px solid var(--zui-color-primary);
+    pointer-events: none;
+    transition: left var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                top var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                width var(--zui-motion-duration-fast) var(--zui-motion-ease-standard),
+                height var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dockw-select__handle {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    margin: -4px 0 0 -4px;
+    border: 1.5px solid var(--zui-color-primary);
+    background-color: #ffffff;
+}
+
+.dockw-select__handle[data-at="nw"] { top: 0; left: 0; }
+.dockw-select__handle[data-at="n"] { top: 0; left: 50%; }
+.dockw-select__handle[data-at="ne"] { top: 0; left: 100%; }
+.dockw-select__handle[data-at="e"] { top: 50%; left: 100%; }
+.dockw-select__handle[data-at="se"] { top: 100%; left: 100%; }
+.dockw-select__handle[data-at="s"] { top: 100%; left: 50%; }
+.dockw-select__handle[data-at="sw"] { top: 100%; left: 0; }
+.dockw-select__handle[data-at="w"] { top: 50%; left: 0; }
+
+.dockw-select__name {
+    position: absolute;
+    bottom: 100%;
+    left: -1px;
+    margin-bottom: 4px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+    font-size: var(--zui-type-size-xs);
+    white-space: nowrap;
+}
+
+.dockw-scene__size {
+    font-variant-numeric: tabular-nums;
+}
+
+/* The game's state beside its frame rate, each in a slot of its own. */
+.dockw-play-state {
+    align-items: center;
+    gap: 6px;
+}
+
+.dockw-play-state__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--zui-radius-full);
+    background-color: var(--zui-color-muted-foreground);
+}
+
+.dockw-play-state__dot[data-on="true"] {
+    background-color: var(--zui-color-success);
+}
+
+.dockw-play-state__fps {
+    min-width: 8ch;
+    padding: 0 6px 0 4px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* ---- Script ----------------------------------------------------------------------------- */
+
+.dockw-code {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    padding: 6px 0;
+    background-color: var(--gallery-code-bg);
+    color: var(--gallery-code-fg);
+    font-family: var(--gallery-font-code);
+    font-size: var(--gallery-code-size);
+    line-height: 1.6;
+}
+
+/* ---- Timeline --------------------------------------------------------------------------- */
+
+.dockw-timeline__time {
+    min-width: 17ch;
+    padding-right: 4px;
+    font-family: var(--zui-type-family-mono);
+    font-size: var(--zui-type-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.dockw-timeline {
+    flex: 1 1 0;
+    align-items: flex-start;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.dockw-timeline__names {
+    flex: none;
+    width: 128px;
+    border-right: 1px solid color-mix(in oklab, var(--zui-color-border) 70%, transparent);
+}
+
+.dockw-timeline__corner {
+    flex: none;
+    height: 24px;
+    border-bottom: 1px solid color-mix(in oklab, var(--zui-color-border) 70%, transparent);
+}
+
+.dockw-track__name {
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    padding: 0 10px;
+    white-space: nowrap;
+}
+
+.dockw-track__name[data-lit="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 12%, transparent);
+    color: var(--zui-color-foreground);
+}
+
+.dockw-track__swatch {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background-color: var(--dockw-hue);
+}
+
+.dockw-timeline [data-hue="1"] { --dockw-hue: var(--zui-color-chart-1); }
+.dockw-timeline [data-hue="2"] { --dockw-hue: var(--zui-color-chart-2); }
+.dockw-timeline [data-hue="3"] { --dockw-hue: var(--zui-color-chart-3); }
+.dockw-timeline [data-hue="4"] { --dockw-hue: var(--zui-color-chart-4); }
+.dockw-timeline [data-hue="5"] { --dockw-hue: var(--zui-color-chart-5); }
+
+.dockw-timeline__lanes {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0 12px 0 10px;
+    cursor: col-resize;
+}
+
+.dockw-ruler {
+    position: relative;
+    flex: none;
+    height: 24px;
+    border-bottom: 1px solid color-mix(in oklab, var(--zui-color-border) 70%, transparent);
+}
+
+.dockw-tick {
+    position: absolute;
+    bottom: 0;
+    width: 1px;
+    height: 5px;
+    background-color: var(--zui-color-border);
+}
+
+.dockw-tick[data-major="true"] {
+    height: 9px;
+    background-color: var(--zui-color-muted-foreground);
+}
+
+.dockw-tick__label {
+    position: absolute;
+    bottom: 7px;
+    left: 4px;
+    color: var(--zui-color-muted-foreground);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.dockw-track {
+    position: relative;
+    flex: none;
+    height: 28px;
+    border-bottom: 1px solid color-mix(in oklab, var(--zui-color-border) 40%, transparent);
+}
+
+.dockw-track[data-lit="true"] {
+    background-color: color-mix(in oklab, var(--zui-color-primary) 8%, transparent);
+}
+
+.dockw-track__span {
+    position: absolute;
+    top: 11px;
+    height: 6px;
+    border-radius: var(--zui-radius-full);
+    background-color: color-mix(in oklab, var(--dockw-hue) 35%, transparent);
+}
+
+.dockw-key {
+    position: absolute;
+    top: 9px;
+    width: 9px;
+    height: 9px;
+    margin-left: -5px;
+    border: 1px solid color-mix(in oklab, var(--dockw-hue) 60%, var(--zui-color-foreground));
+    background-color: var(--dockw-hue);
+    transform: rotate(45deg);
+}
+
+.dockw-playhead {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+    background-color: var(--zui-color-destructive);
+    pointer-events: none;
+}
+
+/* ---- Inspector -------------------------------------------------------------------------- */
+
+.dockw-inspector {
+    transition: opacity var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+.dockw-inspector[data-stopped="true"] .dockw-stats,
+.dockw-inspector[data-stopped="true"] .dockw-spark {
+    opacity: 0.5;
+}
+
+.dockw-stats {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 6px;
+    padding: 10px var(--zui-space-md) 6px;
+}
+
+.dockw-stat {
+    gap: 2px;
+    min-width: 0;
+    padding: 7px 9px;
+    border: 1px solid color-mix(in oklab, var(--zui-color-border) 70%, transparent);
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 35%, transparent);
+}
+
+.dockw-stat__line {
+    align-items: baseline;
+    gap: 3px;
+}
+
+.dockw-stat__value {
+    min-width: 5ch;
+    font-size: 15px;
+    font-weight: var(--zui-type-weight-semibold);
+    font-variant-numeric: tabular-nums;
+}
+
+.dockw-spark {
+    flex: 1 1 0;
+    min-height: 0;
+    gap: 6px;
+    padding: 6px var(--zui-space-md) var(--zui-space-md);
+}
+
+.dockw-spark__head {
+    flex: none;
+}
+
+.dockw-spark__axis {
+    font-variant-numeric: tabular-nums;
+}
+
+.dockw-spark__bars {
+    flex: 1 1 0;
+    min-height: 24px;
+    max-height: 90px;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.dockw-spark__bar {
+    flex: 1 1 0;
+    border-radius: 2px 2px 0 0;
+    background-color: color-mix(in oklab, var(--zui-color-chart-2) 70%, transparent);
+    transition: height var(--zui-motion-duration-normal) var(--zui-motion-ease-standard);
+}
+
+/* ---- Layout as JSON --------------------------------------------------------------------- */
+
+.dockw-readonly.dockw-readonly {
+    height: 20px;
+    color: var(--zui-color-muted-foreground);
+}
+
+.dockw-json {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: scroll;
+    padding: 6px 0;
+    background-color: var(--gallery-code-bg);
+    color: var(--gallery-code-fg);
+    font-family: var(--zui-type-family-mono);
+    font-size: 11.5px;
+}
+
+.dockw-json__line {
+    flex: none;
+    align-items: center;
+    height: 18px;
+    white-space: nowrap;
+}
+
+.dockw-json__no {
+    flex: none;
+    width: 4ch;
+    padding-right: 1.5ch;
+    color: var(--editor-gutter-fg);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.dockw-json__code {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.dockw-json__tok[data-tok="punct"] { color: var(--syntax-punctuation); }
+.dockw-json__tok[data-tok="key"] { color: var(--syntax-property); }
+.dockw-json__tok[data-tok="str"] { color: var(--syntax-string); }
+.dockw-json__tok[data-tok="num"] { color: var(--syntax-number); }
+.dockw-json__tok[data-tok="lit"] { color: var(--syntax-constant); }
+
+/* ---- Status bar ------------------------------------------------------------------------- */
+
+.dockw-status {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-md);
+    height: 26px;
+    padding: 0 var(--zui-space-md) 0 var(--zui-space-sm);
+    border-top: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 40%, transparent);
+    white-space: nowrap;
+}
+
+/* One wrapping line that clips: items that do not fit go whole, from the end. */
+.dockw-status__items {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
+    column-gap: var(--zui-space-md);
+    min-width: 0;
+    height: 26px;
+    overflow: hidden;
+}
+
+.dockw-status__items > * {
+    flex: none;
+    height: 26px;
+    line-height: 26px;
+}
+
+.dockw-status__item {
+    align-items: center;
+    gap: 5px;
+}
+
+.dockw-status__problems {
+    gap: 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+.dockw-status__error { color: var(--zui-color-destructive); }
+.dockw-status__warn { color: var(--zui-color-warning); margin-left: 4px; }
+
+.dockw-status__away {
+    flex: none;
+    min-width: 22ch;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.dockw-status__slot {
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: var(--zui-radius-sm);
+    background-color: color-mix(in oklab, var(--zui-color-accent) 55%, transparent);
+    color: var(--zui-color-foreground);
+}
+
+.dockw-status__modified {
+    color: var(--zui-color-warning);
+    opacity: 0;
+    transition: opacity var(--zui-motion-duration-fast) var(--zui-motion-ease-standard);
+}
+
+.dockw-status__modified[data-on="true"] {
+    opacity: 1;
+}
+
+/* ---- A pop-out window ------------------------------------------------------------------- */
+
+.dockw-window {
+    flex: 1 1 auto;
+    height: 100%;
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    font-family: var(--zui-type-family-sans);
+    font-size: var(--zui-type-size-sm);
+}
+
+.dockw-window__bar {
+    flex: none;
+    align-items: center;
+    gap: var(--zui-space-sm);
+    height: 38px;
+    padding: 0 6px 0 var(--zui-space-md);
+    border-bottom: 1px solid var(--zui-color-border);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 55%, var(--zui-color-card));
+}
+
+.dockw-window__title {
+    font-weight: var(--zui-type-weight-medium);
+}
+
+.dockw-window__body {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+}

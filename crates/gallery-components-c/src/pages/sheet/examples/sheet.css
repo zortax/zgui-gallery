@@ -1,0 +1,18 @@
+/* The sheet's bands pad themselves; what sits between them gets the same inset. */
+.sheet-body {
+    flex: 1;
+    min-height: 0;
+    gap: var(--zui-space-lg);
+    padding: 0 var(--zui-space-lg);
+}
+
+.sheet-footer-row.sheet-footer-row {
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.sheet-text {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    color: var(--zui-color-muted-foreground);
+}

@@ -1,0 +1,259 @@
+/* The pricing page. Every value is a token, so it follows the active theme. */
+
+.pricing {
+    flex: 1 1 auto;
+    min-height: 0;
+    background-color: var(--zui-color-background);
+    color: var(--zui-color-foreground);
+    font-family: var(--zui-type-family-sans);
+}
+
+.pricing__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: scroll;
+}
+
+.pricing__page {
+    gap: var(--zui-space-3xl);
+    padding: var(--zui-space-3xl) var(--zui-space-2xl);
+}
+
+.pricing__hero {
+    align-items: center;
+    gap: var(--zui-space-md);
+    text-align: center;
+}
+
+.pricing__title {
+    max-width: 560px;
+    font-size: var(--zui-type-size-3xl);
+    line-height: var(--zui-type-leading-3xl);
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.pricing__lead {
+    max-width: 520px;
+    font-size: var(--zui-type-size-md);
+    line-height: var(--zui-type-leading-md);
+    color: var(--zui-color-muted-foreground);
+}
+
+.pricing__billing {
+    align-items: center;
+    gap: var(--zui-space-md);
+    margin-top: var(--zui-space-sm);
+}
+
+/* Plans. */
+
+.pricing__plans {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--zui-space-lg);
+}
+
+.pricing-plan.pricing-plan {
+    position: relative;
+}
+
+.pricing-plan.pricing-plan[data-featured="true"] {
+    border-color: var(--zui-color-primary);
+    box-shadow: 0 0 0 1px var(--zui-color-primary), var(--zui-shadow-lg);
+}
+
+.pricing-plan__ribbon.pricing-plan__ribbon {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.pricing-plan__name {
+    align-items: center;
+    gap: var(--zui-space-sm);
+}
+
+.pricing-plan__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--zui-radius-md);
+    background-color: var(--zui-color-muted);
+}
+
+.pricing-plan[data-featured="true"] .pricing-plan__icon {
+    background-color: var(--zui-color-primary);
+    color: var(--zui-color-primary-foreground);
+}
+
+.pricing-plan__body.pricing-plan__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zui-space-lg);
+}
+
+.pricing-plan__price {
+    gap: 2px;
+}
+
+.pricing-plan__amount {
+    align-items: baseline;
+    gap: var(--zui-space-xs);
+}
+
+.pricing-plan__dollars {
+    font-size: calc(var(--zui-type-size-3xl) * 1.25);
+    line-height: calc(var(--zui-type-leading-3xl) * 1.2);
+    font-weight: var(--zui-type-weight-bold);
+    letter-spacing: var(--zui-type-tracking-tight);
+    font-variant-numeric: tabular-nums;
+}
+
+.pricing-plan__per,
+.pricing-plan__note {
+    font-variant-numeric: tabular-nums;
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.pricing-plan__cta.pricing-plan__cta {
+    width: 100%;
+}
+
+.pricing-plan__features {
+    gap: var(--zui-space-sm);
+}
+
+.pricing-plan__feature {
+    align-items: flex-start;
+    gap: var(--zui-space-sm);
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+}
+
+/* On the first line of a feature that wraps. */
+.pricing-plan__feature .zui-icon {
+    flex: none;
+    margin-top: calc((var(--zui-type-leading-sm) - var(--zui-icon-size)) / 2);
+    color: var(--zui-color-success);
+}
+
+/* Enterprise. */
+
+.pricing__enterprise {
+    align-items: center;
+    gap: var(--zui-space-lg);
+    padding: var(--zui-space-lg) var(--zui-space-xl);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-xl);
+    background-color: color-mix(in oklab, var(--zui-color-muted) 40%, var(--zui-color-background));
+}
+
+.pricing__enterprise-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-background);
+    border: 1px solid var(--zui-color-border);
+}
+
+.pricing__enterprise-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.pricing__enterprise-title {
+    font-weight: var(--zui-type-weight-semibold);
+}
+
+.pricing__enterprise-lead {
+    font-size: var(--zui-type-size-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Comparison and FAQ. */
+
+.pricing__section {
+    gap: var(--zui-space-xs);
+}
+
+.pricing__section-title {
+    font-size: var(--zui-type-size-xl);
+    line-height: var(--zui-type-leading-xl);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: var(--zui-type-tracking-tight);
+}
+
+.pricing__section-lead {
+    margin-bottom: var(--zui-space-md);
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+.pricing-compare.pricing-compare {
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+}
+
+.pricing-compare .zui-table__head[data-featured="true"] {
+    color: color-mix(in oklab, var(--zui-color-primary) 60%, var(--zui-color-foreground));
+}
+
+.pricing-compare__section .zui-table__cell {
+    background-color: color-mix(in oklab, var(--zui-color-muted) 50%, transparent);
+}
+
+.pricing-compare__heading.pricing-compare__heading {
+    font-size: var(--zui-type-size-xs);
+    font-weight: var(--zui-type-weight-semibold);
+    letter-spacing: var(--zui-type-tracking-wide);
+    text-transform: uppercase;
+    color: var(--zui-color-muted-foreground);
+}
+
+.pricing-yes {
+    color: var(--zui-color-success);
+}
+
+.pricing-no {
+    color: var(--zui-color-muted-foreground);
+}
+
+.pricing-value {
+    font-size: var(--zui-type-size-sm);
+}
+
+.pricing__faq {
+    align-items: flex-start;
+    gap: var(--zui-space-2xl);
+}
+
+.pricing__faq-intro {
+    flex: 0 0 34%;
+    gap: var(--zui-space-xs);
+}
+
+.pricing-faq.pricing-faq {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.pricing-faq__answer {
+    font-size: var(--zui-type-size-sm);
+    line-height: var(--zui-type-leading-sm);
+    color: var(--zui-color-muted-foreground);
+}
+
+/* Two lines for every pitch, so the prices line up across the cards. */
+.pricing-plan .zui-card__description.zui-card__description {
+    min-height: calc(var(--zui-type-leading-sm) * 2);
+}

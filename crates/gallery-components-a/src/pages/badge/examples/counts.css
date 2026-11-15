@@ -1,0 +1,16 @@
+.mailbox-nav {
+    width: 240px;
+    gap: 2px;
+}
+
+.mailbox-nav__item.mailbox-nav__item {
+    justify-content: flex-start;
+    width: 100%;
+}
+
+/* A count is a number in a pill: at least as wide as it is tall, digits of equal width. */
+.mailbox-nav__count.mailbox-nav__count {
+    min-width: 22px;
+    padding: 1px 6px;
+    font-family: var(--zui-type-family-mono);
+}

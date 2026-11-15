@@ -1,0 +1,86 @@
+[package]
+name = "zgui-gallery"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Component gallery and reference for zgui, zgui-ui and the zgui ecosystem"
+
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[workspace.lints.clippy]
+# `view!` requires a closure after `in` and `if` (`for row in move || rows()`), which clippy reads
+# as a redundant closure around a call.
+redundant_closure = "allow"
+# A component's props are its function arguments.
+too_many_arguments = "allow"
+
+[workspace.dependencies]
+zgui = { git = "https://github.com/zortax/zgui" }
+zgui-ui = { git = "https://github.com/zortax/zgui" }
+zgui-ui-tokens = { git = "https://github.com/zortax/zgui" }
+zgui-ui-icons = { git = "https://github.com/zortax/zgui" }
+zgui-ui-primitives = { git = "https://github.com/zortax/zgui" }
+zgui-platform-headless = { git = "https://github.com/zortax/zgui" }
+zgui-render-wgpu = { git = "https://github.com/zortax/zgui" }
+zgui-render-vector-vello = { git = "https://github.com/zortax/zgui" }
+zgui-editor = { git = "https://github.com/zortax/zgui-editor", features = ["all-languages"] }
+zgui-flow = { git = "https://github.com/zortax/zgui-flow" }
+zgui-terminal = { git = "https://github.com/zortax/zgui-terminal", features = ["pty"] }
+gallery-kit = { path = "crates/gallery-kit" }
+gallery-shell = { path = "crates/gallery-shell" }
+gallery-shots = { path = "crates/gallery-shots" }
+gallery-foundations = { path = "crates/gallery-foundations" }
+gallery-components-a = { path = "crates/gallery-components-a" }
+gallery-components-b = { path = "crates/gallery-components-b" }
+gallery-components-c = { path = "crates/gallery-components-c" }
+gallery-components-d = { path = "crates/gallery-components-d" }
+gallery-blocks-a = { path = "crates/gallery-blocks-a" }
+gallery-blocks-b = { path = "crates/gallery-blocks-b" }
+gallery-blocks-c = { path = "crates/gallery-blocks-c" }
+gallery-blocks-d = { path = "crates/gallery-blocks-d" }
+gallery-blocks-e = { path = "crates/gallery-blocks-e" }
+gallery-blocks-f = { path = "crates/gallery-blocks-f" }
+gallery-ecosystem = { path = "crates/gallery-ecosystem" }
+gallery-tools = { path = "crates/gallery-tools" }
+
+[lints]
+workspace = true
+
+[dependencies]
+zgui.workspace = true
+gallery-kit.workspace = true
+gallery-shell.workspace = true
+gallery-foundations.workspace = true
+gallery-components-a.workspace = true
+gallery-components-b.workspace = true
+gallery-components-c.workspace = true
+gallery-components-d.workspace = true
+gallery-blocks-a.workspace = true
+gallery-blocks-b.workspace = true
+gallery-blocks-c.workspace = true
+gallery-blocks-d.workspace = true
+gallery-blocks-e.workspace = true
+gallery-blocks-f.workspace = true
+gallery-ecosystem.workspace = true
+gallery-tools.workspace = true
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[dev-dependencies]
+gallery-shots.workspace = true
+
+# zgui vendors a patched fontique. A dependency's own [patch] does not apply here, so repeat it.
+# To build against local checkouts, put path patches in .cargo/config.toml (gitignored).
+[patch.crates-io]
+fontique = { git = "https://github.com/zortax/zgui" }

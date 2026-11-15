@@ -1,0 +1,23 @@
+.popover-dimensions.popover-dimensions {
+    width: 320px;
+    gap: var(--zui-space-lg);
+}
+
+.popover-dimensions__grid {
+    gap: var(--zui-space-sm);
+}
+
+.popover-dimensions__row {
+    align-items: center;
+    gap: var(--zui-space-lg);
+}
+
+.popover-dimensions__label.popover-dimensions__label {
+    width: 33%;
+}
+
+.popover-dimensions__input.popover-dimensions__input {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+}

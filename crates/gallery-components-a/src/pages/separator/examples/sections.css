@@ -1,0 +1,24 @@
+.receipt {
+    width: 100%;
+    max-width: 340px;
+    gap: var(--zui-space-md);
+    padding: var(--zui-space-xl);
+    border: 1px solid var(--zui-color-border);
+    border-radius: var(--zui-radius-lg);
+    background-color: var(--zui-color-card);
+    color: var(--zui-color-card-foreground);
+    font-size: var(--zui-type-size-sm);
+}
+
+.receipt__line {
+    justify-content: space-between;
+}
+
+.receipt__muted {
+    color: var(--zui-color-muted-foreground);
+}
+
+.receipt__total {
+    font-size: var(--zui-type-size-md);
+    font-weight: var(--zui-type-weight-semibold);
+}
