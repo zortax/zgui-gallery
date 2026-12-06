@@ -15,6 +15,4 @@ zgui-ui-tokens.workspace = true
 gallery-kit.workspace = true
 gallery-shell.workspace = true
 zgui-platform-headless.workspace = true
-zgui-render-wgpu.workspace = true
-zgui-render-vector-vello.workspace = true
 png = "0.17"

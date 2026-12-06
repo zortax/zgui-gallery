@@ -1,0 +1,10 @@
+# The browser build of the gallery. Run it through `scripts/web.sh`, which gives the C grammars
+# the headers they need: `scripts/web.sh serve` or `scripts/web.sh build`.
+
+[build]
+target = "index.html"
+dist = "dist"
+
+[serve]
+addresses = ["127.0.0.1"]
+port = 8140

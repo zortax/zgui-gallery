@@ -1,4 +1,4 @@
-use std::time::{SystemTime, UNIX_EPOCH};
+use zgui::time::{SystemTime, UNIX_EPOCH};
 
 use zgui::prelude::*;
 use zgui_ui::prelude::Binding;

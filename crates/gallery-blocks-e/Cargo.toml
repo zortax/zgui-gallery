@@ -16,8 +16,11 @@ zgui-ui-tokens.workspace = true
 zgui-ui-icons.workspace = true
 zgui-ui-primitives.workspace = true
 gallery-kit.workspace = true
-zgui-terminal.workspace = true
 
 [dev-dependencies]
 gallery-shell.workspace = true
 gallery-shots.workspace = true
+
+# The terminal emulator needs a pseudo terminal and a file system, which a browser has not.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+zgui-terminal.workspace = true

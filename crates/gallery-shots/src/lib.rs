@@ -39,77 +39,18 @@
 //! theme). `--list` prints every page slug and exits. `--open-code true` opens every example's code panel. Each example also carries the classes
 //! `example-<title-slug>` and, on its code toggle, `example__toggle-<title-slug>`.
 
-use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use gallery_kit::nav::PageEntry;
 use gallery_shell::{GalleryProps, Startup};
+use zgui::app::{Pixels, Presented};
 use zgui::geom::{CssPx, DevicePx, Point, Size};
-use zgui::platform::{Surface, SurfaceEvent};
+use zgui::platform::SurfaceEvent;
 use zgui::prelude::*;
-use zgui::render::{RenderTarget, Renderer};
-use zgui::runtime::{AppError, Runtime};
+use zgui::runtime::Runtime;
 use zgui::vocab::{KeyEvent, KeyState, PointerAction, PointerEvent, Timestamp};
 use zgui_platform_headless::Harness;
-use zgui_render_wgpu::{Builder, Pixels, WgpuRenderer, wgpu};
 use zgui_ui_tokens::ColorScheme;
-
-/// The last frame drawn.
-type Last = Arc<Mutex<Option<Pixels>>>;
-
-/// The real renderer, reading every frame back.
-struct Recording {
-    renderer: WgpuRenderer,
-    last: Last,
-}
-
-impl Renderer for Recording {
-    fn capabilities(&self) -> zgui::render::RenderCapabilities {
-        self.renderer.capabilities()
-    }
-
-    fn configure(&mut self, target: RenderTarget) {
-        Renderer::configure(&mut self.renderer, target);
-    }
-
-    fn target(&self) -> Option<RenderTarget> {
-        self.renderer.target()
-    }
-
-    fn draw(
-        &mut self,
-        scene: &zgui::scene::Scene,
-        damage: &zgui::bits::DamageSet,
-    ) -> zgui::render::FrameOutcome {
-        let outcome = self.renderer.draw(scene, damage);
-        *self.last.lock().unwrap() = self.renderer.read_presented();
-        outcome
-    }
-
-    fn register_external(
-        &mut self,
-        texture: zgui::render::ExternalTexture,
-    ) -> zgui::render::TextureHandle {
-        self.renderer.register_external(texture)
-    }
-
-    fn release_external(&mut self, handle: zgui::render::TextureHandle) {
-        self.renderer.release_external(handle);
-    }
-
-    fn memory(&self) -> zgui::render::MemoryReport {
-        self.renderer.memory()
-    }
-
-    fn texture_sink(&mut self) -> &mut dyn zgui::atlas::TextureSink {
-        self.renderer.texture_sink()
-    }
-
-    // Surfaces find the GPU through this, so a page with a `SurfaceHandle` draws in shots too.
-    fn as_any_mut(&mut self) -> Option<&mut dyn core::any::Any> {
-        self.renderer.as_any_mut()
-    }
-}
 
 struct Options {
     out: String,
@@ -195,29 +136,13 @@ pub fn main(pages: fn() -> Vec<PageEntry>) {
         "this shots binary has no page {:?} (it is built from one crate's pages; use --list)",
         options.startup.page
     );
-    let last: Last = Arc::new(Mutex::new(None));
-    let factory = {
-        let last = Arc::clone(&last);
-        move |_surface: &Arc<dyn Surface>,
-              target: RenderTarget|
-              -> Result<Box<dyn Renderer>, AppError> {
-            let mut renderer = Builder::new()
-                .offscreen(target, wgpu::TextureFormat::Bgra8Unorm, false)
-                .map_err(AppError::GpuUnavailable)?;
-            zgui_render_vector_vello::attach(&mut renderer, target.size);
-            Ok(Box::new(Recording {
-                renderer,
-                last: Arc::clone(&last),
-            }))
-        }
-    };
-
+    let presented = Presented::default();
     let startup = options.startup.clone();
     let mut app = app()
         .with_title("shots")
         .with_size(options.width, options.height)
         .with_fonts(gallery_kit::theme::gallery_fonts())
-        .with_renderer(Box::new(factory));
+        .with_offscreen(presented.clone());
     for sheet in gallery_shell::SHEETS {
         app = app.with_stylesheet(*sheet);
     }
@@ -240,7 +165,7 @@ pub fn main(pages: fn() -> Vec<PageEntry>) {
     }
     settle(&mut harness, 500);
 
-    let pixels = last.lock().unwrap().take().expect("a frame was drawn");
+    let pixels = presented.take().expect("a frame was drawn");
     write_png(&options.out, &pixels);
     println!("wrote {}", options.out);
     if probes.shifted {

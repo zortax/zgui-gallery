@@ -58,7 +58,6 @@ pub fn run(pages: fn() -> Vec<PageEntry>) -> Result<(), zgui::Error> {
         .with_size(WIDTH, HEIGHT)
         .with_min_size(760.0, 520.0)
         .with_decorations(Decorations::None)
-        .with_transparent(true)
         .with_fonts(gallery_kit::theme::gallery_fonts());
     for sheet in SHEETS {
         app = app.with_stylesheet(*sheet);

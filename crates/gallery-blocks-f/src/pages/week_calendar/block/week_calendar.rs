@@ -1,5 +1,5 @@
 use core::time::Duration;
-use std::time::Instant;
+use zgui::time::Instant;
 
 use zgui::prelude::*;
 use zgui::view::time::IntervalHandle;

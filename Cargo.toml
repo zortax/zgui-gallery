@@ -30,9 +30,12 @@ zgui-ui-primitives = { git = "https://github.com/zortax/zgui" }
 zgui-platform-headless = { git = "https://github.com/zortax/zgui" }
 zgui-render-wgpu = { git = "https://github.com/zortax/zgui" }
 zgui-render-vector-vello = { git = "https://github.com/zortax/zgui" }
-zgui-editor = { git = "https://github.com/zortax/zgui-editor", features = ["all-languages"] }
+# The grammars are chosen for each target in `gallery-kit`: a browser build has fewer of them.
+zgui-editor = { git = "https://github.com/zortax/zgui-editor" }
 zgui-flow = { git = "https://github.com/zortax/zgui-flow" }
-zgui-terminal = { git = "https://github.com/zortax/zgui-terminal", features = ["pty"] }
+zgui-terminal = { git = "https://github.com/zortax/zgui-terminal", features = [
+  "pty",
+] }
 gallery-kit = { path = "crates/gallery-kit" }
 gallery-shell = { path = "crates/gallery-shell" }
 gallery-shots = { path = "crates/gallery-shots" }
@@ -71,11 +74,31 @@ gallery-blocks-f.workspace = true
 gallery-ecosystem.workspace = true
 gallery-tools.workspace = true
 
-[profile.dev]
-opt-level = 1
+[features]
+# Links zgui as one shared library, so a change to the gallery relinks only the gallery. For debug
+# builds: `cargo run --features dynamic_linking`. A program built with it starts only through
+# `cargo run`, so the release scripts leave it off.
+dynamic_linking = ["zgui/dynamic_linking"]
 
+# Debug builds optimise the dependencies and leave the gallery's own crates unoptimised, so an edit
+# compiles fast and the gallery still runs smoothly. `"*"` matches every package that is not a
+# workspace member.
 [profile.dev.package."*"]
 opt-level = 3
+
+# The browser build: `scripts/web.sh`. The module is downloaded before it runs, so it is
+# optimised for size.
+[profile.web]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[target.x86_64-unknown-linux-gnu]
+linker = "clang"
+rustflags = ["-C", "link-arg=-fuse-ld=/usr/bin/mold"]
 
 [dev-dependencies]
 gallery-shots.workspace = true

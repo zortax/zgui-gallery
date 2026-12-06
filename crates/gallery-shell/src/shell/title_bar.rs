@@ -26,6 +26,7 @@ pub(crate) fn TitleBar() -> impl IntoView {
     let nav = use_nav();
     let palette = use_palette();
     let sidebar = use_local_context::<SidebarOpen>().expect("the shell provides the sidebar state");
+    let window_controls = window.capabilities().window_controls;
 
     view! {
         row(class = "titlebar", on:pointer_down = window.move_drag_handler()) {
@@ -78,8 +79,11 @@ pub(crate) fn TitleBar() -> impl IntoView {
             row(class = "titlebar__group", on:pointer_down = window.no_drag_handler()) {
                 ThemePicker()
                 SchemeMenu()
-                Separator(orientation = SeparatorOrientation::Vertical, class = "titlebar__divider")
-                WindowControls()
+                // A page of a browser is no window: there is nothing to minimise or close.
+                if move || window_controls {
+                    Separator(orientation = SeparatorOrientation::Vertical, class = "titlebar__divider")
+                    WindowControls()
+                }
             }
         }
     }

@@ -1,6 +1,6 @@
 use std::rc::Rc;
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use zgui::time::{Duration, Instant};
 
 use zgui::prelude::*;
 

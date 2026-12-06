@@ -1,5 +1,5 @@
 use std::rc::Rc;
-use std::time::Instant;
+use zgui::time::Instant;
 
 use zgui::prelude::*;
 use zgui::view::time::{IntervalHandle, TimeoutHandle, Timers};

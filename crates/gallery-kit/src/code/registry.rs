@@ -1,10 +1,14 @@
 //! The one language registry every code block shares.
 
-use zgui_editor::{LanguageConfig, LanguageRegistry};
+#[cfg(not(target_arch = "wasm32"))]
+use zgui_editor::LanguageConfig;
+use zgui_editor::LanguageRegistry;
 
 thread_local! {
     static REGISTRY: LanguageRegistry = {
         let registry = LanguageRegistry::new().with_bundled();
+        // The CSS grammar does not compile for a browser build yet.
+        #[cfg(not(target_arch = "wasm32"))]
         registry.register(LanguageConfig {
             name: "css".to_owned(),
             language: tree_sitter_css::LANGUAGE.into(),

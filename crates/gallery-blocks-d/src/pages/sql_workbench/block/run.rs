@@ -1,4 +1,4 @@
-use std::time::{Duration, Instant};
+use zgui::time::{Duration, Instant};
 
 use zgui::prelude::*;
 use zgui_editor::Decoration;

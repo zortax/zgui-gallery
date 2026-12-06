@@ -3,6 +3,7 @@
 //! Every example lives in its own file under `pages/<page>/examples`. A page shows the running
 //! example beside the text of that same file, so the code a reader copies is the code that runs.
 
+#[cfg(not(target_arch = "wasm32"))]
 mod mono;
 mod pages;
 mod samples;
