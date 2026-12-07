@@ -87,10 +87,10 @@ dynamic_linking = ["zgui/dynamic_linking"]
 opt-level = 3
 
 # The browser build: `scripts/web.sh`. The module is downloaded before it runs, so it is
-# optimised for size.
+# optimised for size. "z" is about 15% smaller than "s"; wasm-opt runs after it (index.html).
 [profile.web]
 inherits = "release"
-opt-level = "s"
+opt-level = "z"
 lto = "fat"
 codegen-units = 1
 panic = "abort"

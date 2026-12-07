@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 #
-# The browser build of the gallery, served by nginx on port 8080 as a non-root user.
+# The browser build of the gallery, served by Caddy on port 8080 as a non-root user.
 #
 #   docker build --build-context zgui-editor=../zgui-editor -t zgui-gallery .
 #   docker run --rm -p 8080:8080 zgui-gallery
@@ -19,10 +19,12 @@ ARG TRUNK_VERSION
 
 # clang and llvm-ar build the C tree-sitter grammars for wasm32; python3 is used by scripts/web.sh.
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates curl git clang llvm python3 \
+ && apt-get install -y --no-install-recommends ca-certificates curl git clang llvm python3 brotli \
  && rm -rf /var/lib/apt/lists/*
 
-RUN rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --target wasm32-unknown-unknown \
+# rust-src: the standard library is rebuilt for size (below).
+RUN rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component rust-src \
+    --target wasm32-unknown-unknown \
  && rustup default "$RUST_TOOLCHAIN"
 
 RUN curl -fsSL "https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}/trunk-x86_64-unknown-linux-gnu.tar.gz" \
@@ -40,41 +42,55 @@ RUN mkdir -p .cargo && printf '%s\n' \
     '[patch."https://github.com/zortax/zgui-editor"]' \
     'zgui-editor = { path = "/deps/zgui-editor" }' > .cargo/config.toml
 
-# dist/ is outside the cached target/, so it stays in the layer.
+# The standard library is built with the `web` profile and its size-optimised code paths instead
+# of the prebuilt one. wasm-opt runs inside Trunk (index.html), which keeps the file hash and the
+# integrity attribute right. dist/ is outside the cached target/, so it stays in the layer.
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=cache,target=/usr/local/cargo/git \
     --mount=type=cache,target=/src/target \
     --mount=type=cache,target=/root/.cache/trunk \
+    CARGO_UNSTABLE_BUILD_STD=std,panic_abort \
+    CARGO_UNSTABLE_BUILD_STD_FEATURES=optimize_for_size \
     scripts/web.sh build --release \
+ && rm -f dist/.trunk-lock \
+ && brotli -q 11 -k dist/*.wasm dist/*.js dist/*.html \
  && gzip -9 -k dist/*.wasm dist/*.js dist/*.html
 
 
-FROM nginxinc/nginx-unprivileged:stable-alpine
+FROM caddy:2-alpine
 
-COPY <<'EOF' /etc/nginx/conf.d/default.conf
-server {
-    listen 8080;
-    server_name _;
-    root /usr/share/nginx/html;
+# Caddy carries a file capability to bind low ports. Port 8080 does not need it, and a container
+# with all capabilities dropped cannot start a binary that has one.
+RUN apk add --no-cache --virtual .setcap libcap \
+ && setcap -r /usr/bin/caddy \
+ && apk del .setcap
 
-    # Files are gzipped at build time; the wasm module is large.
-    gzip_static on;
+COPY <<'EOF' /etc/caddy/Caddyfile
+{
+	admin off
+	persist_config off
+	auto_https off
+}
 
-    location = /index.html {
-        add_header Cache-Control "no-cache";
-    }
+:8080 {
+	root * /srv
 
-    # Trunk puts a content hash in these file names.
-    location ~* \.(wasm|js)$ {
-        add_header Cache-Control "public, max-age=31536000, immutable";
-    }
+	# The page has no icon; the browser asks for one anyway.
+	respond /favicon.ico 204
 
-    location / {
-        add_header Cache-Control "no-cache";
-        try_files $uri $uri/ /index.html;
-    }
+	# Trunk puts a content hash in these file names.
+	@hashed path *.wasm *.js
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@unhashed not path *.wasm *.js
+	header @unhashed Cache-Control "no-cache"
+
+	# Files are compressed at build time; the wasm module is large.
+	file_server {
+		precompressed br gzip
+	}
 }
 EOF
 
-COPY --from=build /src/dist/ /usr/share/nginx/html/
+COPY --from=build /src/dist/ /srv/
+USER 1000:1000
 EXPOSE 8080

@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>zgui gallery</title>
   <!-- The gallery draws into a canvas it makes itself. Its fonts are in the binary. -->
-  <link data-trunk rel="rust" data-bin="zgui-gallery" data-cargo-profile="web" data-wasm-opt="0">
+  <!-- wasm-opt has to be told the features rustc enables for wasm32 by default. -->
+  <link data-trunk rel="rust" data-bin="zgui-gallery" data-cargo-profile="web" data-wasm-opt="z"
+    data-wasm-opt-params="--enable-bulk-memory --enable-bulk-memory-opt --enable-mutable-globals --enable-nontrapping-float-to-int --enable-sign-ext --enable-reference-types --enable-multivalue">
   <style>html, body { height: 100%; margin: 0; background: #0b0b0c; }</style>
 </head>
 <body></body>

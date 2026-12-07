@@ -5,6 +5,10 @@
 target = "index.html"
 dist = "dist"
 
+[tools]
+# The feature flags in index.html are named for this binaryen.
+wasm_opt = "version_123"
+
 [serve]
 addresses = ["127.0.0.1"]
 port = 8140
